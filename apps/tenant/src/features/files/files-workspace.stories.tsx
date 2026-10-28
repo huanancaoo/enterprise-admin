@@ -371,16 +371,23 @@ export const RowMenuReturnsFocus: Story = {
     const trigger = canvas.getByRole("button", {
       name: `${poster.name} 的操作`,
     })
-    await userEvent.click(trigger)
-    await userEvent.click(
-      await screen.findByRole("menuitem", { name: "重命名" })
-    )
-    await screen.findByRole("dialog")
-    await userEvent.keyboard("{Escape}")
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-    )
-    await expect(trigger).toHaveFocus()
+    for (const action of ["重命名", "覆盖文件"]) {
+      await userEvent.click(trigger)
+      await userEvent.click(
+        await screen.findByRole("menuitem", { name: action })
+      )
+      const dialog = await screen.findByRole("dialog")
+      await waitFor(() =>
+        expect(dialog.contains(canvasElement.ownerDocument.activeElement)).toBe(
+          true
+        )
+      )
+      await userEvent.keyboard("{Escape}")
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+      )
+      await expect(trigger).toHaveFocus()
+    }
   },
 }
 

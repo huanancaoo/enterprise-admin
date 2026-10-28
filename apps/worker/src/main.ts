@@ -1,8 +1,6 @@
 import { Pool } from "pg"
-import { createTaskTenantRunner } from "@workspace/database/task-tenant"
-import { readWorkerConfig, startTaskWorker } from "@workspace/jobs"
-import { observeBusinessTasks } from "@workspace/jobs/business-task-observer"
-import { startBusinessTaskDispatch } from "@workspace/jobs/business-task-dispatch"
+import { readWorkerConfig } from "@workspace/jobs"
+import { startBusinessTaskRuntime } from "@workspace/jobs/business-task-runtime"
 import { taskRegistry } from "./registry.ts"
 import {
   initializeTelemetry,
@@ -32,22 +30,11 @@ async function main() {
     )
     if (result.rows[0]?.role !== "app_runtime" || result.rows[0].privileged)
       throw new Error("WORKER_RUNTIME_ROLE_REQUIRED")
-    const runtime = await startTaskWorker({
+    const runtime = await startBusinessTaskRuntime({
       config,
       registry: taskRegistry,
-      runInTenant: createTaskTenantRunner(pool),
+      pool,
     })
-    const closeObserver = observeBusinessTasks(
-      runtime.worker,
-      pool,
-      config.attempts,
-      taskRegistry
-    )
-    const closeDispatcher = startBusinessTaskDispatch(
-      pool,
-      config,
-      taskRegistry
-    )
     let closing = false
     const stop = () => {
       if (closing) return
@@ -60,9 +47,8 @@ async function main() {
         })
         process.exit(1)
       }, config.shutdownMs)
-      void closeDispatcher()
-        .then(() => runtime.close())
-        .then(() => closeObserver())
+      void runtime
+        .close()
         .then(() => pool.end())
         .then(() => shutdownTelemetry())
         .then(() => {

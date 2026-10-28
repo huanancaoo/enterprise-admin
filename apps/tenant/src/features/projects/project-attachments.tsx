@@ -234,7 +234,7 @@ function AttachmentUploadButton({ folder }: { folder: FolderResponse }) {
     <Button
       id={actions.uploadTriggerId}
       variant="outline"
-      onClick={() => actions.onUpload(folder)}
+      onClick={() => actions.onUpload(folder, actions.uploadTriggerId)}
     >
       {t("uploadFiles")}
     </Button>

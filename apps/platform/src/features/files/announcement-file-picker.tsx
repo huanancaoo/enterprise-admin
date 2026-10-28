@@ -7,7 +7,7 @@ import {
   PermissionDeniedState,
 } from "@workspace/admin"
 import {
-  FileBrowser,
+  FilePickerBrowser,
   formatFileSize,
   type FileView,
 } from "@workspace/admin/files"
@@ -31,11 +31,11 @@ import {
 import {
   type FileScope,
   workspaceOptions,
+  filePickerAdapter,
   versionsOptions,
   fileRequestErrorMessage,
   fileRequestIsDenied,
 } from "./queries"
-import { usePickerBrowser } from "./use-picker-browser"
 import { createFormatter } from "@workspace/i18n"
 type Attachment = AnnouncementDetail["attachments"][number]
 export type Request = {
@@ -76,58 +76,25 @@ export function AnnouncementFilePickerDialog({
             onRetry={() => void workspace.refetch()}
           />
         ) : workspace.data ? (
-          <PickerBrowser
-            scope={scope}
-            request={request}
+          <FilePickerBrowser
+            adapter={filePickerAdapter(scope)}
+            contentScopeKey={scope.contentKey}
             root={workspace.data.root}
-          />
+          >
+            {(file) => (
+              <PickVersion
+                key={file.id}
+                scope={scope}
+                request={request}
+                file={file}
+              />
+            )}
+          </FilePickerBrowser>
         ) : (
           <LoadingState />
         )}
       </DialogContent>
     </Dialog>
-  )
-}
-function PickerBrowser({
-  scope,
-  request,
-  root,
-}: {
-  scope: FileScope
-  request: Request
-  root: Parameters<typeof usePickerBrowser>[0]["root"]
-}) {
-  const browser = usePickerBrowser({
-    scope,
-    root,
-    contentScopeKey: scope.contentKey,
-    open: true,
-    onOpenChange: () => request.complete(null),
-  })
-  const [selected, setSelected] = useState<{
-    file: FileView
-    location: string
-  }>()
-  const location = JSON.stringify(browser.search),
-    file = selected?.location === location ? selected.file : undefined
-  return (
-    <>
-      <FileBrowser
-        {...browser}
-        onOpenFile={(file) => setSelected({ file, location })}
-        canOpenFile={(file) => file.state === "active"}
-      />
-      {file &&
-      browser.status === "ready" &&
-      browser.page?.items.some((item) => item.id === file.id) ? (
-        <PickVersion
-          key={file.id}
-          scope={scope}
-          request={request}
-          file={file}
-        />
-      ) : null}
-    </>
   )
 }
 function PickVersion({

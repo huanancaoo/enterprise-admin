@@ -154,6 +154,36 @@ function BrowserFixture({
       }))
     },
   }
+  const pickerAdapter = {
+    breadcrumbs: (parentId: string) => ({
+      queryKey: ["browser-picker", scope, "breadcrumbs", parentId],
+      queryFn: async () =>
+        FileBreadcrumbsSchema.parse({
+          items: parentId === root.id ? [root] : [root, folder],
+        }),
+    }),
+    entries: (query: FileListQuery) => ({
+      queryKey: ["browser-picker", scope, "entries", query],
+      queryFn: async () => {
+        const all = query.name
+          ? [...entries, ...nested].filter((entry) =>
+              entry.name.toLowerCase().includes(query.name!.toLowerCase())
+            )
+          : query.parentId === root.id
+            ? entries
+            : nested
+        return FilePageSchema.parse({
+          items: all.slice(
+            (query.page - 1) * query.pageSize,
+            query.page * query.pageSize
+          ),
+          total: all.length,
+          page: query.page,
+          pageSize: query.pageSize,
+        })
+      },
+    }),
+  }
   const savePick = async (value: unknown, signal: AbortSignal) => {
     if (pendingPick) {
       await new Promise<void>((resolve) =>
@@ -202,7 +232,9 @@ function BrowserFixture({
             <FilePickerDialog
               open={open}
               onOpenChange={setOpen}
-              browser={browser}
+              root={root}
+              contentScopeKey={scope}
+              adapter={pickerAdapter}
               allowedContentTypes={["image/png"]}
               getErrorMessage={(error) => (error as Error).message}
               onPick={savePick}
@@ -216,7 +248,9 @@ function BrowserFixture({
             <FolderPickerDialog
               open={open}
               onOpenChange={setOpen}
-              browser={browser}
+              root={root}
+              contentScopeKey={scope}
+              adapter={pickerAdapter}
               canPick={() => true}
               getErrorMessage={(error) => (error as Error).message}
               onPick={savePick}

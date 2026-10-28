@@ -1,12 +1,9 @@
+import type { FileUploadActions } from "@workspace/admin/files"
 import type { FolderView as FolderResponse } from "@workspace/admin/files"
 import { createContext, useContext } from "react"
 import type { FileView as FileResponse } from "@workspace/admin/files"
 
-export type UploadActions = {
-  uploadTriggerId: string
-  onUpload: (parent: FolderResponse) => void
-  onOverwrite: (file: FileResponse) => void
-}
+export type UploadActions = FileUploadActions<FolderResponse, FileResponse>
 export const UploadActionsContext = createContext<UploadActions | null>(null)
 export function useFileUploadActions() {
   const actions = useContext(UploadActionsContext)

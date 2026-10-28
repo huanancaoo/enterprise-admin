@@ -22,7 +22,7 @@ function UploadTrigger() {
   return (
     <Button
       id={actions.uploadTriggerId}
-      onClick={() => actions.onUpload(filePickerRoot)}
+      onClick={() => actions.onUpload(filePickerRoot, actions.uploadTriggerId)}
     >
       Upload file
     </Button>
@@ -35,7 +35,13 @@ function PathTrigger() {
     <Button
       id={`${actions.pathTriggerId}-rename`}
       disabled={!actions.canPerform(filePickerFolder, "rename")}
-      onClick={() => actions.onAction(filePickerFolder, "rename")}
+      onClick={() =>
+        actions.onAction(
+          filePickerFolder,
+          "rename",
+          `${actions.pathTriggerId}-rename`
+        )
+      }
     >
       Rename folder
     </Button>

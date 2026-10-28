@@ -74,7 +74,10 @@ type FileWorkspaceBrowserProps<F extends FileView, D extends FolderView> = {
   canTrash: boolean
   canSelectActions: boolean
   navigating?: boolean
-  upload: { triggerId: string; onUpload: (folder: D) => void }
+  upload: {
+    triggerId: string
+    onUpload: (folder: D, returnFocusId: string) => void
+  }
   batches: {
     triggerId: string
     available: boolean
@@ -214,7 +217,9 @@ export function FileWorkspaceBrowser<F extends FileView, D extends FolderView>({
                 disabled={
                   folderUnavailable || changingFolder || status !== "ready"
                 }
-                onClick={() => currentFolder && onUpload(currentFolder)}
+                onClick={() =>
+                  currentFolder && onUpload(currentFolder, uploadTriggerId)
+                }
               >
                 <UploadIcon />
                 {t("files:uploadFiles")}

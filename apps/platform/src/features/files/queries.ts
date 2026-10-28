@@ -63,8 +63,11 @@ export const workspaceOptions = (scope: FileScope) =>
       ),
     retry: false,
   })
-export const entriesOptions = (scope: FileScope, search: FileListQuery) =>
-  queryOptions({
+export const entriesOptions = (
+  scope: FileScope,
+  search: FileListQuery
+): UseQueryOptions<ReturnType<typeof PlatformFilePageSchema.parse>> =>
+  queryOptions<ReturnType<typeof PlatformFilePageSchema.parse>>({
     queryKey: [...scope.key, "entries", search],
     queryFn: async ({ signal }) =>
       PlatformFilePageSchema.parse(
@@ -73,8 +76,11 @@ export const entriesOptions = (scope: FileScope, search: FileListQuery) =>
       ),
     retry: false,
   })
-export const breadcrumbOptions = (scope: FileScope, id: string) =>
-  queryOptions({
+export const breadcrumbOptions = (
+  scope: FileScope,
+  id: string
+): UseQueryOptions<ReturnType<typeof PlatformFileBreadcrumbsSchema.parse>> =>
+  queryOptions<ReturnType<typeof PlatformFileBreadcrumbsSchema.parse>>({
     queryKey: [...scope.key, "breadcrumbs", id],
     queryFn: async ({ signal }) =>
       PlatformFileBreadcrumbsSchema.parse(
@@ -226,3 +232,8 @@ export const trashBreadcrumbOptions = (
         : result
     },
   })
+
+export const filePickerAdapter = (scope: FileScope) => ({
+  breadcrumbs: (id: string) => breadcrumbOptions(scope, id),
+  entries: (search: FileListQuery) => entriesOptions(scope, search),
+})

@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions, type UseQueryOptions } from "@tanstack/react-query"
 import {
   ApiClientError,
   getFileWorkspace,
@@ -89,8 +89,8 @@ export function getFileEntriesOptions(
   authorizationVersion: number,
   search: FileListQuery,
   locale: SupportedLocale
-) {
-  return queryOptions({
+): UseQueryOptions<FilePage> {
+  return queryOptions<FilePage>({
     queryKey: [
       ...fileKeys.scope(organizationId),
       authorizationVersion,
@@ -163,8 +163,8 @@ export function getFileBreadcrumbsOptions(
   authorizationVersion: number,
   folderId: string,
   locale: SupportedLocale
-) {
-  return queryOptions({
+): UseQueryOptions<FileBreadcrumbs> {
+  return queryOptions<FileBreadcrumbs>({
     queryKey: [
       ...fileKeys.scope(organizationId),
       authorizationVersion,
@@ -191,7 +191,7 @@ export function getFileTrashBreadcrumbsOptions(
   root: FolderResponse,
   locale: SupportedLocale
 ) {
-  return queryOptions({
+  return queryOptions<FileBreadcrumbs>({
     queryKey: [
       ...fileKeys.scope(organizationId),
       authorizationVersion,
@@ -271,4 +271,27 @@ export function getFileVersionsOptions(
         )
       ).data,
   })
+}
+
+export function getFilePickerAdapter(
+  organizationId: string,
+  authorizationVersion: number,
+  locale: SupportedLocale
+) {
+  return {
+    breadcrumbs: (id: string) =>
+      getFileBreadcrumbsOptions(
+        organizationId,
+        authorizationVersion,
+        id,
+        locale
+      ),
+    entries: (search: FileListQuery) =>
+      getFileEntriesOptions(
+        organizationId,
+        authorizationVersion,
+        search,
+        locale
+      ),
+  }
 }

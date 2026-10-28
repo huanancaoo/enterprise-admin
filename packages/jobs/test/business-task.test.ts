@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
+import type { EventEmitter } from "node:events"
 import type { BusinessTask } from "@workspace/contracts/framework-capabilities"
 import type { TenantTx } from "@workspace/database/tenant"
 import { defineBusinessTask } from "../src/business-task.ts"
@@ -11,7 +12,8 @@ import {
   type TaskEnvelope,
   type TaskTenantRunner,
 } from "../src/contract.ts"
-import { createTaskProducer, startTaskWorker } from "../src/runtime.ts"
+import { createTaskProducer } from "../src/runtime.ts"
+import { startBusinessTaskRuntime } from "../src/business-task-runtime.ts"
 
 type StoredTask = Pick<
   BusinessTask,
@@ -36,6 +38,23 @@ type QueueJob = {
 const transport = vi.hoisted(() => ({
   jobs: new Map<string, QueueJob>(),
   process: undefined as ((job: QueueJob) => Promise<unknown>) | undefined,
+  runInTenant: undefined as TaskTenantRunner | undefined,
+  job: undefined as QueueJob | undefined,
+  worker: undefined as EventEmitter | undefined,
+  readyError: undefined as Error | undefined,
+  onClose: undefined as ((worker: EventEmitter) => Promise<void>) | undefined,
+  consumerClose: vi.fn(),
+  queueClose: vi.fn(),
+  disconnect: vi.fn(),
+  scan: vi.fn(async () => []),
+  record: vi.fn<(...args: unknown[]) => Promise<void>>(async () => {}),
+}))
+vi.mock("@workspace/database/task-tenant", () => ({
+  createTaskTenantRunner: () => transport.runInTenant,
+}))
+vi.mock("@workspace/database/business-task-control", () => ({
+  pendingBusinessTaskScopes: transport.scan,
+  recordBusinessTaskAttempt: transport.record,
 }))
 vi.mock("@workspace/database/repositories/business-tasks", () => ({
   businessTaskRepository: {
@@ -48,41 +67,62 @@ vi.mock("@workspace/database/repositories/business-tasks", () => ({
     },
   },
 }))
-vi.mock("bullmq", () => ({
-  UnrecoverableError: class UnrecoverableError extends Error {},
-  Queue: class Queue {
-    on() {}
-    async waitUntilReady() {}
-    async close() {}
-    async getJob(id: string) {
-      return transport.jobs.get(id)
-    }
-    async add(name: string, data: TaskEnvelope, options: { jobId: string }) {
-      transport.jobs.set(options.jobId, {
-        id: options.jobId,
-        name,
-        data,
-        attemptsStarted: 1,
-        attemptsMade: 0,
-        failedReason: "",
-        getState: async () => "waiting",
-      })
-    }
-  },
-  Worker: class Worker {
-    constructor(_name: string, process: (job: QueueJob) => Promise<unknown>) {
-      transport.process = process
-    }
-    on() {}
-    async waitUntilReady() {}
-    async close() {}
-    async disconnect() {}
-  },
-}))
+vi.mock("bullmq", async () => {
+  const { EventEmitter } = await import("node:events")
+  return {
+    UnrecoverableError: class UnrecoverableError extends Error {},
+    Queue: class Queue {
+      on() {}
+      async waitUntilReady() {}
+      async close() {
+        transport.queueClose()
+      }
+      async getJob(id: string) {
+        return transport.jobs.get(id)
+      }
+      async add(name: string, data: TaskEnvelope, options: { jobId: string }) {
+        transport.jobs.set(options.jobId, {
+          id: options.jobId,
+          name,
+          data,
+          attemptsStarted: 1,
+          attemptsMade: 0,
+          failedReason: "",
+          getState: async () => "waiting",
+        })
+      }
+    },
+    Worker: class Worker extends EventEmitter {
+      constructor(
+        _name: string,
+        process: (job: QueueJob) => Promise<unknown>,
+        options: { autorun?: boolean }
+      ) {
+        super()
+        transport.process = process
+        transport.worker = this
+        if (options.autorun !== false) void this.run()
+      }
+      async run() {
+        this.emit("active", transport.job)
+      }
+      async waitUntilReady() {
+        if (transport.readyError) throw transport.readyError
+      }
+      async close(force?: boolean) {
+        transport.consumerClose(force)
+        await transport.onClose?.(this)
+      }
+      async disconnect() {}
+    },
+  }
+})
 vi.mock("ioredis", () => ({
   Redis: class Redis {
     on() {}
-    disconnect() {}
+    disconnect() {
+      transport.disconnect()
+    }
   },
 }))
 vi.mock("bullmq-otel", () => ({ BullMQOtel: class BullMQOtel {} }))
@@ -163,11 +203,7 @@ async function fixture(type: BusinessTask["type"] = "projects.import") {
     runInTenant,
   }
   const producer = createTaskProducer(options)
-  const worker = await startTaskWorker(options)
-  close.push(
-    () => producer.close(),
-    () => worker.close()
-  )
+  close.push(() => producer.close())
   const job: QueueJob = {
     id: taskJobId(identity, type, request.idempotencyKey),
     name: type,
@@ -177,8 +213,18 @@ async function fixture(type: BusinessTask["type"] = "projects.import") {
     failedReason: "",
     getState: async () => "waiting",
   }
+  transport.runInTenant = runInTenant
+  transport.job = job
+  const worker = await startBusinessTaskRuntime({
+    config: options.config,
+    registry: options.registry,
+    pool: {} as Parameters<typeof startBusinessTaskRuntime>[0]["pool"],
+  })
+  close.push(worker.close)
   return {
     state,
+    close: worker.close,
+    job,
     submit: () => producer.submit(request),
     execute: () => transport.process!(job),
     stored: () => row,
@@ -189,8 +235,13 @@ async function fixture(type: BusinessTask["type"] = "projects.import") {
 }
 
 beforeEach(() => {
+  vi.clearAllMocks()
   transport.jobs.clear()
   transport.process = undefined
+  transport.readyError = undefined
+  transport.onClose = undefined
+  transport.scan.mockReset().mockResolvedValue([])
+  transport.record.mockReset().mockResolvedValue(undefined)
 })
 afterEach(async () => {
   await Promise.all(close.splice(0).map((stop) => stop()))
@@ -307,5 +358,80 @@ describe("business task execution through producer and Worker", () => {
       result: completed,
     })
     expect(task.state.effects).toBe(1)
+  })
+})
+
+function deferred<T>() {
+  let resolve!: (value: T | PromiseLike<T>) => void
+  const promise = new Promise<T>((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
+}
+
+describe("business task runtime lifecycle", () => {
+  it("records the first active event when consumption starts", async () => {
+    const task = await fixture()
+    expect(transport.record).toHaveBeenCalledWith(
+      expect.anything(),
+      { ...identity, intentFingerprint: task.job.data.intentFingerprint },
+      "running",
+      null
+    )
+  })
+
+  it("drains dispatch, active work and its final observation before closing once", async () => {
+    const scan = deferred<[]>()
+    const execution = deferred<void>()
+    const settlement = deferred<void>()
+    transport.scan.mockReturnValueOnce(scan.promise)
+    const task = await fixture()
+    transport.record.mockImplementationOnce(() => settlement.promise)
+    transport.onClose = async (worker) => {
+      worker.emit(
+        "failed",
+        { ...task.job, attemptsMade: 3, failedReason: "EXECUTION_FAILED" },
+        new Error("EXECUTION_FAILED")
+      )
+      await execution.promise
+    }
+    const closing = task.close()
+    expect(task.close()).toBe(closing)
+    expect(transport.consumerClose).not.toHaveBeenCalled()
+    let stopped = false
+    void closing.then(() => {
+      stopped = true
+    })
+    scan.resolve([])
+    await vi.waitFor(() =>
+      expect(transport.consumerClose).toHaveBeenCalledTimes(1)
+    )
+    expect(transport.queueClose).toHaveBeenCalledTimes(1)
+    execution.resolve()
+    await vi.waitFor(() =>
+      expect(transport.worker!.listenerCount("active")).toBe(0)
+    )
+    expect(stopped).toBe(false)
+    expect(transport.record).toHaveBeenLastCalledWith(
+      expect.anything(),
+      { ...identity, intentFingerprint: task.job.data.intentFingerprint },
+      "failed",
+      "EXECUTION_FAILED"
+    )
+    settlement.resolve()
+    await closing
+    transport.worker!.emit("active", task.job)
+    expect(transport.record).toHaveBeenCalledTimes(2)
+    expect(transport.scan).toHaveBeenCalledTimes(1)
+  })
+
+  it("releases the consumer and observation when startup fails before dispatch", async () => {
+    const failure = new Error("unavailable")
+    transport.readyError = failure
+    await expect(fixture()).rejects.toBe(failure)
+    expect(transport.consumerClose).toHaveBeenCalledExactlyOnceWith(true)
+    expect(transport.disconnect).toHaveBeenCalledTimes(1)
+    expect(transport.worker!.listenerCount("active")).toBe(0)
+    expect(transport.scan).not.toHaveBeenCalled()
   })
 })

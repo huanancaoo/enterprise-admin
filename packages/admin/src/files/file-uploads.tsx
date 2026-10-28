@@ -32,8 +32,8 @@ export type FileUploadActions<
   F extends FileView = FileView,
 > = {
   uploadTriggerId: string
-  onUpload: (folder: D) => void
-  onOverwrite: (file: F) => void
+  onUpload: (folder: D, returnFocusId: string) => void
+  onOverwrite: (file: F, returnFocusId: string) => void
 }
 const uploadStorage = {
   getItem: (key: string) => localStorage.getItem(key),
@@ -88,11 +88,11 @@ export function FileUploads<D extends FolderView, F extends FileView>({
         ? document.activeElement.id
         : uploadTriggerId
   }
-  const choose = (target: FileUploadTarget) => {
+  const choose = (target: FileUploadTarget, returnFocusId: string) => {
     retryRequest.current?.abort()
     setRetrying(false)
     setRetryError(undefined)
-    captureFocus()
+    focusId.current = returnFocusId
     setSelection({ target })
   }
   const retry = async (operationId: string) => {
@@ -139,8 +139,10 @@ export function FileUploads<D extends FolderView, F extends FileView>({
     <ActionsContext
       value={{
         uploadTriggerId,
-        onUpload: (parent) => choose({ kind: "upload", parent }),
-        onOverwrite: (file) => choose({ kind: "overwrite", target: file }),
+        onUpload: (parent, returnFocusId) =>
+          choose({ kind: "upload", parent }, returnFocusId),
+        onOverwrite: (file, returnFocusId) =>
+          choose({ kind: "overwrite", target: file }, returnFocusId),
       }}
     >
       <FileActivityLayout

@@ -241,7 +241,7 @@ export function createTaskProducer(options: TaskRuntimeOptions) {
   }
 }
 
-export async function startTaskWorker(options: TaskRuntimeOptions) {
+export function createTaskWorker(options: TaskRuntimeOptions) {
   const { config, registry, runInTenant } = options
   const log = logger(options)
   const client = connection(config, true, log)
@@ -303,6 +303,8 @@ export async function startTaskWorker(options: TaskRuntimeOptions) {
     },
     {
       connection: client,
+      // 消费开始前，业务运行时必须先安装状态观察；否则首个 active 事件会丢失。
+      autorun: false,
       prefix: config.queuePrefix,
       concurrency: config.concurrency,
       lockDuration: config.lockDurationMs,
@@ -349,21 +351,31 @@ export async function startTaskWorker(options: TaskRuntimeOptions) {
           : "EXECUTION_FAILED",
     })
   )
-  try {
-    await worker.waitUntilReady()
-  } catch (error) {
-    client.disconnect()
-    await worker.close(true)
-    throw error
-  }
-  log({
-    event: "worker_ready",
-    queueName: config.queueName,
-    queuePrefix: config.queuePrefix,
-  })
   let closing: Promise<void> | undefined
   return {
     worker,
+    async start() {
+      try {
+        await worker.waitUntilReady()
+      } catch (error) {
+        closing = (async () => {
+          client.disconnect()
+          await worker.close(true)
+        })()
+        await closing
+        throw error
+      }
+      void worker
+        .run()
+        .catch(() =>
+          log({ event: "worker_error", code: "WORKER_RUNTIME_ERROR" })
+        )
+      log({
+        event: "worker_ready",
+        queueName: config.queueName,
+        queuePrefix: config.queuePrefix,
+      })
+    },
     close(): Promise<void> {
       closing ??= (async () => {
         log({ event: "worker_stopping" })
@@ -382,4 +394,10 @@ export async function startTaskWorker(options: TaskRuntimeOptions) {
       return closing
     },
   }
+}
+
+export async function startTaskWorker(options: TaskRuntimeOptions) {
+  const runtime = createTaskWorker(options)
+  await runtime.start()
+  return { worker: runtime.worker, close: runtime.close }
 }

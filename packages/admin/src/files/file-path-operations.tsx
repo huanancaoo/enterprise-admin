@@ -33,7 +33,7 @@ export type FilePathActions<E extends FileEntryView> = {
   pathTriggerId: string
   canShow: (entry: E, action: FilePathAction) => boolean
   canPerform: (entry: E, action: FilePathAction) => boolean
-  onAction: (entry: E, action: FilePathAction) => void
+  onAction: (entry: E, action: FilePathAction, returnFocusId: string) => void
 }
 const pathStorage = {
   getItem: (key: string) => localStorage.getItem(key),
@@ -111,13 +111,9 @@ export function FilePathOperations<E extends FileEntryView>({
     pathTriggerId,
     canShow: adapter.canShow,
     canPerform,
-    onAction: (entry: E, action: FilePathAction) => {
+    onAction: (entry: E, action: FilePathAction, returnFocusId: string) => {
       if (!canPerform(entry, action)) return
-      focusId.current =
-        document.activeElement instanceof HTMLElement &&
-        document.activeElement.id
-          ? document.activeElement.id
-          : pathTriggerId
+      focusId.current = returnFocusId
       setSelection({ entry, action })
     },
   }

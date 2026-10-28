@@ -32,6 +32,10 @@
     "vitest": "4.1.11"
   },
   "exports": {
+    "./business-task-runtime": {
+      "types": "./dist/business-task-runtime.d.ts",
+      "default": "./dist/business-task-runtime.js"
+    },
     "./business-task-progress": {
       "types": "./dist/business-task-progress.d.ts",
       "default": "./dist/business-task-progress.js"
@@ -43,14 +47,6 @@
     "./project-exchange": {
       "types": "./dist/project-exchange.d.ts",
       "default": "./dist/project-exchange.js"
-    },
-    "./business-task-observer": {
-      "types": "./dist/business-task-observer.d.ts",
-      "default": "./dist/business-task-observer.js"
-    },
-    "./business-task-dispatch": {
-      "types": "./dist/business-task-dispatch.d.ts",
-      "default": "./dist/business-task-dispatch.js"
     },
     "./platform-runtime": {
       "types": "./dist/platform-runtime.d.ts",
