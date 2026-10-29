@@ -1,0 +1,82 @@
+---
+title: OpenTelemetry
+description: Tenaro 的链路与指标采集、Collector 数据流，以及 Prometheus 和 Jaeger 的使用方式。
+category: deployment
+tags:
+  - opentelemetry
+  - tracing
+  - metrics
+locale: zh-CN
+status: published
+---
+
+[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/)（OTel）提供生成、采集和导出观测数据的 API、SDK 与协议。Tenaro 的 API 和独立 Worker 使用它记录 HTTP 与任务链路、请求耗时和队列状态，帮助定位慢请求、任务积压和执行故障。
+
+## 观测数据
+
+- **链路（Trace）**：通过多个处理片段（Span）描述一次请求或任务的执行过程，查看调用关系、耗时和错误状态。`traceId` 关联整条链路，`spanId` 标识其中一个片段；展示范围取决于已有埋点。
+- **指标（Metrics）**：请求耗时、进程运行时间、队列深度与任务执行失败次数等时间序列，用于分析趋势和判断告警。
+- **日志（Logs）**：当前由 Pino 输出 JSON 操作记录，通过 `requestId`、`traceId` 和 `spanId` 与链路关联。Collector 的当前配置接收链路与指标，日志保留在进程输出中。
+
+## 组件与数据流
+
+```mermaid
+flowchart LR
+  App["API / Worker · OTel SDK"] -->|"OTLP HTTP :4318"| Collector["OpenTelemetry Collector"]
+  Collector -->|"链路"| Jaeger["Jaeger · tracing"]
+  Collector -->|"指标，供 Prometheus 拉取"| Prometheus["Prometheus"]
+  App -->|"Pino JSON"| Logs["进程日志"]
+```
+
+| 组件                    | Compose 服务名           | 本项目中的职责                                                                             |
+| ----------------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
+| OTel SDK                | 位于 API / Worker 进程内 | 由 `@tenaro/observability` 初始化，记录和导出观测数据；BullMQ telemetry 传递任务链路上下文 |
+| OpenTelemetry Collector | `otel-collector`         | 接收 OTLP HTTP 数据，将链路发送给 Jaeger，并在 `8889` 端口提供 Prometheus 指标             |
+| Prometheus              | `prometheus`             | 从 Collector 拉取指标，保存时间序列并计算告警规则                                          |
+| Jaeger                  | `tracing`                | 接收链路数据，提供追踪查询与时间线界面                                                     |
+
+`tracing` 使用 Jaeger 的标准上游镜像 `jaegertracing/jaeger`。三个基础服务的镜像版本和摘要统一维护在 [infra/images.env](https://github.com/huanancaoo/enterprise-admin/blob/main/infra/images.env)，对应 `OTEL_COLLECTOR_IMAGE`、`PROMETHEUS_IMAGE` 和 `TRACING_IMAGE`。
+
+## 接入与访问
+
+先按[本地快速开始](../getting-started/index.mdx)准备数据库、Redis、API 与 Worker，再按[观测运行指南](https://github.com/huanancaoo/enterprise-admin/blob/main/docs/guides/observability.md#本机开发接入)启动三个观测服务并配置进程。完整启动与停止命令统一维护在该指南中。
+
+API 和 Worker 配置 `OTEL_EXPORTER_OTLP_ENDPOINT` 后启用链路与指标导出。API 的 `MONITOR_PROMETHEUS_URL` 用于平台运行监控页面读取聚合指标。
+
+| 配置项                             | 本机启动 API / Worker   | 发行 Compose 内部地址        |
+| ---------------------------------- | ----------------------- | ---------------------------- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`      | `http://127.0.0.1:4318` | `http://otel-collector:4318` |
+| `MONITOR_PROMETHEUS_URL`（仅 API） | `http://127.0.0.1:9090` | `http://prometheus:9090`     |
+
+配置通过服务端进程环境提供，示例位于 `apps/api/.env.example` 和 `apps/worker/.env.example`。
+
+默认本机入口如下；发行环境可通过 `RELEASE_OTLP_PORT`、`RELEASE_PROMETHEUS_PORT` 和 `RELEASE_TRACING_PORT` 调整主机端口。
+
+| 入口       | 地址                                             | 用途                         |
+| ---------- | ------------------------------------------------ | ---------------------------- |
+| OTLP HTTP  | `http://127.0.0.1:4318`                          | 应用发送链路与指标的接收地址 |
+| Prometheus | [http://127.0.0.1:9090](http://127.0.0.1:9090)   | 指标查询与告警规则状态       |
+| Jaeger     | [http://127.0.0.1:16686](http://127.0.0.1:16686) | 追踪查询与调用时间线         |
+
+## 排查一次请求或任务
+
+1. 发起实际 API 请求，取得响应头 `X-Request-Id`。该值由服务端生成，日志字段为 `requestId`，Span 属性为 `request.id`。
+2. 在 Jaeger 选择 `tenaro-api` 服务和对应时间范围，按 `request.id` 查找链路；也可以使用日志中的 `traceId` 定位。
+3. 查看 Span 的耗时与错误状态。排查异步任务时，结合 `tenaro-worker` 服务中的任务片段及对应操作日志，查看已有 HTTP、队列与 Worker 埋点的关联。
+4. 在 Prometheus 查看同一时间范围的请求与队列指标，判断故障影响是否持续。
+
+例如，下面的 PromQL 查询返回 API HTTP 请求耗时直方图的样本数：
+
+```text
+http_server_request_duration_seconds_count{service_name="tenaro-api"}
+```
+
+默认 SDK 每 10 秒导出指标，Prometheus 每 15 秒采集。首次启动后需产生实际请求并等待采样；没有数据时，检查进程配置、Collector 日志和查询时间范围。Prometheus 就绪检查地址为 `http://127.0.0.1:9090/-/ready`。
+
+## 保留范围与导出字段
+
+当前 Jaeger 在内存中最多保存 **100000 条 Trace**，进程重启会清空。配置位于 `infra/observability/jaeger.yaml`。Prometheus 指标保存在各自 Compose 配置的持久卷中。
+
+链路导出仅保留允许的关联、分类与时序字段。认证 Header、Cookie、请求体、原始异常消息和堆栈、任务输入及结果不进入导出数据；业务审计保存在 PostgreSQL。
+
+运行配置、告警规则与链路验证入口见[观测运行指南](https://github.com/huanancaoo/enterprise-admin/blob/main/docs/guides/observability.md)。概念与查询界面说明见 [OpenTelemetry 文档](https://opentelemetry.io/docs/)和 [Jaeger 文档](https://www.jaegertracing.io/docs/2.22/getting-started/)。

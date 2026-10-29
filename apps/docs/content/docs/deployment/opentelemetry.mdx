@@ -1,0 +1,82 @@
+---
+title: OpenTelemetry
+description: Trace and metric collection in Tenaro, the Collector pipeline, and using Prometheus and Jaeger.
+category: deployment
+tags:
+  - opentelemetry
+  - tracing
+  - metrics
+locale: en-US
+status: published
+---
+
+[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) (OTel) provides APIs, SDKs, and protocols for generating, collecting, and exporting telemetry. Tenaro uses it in the API and independent Worker to record HTTP and task traces, request durations, and queue state, helping diagnose slow requests, backlogs, and execution failures.
+
+## Telemetry signals
+
+- **Traces** describe the execution of a request or task through individual spans, showing relationships, duration, and error status. A `traceId` identifies the trace; a `spanId` identifies one span. Coverage depends on the instrumentation in place.
+- **Metrics** are time series such as request duration, process uptime, queue depth, and failed task attempts, used for trends and alert evaluation.
+- **Logs** are currently emitted as Pino JSON records, correlated with traces through `requestId`, `traceId`, and `spanId`. The current Collector configuration receives traces and metrics; logs remain in process output.
+
+## Components and data flow
+
+```mermaid
+flowchart LR
+  App["API / Worker · OTel SDK"] -->|"OTLP HTTP :4318"| Collector["OpenTelemetry Collector"]
+  Collector -->|"Traces"| Jaeger["Jaeger · tracing"]
+  Collector -->|"Metrics scraped by Prometheus"| Prometheus["Prometheus"]
+  App -->|"Pino JSON"| Logs["Process logs"]
+```
+
+| Component               | Compose service                   | Role in this project                                                                                                  |
+| ----------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| OTel SDK                | Inside the API / Worker processes | Initialized by `@tenaro/observability` to record and export telemetry; BullMQ telemetry propagates task trace context |
+| OpenTelemetry Collector | `otel-collector`                  | Receives OTLP HTTP data, sends traces to Jaeger, and exposes Prometheus metrics on port `8889`                        |
+| Prometheus              | `prometheus`                      | Scrapes metrics from the Collector, stores time series, and evaluates alert rules                                     |
+| Jaeger                  | `tracing`                         | Receives traces and provides trace search and timeline views                                                          |
+
+`tracing` uses the standard upstream Jaeger image, `jaegertracing/jaeger`. Versions and digests for the three infrastructure services are maintained in [infra/images.env](https://github.com/huanancaoo/enterprise-admin/blob/main/infra/images.env), under `OTEL_COLLECTOR_IMAGE`, `PROMETHEUS_IMAGE`, and `TRACING_IMAGE`.
+
+## Setup and access
+
+Follow the [local quick start](../getting-started/index.mdx) to prepare PostgreSQL, Redis, the API, and Worker. Then follow the [observability runbook](https://github.com/huanancaoo/enterprise-admin/blob/main/docs/guides/observability.md#本机开发接入) to start the three telemetry services and configure the application processes. That runbook maintains the complete start and stop commands.
+
+The API and Worker enable trace and metric export when `OTEL_EXPORTER_OTLP_ENDPOINT` is configured. The API uses `MONITOR_PROMETHEUS_URL` to read aggregated metrics for the platform runtime monitor.
+
+| Setting                             | API / Worker running on the host | Internal release Compose address |
+| ----------------------------------- | -------------------------------- | -------------------------------- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`       | `http://127.0.0.1:4318`          | `http://otel-collector:4318`     |
+| `MONITOR_PROMETHEUS_URL` (API only) | `http://127.0.0.1:9090`          | `http://prometheus:9090`         |
+
+Provide these settings through server process environments. Examples are in `apps/api/.env.example` and `apps/worker/.env.example`.
+
+The default local endpoints are below. Release environments can change host ports through `RELEASE_OTLP_PORT`, `RELEASE_PROMETHEUS_PORT`, and `RELEASE_TRACING_PORT`.
+
+| Endpoint   | Address                                          | Purpose                                             |
+| ---------- | ------------------------------------------------ | --------------------------------------------------- |
+| OTLP HTTP  | `http://127.0.0.1:4318`                          | Receiver address for application traces and metrics |
+| Prometheus | [http://127.0.0.1:9090](http://127.0.0.1:9090)   | Metric queries and alert rule status                |
+| Jaeger     | [http://127.0.0.1:16686](http://127.0.0.1:16686) | Trace search and execution timelines                |
+
+## Investigate a request or task
+
+1. Send an actual API request and read its `X-Request-Id` response header. The server generates this value; it appears as `requestId` in logs and `request.id` in span attributes.
+2. In Jaeger, select the `tenaro-api` service and relevant time range, then find the trace by `request.id`. You can also locate it using the `traceId` from a log record.
+3. Inspect span durations and error status. For asynchronous tasks, use spans from the `tenaro-worker` service and the associated operational logs to inspect relationships captured by the HTTP, queue, and Worker instrumentation.
+4. Check request and queue metrics over the same time range in Prometheus to determine whether the impact persists.
+
+For example, this PromQL query returns the sample count of the API HTTP request duration histogram:
+
+```text
+http_server_request_duration_seconds_count{service_name="tenaro-api"}
+```
+
+By default, the SDK exports metrics every 10 seconds and Prometheus scrapes every 15 seconds. After startup, generate real requests and allow time for collection. If data is missing, check the process configuration, Collector logs, and query time range. The Prometheus readiness endpoint is `http://127.0.0.1:9090/-/ready`.
+
+## Retention and exported fields
+
+Jaeger currently stores up to **100000 traces in memory** and clears them on process restart. This is configured in `infra/observability/jaeger.yaml`. Prometheus metrics use the persistent volumes defined by the respective Compose configurations.
+
+Trace export retains only the allowed correlation, classification, and timing fields. Authentication headers, cookies, request bodies, raw exception messages and stack traces, and task inputs and results are excluded from exported data. Business audits are stored in PostgreSQL.
+
+See the [observability runbook](https://github.com/huanancaoo/enterprise-admin/blob/main/docs/guides/observability.md) for runtime configuration, alert rules, and telemetry verification commands. For concepts and query interfaces, see the [OpenTelemetry documentation](https://opentelemetry.io/docs/) and [Jaeger documentation](https://www.jaegertracing.io/docs/2.22/getting-started/).
