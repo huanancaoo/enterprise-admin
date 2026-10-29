@@ -10,6 +10,7 @@ import {
   type PlatformRole,
 } from "@workspace/contracts/platform-system"
 import { platformUserFixture } from "./platform-users"
+import { UpdatePlatformUserSchema } from "@workspace/contracts/identity-management"
 
 const employeeId = "c7dd0a27-4f8a-4aef-8d4c-000000008001"
 const departmentId = "c7dd0a27-4f8a-4aef-8d4c-000000008101"
@@ -123,6 +124,13 @@ export function createPlatformEmployeesRolesScenario(
       const role = roles.find((item) => item.id === id)!
       return { id, key: role.key, name: role.name, builtIn: role.builtIn }
     }),
+  })
+  const projectUser = (employee: PlatformEmployee) => ({
+    ...platformUserFixture,
+    userId: employee.userId,
+    name: employee.name,
+    version: employee.version,
+    lockedUntil: employee.lockedUntil,
   })
   const record = (request: Request) =>
     requests.push({
@@ -358,17 +366,58 @@ export function createPlatformEmployeesRolesScenario(
           return HttpResponse.json({ id: params.userId, deleted: true })
         }
       ),
+      http.get("*/api/v1/platform/users", ({ request }) => {
+        const url = new URL(request.url)
+        const q = url.searchParams.get("q")?.toLowerCase() ?? ""
+        return HttpResponse.json(
+          page(
+            employees
+              .map(projectUser)
+              .filter((user) =>
+                `${user.userId} ${user.name} ${user.maskedEmail}`
+                  .toLowerCase()
+                  .includes(q)
+              )
+              .map((user) => ({
+                userId: user.userId,
+                name: user.name,
+                maskedEmail: user.maskedEmail,
+                emailVerified: user.emailVerified,
+                lockedUntil: user.lockedUntil,
+                createdAt: user.createdAt,
+                organizationCount: user.organizationCount,
+                status: user.status,
+                version: user.version,
+              })),
+            url
+          )
+        )
+      }),
       http.get("*/api/v1/platform/users/:userId", ({ params }) => {
         const employee = employees.find(
           (item) => item.userId === params.userId
         )!
-        return HttpResponse.json({
-          ...platformUserFixture,
-          userId: employee.userId,
-          name: employee.name,
-          lockedUntil: employee.lockedUntil,
-        })
+        return HttpResponse.json(projectUser(employee))
       }),
+      http.patch(
+        "*/api/v1/platform/users/:userId",
+        async ({ params, request }) => {
+          const body = UpdatePlatformUserSchema.parse(await request.json())
+          const employee = employees.find(
+            (item) => item.userId === params.userId
+          )!
+          const changed = employee.name !== body.name
+          employee.name = body.name
+          if (changed) employee.version += 1
+          return HttpResponse.json({
+            userId: employee.userId,
+            name: employee.name,
+            status: platformUserFixture.status,
+            version: employee.version,
+            changed,
+          })
+        }
+      ),
       http.post("*/api/v1/platform/users/:userId/password-reset", () =>
         HttpResponse.json({ accepted: true })
       ),

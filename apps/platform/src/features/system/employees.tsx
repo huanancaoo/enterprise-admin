@@ -86,6 +86,7 @@ import {
 import { ArrowLeftIcon } from "lucide-react"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { useUnlockPasswordLogin } from "../users/use-unlock-password-login"
+import { usePlatformUserChanges } from "../users/user-queries"
 import {
   PlatformExportButton,
   PlatformEmployeeImportButton,
@@ -896,7 +897,6 @@ export function PlatformEmployeeDetailPage() {
             <EmployeeProfileForm
               key={`${employee.userId}-${employee.version}`}
               employee={employee}
-              onSaved={() => void query.refetch()}
             />
           ) : (
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
@@ -963,15 +963,10 @@ export function EmployeeAssignmentNames({
   )
 }
 
-function EmployeeProfileForm({
-  employee,
-  onSaved,
-}: {
-  employee: PlatformEmployee
-  onSaved: () => void
-}) {
+function EmployeeProfileForm({ employee }: { employee: PlatformEmployee }) {
   const { t } = useTranslation(["employees", "common"])
   const id = useId()
+  const changes = usePlatformUserChanges()
   const [error, setError] = useState<unknown>()
   usePlatformAccessFailure(error)
   const form = useForm({
@@ -990,11 +985,11 @@ function EmployeeProfileForm({
     onSubmit: async ({ value }) => {
       setError(undefined)
       try {
-        await updatePlatformEmployee(employee.userId, {
+        const result = await updatePlatformEmployee(employee.userId, {
           ...value,
           expectedVersion: employee.version,
         })
-        onSaved()
+        await changes.renamed(result.data)
       } catch (failure) {
         setError(failure)
       }

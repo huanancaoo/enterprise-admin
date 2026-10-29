@@ -1,4 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query"
+import { useQueryClient, type QueryKey } from "@tanstack/react-query"
 import { useAuthenticatedSession } from "@workspace/admin/auth"
 import { getPlatformUser, listPlatformUsers } from "@workspace/api-client"
 import {
@@ -68,54 +68,76 @@ export function usePlatformUserChanges() {
   const scope = userReadScope(session.user.id)
   const queries = platformUserQueries(session.user.id)
 
+  function employeeReads(userId: string) {
+    return [["employee", userId], ["employees"], ["role-employees"]].map(
+      (key) => ["platform", session.user.id, ...key]
+    )
+  }
+
+  function refreshOwnSession(userId: string) {
+    if (userId === session.user.id)
+      void nativeSession.refetch({ query: { disableCookieCache: true } })
+  }
+
   async function publish(
     userId: string,
     update: (
       current: PlatformUserDetail | undefined
-    ) => PlatformUserDetail | undefined
+    ) => PlatformUserDetail | undefined,
+    affectedReads: QueryKey[] = []
   ) {
-    // 先取消旧读取，避免保存前发出的响应覆盖新事实；活跃目录、详情和已选标签随后一起重读。
-    await queryClient.cancelQueries({ queryKey: scope })
+    const scopes = [scope, ...affectedReads]
+    // 用户与任职投影消费同一姓名事实；先取消它们的旧读取，避免迟到响应覆盖保存结果。
+    await Promise.all(
+      scopes.map((queryKey) => queryClient.cancelQueries({ queryKey }))
+    )
     queryClient.setQueryData<PlatformUserDetail>(
       queries.detail(userId).queryKey,
       update
     )
-    await queryClient.invalidateQueries({ queryKey: scope })
+    await Promise.all(
+      scopes.map((queryKey) => queryClient.invalidateQueries({ queryKey }))
+    )
   }
 
   return {
     created: async (user: PlatformUserDetail) =>
       publish(user.userId, () => user),
     updated: async (result: PlatformUserMutationResult) => {
-      await publish(result.userId, (current) =>
-        current
-          ? {
-              ...current,
-              name: result.name,
-              status: result.status,
-              version: result.version,
-            }
-          : current
+      await publish(
+        result.userId,
+        (current) =>
+          current
+            ? {
+                ...current,
+                name: result.name,
+                status: result.status,
+                version: result.version,
+              }
+            : current,
+        employeeReads(result.userId)
       )
-      if (result.userId === session.user.id)
-        void nativeSession.refetch({ query: { disableCookieCache: true } })
+      refreshOwnSession(result.userId)
+    },
+    renamed: async (result: Pick<PlatformUserDetail, "userId" | "name">) => {
+      // 任职返回的是复合版本，不能将它写成用户版本；用户读取重新取得自己的版本。
+      await publish(
+        result.userId,
+        (current) => (current ? { ...current, name: result.name } : current),
+        employeeReads(result.userId)
+      )
+      refreshOwnSession(result.userId)
     },
     unlocked: async (result: PasswordLoginUnlockResult) => {
-      await publish(result.userId, (current) =>
-        current ? { ...current, lockedUntil: result.lockedUntil } : current
-      )
       // 员工和登录日志也展示同一密码锁事实，刷新范围不应由发起操作的页面决定。
-      await Promise.all(
+      await publish(
+        result.userId,
+        (current) =>
+          current ? { ...current, lockedUntil: result.lockedUntil } : current,
         [
-          ["login-events"],
-          ["employee", result.userId],
-          ["employees"],
-          ["role-employees"],
-        ].map((key) =>
-          queryClient.invalidateQueries({
-            queryKey: ["platform", session.user.id, ...key],
-          })
-        )
+          ["platform", session.user.id, "login-events"],
+          ...employeeReads(result.userId),
+        ]
       )
     },
   }

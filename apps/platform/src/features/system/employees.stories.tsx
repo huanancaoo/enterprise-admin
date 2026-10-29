@@ -9,6 +9,8 @@ import {
 } from "@workspace/mocks"
 import { EmployeeRoleStory } from "./employees-roles.story-fixture"
 import { PlatformReadPageStory } from "../platform-read-page.story-fixture"
+import { UserCombobox } from "../../components/user-combobox"
+import { useState } from "react"
 
 const scenario = (name: PlatformEmployeesRolesScenario = "success") => {
   const fixture = createPlatformEmployeesRolesScenario(name)
@@ -119,6 +121,122 @@ function UnlockUpdatesUserAndEmployeeFixture({
       </section>
     </main>
   )
+}
+
+function ConcurrentNameReaders() {
+  const { t } = useTranslation(["employees", "identity", "organization"])
+  const [selectedId, setSelectedId] = useState<string | null>(
+    platformEmployeeFixture.userId
+  )
+  return (
+    <main className="grid h-screen grid-cols-2 grid-rows-2 gap-4 [&>section]:min-h-0 [&>section]:overflow-auto">
+      <section aria-label={t("employees:profile")}>
+        <EmployeeRoleStory page="employee-detail" embedded />
+      </section>
+      <section aria-label={t("identity:user")}>
+        <PlatformReadPageStory
+          page="users"
+          embedded
+          initialEntry={`/platform/users/${platformEmployeeFixture.userId}`}
+        >
+          <label htmlFor="employee-name-reader">
+            {t("organization:platformEntityUserPlaceholder")}
+          </label>
+          <UserCombobox
+            id="employee-name-reader"
+            value={selectedId}
+            onValueChange={setSelectedId}
+          />
+        </PlatformReadPageStory>
+      </section>
+      <section aria-label={t("employees:title")}>
+        <EmployeeRoleStory page="employees" embedded />
+      </section>
+      <section aria-label={t("organization:platformUsers")}>
+        <PlatformReadPageStory page="users" embedded />
+      </section>
+    </main>
+  )
+}
+
+export const EmployeeNameUpdatesEveryReader: Story = {
+  render: () => <ConcurrentNameReaders />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const employee = within(
+      canvas.getByRole("region", { name: "Employee profile" })
+    )
+    const user = within(canvas.getByRole("region", { name: "Account" }))
+    const selected = await user.findByRole("combobox", {
+      name: "Choose a user",
+    })
+    await user.findByRole("heading", { name: "Mina Chen" })
+    await waitFor(() => expect(selected).toHaveTextContent("Mina Chen"))
+    const employeeList = within(
+      canvas.getByRole("region", { name: "Employees" })
+    )
+    const userList = within(
+      canvas.getByRole("region", { name: "Global accounts" })
+    )
+    await employeeList.findByRole("link", { name: "Mina Chen" })
+    await userList.findByRole("link", { name: "Mina Chen" })
+    const name = await employee.findByRole("textbox", { name: "Name" })
+    await userEvent.clear(name)
+    await userEvent.type(name, "Mina Chen Updated")
+    await userEvent.click(
+      within(name.closest("form")!).getByRole("button", { name: "Save" })
+    )
+    await employee.findByRole("heading", { name: "Mina Chen Updated" })
+    await user.findByRole("heading", { name: "Mina Chen Updated" })
+    await waitFor(() => expect(selected).toHaveTextContent("Mina Chen Updated"))
+    await employeeList.findByRole("link", { name: "Mina Chen Updated" })
+    await userList.findByRole("link", { name: "Mina Chen Updated" })
+    await expect(
+      employee.getByRole("button", { name: "Disable employment" })
+    ).toBeVisible()
+  },
+}
+
+export const UserNameUpdatesEmployeeReaders: Story = {
+  render: () => <ConcurrentNameReaders />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const employee = within(
+      canvas.getByRole("region", { name: "Employee profile" })
+    )
+    const user = within(canvas.getByRole("region", { name: "Account" }))
+    await employee.findByRole("heading", { name: "Mina Chen" })
+    const employeeList = within(
+      canvas.getByRole("region", { name: "Employees" })
+    )
+    const userList = within(
+      canvas.getByRole("region", { name: "Global accounts" })
+    )
+    await employeeList.findByRole("link", { name: "Mina Chen" })
+    await userList.findByRole("link", { name: "Mina Chen" })
+    await userEvent.click(
+      await user.findByRole("button", { name: "Edit account" })
+    )
+    const screen = within(canvasElement.ownerDocument.body)
+    const dialogElement = await screen.findByRole("dialog", {
+      name: "Edit account",
+    })
+    const dialog = within(dialogElement)
+    const name = dialog.getByRole("textbox", { name: "Name" })
+    await userEvent.clear(name)
+    await userEvent.type(name, "Mina Chen From Account")
+    await userEvent.click(dialog.getByRole("button", { name: "Save" }))
+    await waitFor(() => expect(dialogElement).not.toBeInTheDocument())
+    await employee.findByRole("heading", { name: "Mina Chen From Account" })
+    await expect(employee.getByRole("textbox", { name: "Name" })).toHaveValue(
+      "Mina Chen From Account"
+    )
+    await employeeList.findByRole("link", { name: "Mina Chen From Account" })
+    await userList.findByRole("link", { name: "Mina Chen From Account" })
+    await expect(
+      employee.getByRole("button", { name: "Disable employment" })
+    ).toBeVisible()
+  },
 }
 
 export const UnlockUpdatesUserAndEmployee: Story = {
