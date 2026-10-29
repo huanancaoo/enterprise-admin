@@ -1,3 +1,4 @@
+import { SaveProjectContentSchema } from "@tenaro/contracts/project-files"
 import { fileRequestErrorMessage } from "@tenaro/ui/files"
 import { getProjectPermissionsOptions } from "@/features/projects/project-access"
 import { useForm, useSelector } from "@tanstack/react-form"
@@ -26,10 +27,6 @@ import {
 } from "@tenaro/contracts/projects"
 import { localeMeta, supportedLocales } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import {
-  ProjectEditorDocumentSchema,
-  SaveProjectEditorContentSchema,
-} from "@tenaro/rich-text"
 import { Button } from "@tenaro/ui/components/button"
 import {
   Card,
@@ -52,7 +49,6 @@ import {
 } from "@tenaro/ui/components/select"
 import { useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { z } from "zod"
 import { getFilePermissionsOptions } from "../files/file-permissions"
 import { fileKeys, getFileWorkspaceOptions } from "../files/file-queries"
 import {
@@ -389,12 +385,6 @@ function ContentSession(props: PanelProps) {
     </Card>
   )
 }
-const documentFormSchema = z.object({
-  expectedRevision: SaveProjectEditorContentSchema.shape.expectedRevision,
-  document: z.custom<JSONContent>(
-    (value) => ProjectEditorDocumentSchema.safeParse(value).success
-  ),
-})
 function ProjectContentForm({
   locale,
   draft,
@@ -422,7 +412,7 @@ function ProjectContentForm({
       expectedRevision: draft.revision,
       document: draft.document,
     },
-    validators: { onSubmit: documentFormSchema },
+    validators: { onSubmit: SaveProjectContentSchema },
     onSubmit: async ({ value }) => {
       if (uploading) return
       setError(undefined)
@@ -433,7 +423,7 @@ function ProjectContentForm({
         const result = ProjectContentResponseSchema.parse(
           await props.ports.save(
             locale,
-            SaveProjectEditorContentSchema.parse(value),
+            SaveProjectContentSchema.parse(value),
             controller.signal
           )
         )

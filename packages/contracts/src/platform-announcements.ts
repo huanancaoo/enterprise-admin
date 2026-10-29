@@ -1,8 +1,6 @@
+import { AnnouncementRichTextDocumentSchema } from "@tenaro/rich-text"
 import { z } from "zod"
-import {
-  AnnouncementResourceReferenceSchema,
-  AnnouncementRichTextDocumentSchema,
-} from "./announcement-content.js"
+import { AnnouncementResourceReferenceSchema } from "./announcement-content.js"
 export * from "./announcement-content.js"
 
 const paging = {

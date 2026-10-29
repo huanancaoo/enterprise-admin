@@ -1,17 +1,17 @@
 import { ReactNodeViewRenderer } from "@tiptap/react"
 import {
-  ProjectFileAttachment,
-  ProjectFileImage,
+  FileAttachment as BaseFileAttachment,
+  FileImage as BaseFileImage,
 } from "@tenaro/rich-text/extensions"
 import { FileAttachmentView, FileImageView } from "./file-content"
 
-export const FileImage = ProjectFileImage.extend({
+export const FileImage = BaseFileImage.extend({
   addNodeView() {
     return ReactNodeViewRenderer(FileImageView)
   },
 })
 
-export const FileAttachment = ProjectFileAttachment.extend({
+export const FileAttachment = BaseFileAttachment.extend({
   addNodeView() {
     return ReactNodeViewRenderer(FileAttachmentView)
   },

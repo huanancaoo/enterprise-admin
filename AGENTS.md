@@ -21,6 +21,7 @@
 - `apps/tenant` / `apps/platform`：租户后台与平台后台；`apps/api`：HTTP 服务；`apps/docs`：开发者文档站；`apps/storybook`：公共组件工作台。
 - `packages/ui` 统一承载基础 UI 与共享后台能力，按 `layout`、`feedback`、`forms`、`workspace`、`pagination`、`data-table`、`auth`、`files`、`rich-text-editor` 子路径导入，不提供包根聚合入口。基础 `src/components`、`src/hooks`、`src/lib` 不得依赖功能目录或其他业务 workspace 包；具体业务留在应用内，双端公告业务仍独立放在 `packages/announcements`。
 - `packages/contracts` 定义 HTTP Schema，`packages/api-client` 承载客户端；数据库能力位于仅供服务端使用的 `packages/database`。
+- 富文本文档结构、校验和规范化统一位于 `packages/rich-text`，复用 Tiptap 扩展和 ProseMirror Schema；contracts 只组合 HTTP 字段，UI 只添加 NodeView 与编辑交互。
 - 修改跨包依赖时运行 `pnpm lint:boundaries`。边界规则以 `packages/eslint-config/boundaries/check.mjs` 为准。
 
 ## 安装与开发

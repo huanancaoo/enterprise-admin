@@ -117,6 +117,7 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "zod": "4.6.5"
+    "zod": "4.6.5",
+    "@tenaro/rich-text": "workspace:*"
   }
 }

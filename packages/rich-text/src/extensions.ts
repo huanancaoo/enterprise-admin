@@ -1,22 +1,29 @@
 import { Node, type Extensions } from "@tiptap/core"
 import { TableKit } from "@tiptap/extension-table"
 import StarterKit from "@tiptap/starter-kit"
+import { z } from "zod"
 
 // 编辑器命令依靠声明合并；构建后的子路径入口仍须加载同源扩展的类型声明。
 export type {} from "@tiptap/starter-kit"
 export type {} from "@tiptap/extension-table"
 
 // 文档只保存不可变版本引用；授权读取产生的临时地址只属于编辑器的 NodeView。
-export const ProjectFileImage = Node.create({
+const fileVersionId = z.uuid()
+
+function validateFileVersionId(value: unknown) {
+  fileVersionId.parse(value)
+}
+
+export const FileImage = Node.create({
   name: "fileImage",
   group: "block",
   atom: true,
   draggable: true,
   addAttributes() {
     return {
-      fileId: { default: null },
-      versionId: { default: null },
-      alt: { default: "" },
+      fileId: { default: null, validate: validateFileVersionId },
+      versionId: { default: null, validate: validateFileVersionId },
+      alt: { default: "", validate: "string" },
     }
   },
   parseHTML() {
@@ -27,16 +34,16 @@ export const ProjectFileImage = Node.create({
   },
 })
 
-export const ProjectFileAttachment = Node.create({
+export const FileAttachment = Node.create({
   name: "fileAttachment",
   group: "block",
   atom: true,
   draggable: true,
   addAttributes() {
     return {
-      fileId: { default: null },
-      versionId: { default: null },
-      label: { default: "" },
+      fileId: { default: null, validate: validateFileVersionId },
+      versionId: { default: null, validate: validateFileVersionId },
+      label: { default: "", validate: "string" },
     }
   },
   parseHTML() {
@@ -48,7 +55,7 @@ export const ProjectFileAttachment = Node.create({
 })
 
 // 保存校验与编辑器共用扩展配置，避免 marks 排斥、节点组合等语法各自演进。
-export function createProjectRichTextExtensions(): Extensions {
+export function createRichTextExtensions(): Extensions {
   return [
     StarterKit.configure({
       heading: { levels: [1, 2, 3] },
@@ -57,8 +64,8 @@ export function createProjectRichTextExtensions(): Extensions {
       trailingNode: false,
       link: { openOnClick: false },
     }),
-    ProjectFileImage,
-    ProjectFileAttachment,
+    FileImage,
+    FileAttachment,
     TableKit.configure({ table: { resizable: false } }),
   ]
 }

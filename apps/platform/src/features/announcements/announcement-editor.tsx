@@ -1,3 +1,4 @@
+import { AnnouncementRichTextDocumentSchema } from "@tenaro/rich-text"
 import { AdminPage } from "@tenaro/ui/layout"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
@@ -11,7 +12,6 @@ import {
 } from "@tenaro/ui/rich-text-editor"
 import {
   AnnouncementAttachmentSchema,
-  AnnouncementRichTextDocumentSchema,
   type AnnouncementDetail,
 } from "@tenaro/contracts/platform-announcements"
 type AnnouncementAttachment = AnnouncementDetail["attachments"][number]

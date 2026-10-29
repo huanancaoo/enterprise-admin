@@ -1,3 +1,4 @@
+import { ProjectRichTextDocumentSchema } from "@tenaro/rich-text"
 import { z } from "zod"
 import { SupportedLocaleSchema } from "./locale.js"
 import { OrganizationIdSchema } from "./identifiers.js"
@@ -5,7 +6,6 @@ import { ProjectStatusSchema } from "./project-query.js"
 import {
   ProjectAttachmentsSchema,
   UpdateProjectAttachmentsSchema,
-  ProjectRichTextDocumentSchema,
 } from "./project-files.js"
 
 export * from "./project-query.js"

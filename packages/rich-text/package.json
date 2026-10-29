@@ -23,8 +23,8 @@
     "@tiptap/extension-table": "3.31.3",
     "@tiptap/pm": "3.31.3",
     "@tiptap/starter-kit": "3.31.3",
-    "@tenaro/contracts": "workspace:*",
-    "zod": "4.6.5"
+    "zod": "4.6.5",
+    "@tiptap/extension-link": "3.31.3"
   },
   "devDependencies": {
     "@tenaro/eslint-config": "workspace:*",

@@ -13,7 +13,7 @@ import {
   AnnouncementReadingSchema,
   AnnouncementReadResultSchema,
 } from '@tenaro/contracts';
-import { AnnouncementEditorDocumentSchema } from '@tenaro/rich-text';
+import { AnnouncementRichTextDocumentSchema } from '@tenaro/rich-text';
 import {
   createTenantRunner,
   type TenantContext,
@@ -87,10 +87,11 @@ export class Announcements {
     requestId: string,
   ) {
     if (operation === 'create' || operation === 'update') {
-      const document = AnnouncementEditorDocumentSchema.safeParse(
+      const document = AnnouncementRichTextDocumentSchema.safeParse(
         input.content,
       );
       if (!document.success) throw new ApiException(400, 'VALIDATION_ERROR');
+      input = { ...input, content: document.data };
     }
     try {
       const result = await this.runtime.pool.query<{ result: unknown }>(

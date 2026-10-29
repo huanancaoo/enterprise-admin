@@ -530,6 +530,9 @@ importers:
       '@tenaro/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions
+      '@tenaro/rich-text':
+        specifier: workspace:*
+        version: link:../../packages/rich-text
       '@tenaro/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -890,6 +893,9 @@ importers:
 
   packages/contracts:
     dependencies:
+      '@tenaro/rich-text':
+        specifier: workspace:*
+        version: link:../rich-text
       zod:
         specifier: 4.6.5
         version: 4.6.5
@@ -1174,12 +1180,12 @@ importers:
 
   packages/rich-text:
     dependencies:
-      '@tenaro/contracts':
-        specifier: workspace:*
-        version: link:../contracts
       '@tiptap/core':
         specifier: 3.31.3
         version: 3.31.3(@tiptap/pm@3.31.3)
+      '@tiptap/extension-link':
+        specifier: 3.31.3
+        version: 3.31.3(@tiptap/core@3.31.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
       '@tiptap/extension-table':
         specifier: 3.31.3
         version: 3.31.3(@tiptap/core@3.31.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)

@@ -4,10 +4,11 @@
  * Tenaro API
  * OpenAPI spec version: 0.1.0
  */
-import type { _Schema0 } from "./_schema0"
 import type { ProjectRichTextDocumentType } from "./projectRichTextDocumentType"
+import type { RichTextNode } from "./richTextNode"
 
 export interface ProjectRichTextDocument {
   type: ProjectRichTextDocumentType
-  content: _Schema0
+  content: RichTextNode[]
+  [key: string]: unknown
 }

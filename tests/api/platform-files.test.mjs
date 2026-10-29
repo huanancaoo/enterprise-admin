@@ -364,6 +364,10 @@ describe.each(["Local", "RustFS"])("平台自有文件 HTTP - %s", (kind) => {
       "原公告字节"
     )
     const reference = { fileId: version.entryId, versionId: version.versionId }
+    const unrelatedAttribute = {
+      type: "fileAttachment",
+      attrs: { fileId: randomUUID(), versionId: randomUUID() },
+    }
     const input = {
       title: "平台文件验收",
       type: "notice",
@@ -371,8 +375,20 @@ describe.each(["Local", "RustFS"])("平台自有文件 HTTP - %s", (kind) => {
       organizationIds: [],
       content: {
         type: "doc",
+        references: [unrelatedAttribute.attrs],
         content: [
           { type: "paragraph", content: [{ type: "text", text: "固定版本" }] },
+          { type: "heading", attrs: { level: unrelatedAttribute } },
+          { type: "codeBlock" },
+          {
+            type: "blockquote",
+            content: [
+              {
+                type: "fileAttachment",
+                attrs: { ...reference, url: "blob:temporary" },
+              },
+            ],
+          },
         ],
       },
       attachments: [reference],
@@ -384,6 +400,30 @@ describe.each(["Local", "RustFS"])("平台自有文件 HTTP - %s", (kind) => {
     })
     expect(response.status, await response.clone().text()).toBe(201)
     const announcement = await response.json()
+    expect(announcement.content).toEqual({
+      type: "doc",
+      content: [
+        input.content.content[0],
+        input.content.content[1],
+        { type: "codeBlock", attrs: { language: null } },
+        {
+          type: "blockquote",
+          content: [
+            { type: "fileAttachment", attrs: { ...reference, label: "" } },
+          ],
+        },
+      ],
+    })
+    const saved = await environment.migrator.query(
+      "SELECT content FROM public.platform_announcements WHERE id=$1",
+      [announcement.id]
+    )
+    expect(saved.rows[0].content).toEqual(announcement.content)
+    const indexed = await environment.migrator.query(
+      'SELECT file_id AS "fileId",version_id AS "versionId" FROM public.platform_file_references WHERE announcement_id=$1',
+      [announcement.id]
+    )
+    expect(indexed.rows).toEqual([reference])
     const reused = await fetch(base + "/platform/announcements", {
       method: "POST",
       headers,

@@ -1,3 +1,4 @@
+import { AnnouncementRichTextDocumentSchema } from "@tenaro/rich-text"
 import { useAnnouncementFilePicker } from "../files/use-announcement-file-picker"
 import { useFileScope } from "../files/queries"
 import { filePermissions } from "../files/file-permissions"
@@ -44,7 +45,6 @@ import {
   AnnouncementDetailSchema,
   AnnouncementPageSchema,
   AnnouncementReadersPageSchema,
-  AnnouncementRichTextDocumentSchema,
   AnnouncementVersionSchema,
   CreateAnnouncementSchema,
   PublishAnnouncementSchema,

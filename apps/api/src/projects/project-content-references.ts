@@ -1,20 +1,22 @@
+import { FileVersionReferenceSchema } from '@tenaro/contracts/files';
 import {
-  FileVersionReferenceSchema,
-  type ProjectRichTextNode,
-} from '@tenaro/contracts';
-import { ProjectEditorDocumentSchema } from '@tenaro/rich-text';
+  ProjectRichTextDocumentSchema,
+  type JSONContent,
+} from '@tenaro/rich-text';
 import type { FileReferenceInput } from '@tenaro/database/repositories/files';
 
 export function projectContentReferences(input: unknown) {
-  const document = ProjectEditorDocumentSchema.parse(input);
+  const document = ProjectRichTextDocumentSchema.parse(input);
   const references: (FileReferenceInput & { image: boolean })[] = [];
-  const visit = (nodes: ProjectRichTextNode[], parent: string) => {
+  const visit = (nodes: JSONContent[], parent: string) => {
     for (const [index, node] of nodes.entries()) {
       const path = parent ? `${parent}.${index}` : String(index);
       if (node.type === 'fileImage' || node.type === 'fileAttachment') {
+        const fileId: unknown = node.attrs!.fileId;
+        const versionId: unknown = node.attrs!.versionId;
         const reference = FileVersionReferenceSchema.parse({
-          fileId: node.attrs!.fileId,
-          versionId: node.attrs!.versionId,
+          fileId,
+          versionId,
         });
         references.push({
           ...reference,

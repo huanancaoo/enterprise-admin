@@ -43,6 +43,8 @@ Opening the other console's route is not proof of authorization. `activeOrganiza
 
 Frontend packages cannot depend on `database` or the API server. `contracts` cannot depend on Drizzle. UI primitives in `src/components`, `src/hooks`, and `src/lib` cannot depend on UI capability directories or other business workspace packages. Capability modules can use `api-client`, `contracts`, `permissions`, `i18n`, and `rich-text`; UI cannot depend on `announcements`.
 
+`rich-text` owns document structure, validation, and normalization through Tiptap extensions and the ProseMirror schema. `contracts` combines its document schemas with HTTP fields, and UI adds React NodeViews to the shared nodes. Standard nodes and marks have no separate handwritten rules.
+
 ## Shared UI entry points
 
 Use capability subpaths instead of a package-root barrel. Component names, props, and behavior remain unchanged by the package consolidation.

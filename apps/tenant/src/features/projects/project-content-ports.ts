@@ -8,7 +8,7 @@ import {
   saveProjectContent,
   uploadOrganizationFile,
 } from "@tenaro/api-client"
-import { SaveProjectEditorContentSchema } from "@tenaro/rich-text"
+import { SaveProjectContentSchema } from "@tenaro/contracts/project-files"
 import { downloadProtectedFile } from "../files/protected-file-download"
 import type {
   FileEntryResponse,
@@ -73,10 +73,7 @@ export function createProjectContentPorts(
           organizationId,
           projectId,
           locale,
-          // 递归 Schema 的 TS 输出宽化；运行时先完整校验同源正式 Schema，再进入其封闭 OpenAPI DTO。
-          SaveProjectEditorContentSchema.parse(input) as Parameters<
-            typeof saveProjectContent
-          >[3],
+          SaveProjectContentSchema.parse(input),
           options(signal)
         )
       ).data,

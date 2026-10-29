@@ -28,3 +28,5 @@ export default createReactConfig(import.meta.dirname)
 `pnpm lint:boundaries` 检查 workspace 依赖和源码导入。`@tenaro/ui` 的功能模块可依赖 `api-client`、`contracts`、`permissions`、`i18n` 与 `rich-text`，仍禁止取得数据库、服务端翻译与邮件等服务端能力。
 
 `packages/ui/src/components`、`hooks`、`lib` 是基础层：可以互相引用，不能反向导入 UI 功能目录或其他业务 workspace。该限制同时检查相对路径、包子路径与 TypeScript 路径别名，防止合包后基础组件间接加载认证、文件等功能实现。
+
+富文本依赖方向为 `contracts → rich-text`：HTTP 契约组合唯一文档 Schema，不能直接引入 Tiptap、ProseMirror 或 React。rich-text 可以使用官方文档引擎，但不能反向依赖 contracts、UI 或 React；租户与平台前端都可以直接使用其文档 Schema。

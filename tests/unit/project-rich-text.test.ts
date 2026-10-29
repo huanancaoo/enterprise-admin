@@ -1,16 +1,17 @@
 import { describe, expect, it } from "vitest"
 import { createRequire } from "node:module"
-import { createRichTextExtensions } from "../../packages/ui/src/rich-text-editor/extensions"
+import { createRichTextExtensions as createEditorExtensions } from "../../packages/ui/src/rich-text-editor/extensions"
+import { createRichTextExtensions } from "../../packages/rich-text/src/extensions.js"
 import {
-  ProjectEditorDocumentSchema,
-  SaveProjectEditorContentSchema,
+  ProjectRichTextDocumentSchema,
+  type JSONContent,
 } from "../../packages/rich-text/src/index.js"
-import { SaveProjectContentSchema } from "../../packages/contracts/dist/index.js"
+import { SaveProjectContentSchema } from "../../packages/contracts/src/project-files.js"
 
-const requireAdmin = createRequire(
-  new URL("../../packages/ui/package.json", import.meta.url)
+const requireRichText = createRequire(
+  new URL("../../packages/rich-text/package.json", import.meta.url)
 )
-const { getSchema } = requireAdmin("@tiptap/react")
+const { getSchema } = requireRichText("@tiptap/core")
 const fileId = "8a5a8b2b-0668-4f2a-baa3-e6f793de4f32"
 const versionId = "c531e8a7-335a-470a-8845-e3a5b335939f"
 const paragraph = {
@@ -20,20 +21,26 @@ const paragraph = {
 const image = { type: "fileImage", attrs: { fileId, versionId, alt: "图片" } }
 
 describe("Shared official rich text schema", () => {
-  it("preserves the JSON protocol shape when adding runtime syntax validation", () => {
-    expect(
-      SaveProjectEditorContentSchema["~standard"].jsonSchema.input({
-        target: "draft-2020-12",
-      })
-    ).toEqual(
-      SaveProjectContentSchema["~standard"].jsonSchema.input({
-        target: "draft-2020-12",
-      })
-    )
+  it("keeps the save contract exportable as OpenAPI after runtime normalization", () => {
+    const json = SaveProjectContentSchema["~standard"].jsonSchema.input({
+      target: "openapi-3.0",
+    })
+    expect(json).toHaveProperty("$ref", "#/definitions/SaveProjectContent")
+    expect(json).toHaveProperty("definitions.SaveProjectContent", {
+      type: "object",
+      required: expect.arrayContaining(["expectedRevision", "document"]),
+      properties: {
+        expectedRevision: expect.any(Object),
+        document: expect.any(Object),
+      },
+      additionalProperties: false,
+    })
   })
-  it("accepts actual editor schema serialization including native defaults and styled line breaks", () => {
-    const schema = getSchema(createRichTextExtensions({}))
-    const doc = schema.nodeFromJSON({
+
+  it("keeps React NodeViews on the shared schema and accepts their native serialization", () => {
+    const shared = getSchema(createRichTextExtensions())
+    const editor = getSchema(createEditorExtensions({}))
+    const input: JSONContent = {
       type: "doc",
       content: [
         {
@@ -61,13 +68,19 @@ describe("Shared official rich text schema", () => {
         image,
         { type: "fileAttachment", attrs: { fileId, versionId } },
       ],
-    })
-    doc.check()
-    const json = doc.toJSON()
-    expect(ProjectEditorDocumentSchema.parse(json)).toEqual(json)
+    }
+    const editorDocument = editor.nodeFromJSON(input)
+    const sharedDocument = shared.nodeFromJSON(input)
+    editorDocument.check()
+    sharedDocument.check()
+    expect(editorDocument.toJSON()).toEqual(sharedDocument.toJSON())
+    expect(
+      ProjectRichTextDocumentSchema.parse(editorDocument.toJSON())
+    ).toEqual(editorDocument.toJSON())
   })
-  it("rejects invalid editor syntax through the same schema used by the editor", () => {
-    const schema = getSchema(createRichTextExtensions({}))
+
+  it("rejects invalid node content and incompatible marks through the shared and HTTP schemas", () => {
+    const schema = getSchema(createRichTextExtensions())
     const textWithMarks = (types: string[]) => ({
       type: "paragraph",
       content: [
@@ -105,28 +118,36 @@ describe("Shared official rich text schema", () => {
         },
       ],
     ]) {
-      const invalidDocument = { type: "doc", content }
-      expect(() => schema.nodeFromJSON(invalidDocument).check()).toThrow()
+      const input = { type: "doc", content }
+      expect(() => schema.nodeFromJSON(input).check()).toThrow()
+      expect(ProjectRichTextDocumentSchema.safeParse(input).success).toBe(false)
       expect(
-        ProjectEditorDocumentSchema.safeParse(invalidDocument).success
-      ).toBe(false)
-      expect(
-        SaveProjectEditorContentSchema.safeParse({
+        SaveProjectContentSchema.safeParse({
           expectedRevision: null,
-          document: invalidDocument,
+          document: input,
         }).success
       ).toBe(false)
     }
   })
-  it("keeps business attributes strict where ProseMirror only validates syntax", () => {
-    const schema = getSchema(createRichTextExtensions({}))
-    for (const attrs of [
-      { ...image.attrs, versionId: "not-a-uuid" },
-      { ...image.attrs, src: "blob:temporary" },
-    ]) {
-      const input = { type: "doc", content: [{ ...image, attrs }] }
-      expect(() => schema.nodeFromJSON(input).check()).not.toThrow()
-      expect(ProjectEditorDocumentSchema.safeParse(input).success).toBe(false)
+
+  it("validates immutable file identities in the shared extensions and React NodeViews", () => {
+    const schemas = [
+      getSchema(createRichTextExtensions()),
+      getSchema(createEditorExtensions({})),
+    ]
+    for (const type of ["fileImage", "fileAttachment"]) {
+      for (const attrs of [
+        { fileId, versionId: "not-a-uuid" },
+        { fileId: "not-a-uuid", versionId },
+        { fileId },
+      ]) {
+        const input = { type: "doc", content: [{ type, attrs }] }
+        for (const schema of schemas)
+          expect(() => schema.nodeFromJSON(input).check()).toThrow()
+        expect(ProjectRichTextDocumentSchema.safeParse(input).success).toBe(
+          false
+        )
+      }
     }
   })
 })

@@ -961,7 +961,47 @@ for (const kind of ["Local", "RustFS"])
       expect(indexed.rows[0].n).toBe(bound.status === 200 ? 1 : 0)
     })
 
-    test("拒绝任意URL节点、伪造索引、跨组织内容和不适合图片的版本，revision冲突保留内容", async () => {
+    test("按官方 Schema 规范化正文后保存，并从正式文件节点派生索引", async () => {
+      const f = await fixture()
+      const p = await project(f)
+      const reference = ref(await upload(f, "规范化.png", png, "image/png"))
+      const input = {
+        type: "doc",
+        references: [{ fileId: randomUUID(), versionId: randomUUID() }],
+        content: [
+          {
+            type: "fileImage",
+            attrs: { ...reference, src: "blob:temporary" },
+          },
+          { type: "codeBlock" },
+        ],
+      }
+      const expected = {
+        type: "doc",
+        content: [
+          { type: "fileImage", attrs: { ...reference, alt: "" } },
+          { type: "codeBlock", attrs: { language: null } },
+        ],
+      }
+      const response = await save(f, p.id, "zh-CN", null, input)
+      expect(response.status).toBe(200)
+      expect((await response.json()).document).toEqual(expected)
+      const persisted = await environment.observer.query(
+        "SELECT document FROM project_file_contents WHERE project_id=$1",
+        [p.id]
+      )
+      expect(persisted.rows[0].document).toEqual(expected)
+      const indexed = await environment.observer.query(
+        "SELECT file_id, version_id FROM file_references WHERE file_id=$1 AND project_id=$2",
+        [reference.fileId, p.id]
+      )
+      expect(indexed.rows).toEqual([
+        { file_id: reference.fileId, version_id: reference.versionId },
+      ])
+      expect((await content(f, p.id, "zh-CN")).document).toEqual(expected)
+    })
+
+    test("拒绝任意URL节点、跨组织内容和不适合图片的版本，revision冲突保留内容", async () => {
       const f = await fixture(),
         other = await fixture(),
         reference = ref(await upload(f)),
@@ -984,7 +1024,6 @@ for (const kind of ["Local", "RustFS"])
             { type: "image", attrs: { src: "data:image/png;base64,a" } },
           ],
         },
-        { ...emptyDoc, references: [] },
         { type: "doc", content: [] },
         {
           type: "doc",

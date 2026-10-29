@@ -1,3 +1,4 @@
+import { ProjectRichTextDocumentSchema } from "@tenaro/rich-text"
 import { useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import type { Meta, StoryObj } from "@storybook/react-vite"
@@ -13,10 +14,7 @@ import {
   ProjectContentResponseSchema,
   type ProjectContentResponse,
 } from "@tenaro/contracts/projects"
-import {
-  ProjectRichTextDocumentSchema,
-  type SaveProjectContent,
-} from "@tenaro/contracts/project-files"
+import { type SaveProjectContent } from "@tenaro/contracts/project-files"
 import {
   FileOperationResponseSchema,
   type UploadFileFields,

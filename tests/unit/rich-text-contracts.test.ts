@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { AnnouncementRichTextDocumentSchema } from "../../packages/contracts/src/announcement-content.js"
-import { ProjectRichTextDocumentSchema } from "../../packages/contracts/src/project-files.js"
+import { CreateAnnouncementSchema } from "../../packages/contracts/src/platform-announcements.js"
+import { SaveProjectContentSchema } from "../../packages/contracts/src/project-files.js"
 import {
-  AnnouncementEditorDocumentSchema,
-  ProjectEditorDocumentSchema,
+  AnnouncementRichTextDocumentSchema,
+  ProjectRichTextDocumentSchema,
 } from "../../packages/rich-text/src/index.js"
 
 const fileId = "8a5a8b2b-0668-4f2a-baa3-e6f793de4f32"
@@ -12,192 +12,196 @@ const paragraph = {
   type: "paragraph",
   content: [{ type: "text", text: "正文" }],
 }
-const image = {
-  type: "fileImage",
-  attrs: { fileId, versionId: fileId, alt: "图片" },
-}
 const link = (href: string) => ({
   type: "paragraph",
   content: [
-    {
-      type: "text",
-      text: "链接",
-      marks: [{ type: "link", attrs: { href } }],
-    },
+    { type: "text", text: "链接", marks: [{ type: "link", attrs: { href } }] },
   ],
 })
 const document = (content: unknown[]) => ({ type: "doc", content })
 const schemas = [
   {
     name: "project",
-    contract: ProjectRichTextDocumentSchema,
-    editor: ProjectEditorDocumentSchema,
+    contract: SaveProjectContentSchema.shape.document,
+    shared: ProjectRichTextDocumentSchema,
   },
   {
     name: "announcement",
-    contract: AnnouncementRichTextDocumentSchema,
-    editor: AnnouncementEditorDocumentSchema,
+    contract: CreateAnnouncementSchema.shape.content,
+    shared: AnnouncementRichTextDocumentSchema,
   },
 ]
 
-describe.each(schemas)("$name rich text", ({ contract, editor }) => {
-  it("preserves every supported block, mark and structured resource without transforming content", () => {
-    const input = document([
+describe.each(schemas)("$name rich text", ({ contract, shared }) => {
+  it("normalizes unknown properties and native defaults without changing the caller's value", () => {
+    const input = {
+      type: "doc",
+      references: ["untrusted"],
+      content: [
+        {
+          type: "paragraph",
+          attrs: { foreign: true },
+          content: [
+            {
+              type: "text",
+              text: "正文",
+              marks: [{ type: "bold", attrs: { foreign: true } }],
+            },
+          ],
+        },
+        {
+          type: "orderedList",
+          content: [{ type: "listItem", content: [paragraph] }],
+        },
+        { type: "codeBlock" },
+        {
+          type: "fileImage",
+          attrs: { fileId, versionId, src: "blob:temporary" },
+        },
+        {
+          type: "fileAttachment",
+          attrs: { fileId, versionId, url: "https://temporary.test" },
+        },
+      ],
+    }
+    const expected = document([
       {
         type: "paragraph",
-        content: [
-          {
-            type: "text",
-            text: "格式",
-            marks: [{ type: "bold" }, { type: "italic" }, { type: "strike" }],
-          },
-          { type: "hardBreak", marks: [{ type: "bold" }] },
-          { type: "text", text: "代码", marks: [{ type: "code" }] },
-        ],
-      },
-      ...[1, 2, 3].map((level) => ({
-        type: "heading",
-        attrs: { level },
-        content: paragraph.content,
-      })),
-      { type: "blockquote", content: [paragraph] },
-      {
-        type: "bulletList",
-        content: [{ type: "listItem", content: [paragraph] }],
+        content: [{ type: "text", text: "正文", marks: [{ type: "bold" }] }],
       },
       {
         type: "orderedList",
-        attrs: { start: 2, type: "a" },
+        attrs: { start: 1, type: null },
         content: [{ type: "listItem", content: [paragraph] }],
       },
+      { type: "codeBlock", attrs: { language: null } },
+      { type: "fileImage", attrs: { fileId, versionId, alt: "" } },
+      { type: "fileAttachment", attrs: { fileId, versionId, label: "" } },
+    ])
+    for (const schema of [contract, shared]) {
+      const parsed = schema.parse(input)
+      expect(parsed).toEqual(expected)
+      expect(schema.parse(parsed)).toEqual(expected)
+    }
+    expect(input.references).toEqual(["untrusted"])
+    expect(input.content[0]).toHaveProperty("attrs.foreign", true)
+  })
+
+  it("uses native standard-node attributes instead of the former handwritten restrictions", () => {
+    const input = document([
+      { type: "heading", attrs: { level: 4 }, content: paragraph.content },
       {
-        type: "codeBlock",
-        attrs: { language: null },
-        content: [{ type: "text", text: "const value = 1" }],
+        type: "orderedList",
+        attrs: { start: 0 },
+        content: [{ type: "listItem", content: [paragraph] }],
       },
       {
         type: "table",
         content: [
           {
             type: "tableRow",
-            content: ["tableCell", "tableHeader"].map((type) => ({
-              type,
-              attrs: {
-                colspan: 1,
-                rowspan: 2,
-                colwidth: [120],
-                align: "center",
+            content: [
+              {
+                type: "tableCell",
+                attrs: { colspan: 1, rowspan: 1, colwidth: [0] },
+                content: [paragraph],
               },
-              content: [paragraph],
-            })),
+            ],
           },
         ],
-      },
-      link("https://example.test"),
-      image,
-      {
-        type: "fileAttachment",
-        attrs: { fileId, versionId: fileId, label: "附件" },
       },
     ])
-    expect(contract.parse(input)).toEqual(input)
-    expect(editor.parse(input)).toEqual(input)
+    for (const schema of [contract, shared])
+      expect(schema.parse(input)).toMatchObject(input)
   })
 
-  it("keeps strict recursive node, mark and attribute constraints", () => {
-    const invalidNodes = [
-      { type: "horizontalRule" },
-      { type: "text", text: "" },
-      { ...paragraph, attrs: { foreign: true } },
-      { type: "heading", attrs: { level: 4 } },
-      { type: "heading", attrs: { level: 1, foreign: true } },
-      { type: "orderedList", attrs: { start: 0 }, content: [] },
-      { type: "codeBlock", attrs: { language: null, foreign: true } },
+  it("accepts the enabled blocks and marks and rejects disabled or unknown types", () => {
+    const input = document([
+      { type: "blockquote", content: [paragraph] },
       {
-        type: "tableCell",
-        attrs: { colspan: 0, rowspan: 1, colwidth: null },
-        content: [],
+        type: "bulletList",
+        content: [{ type: "listItem", content: [paragraph] }],
       },
       {
-        type: "tableHeader",
-        attrs: { colspan: 1, rowspan: 1, colwidth: [0] },
-        content: [],
-      },
-      {
-        type: "text",
-        text: "格式",
-        marks: [{ type: "bold", attrs: { foreign: true } }],
-      },
-      {
-        type: "text",
-        text: "链接",
-        marks: [
-          {
-            type: "link",
-            attrs: { href: "https://example.test", foreign: true },
-          },
+        type: "paragraph",
+        content: [
+          ...["bold", "italic", "strike", "code"].map((type) => ({
+            type: "text",
+            text: type,
+            marks: [{ type }],
+          })),
+          { type: "hardBreak", marks: [{ type: "bold" }] },
         ],
       },
-      { ...image, attrs: { ...image.attrs, src: "blob:temporary" } },
-      { ...image, attrs: { ...image.attrs, versionId: "not-a-uuid" } },
-      link("javascript:alert(1)"),
-      link("/api/v1/organizations/org/files/entries/id"),
-    ]
-    for (const node of invalidNodes) {
-      const input = document([{ type: "blockquote", content: [node] }])
-      expect(contract.safeParse(input).success).toBe(false)
-      expect(editor.safeParse(input).success).toBe(false)
+    ])
+    for (const schema of [contract, shared]) {
+      expect(schema.parse(input)).toEqual(input)
+      for (const content of [
+        [{ type: "horizontalRule" }],
+        [{ type: "image", attrs: { src: "https://public.test/image.png" } }],
+        [{ type: "unknown" }],
+        [{ type: "paragraph", content: [{ type: "text", text: "" }] }],
+        [
+          {
+            type: "paragraph",
+            content: [
+              { type: "text", text: "下划线", marks: [{ type: "underline" }] },
+            ],
+          },
+        ],
+      ])
+        expect(schema.safeParse(document(content)).success).toBe(false)
     }
-    expect(
-      contract.safeParse({ ...document([paragraph]), foreign: [] }).success
-    ).toBe(false)
   })
 
-  it("continues to apply editor syntax validation after the JSON contract", () => {
-    for (const content of [
-      [],
-      [{ type: "paragraph", content: [image] }],
-      [{ type: "bulletList", content: [paragraph] }],
-      [{ type: "table", content: [paragraph] }],
-      [
-        {
-          type: "paragraph",
-          content: [
-            {
-              type: "text",
-              text: "重复样式",
-              marks: [{ type: "bold" }, { type: "bold" }],
-            },
-          ],
-        },
-      ],
-    ]) {
-      const input = document(content)
-      expect(contract.safeParse(input).success).toBe(true)
-      expect(editor.safeParse(input).success).toBe(false)
+  it("rejects malformed file identities and unsafe links after structural parsing", () => {
+    for (const schema of [contract, shared]) {
+      for (const type of ["fileImage", "fileAttachment"])
+        for (const attrs of [
+          { fileId, versionId: "invalid" },
+          { fileId: null, versionId },
+          { versionId },
+        ])
+          expect(schema.safeParse(document([{ type, attrs }])).success).toBe(
+            false
+          )
+      for (const href of [
+        "javascript:alert(1)",
+        "data:text/html,unsafe",
+        "/api/v1/organizations/org/files/entries/id",
+      ]) {
+        expect(schema.safeParse(document([link(href)])).success).toBe(false)
+        expect(
+          schema.safeParse({
+            ...document([paragraph]),
+            marks: [{ type: "link", attrs: { href } }],
+          }).success
+        ).toBe(false)
+      }
+      expect(
+        schema.parse(document([link("https://example.test")]))
+      ).toMatchObject(document([link("https://example.test")]))
     }
   })
 })
 
 describe("rich text business boundaries", () => {
-  it("keeps independent fixed file and version identities in announcements and projects", () => {
+  it("keeps independent immutable file and version identities", () => {
     for (const type of ["fileImage", "fileAttachment"]) {
       const label = type === "fileImage" ? { alt: "图片" } : { label: "附件" }
       const input = document([{ type, attrs: { fileId, versionId, ...label } }])
       expect(ProjectRichTextDocumentSchema.parse(input)).toEqual(input)
-      expect(AnnouncementRichTextDocumentSchema.safeParse(input).success).toBe(
-        true
-      )
+      expect(AnnouncementRichTextDocumentSchema.parse(input)).toEqual(input)
     }
   })
 
-  it("keeps each business's private-link filter", () => {
+  it("keeps the announcement private-link restriction stricter than the project restriction", () => {
     for (const href of [
       "/api/v1/platform/settings",
       "/api/v1/organizations/org/projects/id",
     ]) {
       const input = document([link(href)])
-      expect(ProjectRichTextDocumentSchema.parse(input)).toEqual(input)
+      expect(ProjectRichTextDocumentSchema.parse(input)).toMatchObject(input)
       expect(AnnouncementRichTextDocumentSchema.safeParse(input).success).toBe(
         false
       )

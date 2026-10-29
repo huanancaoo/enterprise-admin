@@ -14,6 +14,8 @@
 
 新增 workspace 后，在 `check.mjs` 中声明它的依赖策略；确属不参与业务分层的工程，则显式登记豁免原因。不要把新包手动加入另一份识别清单。
 
-`contracts` 保持纯协议层，不得依赖 `@tiptap/*`、`prosemirror-*` 或 `rich-text`。富文本能力由 `rich-text → contracts` 组合协议与官方编辑器校验，仅 API、租户后台和 Admin 编辑器直接使用它；平台后台、API 客户端与任务 worker 的通用入口不加载编辑器运行时。平台后台的安装依赖仍经 Admin 包间接包含编辑器，生产包通过专用子路径隔离。
+富文本依赖方向为 `contracts → rich-text`。rich-text 统一拥有文档 JSON 外形、Tiptap 扩展结构、官方规范化及 UUID、私有链接约束；contracts 仅将文档 Schema 组合到 HTTP 请求与响应，不直接依赖 `@tiptap/*` 或 `prosemirror-*`。rich-text 不得反向依赖 contracts 或 UI；两个文档层都不能引入 React 及 React NodeView 运行时。
+
+API、租户后台、平台后台和 UI 编辑器可直接依赖 rich-text。基础客户端仍按契约领域子路径导入，错误解析、查询等通用入口不主动加载文档 Schema；编辑器通过 UI 的独立子路径按需加载。
 
 `contracts` 同样不能依赖 React 及其 UI 运行时。`i18n/server`、`i18n/email` 仅用于服务端，前端通过包名、相对路径或 TypeScript 路径别名引用这些模块都会被拒绝；浏览器使用纯根入口、`i18n/ui` 与 `i18n/react`。

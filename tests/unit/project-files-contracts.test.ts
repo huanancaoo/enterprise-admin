@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest"
 import {
   CreateProjectSchema,
   UpdateProjectSchema,
-  ProjectRichTextDocumentSchema,
   SaveProjectContentSchema,
   ProjectAttachmentSchema,
 } from "../../packages/contracts/src/index.js"
+import { ProjectRichTextDocumentSchema } from "../../packages/rich-text/src/index.js"
 
 const fileId = "8a5a8b2b-0668-4f2a-baa3-e6f793de4f32"
 const versionId = "c531e8a7-335a-470a-8845-e3a5b335939f"
@@ -129,18 +129,34 @@ describe("Projects attachments and editor document contracts", () => {
         ],
       },
     }
-    expect(SaveProjectContentSchema.parse(input)).toEqual(input)
+    expect(SaveProjectContentSchema.parse(input)).toMatchObject(input)
     const json = SaveProjectContentSchema["~standard"].jsonSchema.input({
       target: "openapi-3.0",
     })
     expect(json).toBeDefined()
   })
-  it("rejects persistent image URLs, foreign attributes, hidden reference lists", () => {
+  it("passes the normalized document to the save contract without a parallel reference list", () => {
+    const input = {
+      expectedRevision: null,
+      document: {
+        type: "doc",
+        references: [{ fileId: "untrusted" }],
+        content: [
+          { ...paragraph, attrs: { foreign: true } },
+          { ...image, attrs: { ...image.attrs, src: "blob:temporary" } },
+        ],
+      },
+    }
+    expect(SaveProjectContentSchema.parse(input)).toEqual({
+      expectedRevision: null,
+      document,
+    })
+    expect(input.document.references).toEqual([{ fileId: "untrusted" }])
+  })
+  it("rejects unknown image nodes, invalid identities, unsafe links and extra save fields", () => {
     for (const node of [
       { type: "image", attrs: { src: "https://public.test/file.png" } },
-      { ...image, attrs: { ...image.attrs, src: "blob:temporary" } },
       { ...image, attrs: { ...image.attrs, versionId: "elsewhere" } },
-      { type: "heading", attrs: { level: 4 }, content: [] },
       { type: "horizontalRule" },
       {
         type: "paragraph",
@@ -178,13 +194,6 @@ describe("Projects attachments and editor document contracts", () => {
       SaveProjectContentSchema.safeParse({
         expectedRevision: null,
         document,
-        references: [],
-      }).success
-    ).toBe(false)
-    expect(
-      ProjectRichTextDocumentSchema.safeParse({
-        type: "doc",
-        content: [paragraph],
         references: [],
       }).success
     ).toBe(false)

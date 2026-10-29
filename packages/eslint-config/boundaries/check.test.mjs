@@ -158,34 +158,120 @@ test("UI 基础层可互相复用，不能反向导入功能模块或业务 work
   })
 })
 
-test("富文本能力可以依赖协议，协议不能反向依赖编辑器", () => {
+test("HTTP 契约和两端可依赖统一富文本能力，富文本可使用官方文档引擎", () => {
+  withWorkspace(["apps/*", "packages/*"], ({ root, write, pkg }) => {
+    pkg("packages/rich-text", "@tenaro/rich-text", {
+      dependencies: {
+        "@tiptap/core": "3.31.3",
+        "@tiptap/starter-kit": "3.31.3",
+        "@tiptap/pm": "3.31.3",
+      },
+    })
+    write(
+      "packages/rich-text/src/index.ts",
+      'import "@tiptap/core"; import "@tiptap/starter-kit"; import "@tiptap/pm/model"'
+    )
+    for (const [path, name] of [
+      ["packages/contracts", "@tenaro/contracts"],
+      ["apps/tenant", "tenant"],
+      ["apps/platform", "platform"],
+    ]) {
+      pkg(path, name, {
+        dependencies: { "@tenaro/rich-text": "workspace:*" },
+      })
+      write(`${path}/src/index.ts`, 'import "@tenaro/rich-text"')
+    }
+    assert.deepEqual(checkBoundaries(root), [])
+  })
+})
+
+test("富文本不能反向依赖 HTTP 契约或 UI，路径别名也不能绕过", () => {
   withWorkspace(["packages/*"], ({ root, write, pkg }) => {
     pkg("packages/contracts", "@tenaro/contracts")
-    pkg("packages/rich-text", "@tenaro/rich-text", {
-      dependencies: { "@tenaro/contracts": "workspace:*" },
-    })
-    write("packages/rich-text/src/index.ts", 'import "@tenaro/contracts"')
-    assert.deepEqual(checkBoundaries(root), [])
-    for (const dependency of [
-      "@tenaro/rich-text",
-      "@tiptap/core",
-      "@tiptap/starter-kit",
-      "prosemirror-model",
-      "react",
-      "@tanstack/react-query",
-    ]) {
-      write("packages/contracts/src/index.ts", `import "${dependency}"`)
-      assert.equal(checkBoundaries(root).length, 1, dependency)
-      write("packages/contracts/src/index.ts", "export {}")
-      pkg("packages/contracts", "@tenaro/contracts", {
-        dependencies: {
-          [dependency]: dependency.startsWith("@tenaro/")
-            ? "workspace:*"
-            : "1.0.0",
+    pkg("packages/ui", "@tenaro/ui")
+    pkg("packages/rich-text", "@tenaro/rich-text")
+    write(
+      "packages/rich-text/tsconfig.json",
+      JSON.stringify({
+        compilerOptions: {
+          paths: {
+            "@contracts": ["../contracts/src/index.ts"],
+            "@ui": ["../ui/src/index.ts"],
+          },
         },
       })
-      assert.equal(checkBoundaries(root).length, 1, dependency)
-      pkg("packages/contracts", "@tenaro/contracts")
+    )
+    const forbiddenImports = [
+      'import "@tenaro/contracts"',
+      'import "@tenaro/ui/components/button"',
+      'import "../../contracts/src/index"',
+      'import "../../ui/src/index"',
+      'export * from "@contracts"',
+      'type UI = import("@ui")',
+      'import("@tenaro/contracts/projects")',
+    ]
+    write("packages/rich-text/src/index.ts", forbiddenImports.join("\n"))
+    const errors = checkBoundaries(root)
+    assert.equal(errors.length, forbiddenImports.length)
+    for (const error of errors)
+      assert.match(error, /violates packages\/rich-text dependency boundary/)
+    write("packages/rich-text/src/index.ts", "export {}")
+    for (const section of [
+      "dependencies",
+      "devDependencies",
+      "peerDependencies",
+      "optionalDependencies",
+    ]) {
+      pkg("packages/rich-text", "@tenaro/rich-text", {
+        [section]: {
+          "@tenaro/contracts": "workspace:*",
+          "@tenaro/ui": "workspace:*",
+        },
+      })
+      assert.equal(checkBoundaries(root).length, 2, section)
+    }
+  })
+})
+
+test("HTTP 契约不能直接引入编辑器，两层文档能力都不能引入 React", () => {
+  withWorkspace(["packages/*"], ({ root, write, pkg }) => {
+    const reactDependencies = [
+      "react",
+      "react-dom/client",
+      "react-i18next",
+      "@tanstack/react-query",
+      "@tiptap/react",
+    ]
+    for (const [path, name, forbidden] of [
+      [
+        "packages/contracts",
+        "@tenaro/contracts",
+        [
+          "@tiptap/core",
+          "@tiptap/starter-kit",
+          "prosemirror-model",
+          ...reactDependencies,
+        ],
+      ],
+      ["packages/rich-text", "@tenaro/rich-text", reactDependencies],
+    ]) {
+      pkg(path, name)
+      write(
+        `${path}/src/index.ts`,
+        forbidden.map((dependency) => `import "${dependency}"`).join("\n")
+      )
+      assert.equal(checkBoundaries(root).length, forbidden.length, path)
+      write(`${path}/src/index.ts`, "export {}")
+      pkg(path, name, {
+        dependencies: Object.fromEntries(
+          forbidden.map((dependency) => [
+            dependency === "react-dom/client" ? "react-dom" : dependency,
+            "1.0.0",
+          ])
+        ),
+      })
+      assert.equal(checkBoundaries(root).length, forbidden.length, path)
+      pkg(path, name)
     }
   })
 })

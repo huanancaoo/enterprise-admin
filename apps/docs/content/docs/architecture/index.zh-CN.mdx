@@ -43,6 +43,8 @@ flowchart LR
 
 前端不能依赖 `database` 或 API server。`contracts` 不能依赖 Drizzle。UI 基础 `src/components`、`src/hooks`、`src/lib` 不得依赖功能目录或其他业务 workspace 包；功能模块可使用 `api-client`、`contracts`、`permissions`、`i18n`、`rich-text`，UI 不得依赖 `announcements`。
 
+富文本文档结构、校验与规范化由 `rich-text` 统一维护，使用 Tiptap 扩展和 ProseMirror Schema。`contracts` 组合其文档 Schema 与 HTTP 字段，UI 在共享节点上添加 React NodeView；标准节点和 marks 不另建手写规则。
+
 ## 共享 UI 入口
 
 按能力子路径导入，不提供包根聚合入口。合并包不改变组件名称、Props 和交互。

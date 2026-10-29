@@ -17,6 +17,7 @@ const allowed = {
     "packages/rich-text",
   ],
   "apps/platform": [
+    "packages/rich-text",
     "packages/ui",
     "packages/announcements",
     "packages/contracts",
@@ -69,8 +70,8 @@ const allowed = {
     "packages/contracts",
     "packages/i18n",
   ],
-  "packages/contracts": [],
-  "packages/rich-text": ["packages/contracts"],
+  "packages/contracts": ["packages/rich-text"],
+  "packages/rich-text": [],
   "packages/api-client": ["packages/contracts"],
   "packages/database": ["packages/permissions", "packages/i18n"],
   "packages/permissions": [],
@@ -184,15 +185,20 @@ export function checkBoundaries(root) {
         /^packages\/i18n\/(?:src|dist)\/(?:server|email|task-email)(?:[./-]|$)/.test(
           resolvedPath ?? ""
         )
-      // 通用协议不能依赖编辑器实现，避免错误解析等基础调用加载整个编辑器。
-      const uiInContracts =
+      // 文档语法只由 rich-text 持有；HTTP 契约不能另建一套编辑器 Schema。
+      const editorInContracts =
         owner === "packages/contracts" &&
-        /^(?:@tiptap\/|prosemirror-|react(?:-dom|-i18next)?(?:\/|$)|@tanstack\/react-)/.test(
+        /^(?:@tiptap\/|prosemirror-)/.test(specifier)
+      // 两层都用于服务端校验，React NodeView 只能由 UI 消费文档能力后添加。
+      const uiInDocumentLayers =
+        ["packages/contracts", "packages/rich-text"].includes(owner) &&
+        /^(?:react(?:-dom|-i18next)?(?:\/|$)|@tanstack\/react-|@tiptap\/react(?:\/|$))/.test(
           specifier
         )
       if (
         (target && !allowed[owner].includes(target)) ||
-        uiInContracts ||
+        editorInContracts ||
+        uiInDocumentLayers ||
         (serverDependency &&
           ![
             "apps/api",

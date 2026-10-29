@@ -15,7 +15,7 @@ import {
   type ProjectAttachmentsResponse,
   type ProjectContentResponse,
 } from '@tenaro/contracts';
-import { SaveProjectEditorContentSchema } from '@tenaro/rich-text';
+import { SaveProjectContentSchema } from '@tenaro/contracts/project-files';
 import {
   CurrentTenant,
   RequireTenant,
@@ -91,7 +91,7 @@ export class ProjectFilesController {
     _organizationId: string,
     @Param('projectId', { schema: ProjectIdSchema }) projectId: string,
     @Param('locale', { schema: SupportedLocaleSchema }) locale: SupportedLocale,
-    @Body({ schema: SaveProjectEditorContentSchema }) input: SaveProjectContent,
+    @Body({ schema: SaveProjectContentSchema }) input: SaveProjectContent,
     @Headers() headers: IncomingHttpHeaders,
     @CurrentTenant() context: TenantContext,
   ): Promise<ProjectContentResponse> {
