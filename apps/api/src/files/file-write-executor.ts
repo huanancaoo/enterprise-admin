@@ -1,6 +1,5 @@
 import { Injectable, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
-import type { PoolClient } from 'pg';
 import type { FileOperationResponse } from '@tenaro/contracts';
 import {
   createTenantRunner,
@@ -88,15 +87,6 @@ export class FileWriteExecutor implements OnModuleDestroy {
     }
   }
 
-  private async authorizeAndReadTime(
-    tx: TenantTx,
-    client: PoolClient,
-    headers: Headers,
-    permissions: PermissionRequest,
-  ): Promise<Date> {
-    return this.session.authorizeHeld(tx, client, headers, permissions);
-  }
-
   private async perform(
     context: TenantContext,
     headers: Headers,
@@ -138,7 +128,12 @@ export class FileWriteExecutor implements OnModuleDestroy {
             return result;
           };
           const authorizeAndReadTime = (tx: TenantTx) =>
-            this.authorizeAndReadTime(tx, client, headers, request.permissions);
+            this.session.authorizeHeld(
+              tx,
+              client,
+              headers,
+              request.permissions,
+            );
           const started = performance.now();
           const admission = await transaction(async (tx) => {
             const now = await authorizeAndReadTime(tx);
