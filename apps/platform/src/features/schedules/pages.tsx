@@ -14,6 +14,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
+  getPaginationSearch,
 } from "@workspace/admin/data-table"
 import {
   createPlatformSchedule,
@@ -322,18 +323,14 @@ export function PlatformSchedulesPage() {
               },
             })
           }}
-          onPaginationChange={(updater) => {
-            const next =
-              typeof updater === "function" ? updater(pagination) : updater
+          onPaginationChange={(updater) =>
             void navigate({
               search: {
                 ...search,
-                page:
-                  next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-                pageSize: next.pageSize,
+                ...getPaginationSearch(pagination, updater),
               },
             })
-          }}
+          }
           onResetFilters={() =>
             void navigate({
               search: { ...search, page: 1, q: undefined, status: undefined },
@@ -709,17 +706,11 @@ export function PlatformScheduleRunsPage() {
             },
           })
         }}
-        onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+        onPaginationChange={(updater) =>
           void navigate({
-            search: {
-              ...search,
-              page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-              pageSize: next.pageSize,
-            },
+            search: { ...search, ...getPaginationSearch(pagination, updater) },
           })
-        }}
+        }
         onResetFilters={() =>
           void navigate({ search: { ...search, page: 1, status: undefined } })
         }

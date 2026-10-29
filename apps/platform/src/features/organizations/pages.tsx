@@ -56,6 +56,7 @@ import {
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
+  getPaginationSearch,
 } from "@workspace/admin/data-table"
 import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
@@ -228,17 +229,11 @@ export function PlatformOrganizationsPage() {
             },
           })
         }}
-        onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+        onPaginationChange={(updater) =>
           void navigate({
-            search: {
-              ...search,
-              page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-              pageSize: next.pageSize,
-            },
+            search: { ...search, ...getPaginationSearch(pagination, updater) },
           })
-        }}
+        }
       />
     </AdminPage>
   )

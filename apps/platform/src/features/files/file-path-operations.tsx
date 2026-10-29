@@ -57,10 +57,9 @@ export function FilePathOperations({
     userId,
     ownerKey: "platform",
     queryKey: scope.key,
-    canShow: (entry, action) =>
-      canShowFileAction(entry, action, scope, permissions),
+    canShow: (entry, action) => canShowFileAction(entry, action, permissions),
     canPerform: (entry, action) =>
-      canPerformFileAction(entry, action, scope, permissions),
+      canPerformFileAction(entry, action, permissions),
     submit: async (action, entryId, body, signal) => {
       const options = { signal, headers: { [requestLanguageHeader]: locale } }
       // action 与 body 由同一命令的契约生成，不持久化或重放这份写入正文。

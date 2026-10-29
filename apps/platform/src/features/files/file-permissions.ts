@@ -20,7 +20,6 @@ export type FilePermissions = ReturnType<typeof filePermissions>
 export function canShowFileAction(
   entry: FileEntryView,
   action: FilePathAction,
-  _scope: FileScope,
   permissions?: FilePermissions
 ) {
   if (
@@ -46,11 +45,9 @@ export function canShowFileAction(
 export function canPerformFileAction(
   entry: FileEntryView,
   action: FilePathAction,
-  scope: FileScope,
   permissions?: FilePermissions
 ) {
   return (
-    entry.operationId === null &&
-    canShowFileAction(entry, action, scope, permissions)
+    entry.operationId === null && canShowFileAction(entry, action, permissions)
   )
 }

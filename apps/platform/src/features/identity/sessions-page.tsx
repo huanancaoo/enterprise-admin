@@ -21,6 +21,7 @@ import {
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
+  getPaginationSearch,
 } from "@workspace/admin/data-table"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { UserCombobox } from "../../components/user-combobox"
@@ -298,17 +299,11 @@ export function PlatformSessionsPage() {
         onResetFilters={() =>
           void navigate({ search: { page: 1, pageSize: search.pageSize } })
         }
-        onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+        onPaginationChange={(updater) =>
           void navigate({
-            search: {
-              ...search,
-              page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-              pageSize: next.pageSize,
-            },
+            search: { ...search, ...getPaginationSearch(pagination, updater) },
           })
-        }}
+        }
       />
       {revoke.isSuccess && (
         <p role="status" className="text-sm text-muted-foreground">

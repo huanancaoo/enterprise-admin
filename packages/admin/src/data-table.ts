@@ -10,3 +10,4 @@ export {
   createDataTableSelectColumn,
 } from "./lib/data-table"
 export { getDataTableQueryStatus } from "./lib/data-table-query"
+export { getPaginationSearch } from "./lib/data-table-pagination"

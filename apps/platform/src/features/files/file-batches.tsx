@@ -38,8 +38,7 @@ export function FileBatches({
     recordScopeKey: JSON.stringify([userId, "platform"]),
     queryKey: scope.key,
     ports: createFileBatchPorts(locale),
-    canAct: (entry, action) =>
-      canPerformFileAction(entry, action, scope, permissions),
+    canAct: (entry, action) => canPerformFileAction(entry, action, permissions),
     readEntry: async (id, signal) =>
       (
         await getPlatformFileEntry(id, {

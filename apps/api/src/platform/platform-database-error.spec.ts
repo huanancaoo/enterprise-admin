@@ -75,6 +75,31 @@ function runtimeFailure(error: unknown) {
 }
 
 describe('平台数据库公开错误边界', () => {
+  it.each([
+    ['NOT_FOUND', 404],
+    ['VALIDATION_ERROR', 400],
+    ['AUDIT_UNAVAILABLE', 503],
+    ['AUTHORIZATION_UNAVAILABLE', 503],
+  ] as const)('审计与用户读取保留 %s 的原有状态码', async (code, status) => {
+    for (const [, call] of calls.slice(0, 2)) {
+      const { runtime } = runtimeFailure(databaseError(code));
+      await expect(call(runtime)).rejects.toMatchObject({
+        status,
+        response: { code },
+      });
+    }
+  });
+
+  it('审计与用户读取直接返回数据库结果', async () => {
+    const result = { id: 'record' };
+    for (const [, call] of calls.slice(0, 2)) {
+      const query = vi.fn().mockResolvedValue({ rows: [{ result }] });
+      const runtime = { pool: { query } } as unknown as AuthRuntime;
+      await expect(call(runtime)).resolves.toBe(result);
+      expect(query).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it.each(calls)('%s 保留已允许的拒绝码', async (_name, call) => {
     const { runtime } = runtimeFailure(databaseError('FORBIDDEN'));
     await expect(call(runtime)).rejects.toMatchObject({

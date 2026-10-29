@@ -36,6 +36,7 @@ import { ErrorState, LoadingState, AdminPage } from "@workspace/admin"
 import {
   DataTable,
   getDataTableQueryStatus,
+  getPaginationSearch,
   createDataTableColumnHelper,
   createDataTableSelectColumn,
 } from "@workspace/admin/data-table"
@@ -329,17 +330,11 @@ export function PlatformRolesPage() {
             typeof updater === "function" ? updater(search.q ?? "") : updater
           void navigate({ search: { ...search, page: 1, q: q || undefined } })
         }}
-        onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+        onPaginationChange={(updater) =>
           void navigate({
-            search: {
-              ...search,
-              page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-              pageSize: next.pageSize,
-            },
+            search: { ...search, ...getPaginationSearch(pagination, updater) },
           })
-        }}
+        }
       />
       {editing && (
         <RoleEditor
@@ -1095,17 +1090,11 @@ export function PlatformRoleEmployeesPage() {
             typeof updater === "function" ? updater(search.q ?? "") : updater
           void navigate({ search: { ...search, page: 1, q: q || undefined } })
         }}
-        onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+        onPaginationChange={(updater) =>
           void navigate({
-            search: {
-              ...search,
-              page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-              pageSize: next.pageSize,
-            },
+            search: { ...search, ...getPaginationSearch(pagination, updater) },
           })
-        }}
+        }
         renderSelectionActions={(rows) => (
           <Button
             size="sm"

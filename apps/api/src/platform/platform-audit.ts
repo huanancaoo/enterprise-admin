@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import {
-  type ApiErrorCode,
   type PlatformExportFilters,
   type PlatformAuditEvent,
   type PlatformAuditPage,
@@ -10,7 +9,7 @@ import type { PoolClient } from 'pg';
 import type { Identity } from '../identity/identity.service';
 import { AuthRuntime } from '../identity/auth-runtime';
 import type { PlatformPrincipal } from './platform-access.service';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
+import { queryPlatformRead } from './platform-read';
 
 @Injectable()
 export class PlatformAudit {
@@ -21,7 +20,8 @@ export class PlatformAudit {
     query: PlatformAuditQuery,
     requestId: string,
   ): Promise<PlatformAuditPage> {
-    return this.call(
+    return queryPlatformRead(
+      this.runtime.pool,
       'SELECT public.list_platform_audit_events($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS result',
       this.listParameters(actor, query, requestId),
     );
@@ -72,25 +72,10 @@ export class PlatformAudit {
     eventId: string,
     requestId: string,
   ): Promise<PlatformAuditEvent> {
-    return this.call(
+    return queryPlatformRead(
+      this.runtime.pool,
       'SELECT public.get_platform_audit_event($1,$2,$3,$4) AS result',
       [actor.userId, actor.sessionId, eventId, requestId],
     );
-  }
-
-  private async call<T>(statement: string, values: unknown[]): Promise<T> {
-    try {
-      return (await this.runtime.pool.query<{ result: T }>(statement, values))
-        .rows[0].result;
-    } catch (error) {
-      const statuses: Partial<Record<ApiErrorCode, number>> = {
-        FORBIDDEN: 403,
-        NOT_FOUND: 404,
-        VALIDATION_ERROR: 400,
-        AUDIT_UNAVAILABLE: 503,
-        AUTHORIZATION_UNAVAILABLE: 503,
-      };
-      rethrowPlatformDatabaseError(error, statuses);
-    }
   }
 }
