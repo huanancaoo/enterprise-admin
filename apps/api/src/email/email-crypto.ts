@@ -7,7 +7,6 @@ import {
 
 const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
-export const EMAIL_ENCRYPTION_KEY_BYTES = 32;
 
 export function parseEmailEncryptionKey(hex: string): Buffer {
   if (!/^[0-9a-fA-F]{64}$/.test(hex)) {

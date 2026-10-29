@@ -1,12 +1,5 @@
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
-import {
-  createMembershipTenantRunner,
-  TaskAuthorizationError,
-} from '@workspace/database/task-tenant';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { createMembershipTenantRunner } from '@workspace/database/task-tenant';
 import { notificationRepository } from '@workspace/database/repositories/notifications';
 import type { TenantContext, TenantTx } from '@workspace/database/tenant';
 import {
@@ -15,7 +8,7 @@ import {
   type CapabilityPageQuery,
 } from '@workspace/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
-import { ApiException } from '../http/api-exception';
+import { rethrowCapabilityAuthorizationError } from '../tenancy/task-authorization-error';
 
 @Injectable()
 export class Notifications {
@@ -37,10 +30,7 @@ export class Notifications {
         work,
       );
     } catch (error) {
-      if (!(error instanceof TaskAuthorizationError)) throw error;
-      if (error.code === 'ORGANIZATION_SUSPENDED')
-        throw new ApiException(403, error.code);
-      throw new ForbiddenException();
+      rethrowCapabilityAuthorizationError(error);
     }
   }
 

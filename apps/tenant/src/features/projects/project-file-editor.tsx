@@ -1,3 +1,4 @@
+import { fileRequestErrorMessage } from "@workspace/admin/files"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
@@ -42,7 +43,7 @@ import {
 } from "../files/connected-file-picker"
 import { UploadQueue } from "../files/upload-queue"
 import { UploadSelectionDialog } from "../files/upload-selection-dialog"
-import { fileKeys, fileRequestErrorMessage } from "../files/file-queries"
+import { fileKeys } from "../files/file-queries"
 import { useProjectImageUploads } from "./project-file-editor-uploads"
 import {
   projectFileNodes,

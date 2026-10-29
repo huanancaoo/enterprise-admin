@@ -4,10 +4,11 @@ import {
   FolderPickerDialog,
   type FilePickerProps,
   type FolderPickerProps,
+  fileRequestErrorMessage,
 } from "@workspace/admin/files"
 import type { FileResponse, FolderResponse } from "@workspace/contracts"
 import { useUiLocale } from "@workspace/i18n/react"
-import { fileRequestErrorMessage, getFilePickerAdapter } from "./file-queries"
+import { getFilePickerAdapter } from "./file-queries"
 
 type Owner = { organizationId: string; authorizationVersion: number }
 type FileProps = Owner &

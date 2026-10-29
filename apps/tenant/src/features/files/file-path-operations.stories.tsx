@@ -18,7 +18,7 @@ import {
 import { Button } from "@workspace/ui/components/button"
 import { FileEntryDialog } from "./file-entry-dialog"
 import { FileDeleteDialog } from "./file-delete-dialog"
-import { FilePathQueue } from "./file-path-queue"
+import { FilePathQueue } from "@workspace/admin/files/file-path-queue"
 import {
   filePathRecordKey,
   useFilePathOperations,

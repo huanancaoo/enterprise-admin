@@ -1,3 +1,7 @@
+import {
+  fileRequestErrorMessage,
+  fileRequestIsDenied,
+} from "@workspace/admin/files"
 import { Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
@@ -11,11 +15,7 @@ import type { FileReferenceLocations } from "@workspace/contracts"
 import { createFormatter } from "@workspace/i18n"
 import { useUiLocale } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import {
-  fileRequestErrorMessage,
-  fileRequestIsDenied,
-  getFileReferenceLocationsOptions,
-} from "./file-queries"
+import { getFileReferenceLocationsOptions } from "./file-queries"
 
 export function FileReferenceLocations({
   organizationId,

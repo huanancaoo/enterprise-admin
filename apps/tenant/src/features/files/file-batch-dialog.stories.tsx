@@ -15,10 +15,10 @@ import {
   type FileEntryResponse,
 } from "@workspace/contracts/files"
 import { Button } from "@workspace/ui/components/button"
-import { FileBatchDialog } from "./file-batch-dialog"
-import { FileBatchResults } from "./file-batch-results"
+import { FileBatchDialog } from "@workspace/admin/files/file-batch-dialog"
+import { FileBatchResults } from "@workspace/admin/files/file-batch-results"
 import { useFileBatch, type FileBatchPorts } from "./use-file-batch"
-import { fileBatchRecordKey } from "./file-batch-records"
+import { fileBatchRecordKey } from "@workspace/admin/files/file-batch-records"
 
 const id = (value: number) =>
   `d938c694-95d8-45b4-9ab8-${String(value).padStart(12, "0")}`
@@ -265,7 +265,7 @@ function Content({
       {Boolean(batch.recordError) && (
         <p role="alert">Safe records unavailable</p>
       )}
-      <FileBatchDialog
+      <FileBatchDialog<FileEntryResponse>
         open={open}
         contentScopeKey={scope}
         action={action}

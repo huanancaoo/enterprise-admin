@@ -1088,9 +1088,10 @@ describe.each(["RustFS", "Local"])(
           .getByRole("button", { name: input.name, exact: true })
           .click()
         const dialog = page.getByRole("region", { name: "预览", exact: true })
-        await expectUI(
-          dialog.getByLabel("文本内容", { exact: true })
-        ).toHaveText(input.expected)
+        const preview = input.body.length
+          ? dialog.getByLabel("文本内容", { exact: true })
+          : dialog.getByRole("status")
+        await expectUI(preview).toHaveText(input.expected)
         const response = await loaded
         expect(response.status()).toBe(input.body.length ? 206 : 200)
         expect(response.headers()["content-length"]).toBe(

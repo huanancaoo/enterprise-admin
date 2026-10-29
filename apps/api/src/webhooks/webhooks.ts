@@ -1,8 +1,4 @@
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import {
   CreatedWebhookSchema,
@@ -13,15 +9,12 @@ import {
   type CapabilityPageQuery,
   type CreateWebhook,
 } from '@workspace/contracts';
-import {
-  createTaskTenantRunner,
-  TaskAuthorizationError,
-} from '@workspace/database/task-tenant';
+import { createTaskTenantRunner } from '@workspace/database/task-tenant';
 import { webhookRepository } from '@workspace/database/repositories/webhooks';
 import type { TenantContext, TenantTx } from '@workspace/database/tenant';
 import type { PermissionRequest } from '@workspace/permissions';
 import { AuthRuntime } from '../identity/auth-runtime';
-import { ApiException } from '../http/api-exception';
+import { rethrowCapabilityAuthorizationError } from '../tenancy/task-authorization-error';
 
 @Injectable()
 export class Webhooks {
@@ -44,10 +37,7 @@ export class Webhooks {
         work,
       );
     } catch (error) {
-      if (!(error instanceof TaskAuthorizationError)) throw error;
-      if (error.code === 'ORGANIZATION_SUSPENDED')
-        throw new ApiException(403, error.code);
-      throw new ForbiddenException();
+      rethrowCapabilityAuthorizationError(error);
     }
   }
   async create(context: TenantContext, input: CreateWebhook) {

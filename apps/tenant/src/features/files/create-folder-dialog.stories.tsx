@@ -10,7 +10,7 @@ import {
   type FileOperationResponse,
 } from "@workspace/contracts/files"
 import { Button } from "@workspace/ui/components/button"
-import { CreateFolderDialog } from "./create-folder-dialog"
+import { CreateFolderDialog } from "@workspace/admin/files/create-folder-dialog"
 
 const id = (value: number) =>
   `28b09a98-1cfa-4b40-8c1a-${String(value).padStart(12, "0")}`

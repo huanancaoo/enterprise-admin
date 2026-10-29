@@ -24,15 +24,13 @@ import type {
 } from "@workspace/contracts"
 import { useUiLocale } from "@workspace/i18n/react"
 import { FileReferenceLocations } from "./file-reference-locations"
-import {
-  canPerformFileAction,
-  canShowFileAction,
-  type FilePermissions,
-} from "./file-permissions"
+import { type FilePermissions } from "./file-permissions"
 import { PathActionsContext } from "./path-context"
 import {
   FilePathOperations as SharedFilePathOperations,
   type FilePathAdapter,
+  canPerformFileAction,
+  canShowFileAction,
 } from "@workspace/admin/files"
 
 export function FilePathOperations({

@@ -1,3 +1,4 @@
+import { fileRequestErrorMessage } from "@workspace/admin/files"
 import { useRef, useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
@@ -36,7 +37,6 @@ import {
   getFileEntryOptions,
   getFileVersionsOptions,
   getFileWorkspaceOptions,
-  fileRequestErrorMessage,
 } from "@/features/files/file-queries"
 import { FileUploads } from "@/features/files/file-uploads"
 import { useProjectAccess, type ProjectAccess } from "./project-access"

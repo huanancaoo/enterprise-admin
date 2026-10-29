@@ -11,9 +11,10 @@ import {
   FileDownloadButton as Download,
   ProtectedFilePreview as Preview,
   type FileContentAccess,
+  fileRequestErrorMessage,
+  fileRequestIsDenied,
 } from "@workspace/admin/files"
 import { downloadProtectedFile } from "./protected-file-download"
-import { fileRequestErrorMessage, fileRequestIsDenied } from "./file-queries"
 export type FileContentTarget = {
   file: Pick<FileResponse, "id" | "organizationId" | "name">
   version: FileVersionResponse

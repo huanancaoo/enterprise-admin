@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import {
   FileBatches as SharedFileBatches,
   type FileBatchAdapter,
+  canPerformFileAction,
 } from "@workspace/admin/files"
 import type {
   FileEntryView as FileEntryResponse,
@@ -16,7 +17,7 @@ import {
 import { useUiLocale } from "@workspace/i18n/react"
 import { BatchActionsContext } from "./batch-context"
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
-import { canPerformFileAction, type FilePermissions } from "./file-permissions"
+import { type FilePermissions } from "./file-permissions"
 
 export function FileBatches({
   userId,

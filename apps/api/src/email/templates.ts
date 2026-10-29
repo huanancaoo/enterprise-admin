@@ -3,12 +3,6 @@ import { emailCatalog, type EmailTemplateKey } from '@workspace/i18n/email';
 
 export const EMAIL_TEMPLATE_VERSION = 1;
 
-export const emailTemplateKeys = [
-  'verify-email',
-  'password-reset',
-  'organization.invitation',
-] as const satisfies readonly EmailTemplateKey[];
-
 export type { EmailTemplateKey };
 
 function escapeHtml(value: string): string {

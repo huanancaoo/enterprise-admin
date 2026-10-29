@@ -1,6 +1,5 @@
 import { queryOptions, type UseQueryOptions } from "@tanstack/react-query"
 import {
-  ApiClientError,
   getFileWorkspace,
   listFileEntries,
   getFileEntry,
@@ -21,14 +20,6 @@ import type {
   FolderResponse,
   SupportedLocale,
 } from "@workspace/contracts"
-
-export function fileRequestErrorMessage(error: unknown, generic: string) {
-  return error instanceof ApiClientError ? error.body.message : generic
-}
-
-export function fileRequestIsDenied(error: unknown) {
-  return error instanceof ApiClientError && error.status === 403
-}
 
 export const fileKeys = {
   scope: (organizationId: string) =>

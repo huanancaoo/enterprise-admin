@@ -1,3 +1,4 @@
+import { fileRequestErrorMessage } from "@workspace/admin/files"
 import { getProjectPermissionsOptions } from "@/features/projects/project-access"
 import { useForm, useSelector } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -53,11 +54,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
 import { getFilePermissionsOptions } from "../files/file-permissions"
-import {
-  fileKeys,
-  fileRequestErrorMessage,
-  getFileWorkspaceOptions,
-} from "../files/file-queries"
+import { fileKeys, getFileWorkspaceOptions } from "../files/file-queries"
 import {
   createProjectContentPorts,
   createProjectFilePorts,

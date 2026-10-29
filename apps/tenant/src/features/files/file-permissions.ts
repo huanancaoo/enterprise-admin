@@ -1,5 +1,9 @@
 import { queryOptions } from "@tanstack/react-query"
 import { organizationKeys } from "@workspace/api-client"
+import {
+  canShowFileAction as canShowSharedFileAction,
+  canPerformFileAction as canPerformSharedFileAction,
+} from "@workspace/admin/files"
 import type { FileEntryResponse } from "@workspace/contracts"
 import { authClient } from "@/lib/auth-client"
 import type { FilePathAction } from "./use-file-path-operations"
@@ -23,26 +27,11 @@ export function canShowFileAction(
   organizationId: string,
   permissions?: FilePermissions
 ) {
-  if (
-    !permissions?.canReadFiles ||
-    !permissions.canReadFolders ||
-    entry.organizationId !== organizationId ||
-    entry.parentId === null
+  // 公共规则不持有组织身份；租户入口必须额外确认条目归属。
+  return (
+    entry.organizationId === organizationId &&
+    canShowSharedFileAction(entry, action, permissions)
   )
-    return false
-  if (action === "restore" || action === "purge")
-    return (
-      entry.state === "trashed" &&
-      (action === "restore" ? permissions.canRestore : permissions.canPurge)
-    )
-  if (entry.state !== "active") return false
-  return action === "trash"
-    ? entry.kind === "folder"
-      ? permissions.canDeleteFolders
-      : permissions.canDeleteFiles
-    : entry.kind === "folder"
-      ? permissions.canUpdateFolders
-      : permissions.canUpdateFiles
 }
 
 export function canPerformFileAction(
@@ -52,8 +41,8 @@ export function canPerformFileAction(
   permissions?: FilePermissions
 ) {
   return (
-    entry.operationId === null &&
-    canShowFileAction(entry, action, organizationId, permissions)
+    entry.organizationId === organizationId &&
+    canPerformSharedFileAction(entry, action, permissions)
   )
 }
 

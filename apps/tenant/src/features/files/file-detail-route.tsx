@@ -1,3 +1,7 @@
+import {
+  fileRequestErrorMessage,
+  fileRequestIsDenied,
+} from "@workspace/admin/files"
 import { useRef, useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
@@ -34,8 +38,6 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 import {
-  fileRequestErrorMessage,
-  fileRequestIsDenied,
   getFileEntryOptions,
   getFileVersionsOptions,
   getFileWorkspaceOptions,

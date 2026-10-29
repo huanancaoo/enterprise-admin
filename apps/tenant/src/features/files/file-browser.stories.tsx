@@ -8,10 +8,15 @@ import {
   FolderResponseSchema,
   type FileEntryResponse,
   type FileListQuery,
+  type FileResponse,
+  type FolderResponse,
 } from "@workspace/contracts/files"
 import { Button } from "@workspace/ui/components/button"
-import { FileBrowser } from "./file-browser"
-import { FilePickerDialog, FolderPickerDialog } from "./file-picker"
+import {
+  FileBrowser,
+  FilePickerDialog,
+  FolderPickerDialog,
+} from "@workspace/admin/files"
 
 const id = (value: number) =>
   `c7dd0a27-4f8a-4aef-8d4c-${String(value).padStart(12, "0")}`
@@ -211,7 +216,7 @@ function BrowserFixture({
       {mode === "browser" ? (
         <>
           <Button onClick={() => setStatus("forbidden")}>Deny access</Button>
-          <FileBrowser
+          <FileBrowser<FileResponse, FolderResponse>
             {...browser}
             onOpenFile={(file) => setPicked(file.id)}
             renderSelectionActions={(selected) => (
@@ -229,7 +234,7 @@ function BrowserFixture({
         <>
           <Button onClick={() => setOpen(true)}>Open picker</Button>
           {mode === "file" ? (
-            <FilePickerDialog
+            <FilePickerDialog<FileResponse, FolderResponse>
               open={open}
               onOpenChange={setOpen}
               root={root}
@@ -245,7 +250,7 @@ function BrowserFixture({
               }
             />
           ) : (
-            <FolderPickerDialog
+            <FolderPickerDialog<FileResponse, FolderResponse>
               open={open}
               onOpenChange={setOpen}
               root={root}

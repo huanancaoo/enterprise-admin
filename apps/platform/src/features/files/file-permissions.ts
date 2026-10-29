@@ -1,4 +1,3 @@
-import type { FileEntryView, FilePathAction } from "@workspace/admin/files"
 import type { FileScope } from "./queries"
 export function filePermissions(scope: FileScope) {
   const can = (value: string) =>
@@ -17,37 +16,3 @@ export function filePermissions(scope: FileScope) {
   }
 }
 export type FilePermissions = ReturnType<typeof filePermissions>
-export function canShowFileAction(
-  entry: FileEntryView,
-  action: FilePathAction,
-  permissions?: FilePermissions
-) {
-  if (
-    !permissions?.canReadFiles ||
-    !permissions.canReadFolders ||
-    entry.parentId === null
-  )
-    return false
-  if (action === "restore" || action === "purge")
-    return (
-      entry.state === "trashed" &&
-      (action === "restore" ? permissions.canRestore : permissions.canPurge)
-    )
-  if (entry.state !== "active") return false
-  return action === "trash"
-    ? entry.kind === "folder"
-      ? permissions.canDeleteFolders
-      : permissions.canDeleteFiles
-    : entry.kind === "folder"
-      ? permissions.canUpdateFolders
-      : permissions.canUpdateFiles
-}
-export function canPerformFileAction(
-  entry: FileEntryView,
-  action: FilePathAction,
-  permissions?: FilePermissions
-) {
-  return (
-    entry.operationId === null && canShowFileAction(entry, action, permissions)
-  )
-}
