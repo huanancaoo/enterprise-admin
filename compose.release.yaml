@@ -45,7 +45,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: enterprise-admin-redis:7.4.5-security-2
+    image: enterprise-admin-redis:7.4.5-security-3
     command:
       [
         "redis-server",

@@ -29,7 +29,7 @@ beforeAll(() => {
       "--target",
       "redis",
       "-t",
-      "enterprise-admin-redis:7.4.5-security-2",
+      "enterprise-admin-redis:7.4.5-security-3",
       ".",
     ])
 })
@@ -114,7 +114,7 @@ test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原�
 test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis 版本", async () => {
   const image =
     process.env.RELEASE_REDIS_TEST_IMAGE ??
-    "enterprise-admin-redis:7.4.5-security-2"
+    "enterprise-admin-redis:7.4.5-security-3"
   const name = `base-redis-${randomBytes(6).toString("hex")}`,
     volume = name + "-data"
   let container
@@ -175,18 +175,19 @@ test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis �
       )
       .toBe("PONG")
     expect(snapshot()).toEqual(before)
-    expect(
-      docker([
-        "exec",
-        container,
-        "apk",
-        "list",
-        "--installed",
-        "musl",
-        "libssl3",
-        "zlib",
-      ])
-    ).toContain("musl-1.2.5-r11")
+    const packages = docker([
+      "exec",
+      container,
+      "apk",
+      "list",
+      "--installed",
+      "musl",
+      "musl-utils",
+      "libssl3",
+      "zlib",
+    ])
+    expect(packages).toContain("musl-1.2.5-r12")
+    expect(packages).toContain("musl-utils-1.2.5-r12")
     expect(
       docker(["exec", container, "apk", "list", "--installed", "libssl3"])
     ).toContain("libssl3-3.3.7-r2")
@@ -209,7 +210,7 @@ test("固定本地基础配方的连续缓存构建保留全部镜像身份", ()
       "image",
       "inspect",
       "enterprise-admin-postgres:18.6-security-2",
-      "enterprise-admin-redis:7.4.5-security-2",
+      "enterprise-admin-redis:7.4.5-security-3",
       "enterprise-admin-mailpit:1.30.4-security-1",
       "enterprise-admin-otel-collector:0.162.0-security-1",
       "enterprise-admin-prometheus:3.15.0-security-1",
@@ -230,7 +231,7 @@ test("固定本地基础配方的连续缓存构建保留全部镜像身份", ()
 test("Compose部署配置重复使用已准备镜像，不能改变基础镜像身份", () => {
   const references = [
     "enterprise-admin-postgres:18.6-security-2",
-    "enterprise-admin-redis:7.4.5-security-2",
+    "enterprise-admin-redis:7.4.5-security-3",
     "enterprise-admin-mailpit:1.30.4-security-1",
     "enterprise-admin-otel-collector:0.162.0-security-1",
     "enterprise-admin-prometheus:3.15.0-security-1",
