@@ -319,7 +319,7 @@ function ExchangeDialog(
                     >
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent aria-label={t("tasks:format")}>
                       <SelectItem value="csv">{t("tasks:csv")}</SelectItem>
                       <SelectItem value="xlsx">{t("tasks:xlsx")}</SelectItem>
                     </SelectContent>

@@ -116,7 +116,7 @@ export function LocaleSwitcher({
           <SelectTrigger id={id} className="min-w-32">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent aria-label={t("language")}>
             {supportedLocales.map((value) => (
               <SelectItem key={value} value={value}>
                 {localeMeta[value].label}
@@ -252,7 +252,7 @@ export function ThemeSwitcher({
           <SelectTrigger id={id} className="min-w-32">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent aria-label={t("theme")}>
             <SelectItem value="light">{t("themeLight")}</SelectItem>
             <SelectItem value="dark">{t("themeDark")}</SelectItem>
             <SelectItem value="system">{t("themeSystem")}</SelectItem>
@@ -347,7 +347,10 @@ export function TenantSwitcher({
         <SelectTrigger id={id} className="w-full min-w-0">
           <SelectValue placeholder={t("select")} />
         </SelectTrigger>
-        <SelectContent className="max-w-[calc(100vw-2rem)]">
+        <SelectContent
+          aria-label={t("select")}
+          className="max-w-[calc(100vw-2rem)]"
+        >
           {organizations.map((organization) => (
             <SelectItem
               key={organization.id}

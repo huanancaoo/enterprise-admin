@@ -343,7 +343,7 @@ export function AnnouncementList({
                 <SelectTrigger id="announcement-status-filter" className="h-9">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent aria-label={t("status")}>
                   <SelectItem value="all">{t("allStatuses")}</SelectItem>
                   {Object.entries(labels).map(([value, label]) => (
                     <SelectItem key={value} value={value}>
@@ -381,7 +381,7 @@ export function AnnouncementList({
                 <SelectTrigger id="announcement-type-filter" className="h-9">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent aria-label={t("type")}>
                   <SelectItem value="all">{t("allTypes")}</SelectItem>
                   <SelectItem value="notice">{t("notice")}</SelectItem>
                   <SelectItem value="announcement">
@@ -459,7 +459,7 @@ export function AnnouncementList({
                           >
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent>
+                          <SelectContent aria-label={t("target")}>
                             <SelectItem value="platform">
                               {t("platform")}
                             </SelectItem>

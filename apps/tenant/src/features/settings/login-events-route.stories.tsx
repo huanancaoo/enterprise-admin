@@ -15,6 +15,7 @@ import {
 } from "@tenaro/admin/auth"
 import { PersonalLoginLogsQuerySchema } from "@tenaro/contracts/identity-management"
 import {
+  createAuthenticatedSessionHandler,
   createPlatformIdentityScenario,
   taskCenterUser,
   type PlatformIdentityScenario,
@@ -56,7 +57,10 @@ const scenario = (name: PlatformIdentityScenario = "success") => {
   const fixture = createPlatformIdentityScenario(name)
   return {
     beforeEach: fixture.reset,
-    parameters: { layout: "fullscreen", msw: { handlers: fixture.handlers } },
+    parameters: {
+      layout: "fullscreen",
+      msw: { handlers: { scenario: fixture.handlers } },
+    },
   }
 }
 
@@ -69,7 +73,12 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     a11y: { test: "error" },
-    msw: { handlers: defaultFixture.handlers },
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(taskCenterUser),
+        scenario: defaultFixture.handlers,
+      },
+    },
   },
 } satisfies Meta<typeof LoginEventsStory>
 export default meta
@@ -104,7 +113,7 @@ export const DateFilters: Story = {
   parameters: {
     layout: "fullscreen",
     a11y: { test: "error" },
-    msw: { handlers: dateFilterFixture.handlers },
+    msw: { handlers: { scenario: dateFilterFixture.handlers } },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

@@ -222,7 +222,7 @@ TenantTx 品牌阻止普通 db/Pool 作为 Repository 参数；`pnpm lint:bounda
 
 迁移 0008/0009 建立 `audit_events` 及 ENABLE/FORCE RLS，只授予 `app_runtime` SELECT/INSERT。审计 Repository 接收 `TenantTx`，actorId、organizationId 和 requestId 来自可信事务上下文；资源 ID 和身份 ID 作为历史事实保存，不引用会级联删除的业务外键。
 
-正式创建接口将 Project、基础译文与 `project.created` 放入同一事务，审计写入失败全部回滚。未显式指定 contentLocale 时，在事务内读取组织 defaultLocale，不使用请求界面语言。
+`@tenaro/database/project-command` 的 `createProject(tx, input)` 供在线创建与 Worker 导入共用，将 Project、基础译文、创建审计和 `project.created` 领域事件写入调用方的同一 `TenantTx`，任一步失败全部回滚。在线附件与导入整批、任务结果仍由调用方放在该事务中；此入口不创建事务或改变权限。未显式指定 contentLocale 时，在线入口在事务内读取组织 defaultLocale，不使用请求界面语言。
 
 ## 平台访问拒绝审计
 

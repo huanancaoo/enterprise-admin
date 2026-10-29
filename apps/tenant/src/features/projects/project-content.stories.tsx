@@ -507,6 +507,23 @@ export const MissingBodyUsesNullRevision: Story = {
     await expect(fresh.state.saves[0]!.input.expectedRevision).toBeNull()
   },
 }
+export const ContentLanguageHasAccessibleOptions: Story = {
+  play: async ({ canvasElement }) => {
+    await editor(canvasElement)
+    await userEvent.click(
+      within(canvasElement).getByRole("combobox", { name: "Content language" })
+    )
+    const list = await within(document.body).findByRole("listbox", {
+      name: "Content language",
+    })
+    await waitFor(() => expect(list).toBeVisible())
+    await expect(within(list).getAllByRole("option")).toHaveLength(3)
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(within(document.body).queryByRole("listbox")).toBeNull()
+    )
+  },
+}
 export const LanguageDraftsSurviveBackgroundRefresh: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -521,6 +538,9 @@ export const LanguageDraftsSurviveBackgroundRefresh: Story = {
     await userEvent.click(
       await within(document.body).findByRole("option", { name: "العربية" })
     )
+    await waitFor(() =>
+      expect(within(document.body).queryByRole("listbox")).toBeNull()
+    )
     await typeDraft(canvasElement, " Arabic draft")
     await expect(
       canvas.getByRole("group", { name: "Content" })
@@ -531,6 +551,9 @@ export const LanguageDraftsSurviveBackgroundRefresh: Story = {
     await userEvent.click(
       await within(document.body).findByRole("option", { name: "English" })
     )
+    await waitFor(() =>
+      expect(within(document.body).queryByRole("listbox")).toBeNull()
+    )
     await expect(await editor(canvasElement)).toHaveTextContent("English draft")
     await save(canvasElement)
     await waitFor(() => expect(normal.state.saves).toHaveLength(1))
@@ -538,6 +561,7 @@ export const LanguageDraftsSurviveBackgroundRefresh: Story = {
     await expect(
       JSON.stringify(normal.state.saves[0]!.input.document)
     ).not.toContain("Arabic draft")
+    await canvas.findByText("Content and file references saved.")
   },
 }
 export const ConflictRetainsDraftUntilExplicitReload: Story = {

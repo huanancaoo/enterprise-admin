@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import type { CreateProject } from "@tenaro/contracts"
 import {
+  createAuthenticatedSessionHandler,
   createProjectAttachmentsScenario,
   createProjectHandler,
   createProjectEditHandlers,
@@ -31,6 +32,13 @@ function EditAttachments() {
   )
 }
 const meta = {
+  parameters: {
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(personalAvatarUser),
+      },
+    },
+  },
   title: "Admin/Project attachments",
   component: ProjectCreate,
   args: { organizationId: org },
@@ -78,10 +86,14 @@ async function pickAttachment(
 export const CreateFixedReference: Story = {
   parameters: {
     msw: {
-      handlers: [
-        ...createScenario.handlers,
-        createProjectHandler("success", (input) => createRequests.push(input)),
-      ],
+      handlers: {
+        scenario: [
+          ...createScenario.handlers,
+          createProjectHandler("success", (input) =>
+            createRequests.push(input)
+          ),
+        ],
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -124,7 +136,9 @@ const failureScenario = createProjectAttachmentsScenario()
 export const FailedCreateKeepsAttachmentAndText: Story = {
   parameters: {
     msw: {
-      handlers: [...failureScenario.handlers, createProjectHandler("error")],
+      handlers: {
+        scenario: [...failureScenario.handlers, createProjectHandler("error")],
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -159,7 +173,7 @@ const conflictScenario = createProjectAttachmentsScenario({
 })
 export const ConflictRequiresExplicitRevisionRefresh: Story = {
   render: () => <EditAttachments />,
-  parameters: { msw: { handlers: conflictScenario.handlers } },
+  parameters: { msw: { handlers: { scenario: conflictScenario.handlers } } },
   play: async ({ canvasElement }) => {
     const screen = within(canvasElement.ownerDocument.body)
     const dialog = within(await screen.findByRole("dialog"))
@@ -192,16 +206,22 @@ export const ConflictRequiresExplicitRevisionRefresh: Story = {
     await expect(conflictScenario.writes[1]!.translation?.description).toBe(
       "Summary draft"
     )
+    // 记录请求不代表保存已结束；等待表单解除忙碌状态后再进行无障碍检查。
+    await waitFor(() =>
+      expect(dialog.getByRole("button", { name: "保存项目" })).toBeEnabled()
+    )
   },
 }
 export const TranslatorReadsAttachments: Story = {
   render: () => <EditAttachments />,
   parameters: {
     msw: {
-      handlers: createProjectAttachmentsScenario({
-        permission: "translate",
-        items: [projectAttachmentItem],
-      }).handlers,
+      handlers: {
+        scenario: createProjectAttachmentsScenario({
+          permission: "translate",
+          items: [projectAttachmentItem],
+        }).handlers,
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -226,10 +246,12 @@ export const ProjectReaderSeesMetadataWithoutFileRead: Story = {
   ),
   parameters: {
     msw: {
-      handlers: createProjectAttachmentsScenario({
-        permission: "project-only",
-        items: [projectAttachmentItem],
-      }).handlers,
+      handlers: {
+        scenario: createProjectAttachmentsScenario({
+          permission: "project-only",
+          items: [projectAttachmentItem],
+        }).handlers,
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -250,9 +272,11 @@ export const EnglishMetadata: Story = {
   globals: { locale: "en-US" },
   parameters: {
     msw: {
-      handlers: createProjectAttachmentsScenario({
-        items: [projectAttachmentItem],
-      }).handlers,
+      handlers: {
+        scenario: createProjectAttachmentsScenario({
+          items: [projectAttachmentItem],
+        }).handlers,
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -270,9 +294,11 @@ export const ArabicFixedVersionPreview: Story = {
   globals: { locale: "ar" },
   parameters: {
     msw: {
-      handlers: createProjectAttachmentsScenario({
-        items: [projectAttachmentItem],
-      }).handlers,
+      handlers: {
+        scenario: createProjectAttachmentsScenario({
+          items: [projectAttachmentItem],
+        }).handlers,
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -316,7 +342,9 @@ export const UiLanguageKeepsEditSessionAndConflict: Story = {
   render: () => <ProjectEdit organizationId={org} project={project} />,
   parameters: {
     msw: {
-      handlers: [...uiDraftScenario.handlers, ...createProjectEditHandlers()],
+      handlers: {
+        scenario: [...uiDraftScenario.handlers, ...createProjectEditHandlers()],
+      },
     },
   },
   play: async ({ canvasElement }) => {
@@ -450,10 +478,12 @@ export const ContentLanguagesKeepIndependentTextAndSharedDraft: Story = {
   render: () => <ProjectEdit organizationId={org} project={project} />,
   parameters: {
     msw: {
-      handlers: [
-        ...contentDraftScenario.handlers,
-        ...createProjectEditHandlers(),
-      ],
+      handlers: {
+        scenario: [
+          ...contentDraftScenario.handlers,
+          ...createProjectEditHandlers(),
+        ],
+      },
     },
   },
   play: async ({ canvasElement }) => {

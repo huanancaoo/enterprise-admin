@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within, fn, userEvent } from "storybook/test"
 import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
+  createAuthenticatedSessionHandler,
   createNotificationCenterScenario,
   notificationOrganizationId,
   notificationUser,
@@ -36,7 +37,15 @@ const meta = {
   args: { organizationId: notificationOrganizationId, onOpenTask: fn() },
   globals: { locale: "en-US" },
   beforeEach: fixture.reset,
-  parameters: { layout: "fullscreen", msw: { handlers: fixture.handlers } },
+  parameters: {
+    layout: "fullscreen",
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(notificationUser),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof NotificationStory>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -74,7 +83,7 @@ export const MarksNotificationRead: Story = {
 const readFailure = createNotificationCenterScenario("read-error")
 export const ReadFailureRetriesWithoutChangingStatus: Story = {
   beforeEach: readFailure.reset,
-  parameters: { msw: { handlers: readFailure.handlers } },
+  parameters: { msw: { handlers: { scenario: readFailure.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -94,7 +103,7 @@ export const ReadFailureRetriesWithoutChangingStatus: Story = {
 const empty = createNotificationCenterScenario("empty")
 export const EmptyInbox: Story = {
   beforeEach: empty.reset,
-  parameters: { msw: { handlers: empty.handlers } },
+  parameters: { msw: { handlers: { scenario: empty.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("No notifications yet.")).toBeVisible()
@@ -108,7 +117,7 @@ export const EmptyInbox: Story = {
 const denied = createNotificationCenterScenario("denied")
 export const DeniedInbox: Story = {
   beforeEach: denied.reset,
-  parameters: { msw: { handlers: denied.handlers } },
+  parameters: { msw: { handlers: { scenario: denied.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Access denied")).toBeVisible()
@@ -121,7 +130,7 @@ export const DeniedInbox: Story = {
 const paginated = createNotificationCenterScenario("paginated")
 export const PaginatesOwnNotifications: Story = {
   beforeEach: paginated.reset,
-  parameters: { msw: { handlers: paginated.handlers } },
+  parameters: { msw: { handlers: { scenario: paginated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -145,7 +154,7 @@ export const PaginatesOwnNotifications: Story = {
 const loading = createNotificationCenterScenario("loading")
 export const LoadingInbox: Story = {
   beforeEach: loading.reset,
-  parameters: { msw: { handlers: loading.handlers } },
+  parameters: { msw: { handlers: { scenario: loading.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -163,7 +172,7 @@ export const LoadingInbox: Story = {
 const loadError = createNotificationCenterScenario("load-error")
 export const FailedInbox: Story = {
   beforeEach: loadError.reset,
-  parameters: { msw: { handlers: loadError.handlers } },
+  parameters: { msw: { handlers: { scenario: loadError.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByRole("alert")).toHaveTextContent(
@@ -199,7 +208,7 @@ export const ArabicInbox: Story = {
 const readDenied = createNotificationCenterScenario("read-denied")
 export const LostMembershipOnRead: Story = {
   beforeEach: readDenied.reset,
-  parameters: { msw: { handlers: readDenied.handlers } },
+  parameters: { msw: { handlers: { scenario: readDenied.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(

@@ -6,6 +6,7 @@ import {
   createWorkspaceAuthClient,
 } from "@tenaro/admin/auth"
 import {
+  createAuthenticatedSessionHandler,
   createWebhooksScenario,
   webhookSigningSecret,
   taskCenterOrganizationId,
@@ -26,7 +27,15 @@ const meta = {
   component: WebhooksStory,
   globals: { locale: "en-US" },
   beforeEach: fixture.reset,
-  parameters: { layout: "fullscreen", msw: { handlers: fixture.handlers } },
+  parameters: {
+    layout: "fullscreen",
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(taskCenterUser),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof WebhooksStory>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -70,7 +79,7 @@ export const CreatesAndDestroysOneTimeSecret: Story = {
 const populated = createWebhooksScenario("populated")
 export const EditsAndDisablesSubscription: Story = {
   beforeEach: populated.reset,
-  parameters: { msw: { handlers: populated.handlers } },
+  parameters: { msw: { handlers: { scenario: populated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -96,7 +105,7 @@ export const EditsAndDisablesSubscription: Story = {
 }
 export const ReadsHistoryAndDeletesSubscription: Story = {
   beforeEach: populated.reset,
-  parameters: { msw: { handlers: populated.handlers } },
+  parameters: { msw: { handlers: { scenario: populated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(

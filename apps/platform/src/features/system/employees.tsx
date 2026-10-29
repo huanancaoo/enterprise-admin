@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import {
   Link,
   useNavigate,
@@ -13,12 +13,7 @@ import { z } from "zod"
 import {
   listPlatformEmployees,
   getPlatformEmployee,
-  createPlatformEmployee,
   updatePlatformEmployee,
-  setPlatformEmployeeStatus,
-  setPlatformEmployeeRoles,
-  deletePlatformEmployee,
-  batchRemovePlatformEmployees,
   listPlatformEmployeeDepartmentOptions,
   listPlatformEmployeePostOptions,
   listPlatformEmployeeRoleOptions,
@@ -94,8 +89,8 @@ import {
 import {
   localizedDirectoryValidation,
   changeDirectorySelection,
-  useRefreshPlatformAuthority,
 } from "./employee-role-utils"
+import { usePlatformAuthorizationMutations } from "./use-platform-authorization-mutations"
 import {
   DirectoryPicker,
   DirectoryError,
@@ -233,9 +228,13 @@ export function EmployeeDirectoryPicker({
       selected={selected}
       onChange={onChange}
       loadPage={directoryLoaders[kind]}
-      selectedOptions={knownOptions.filter((option) =>
-        selected.includes(option.id)
-      )}
+      // 角色名称来自当前目录投影；表单只持有草稿 ID，角色改名不能重置未保存的选择。
+      loadSelected={kind === "role" ? selectedLoaders.role : undefined}
+      selectedOptions={
+        kind === "role"
+          ? undefined
+          : knownOptions.filter((option) => selected.includes(option.id))
+      }
       onOptionSelect={(option) =>
         setKnownOptions((previous) => [
           ...previous.filter((item) => item.id !== option.id),
@@ -284,13 +283,12 @@ function EmployeeDirectoryFilter({
 }
 
 export function PlatformEmployeesPage() {
-  const refreshAuthority = useRefreshPlatformAuthority()
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation(["employees", "common"])
   const session = useAuthenticatedSession()!
   const { platformAccess } = useRouteContext({ from: "/platform" })
   const search = useSearch({ from: "/platform/employees" })
   const navigate = useNavigate({ from: "/platform/employees" })
-  const queryClient = useQueryClient()
   const locale = useUiLocale()
   const [removing, setRemoving] = useState<PlatformEmployee[]>([])
   const [pending, setPending] = useState(false)
@@ -474,7 +472,7 @@ export function PlatformEmployeesPage() {
               <SelectTrigger size="sm" aria-label={t("employees:status")}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent aria-label={t("employees:status")}>
                 <SelectItem value="all">
                   {t("employees:allStatuses")}
                 </SelectItem>
@@ -580,17 +578,10 @@ export function PlatformEmployeesPage() {
                 setPending(true)
                 setError(undefined)
                 try {
-                  if (removing.length === 1)
-                    await deletePlatformEmployee(removing[0]!.userId)
-                  else
-                    await batchRemovePlatformEmployees({
-                      userIds: removing.map((employee) => employee.userId),
-                    })
+                  await authorization.removeEmployees(
+                    removing.map((employee) => employee.userId)
+                  )
                   setRemoving([])
-                  await refreshAuthority()
-                  await queryClient.invalidateQueries({
-                    queryKey: ["platform", session.user.id, "employees"],
-                  })
                 } catch (failure) {
                   setError(failure)
                 } finally {
@@ -634,8 +625,7 @@ function EmployeeBackLink() {
 
 export function PlatformEmployeeCreatePage() {
   const { t } = useTranslation(["employees", "common"])
-  const session = useAuthenticatedSession()!
-  const queryClient = useQueryClient()
+  const authorization = usePlatformAuthorizationMutations()
   const navigate = useNavigate()
   const id = useId()
   const [error, setError] = useState<unknown>()
@@ -662,11 +652,9 @@ export function PlatformEmployeeCreatePage() {
     onSubmit: async ({ value }) => {
       setError(undefined)
       try {
-        const employee = PlatformEmployeeSchema.parse(
-          (await createPlatformEmployee({ mode: "create", ...value })).data
-        )
-        await queryClient.invalidateQueries({
-          queryKey: ["platform", session.user.id, "employees"],
+        const employee = await authorization.createEmployee({
+          mode: "create",
+          ...value,
         })
         await navigate({
           to: "/platform/employees/$employeeId",
@@ -929,17 +917,13 @@ export function PlatformEmployeeDetailPage() {
             <EmployeeRolesForm
               key={`${employee.userId}-${employee.version}`}
               employee={employee}
-              onSaved={() => void query.refetch()}
             />
           ) : (
             <EmployeeAssignmentNames options={employee.roles} />
           )}
         </CardContent>
       </Card>
-      <EmployeeStatusActions
-        employee={employee}
-        onSaved={() => void query.refetch()}
-      />
+      <EmployeeStatusActions employee={employee} />
     </AdminPage>
   )
 }
@@ -1095,14 +1079,8 @@ function EmployeeProfileForm({ employee }: { employee: PlatformEmployee }) {
   )
 }
 
-function EmployeeRolesForm({
-  employee,
-  onSaved,
-}: {
-  employee: PlatformEmployee
-  onSaved: () => void
-}) {
-  const refreshAuthority = useRefreshPlatformAuthority()
+function EmployeeRolesForm({ employee }: { employee: PlatformEmployee }) {
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation(["employees", "common"])
   const [error, setError] = useState<unknown>()
   usePlatformAccessFailure(error)
@@ -1116,12 +1094,10 @@ function EmployeeRolesForm({
     onSubmit: async ({ value }) => {
       setError(undefined)
       try {
-        await setPlatformEmployeeRoles(employee.userId, {
+        await authorization.setEmployeeRoles(employee.userId, {
           ...value,
           expectedVersion: employee.version,
         })
-        await refreshAuthority()
-        onSaved()
       } catch (failure) {
         setError(failure)
       }
@@ -1171,14 +1147,8 @@ function EmployeeRolesForm({
   )
 }
 
-function EmployeeStatusActions({
-  employee,
-  onSaved,
-}: {
-  employee: PlatformEmployee
-  onSaved: () => void
-}) {
-  const refreshAuthority = useRefreshPlatformAuthority()
+function EmployeeStatusActions({ employee }: { employee: PlatformEmployee }) {
+  const authorization = usePlatformAuthorizationMutations()
   const unlock = useUnlockPasswordLogin(employee.userId)
   const { t } = useTranslation("employees")
   const { platformAccess } = useRouteContext({ from: "/platform" })
@@ -1302,13 +1272,11 @@ function EmployeeStatusActions({
                       await requestPlatformUserPasswordReset(employee.userId)
                       setSent(true)
                     } else {
-                      await setPlatformEmployeeStatus(employee.userId, {
+                      await authorization.setEmployeeStatus(employee.userId, {
                         status:
                           employee.status === "active" ? "disabled" : "active",
                         expectedVersion: employee.version,
                       })
-                      await refreshAuthority()
-                      onSaved()
                     }
                     setAction(null)
                   } catch (failure) {
@@ -1353,8 +1321,7 @@ function EmployeeLoginLock({ employee }: { employee: PlatformEmployee }) {
 
 export function PlatformEmployeeGrantPage() {
   const { t } = useTranslation("employees")
-  const session = useAuthenticatedSession()!
-  const queryClient = useQueryClient()
+  const authorization = usePlatformAuthorizationMutations()
   const navigate = useNavigate()
   const [error, setError] = useState<unknown>()
   const [candidateNames, setCandidateNames] = useState<
@@ -1379,11 +1346,9 @@ export function PlatformEmployeeGrantPage() {
     onSubmit: async ({ value }) => {
       setError(undefined)
       try {
-        const employee = PlatformEmployeeSchema.parse(
-          (await createPlatformEmployee({ mode: "existing", ...value })).data
-        )
-        await queryClient.invalidateQueries({
-          queryKey: ["platform", session.user.id, "employees"],
+        const employee = await authorization.createEmployee({
+          mode: "existing",
+          ...value,
         })
         await navigate({
           to: "/platform/employees/$employeeId",

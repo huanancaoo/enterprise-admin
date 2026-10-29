@@ -7,6 +7,7 @@ import {
   createWorkspaceAuthClient,
 } from "@tenaro/admin/auth"
 import {
+  createAuthenticatedSessionHandler,
   createProjectExchangeScenario,
   taskCenterOrganizationId,
   taskCenterUser,
@@ -48,7 +49,14 @@ const meta = {
   component: ExchangeStory,
   globals: { locale: "en-US" },
   beforeEach: fixture.reset,
-  parameters: { msw: { handlers: fixture.handlers } },
+  parameters: {
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(taskCenterUser),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof ExchangeStory>
 export default meta
 type Story = StoryObj<typeof meta>

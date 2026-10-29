@@ -408,7 +408,7 @@ export function ProjectEditForm({
                       >
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent aria-label={t("projects:targetLocale")}>
                         {contentLocales.map((locale) => (
                           <SelectItem key={locale} value={locale}>
                             {localeMeta[locale].label}
@@ -449,7 +449,7 @@ export function ProjectEditForm({
                       >
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent aria-label={t("projects:status")}>
                         <SelectItem value="draft">
                           {t("projects:draft")}
                         </SelectItem>

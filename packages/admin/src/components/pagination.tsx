@@ -87,7 +87,7 @@ export function Pagination({
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent align="start">
+            <SelectContent aria-label={t("rowsPerPage")} align="start">
               <SelectGroup>
                 {pageSizes.map((size) => (
                   <SelectItem key={size} value={String(size)}>

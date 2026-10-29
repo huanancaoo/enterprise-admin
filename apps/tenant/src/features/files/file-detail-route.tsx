@@ -1,8 +1,9 @@
 import {
+  FileVersionDetails as VersionDetails,
   fileRequestErrorMessage,
   fileRequestIsDenied,
 } from "@tenaro/admin/files"
-import { useRef, useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
@@ -18,25 +19,14 @@ import {
 } from "@tenaro/api-client"
 import {
   type FileResponse,
-  type FileVersionResponse,
   type FolderResponse,
   type FileEntryResponse,
 } from "@tenaro/contracts"
 import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { FileDownloadButton } from "./file-content"
-import { FilePreviewSheet } from "./file-preview-sheet"
+import { FileDownloadButton, ProtectedFilePreview } from "./file-content"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { Badge } from "@tenaro/ui/components/badge"
 import { Button } from "@tenaro/ui/components/button"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@tenaro/ui/components/table"
 import {
   getFileEntryOptions,
   getFileVersionsOptions,
@@ -370,16 +360,8 @@ function FileVersionDetails({
   file: FileResponse
   authorizationVersion: number
 }) {
-  const { t } = useTranslation(["files", "common"])
   const locale = useUiLocale()
   const session = useAuthenticatedSession()!
-  const [preview, setPreview] = useState(false)
-  const previewTrigger = useRef<HTMLElement | null>(null)
-  const contentScopeKey = JSON.stringify([
-    session.user.id,
-    file.organizationId,
-    authorizationVersion,
-  ])
   const { versionId } = useSearch({ from: detailPath })
   const navigate = useNavigate({ from: detailPath })
   const versions = useQuery(
@@ -390,161 +372,21 @@ function FileVersionDetails({
       locale
     )
   )
-  if (fileRequestIsDenied(versions.error)) return <PermissionDeniedState />
-  if (versions.isError)
-    return (
-      <ErrorState
-        message={fileRequestErrorMessage(
-          versions.error,
-          t("common:operationFailed")
-        )}
-        onRetry={() => void versions.refetch()}
-      />
-    )
-  if (!versions.data) return <LoadingState />
-  const selectedId = versionId ?? file.currentVersion.id
-  const selected = versions.data.items.find(
-    (version) => version.id === selectedId
-  )
   return (
-    <div className="min-w-0 space-y-6">
-      <section
-        aria-label={t("files:content")}
-        className="space-y-4 rounded-xl border bg-card p-4 shadow-sm sm:p-5"
-      >
-        <h2 className="font-semibold">{t("files:content")}</h2>
-        {selected ? (
-          <>
-            <VersionSummary version={selected} />
-            <div className="flex flex-wrap items-start gap-3">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  previewTrigger.current =
-                    document.activeElement instanceof HTMLElement
-                      ? document.activeElement
-                      : null
-                  setPreview(true)
-                }}
-              >
-                {t("files:preview")}
-              </Button>
-              <FileDownloadButton
-                key={selected.id}
-                target={{ file, version: selected }}
-              />
-            </div>
-            <FilePreviewSheet
-              target={preview ? { file, version: selected } : null}
-              contentScopeKey={contentScopeKey}
-              returnFocus={() => previewTrigger.current}
-              onClose={() => setPreview(false)}
-            />
-          </>
-        ) : (
-          <p role="alert" className="text-sm text-destructive">
-            {t("files:versionUnavailable")}
-          </p>
-        )}
-      </section>
-      <section
-        id="file-versions"
-        aria-label={t("files:versions")}
-        className="space-y-3"
-      >
-        <h2 className="font-semibold">{t("files:versions")}</h2>
-        <div className="min-w-0 overflow-x-auto rounded-xl border bg-card shadow-sm">
-          <Table className="min-w-[40rem]">
-            <TableHeader className="bg-muted/40">
-              <TableRow>
-                <TableHead>{t("files:versionCreatedAt")}</TableHead>
-                <TableHead>{t("files:type")}</TableHead>
-                <TableHead>{t("files:size")}</TableHead>
-                <TableHead>{t("files:versionState")}</TableHead>
-                <TableHead>{t("files:expiresAt")}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {versions.data.items.map((version) => (
-                <TableRow
-                  key={version.id}
-                  data-state={
-                    version.id === selectedId ? "selected" : undefined
-                  }
-                >
-                  <TableCell>
-                    <Button
-                      variant="link"
-                      className="h-auto p-0 text-start whitespace-nowrap"
-                      aria-pressed={version.id === selectedId}
-                      onClick={() =>
-                        void navigate({ search: { versionId: version.id } })
-                      }
-                    >
-                      {createFormatter(locale).dateTime(
-                        new Date(version.createdAt),
-                        "UTC"
-                      )}
-                    </Button>
-                  </TableCell>
-                  <TableCell className="max-w-56 wrap-anywhere whitespace-normal text-muted-foreground">
-                    {version.contentType}
-                  </TableCell>
-                  <TableCell>
-                    {t("files:byteCount", {
-                      bytes: createFormatter(locale).number(version.bytes),
-                    })}
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={version.isCurrent ? "default" : "secondary"}
-                    >
-                      {version.isCurrent
-                        ? t("files:currentVersion")
-                        : t("files:historicalVersion")}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {version.expiresAt
-                      ? createFormatter(locale).dateTime(
-                          new Date(version.expiresAt),
-                          "UTC"
-                        )
-                      : t("files:noExpiry")}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-function VersionSummary({ version }: { version: FileVersionResponse }) {
-  const { t } = useTranslation("files")
-  const locale = useUiLocale()
-  return (
-    <dl className="grid gap-3 text-sm sm:grid-cols-3">
-      <div>
-        <dt className="text-muted-foreground">{t("type")}</dt>
-        <dd>{version.contentType}</dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground">{t("size")}</dt>
-        <dd>
-          {t("byteCount", {
-            bytes: createFormatter(locale).number(version.bytes),
-          })}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground">{t("versionState")}</dt>
-        <dd>
-          {version.isCurrent ? t("currentVersion") : t("historicalVersion")}
-        </dd>
-      </div>
-    </dl>
+    <VersionDetails
+      file={file}
+      contentScopeKey={JSON.stringify([
+        session.user.id,
+        file.organizationId,
+        authorizationVersion,
+      ])}
+      versions={versions}
+      versionId={versionId}
+      onSelectVersion={(selectedId) =>
+        void navigate({ search: { versionId: selectedId } })
+      }
+      DownloadButton={FileDownloadButton}
+      Preview={ProtectedFilePreview}
+    />
   )
 }

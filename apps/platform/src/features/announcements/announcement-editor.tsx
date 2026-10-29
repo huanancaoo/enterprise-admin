@@ -211,7 +211,7 @@ export function AnnouncementEditor({
                           >
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent>
+                          <SelectContent aria-label={t("type")}>
                             <SelectItem value="notice">
                               {t("notice")}
                             </SelectItem>

@@ -10,6 +10,7 @@ import {
 import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import { organizationKeys } from "@tenaro/api-client"
 import {
+  createAuthenticatedSessionHandler,
   createProjectAccessScenario,
   organizations,
   personalAvatarUser,
@@ -78,7 +79,14 @@ const meta = {
   title: "Tenant/Projects access",
   component: ProjectAccessStory,
   args: { scenario: shared },
-  parameters: { msw: { handlers: shared.handlers } },
+  parameters: {
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(personalAvatarUser),
+        scenario: shared.handlers,
+      },
+    },
+  },
   beforeEach: shared.reset,
 } satisfies Meta<typeof ProjectAccessStory>
 export default meta
@@ -137,7 +145,7 @@ export const ProjectionReusedAndAuthorizationVersionRefreshed: Story = {
 }
 export const PendingThenDeniedNeverGrantsEditing: Story = {
   args: { scenario: denied },
-  parameters: { msw: { handlers: denied.handlers } },
+  parameters: { msw: { handlers: { scenario: denied.handlers } } },
   beforeEach: denied.reset,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -160,7 +168,7 @@ export const PendingThenDeniedNeverGrantsEditing: Story = {
 }
 export const FailedProjectionNeverGrantsEditing: Story = {
   args: { scenario: failed },
-  parameters: { msw: { handlers: failed.handlers } },
+  parameters: { msw: { handlers: { scenario: failed.handlers } } },
   beforeEach: failed.reset,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

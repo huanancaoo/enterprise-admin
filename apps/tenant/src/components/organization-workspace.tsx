@@ -1,9 +1,9 @@
-import { useEffect, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import type { TFunction } from "@tenaro/i18n"
 import type { OrganizationSummary } from "@tenaro/contracts"
-import { getMyPreferencesOptions } from "@tenaro/api-client"
 import { useOrganizationWorkspace } from "@/hooks/use-organization-workspace"
+import { useOrganizationLocale } from "@/hooks/use-organization-locale"
 import {
   DeviceAccountSwitcher,
   useAuthAction,
@@ -11,7 +11,6 @@ import {
 } from "@tenaro/admin/auth"
 import { FormDialog, LocaleSwitcher, useDocumentTitle } from "@tenaro/admin"
 import { useForm } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
 import { Link, Navigate } from "@tanstack/react-router"
 import { GalleryVerticalEnd } from "lucide-react"
 import { Button } from "@tenaro/ui/components/button"
@@ -24,10 +23,6 @@ import {
 } from "@tenaro/ui/components/field"
 import { Input } from "@tenaro/ui/components/input"
 import * as z from "zod"
-import {
-  preserveLocaleOnManualSelection,
-  shouldApplyOrganizationLocale,
-} from "@/lib/organization-locale-sync"
 
 const createOrganizationSchema = (
   t: TFunction<["organization", "common", "validation"]>
@@ -271,7 +266,7 @@ function IdentityPage({
 }
 
 export function OrganizationGate() {
-  const { t, i18n } = useTranslation([
+  const { t } = useTranslation([
     "organization",
     "common",
     "validation",
@@ -286,39 +281,9 @@ export function OrganizationGate() {
   // 进入门只根据已读回的组织数量跳转。创建成功但读回失败时停在查询错误，不能用返回的 id 抢先进入工作区。
   const form = useCreateOrganizationForm(createOrganization)
   const organizations = workspace.data ?? []
-  const personalPreferences = useQuery({
-    ...getMyPreferencesOptions(session.user.id),
-    enabled: workspace.isSuccess && organizations.length === 0,
-  })
-  useEffect(() => {
-    const inheritedLocale = personalPreferences.data?.data.effectiveLocale
-    if (
-      !workspace.isSuccess ||
-      organizations.length !== 0 ||
-      !personalPreferences.isSuccess ||
-      personalPreferences.isFetching ||
-      !inheritedLocale
-    )
-      return
-    if (
-      !shouldApplyOrganizationLocale({
-        userId: session.user.id,
-        organizationId: null,
-        locale: inheritedLocale,
-      })
-    )
-      return
-    if (i18n.resolvedLanguage !== inheritedLocale)
-      void i18n.changeLanguage(inheritedLocale)
-  }, [
-    i18n,
-    organizations.length,
-    personalPreferences.data?.data.effectiveLocale,
-    personalPreferences.isFetching,
-    personalPreferences.isSuccess,
-    workspace.isSuccess,
-    session.user.id,
-  ])
+  const locale = useOrganizationLocale(
+    workspace.isSuccess && organizations.length === 0 ? null : undefined
+  )
   useDocumentTitle(
     workspace.isPending || workspace.isError
       ? t("organization:management")
@@ -359,15 +324,7 @@ export function OrganizationGate() {
       <IdentityPage
         title={t("organization:management")}
         actions={
-          <LocaleSwitcher
-            align="end"
-            onLocaleSelect={() =>
-              preserveLocaleOnManualSelection({
-                userId: session.user.id,
-                organizationId: null,
-              })
-            }
-          />
+          <LocaleSwitcher align="end" onLocaleSelect={locale.onLocaleSelect} />
         }
       >
         <WorkspaceQueryStatus workspace={workspace} />
@@ -391,15 +348,7 @@ export function OrganizationGate() {
     <IdentityPage
       title={t("organization:management")}
       actions={
-        <LocaleSwitcher
-          align="end"
-          onLocaleSelect={() =>
-            preserveLocaleOnManualSelection({
-              userId: session.user.id,
-              organizationId: null,
-            })
-          }
-        />
+        <LocaleSwitcher align="end" onLocaleSelect={locale.onLocaleSelect} />
       }
     >
       {error && (

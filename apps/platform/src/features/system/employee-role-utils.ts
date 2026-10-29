@@ -1,7 +1,3 @@
-import { useCallback } from "react"
-import { useQueryClient } from "@tanstack/react-query"
-import { useRouter } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import type { z } from "zod"
 
 export function localizedDirectoryValidation<T>(
@@ -37,17 +33,4 @@ export function changeDirectorySelection(
   for (const id of next) {
     if (!current.includes(id)) void field.pushValue(id)
   }
-}
-
-/** 允许自我降权；写入成功后由平台根路由重读身份并决定去向，不在页面猜测剩余权限。 */
-export function useRefreshPlatformAuthority() {
-  const router = useRouter()
-  const queryClient = useQueryClient()
-  const session = useAuthenticatedSession()!
-  return useCallback(async () => {
-    await router.invalidate()
-    await queryClient.invalidateQueries({
-      queryKey: ["platform", session.user.id, "navigation"],
-    })
-  }, [router, queryClient, session.user.id])
 }

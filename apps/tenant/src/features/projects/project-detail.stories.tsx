@@ -13,6 +13,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import {
+  createAuthenticatedSessionHandler,
   createProjectDetailHandler,
   createProjectDeleteHandler,
   createProjectEditHandlers,
@@ -104,6 +105,7 @@ const meta = {
     layout: "fullscreen",
     msw: {
       handlers: {
+        session: createAuthenticatedSessionHandler(personalAvatarUser),
         attachments: createProjectAttachmentsScenario().handlers,
         project: [
           ...createProjectEditHandlers(),

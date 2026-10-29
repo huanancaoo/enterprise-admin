@@ -6,6 +6,7 @@ import {
   createWorkspaceAuthClient,
 } from "@tenaro/admin/auth"
 import {
+  createAuthenticatedSessionHandler,
   createTaskCenterScenario,
   taskCenterOrganizationId,
   taskCenterUser,
@@ -33,7 +34,15 @@ const meta = {
   title: "Admin/Task center",
   component: TaskStory,
   globals: { locale: "en-US" },
-  parameters: { layout: "fullscreen", msw: { handlers: fixture.handlers } },
+  parameters: {
+    layout: "fullscreen",
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(taskCenterUser),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof TaskStory>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -60,7 +69,7 @@ export const OpensTypedImportReport: Story = {
 const organizationFixture = createTaskCenterScenario("organization")
 export const ClearsOrganizationCacheAfterRoleChange: Story = {
   beforeEach: organizationFixture.reset,
-  parameters: { msw: { handlers: organizationFixture.handlers } },
+  parameters: { msw: { handlers: { scenario: organizationFixture.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -81,7 +90,7 @@ export const ClearsOrganizationCacheAfterRoleChange: Story = {
 }
 const batchFixture = createTaskCenterScenario("file-batch")
 export const PreservesBatchItemLifecycles: Story = {
-  parameters: { msw: { handlers: batchFixture.handlers } },
+  parameters: { msw: { handlers: { scenario: batchFixture.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -104,7 +113,7 @@ export const PreservesBatchItemLifecycles: Story = {
 const deniedFixture = createTaskCenterScenario("active-denied")
 export const StopsPollingAfterAuthorityRejects: Story = {
   beforeEach: deniedFixture.reset,
-  parameters: { msw: { handlers: deniedFixture.handlers } },
+  parameters: { msw: { handlers: { scenario: deniedFixture.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Queued")).toBeVisible()

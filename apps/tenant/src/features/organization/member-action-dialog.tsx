@@ -217,7 +217,7 @@ export function MemberActionDialog({
                     >
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent aria-label={t("organization:role")}>
                       <SelectItem value="member">
                         {t("organization:role_member")}
                       </SelectItem>

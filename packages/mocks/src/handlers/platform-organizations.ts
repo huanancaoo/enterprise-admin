@@ -5,6 +5,7 @@ import {
   TransitionOrganizationSchema,
   type PlatformOrganizationDetail,
   type OrganizationTransitionResult,
+  type PlatformStoragePolicy,
 } from "@tenaro/contracts"
 
 export const platformOrganizationActor = {
@@ -259,6 +260,28 @@ export function createPlatformOrganizationScenario(
           pageSize: query.pageSize,
         })
       }),
+      http.get(
+        "*/api/v1/platform/organizations/:organizationId/storage-policy",
+        async ({ params }) => {
+          const rejected = await readFailure()
+          if (rejected) return rejected
+          const organization = organizations.find(
+            (item) => item.id === params.organizationId
+          )
+          if (!organization) return failure(404, "NOT_FOUND")
+          return HttpResponse.json({
+            organizationId: organization.id,
+            quotaBytes: 10 * 2 ** 30,
+            usedBytes: 0,
+            reservedBytes: 0,
+            transientBytes: 0,
+            trashDays: 30,
+            historyDays: 90,
+            version: 1,
+            overQuota: false,
+          } satisfies PlatformStoragePolicy)
+        }
+      ),
       http.get(
         "*/api/v1/platform/organizations/:organizationId",
         async ({ params }) => {

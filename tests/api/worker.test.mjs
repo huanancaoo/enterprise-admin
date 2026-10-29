@@ -45,7 +45,13 @@ describe("组织任务真实生产者与独立 Worker", () => {
         "noeviction",
       ])
       .withExposedPorts({ container: 6379, host: await reserveRedisPort() })
-      .withWaitStrategy(Wait.forLogMessage("Ready to accept connections"))
+      // Redis 日志就绪不代表宿主机端口已映射；生产者首次连接前必须等待两者。
+      .withWaitStrategy(
+        Wait.forAll([
+          Wait.forLogMessage("Ready to accept connections"),
+          Wait.forListeningPorts(),
+        ])
+      )
       .start()
     resources.defer(() => redis.stop())
     config = {

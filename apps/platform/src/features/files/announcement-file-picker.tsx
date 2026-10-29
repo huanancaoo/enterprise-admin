@@ -141,7 +141,7 @@ function PickVersion({
         <SelectTrigger aria-label={t("files:versions")} className="w-full">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent aria-label={t("files:versions")}>
           {query.data.items.map((version) => (
             <SelectItem key={version.id} value={version.id}>
               {label(version)}

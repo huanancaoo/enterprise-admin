@@ -5,6 +5,7 @@ import { authClient } from "../../lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, spyOn, userEvent, within, waitFor } from "storybook/test"
 import {
+  createAuthenticatedSessionHandler,
   createAccessCredentialsScenario,
   accessCredentialOrganizationId,
   accessCredentialUser,
@@ -30,7 +31,15 @@ const meta = {
   ],
   globals: { locale: "en-US" },
   beforeEach: fixture.reset,
-  parameters: { layout: "fullscreen", msw: { handlers: fixture.handlers } },
+  parameters: {
+    layout: "fullscreen",
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(accessCredentialUser),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof AccessCredentialsSettings>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -87,12 +96,12 @@ const populated = createAccessCredentialsScenario("populated")
 export const Overview: Story = {
   globals: { locale: "zh-CN" },
   beforeEach: populated.reset,
-  parameters: { msw: { handlers: populated.handlers } },
+  parameters: { msw: { handlers: { scenario: populated.handlers } } },
 }
 
 export const RevokesCredential: Story = {
   beforeEach: populated.reset,
-  parameters: { msw: { handlers: populated.handlers } },
+  parameters: { msw: { handlers: { scenario: populated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Accounting bridge")).toBeVisible()
@@ -114,7 +123,7 @@ export const RevokesCredential: Story = {
 const createError = createAccessCredentialsScenario("create-error")
 export const KeepsFailedDraft: Story = {
   beforeEach: createError.reset,
-  parameters: { msw: { handlers: createError.handlers } },
+  parameters: { msw: { handlers: { scenario: createError.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -149,7 +158,7 @@ export const KeepsFailedDraft: Story = {
 const readOnly = createAccessCredentialsScenario("read-only")
 export const ReadOnlyCredentials: Story = {
   beforeEach: readOnly.reset,
-  parameters: { msw: { handlers: readOnly.handlers } },
+  parameters: { msw: { handlers: { scenario: readOnly.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Accounting bridge")).toBeVisible()
@@ -168,7 +177,7 @@ export const ReadOnlyCredentials: Story = {
 const forbidden = createAccessCredentialsScenario("forbidden")
 export const DeniedCredentials: Story = {
   beforeEach: forbidden.reset,
-  parameters: { msw: { handlers: forbidden.handlers } },
+  parameters: { msw: { handlers: { scenario: forbidden.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Access denied")).toBeVisible()
@@ -182,7 +191,7 @@ export const DeniedCredentials: Story = {
 const loadError = createAccessCredentialsScenario("load-error")
 export const FailedListing: Story = {
   beforeEach: loadError.reset,
-  parameters: { msw: { handlers: loadError.handlers } },
+  parameters: { msw: { handlers: { scenario: loadError.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByRole("alert")).toHaveTextContent(
@@ -196,7 +205,7 @@ export const FailedListing: Story = {
 export const ArabicCredentials: Story = {
   globals: { locale: "ar" },
   beforeEach: populated.reset,
-  parameters: { msw: { handlers: populated.handlers } },
+  parameters: { msw: { handlers: { scenario: populated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Accounting bridge")).toBeVisible()
@@ -213,7 +222,7 @@ export const ArabicCredentials: Story = {
 const paginated = createAccessCredentialsScenario("paginated")
 export const PaginatesMetadata: Story = {
   beforeEach: paginated.reset,
-  parameters: { msw: { handlers: paginated.handlers } },
+  parameters: { msw: { handlers: { scenario: paginated.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -252,7 +261,7 @@ function ChangesSubject({ organizationId }: { organizationId: string }) {
 export const AccountScopedMetadata: Story = {
   render: (args) => <ChangesSubject {...args} />,
   beforeEach: subjectChange.reset,
-  parameters: { msw: { handlers: subjectChange.handlers } },
+  parameters: { msw: { handlers: { scenario: subjectChange.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(await canvas.findByText("Accounting bridge")).toBeVisible()
@@ -269,7 +278,7 @@ export const AccountScopedMetadata: Story = {
 const deniedAfterIssue = createAccessCredentialsScenario()
 export const LostAccessDestroysKey: Story = {
   beforeEach: deniedAfterIssue.reset,
-  parameters: { msw: { handlers: deniedAfterIssue.handlers } },
+  parameters: { msw: { handlers: { scenario: deniedAfterIssue.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(

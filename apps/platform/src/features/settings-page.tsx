@@ -276,7 +276,9 @@ function SettingsForm({
                         >
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent
+                          aria-label={t("organization:platformDefaultLocale")}
+                        >
                           {setting.supportedLocales.map((locale) => (
                             <SelectItem key={locale} value={locale}>
                               {localeMeta[locale].label}

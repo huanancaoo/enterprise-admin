@@ -311,7 +311,7 @@ function ContentSession(props: PanelProps) {
             <SelectTrigger id={id + "-locale"} className="w-full">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent aria-label={t("projects:contentLocale")}>
               {supportedLocales.map((value) => (
                 <SelectItem key={value} value={value}>
                   {localeMeta[value].label}

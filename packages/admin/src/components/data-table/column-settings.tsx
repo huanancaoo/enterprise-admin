@@ -272,7 +272,9 @@ function DataTableColumnSettingsItem({
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent
+          aria-label={t("pinColumn", { title: getColumnLabel(column) })}
+        >
           <SelectItem value="none">{t("unpinned")}</SelectItem>
           <SelectItem value="start">{t("start")}</SelectItem>
           <SelectItem value="end">{t("end")}</SelectItem>

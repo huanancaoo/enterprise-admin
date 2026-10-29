@@ -492,7 +492,7 @@ function ProjectFileEditorVersionDialog({
                     >
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent aria-label={t("projects:contentVersion")}>
                       {choices?.map((version) => (
                         <SelectItem key={version.id} value={version.id}>
                           {version.id}

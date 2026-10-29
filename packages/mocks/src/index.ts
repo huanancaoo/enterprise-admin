@@ -152,3 +152,5 @@ export {
   type ScheduleScenario,
 } from "./handlers/platform-schedules"
 export { createBulkInvitationScenario } from "./handlers/bulk-invitations"
+export { createAuthenticatedSessionHandler } from "./handlers/authenticated-session"
+export { createEmptyPlatformAnnouncementInboxHandler } from "./handlers/platform-announcements"

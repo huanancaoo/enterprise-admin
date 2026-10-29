@@ -6,8 +6,7 @@ import type {
   CreateProjectImport,
 } from "@tenaro/contracts"
 import type { TenantTx } from "@tenaro/database/tenant"
-import { domainEventRepository } from "@tenaro/database/repositories/domain-events"
-import { auditRepository } from "@tenaro/database/repositories/audit"
+import { createProject } from "@tenaro/database/project-command"
 import { projectRepository } from "@tenaro/database/repositories/projects"
 import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
 import type { TaskContext } from "./contract.ts"
@@ -20,26 +19,7 @@ export async function executeProjectImport(
   const decoded = await decodeProjectImport(task.input)
   // 先校验全部行，之后才执行项目写入；坏行不能留下合法行已经导入的部分事实。
   if (!decoded.issues.length)
-    for (const row of decoded.rows) {
-      const project = await projectRepository.create(tx, row)
-      await domainEventRepository.record(tx, {
-        type: "project.created",
-        resourceId: project.id,
-        payload: {
-          status: project.status,
-          contentLocale: project.contentLocale,
-        },
-      })
-      await auditRepository.record(tx, {
-        resourceType: "project",
-        eventCode: "project.created",
-        resourceId: project.id,
-        fields: {
-          status: project.status,
-          contentLocale: project.contentLocale,
-        },
-      })
-    }
+    for (const row of decoded.rows) await createProject(tx, row)
   const result: BusinessTaskResult = {
     count: decoded.issues.length ? 0 : decoded.rows.length,
     issues: decoded.issues,

@@ -654,7 +654,7 @@ export function InvitationDirectory({
                           >
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent>
+                          <SelectContent aria-label={t("organization:role")}>
                             {roleOptions.map((role) => (
                               <SelectItem key={role} value={role}>
                                 {roleLabel(role)}

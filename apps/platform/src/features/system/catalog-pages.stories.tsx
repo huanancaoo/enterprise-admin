@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { act, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import {
@@ -262,9 +262,15 @@ export const DepartmentParentNavigation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByRole("table")
-    await userEvent.click(
-      await canvas.findByRole("button", { name: "View children" })
-    )
+    const children = await canvas.findByRole("button", {
+      name: "View children",
+    })
+    children.focus()
+    await act(async () => {
+      await authClient.$store.atoms.session.get().refetch()
+    })
+    await expect(children).toHaveFocus()
+    await userEvent.click(children)
     await waitFor(() =>
       expect(hierarchy.fixture.queries.at(-1)?.get("parentId")).toBe(
         "c7dd0a27-4f8a-4aef-8d4c-000000000200"

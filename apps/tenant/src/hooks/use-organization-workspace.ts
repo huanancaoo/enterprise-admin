@@ -4,13 +4,18 @@ import {
   getWorkspaceOrganizationsOptions,
 } from "@tenaro/api-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useAuthAction } from "@tenaro/admin/auth"
-import { useEffect, useRef } from "react"
+import { useAuthAction, useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useContext, useEffect, useRef } from "react"
+import { I18nContext } from "react-i18next"
+import { getOrganizationLocale } from "@/lib/organization-locale"
 
 // QueryClient 由 AuthGate 按账号隔离；此 Key 仅持有当前账号的组织事实。
 const workspaceQuery = getWorkspaceOrganizationsOptions()
 
 export function useOrganizationWorkspace() {
+  const { i18n } = useContext(I18nContext)
+  const session = useAuthenticatedSession()!
+  const locale = getOrganizationLocale(i18n, session.user.id)
   const workspace = useQuery(workspaceQuery)
   const queryClient = useQueryClient()
   const action = useAuthAction()
@@ -32,11 +37,13 @@ export function useOrganizationWorkspace() {
     createOrganization: async (input: { name: string; slug: string }) => {
       let organizationId: string | undefined
       const ok = await run(async () => {
-        const result = await authClient.organization.create({
-          name: input.name.trim(),
-          slug: input.slug.trim(),
-          keepCurrentActiveOrganization: false,
-        })
+        const result = await locale.createOrganization(() =>
+          authClient.organization.create({
+            name: input.name.trim(),
+            slug: input.slug.trim(),
+            keepCurrentActiveOrganization: false,
+          })
+        )
         if (!result.error) {
           organizationId = result.data.id
           // 原生写入已切换 Session 的 activeOrganization，目录刷新不能继续保留旧身份事实。

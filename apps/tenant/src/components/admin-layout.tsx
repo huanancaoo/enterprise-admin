@@ -1,14 +1,11 @@
 import { getOrganizationSettingsPermissionsOptions } from "@/features/organization/organization-settings-permissions"
 import { useOrganizationNavigation } from "@/hooks/use-organization-navigation"
+import { useOrganizationLocale } from "@/hooks/use-organization-locale"
 import {
   useDropStaleOrganizationQueries,
   useOrganizationWorkspace,
 } from "@/hooks/use-organization-workspace"
 import { authClient } from "@/lib/auth-client"
-import {
-  preserveLocaleOnManualSelection,
-  shouldApplyOrganizationLocale,
-} from "@/lib/organization-locale-sync"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, Outlet, useNavigate, useParams } from "@tanstack/react-router"
 import { AdminPage, AppShell, WorkspacePage } from "@tenaro/admin"
@@ -17,13 +14,7 @@ import {
   DeviceSessionMenu,
   useAuthenticatedSession,
 } from "@tenaro/admin/auth"
-import {
-  ApiClientError,
-  getMyPreferencesOptions,
-  getOrganizationAccessOptions,
-  organizationKeys,
-} from "@tenaro/api-client"
-import { useUiLocale } from "@tenaro/i18n/react"
+import { ApiClientError, organizationKeys } from "@tenaro/api-client"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -51,7 +42,7 @@ import {
 import { WorkspaceActions } from "./workspace-actions"
 
 export function AdminLayout() {
-  const { t, i18n } = useTranslation([
+  const { t } = useTranslation([
     "organization",
     "projects",
     "files",
@@ -66,8 +57,6 @@ export function AdminLayout() {
     "errors",
   ])
   const session = useAuthenticatedSession()!
-  const uiLocale = useUiLocale()
-  const personalPreferences = useQuery(getMyPreferencesOptions(session.user.id))
   const workspace = useOrganizationWorkspace()
   const queryClient = useQueryClient()
   const params = useParams({ strict: false })
@@ -89,66 +78,16 @@ export function AdminLayout() {
   const organizationContextPending =
     !organizationId && activeOrganization.isPending
   const organizations = workspace.workspace.data ?? []
-  const location = useOrganizationNavigation(workspace, currentOrganizationId)
+  const locale = useOrganizationLocale(
+    currentOrganizationId ?? (activeOrganization.isSuccess ? null : undefined)
+  )
+  const location = useOrganizationNavigation(workspace, locale)
   useDropStaleOrganizationQueries(currentOrganizationId ?? undefined)
-  const access = useQuery({
-    ...getOrganizationAccessOptions(currentOrganizationId ?? ""),
-    enabled: Boolean(currentOrganizationId),
-  })
+  const { access } = locale
   const settingsPermissions = useQuery({
     ...getOrganizationSettingsPermissionsOptions(currentOrganizationId ?? ""),
     enabled: Boolean(currentOrganizationId),
   })
-  useEffect(() => {
-    const inheritedLocale = personalPreferences.data?.data.effectiveLocale
-    if (
-      organizationId ||
-      !activeOrganization.isSuccess ||
-      activeOrganization.data !== null ||
-      !personalPreferences.isSuccess ||
-      personalPreferences.isFetching ||
-      !inheritedLocale
-    )
-      return
-    if (
-      !shouldApplyOrganizationLocale({
-        userId: session.user.id,
-        organizationId: null,
-        locale: inheritedLocale,
-      })
-    )
-      return
-    if (i18n.resolvedLanguage !== inheritedLocale)
-      void i18n.changeLanguage(inheritedLocale)
-  }, [
-    activeOrganization.data,
-    activeOrganization.isSuccess,
-    i18n,
-    organizationId,
-    personalPreferences.data?.data.effectiveLocale,
-    personalPreferences.isFetching,
-    personalPreferences.isSuccess,
-    session.user.id,
-  ])
-  useEffect(() => {
-    const nextLocale = access.data?.data.effectiveLocale
-    if (!currentOrganizationId || !nextLocale) return
-    if (
-      !shouldApplyOrganizationLocale({
-        userId: session.user.id,
-        organizationId: currentOrganizationId,
-        locale: nextLocale,
-      })
-    )
-      return
-    if (nextLocale !== uiLocale) void i18n.changeLanguage(nextLocale)
-  }, [
-    access.data?.data.effectiveLocale,
-    currentOrganizationId,
-    i18n,
-    session.user.id,
-    uiLocale,
-  ])
   useEffect(() => {
     if (
       !currentOrganizationId ||
@@ -343,11 +282,7 @@ export function AdminLayout() {
           signOutMenu: (action) => <DeviceSessionActions action={action} />,
           onPersonalSettings: () =>
             void navigate({ to: "/app/settings/preferences" }),
-          onLocaleSelect: () =>
-            preserveLocaleOnManualSelection({
-              userId: session.user.id,
-              organizationId: currentOrganizationId ?? null,
-            }),
+          onLocaleSelect: locale.onLocaleSelect,
         },
       }}
     >

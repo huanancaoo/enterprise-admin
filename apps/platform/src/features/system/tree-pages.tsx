@@ -64,8 +64,11 @@ export function PlatformDepartmentsPage() {
   const { t } = useTranslation(["catalogs", "common"])
   const session = useAuthenticatedSession()!
   const { platformAccess } = useRouteContext({ from: "/platform" })
-  const search = PlatformSystemTreeQuerySchema.parse(
-    useSearch({ strict: false })
+  const routeSearch = useSearch({ strict: false })
+  // 会话刷新不改变筛选；保留回调与单元格身份，避免点击过程中卸载操作按钮。
+  const search = useMemo(
+    () => PlatformSystemTreeQuerySchema.parse(routeSearch),
+    [routeSearch]
   )
   const navigate = useNavigate()
   const queryClient = useQueryClient()

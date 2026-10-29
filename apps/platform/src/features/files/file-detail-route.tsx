@@ -1,4 +1,3 @@
-import { useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
@@ -8,17 +7,11 @@ import {
   PermissionDeniedState,
   AdminPage,
 } from "@tenaro/admin"
-import { type FileView, formatFileSize } from "@tenaro/admin/files"
-import { Button } from "@tenaro/ui/components/button"
-import { Badge } from "@tenaro/ui/components/badge"
 import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@tenaro/ui/components/table"
+  type FileView,
+  FileVersionDetails as VersionDetails,
+} from "@tenaro/admin/files"
+import { Button } from "@tenaro/ui/components/button"
 import { createFormatter } from "@tenaro/i18n"
 import {
   useFileScope,
@@ -34,8 +27,7 @@ import { FileUploads } from "./file-uploads"
 import { FilePathOperations } from "./file-path-operations"
 import { FileEntryActions } from "./file-entry-actions"
 import { FileReferenceLocations } from "./file-reference-locations"
-import { FileDownloadButton } from "./file-content"
-import { FilePreviewSheet } from "./file-preview-sheet"
+import { FileDownloadButton, ProtectedFilePreview } from "./file-content"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 const detailPath = "/platform/files/entries/$entryId"
 export function FileDetailRoute() {
@@ -194,135 +186,20 @@ function FileVersionDetails({
   file: FileView
   scope: FileScope
 }) {
-  const { t } = useTranslation(["files", "common"]),
-    { versionId } = useSearch({ from: detailPath }),
-    navigate = useNavigate({ from: detailPath }),
-    query = useQuery(versionsOptions(scope, file.id))
-  const [preview, setPreview] = useState(false),
-    trigger = useRef<HTMLButtonElement>(null)
-  if (fileRequestIsDenied(query.error)) return <PermissionDeniedState />
-  if (query.isError)
-    return (
-      <ErrorState
-        message={fileRequestErrorMessage(
-          query.error,
-          t("common:operationFailed")
-        )}
-        onRetry={() => void query.refetch()}
-      />
-    )
-  if (!query.data) return <LoadingState />
-  const selected = query.data.items.find(
-    (version) => version.id === (versionId ?? file.currentVersion.id)
-  )
+  const { versionId } = useSearch({ from: detailPath })
+  const navigate = useNavigate({ from: detailPath })
+  const versions = useQuery(versionsOptions(scope, file.id))
   return (
-    <div className="space-y-5">
-      <section
-        className="space-y-4 rounded-lg border p-4"
-        aria-label={t("files:content")}
-      >
-        <h2 className="font-semibold">{t("files:content")}</h2>
-        {selected ? (
-          <>
-            <p>
-              {selected.contentType} ·{" "}
-              {formatFileSize(selected.bytes, scope.locale)}
-            </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                ref={trigger}
-                onClick={() => setPreview(true)}
-              >
-                {t("files:preview")}
-              </Button>
-              <FileDownloadButton
-                key={selected.id}
-                target={{ file, version: selected }}
-              />
-            </div>
-            <FilePreviewSheet
-              target={preview ? { file, version: selected } : null}
-              contentScopeKey={scope.contentKey}
-              onClose={() => setPreview(false)}
-              returnFocus={() => trigger.current}
-            />
-          </>
-        ) : (
-          <p role="alert">{t("files:versionUnavailable")}</p>
-        )}
-      </section>
-      <section
-        id="file-versions"
-        className="space-y-3"
-        aria-label={t("files:versions")}
-      >
-        <h2 className="font-semibold">{t("files:versions")}</h2>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              {(
-                [
-                  "versionCreatedAt",
-                  "type",
-                  "size",
-                  "versionState",
-                  "expiresAt",
-                ] as const
-              ).map((label) => (
-                <TableHead key={label}>{t(`files:${label}`)}</TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {query.data.items.map((version) => (
-              <TableRow
-                key={version.id}
-                data-state={
-                  selected?.id === version.id ? "selected" : undefined
-                }
-              >
-                <TableCell>
-                  <Button
-                    variant="link"
-                    aria-pressed={selected?.id === version.id}
-                    onClick={() => {
-                      setPreview(false)
-                      void navigate({ search: { versionId: version.id } })
-                    }}
-                  >
-                    {createFormatter(scope.locale).dateTime(
-                      new Date(version.createdAt),
-                      "UTC"
-                    )}
-                  </Button>
-                </TableCell>
-                <TableCell>{version.contentType}</TableCell>
-                <TableCell>
-                  {formatFileSize(version.bytes, scope.locale)}
-                </TableCell>
-                <TableCell>
-                  <Badge variant={version.isCurrent ? "default" : "secondary"}>
-                    {t(
-                      version.isCurrent
-                        ? "files:currentVersion"
-                        : "files:historicalVersion"
-                    )}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  {version.expiresAt
-                    ? createFormatter(scope.locale).dateTime(
-                        new Date(version.expiresAt),
-                        "UTC"
-                      )
-                    : t("files:noExpiry")}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </section>
-    </div>
+    <VersionDetails
+      file={file}
+      contentScopeKey={scope.contentKey}
+      versions={versions}
+      versionId={versionId}
+      onSelectVersion={(selectedId) =>
+        void navigate({ search: { versionId: selectedId } })
+      }
+      DownloadButton={FileDownloadButton}
+      Preview={ProtectedFilePreview}
+    />
   )
 }

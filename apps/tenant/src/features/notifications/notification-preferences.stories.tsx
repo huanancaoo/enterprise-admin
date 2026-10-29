@@ -5,7 +5,10 @@ import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
 } from "@tenaro/admin/auth"
-import { createNotificationPreferencesScenario } from "@tenaro/mocks"
+import {
+  createAuthenticatedSessionHandler,
+  createNotificationPreferencesScenario,
+} from "@tenaro/mocks"
 import { NotificationPreferencesSettings } from "./notification-preferences"
 const organizationId = "c7dd0a27-4f8a-4aef-8d4c-000000000001"
 const user = {
@@ -29,7 +32,14 @@ const meta = {
   component: PreferenceStory,
   globals: { locale: "en-US" },
   beforeEach: fixture.reset,
-  parameters: { msw: { handlers: fixture.handlers } },
+  parameters: {
+    msw: {
+      handlers: {
+        session: createAuthenticatedSessionHandler(user),
+        scenario: fixture.handlers,
+      },
+    },
+  },
 } satisfies Meta<typeof PreferenceStory>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -53,7 +63,7 @@ export const SaveEmailPreference: Story = {
 const failure = createNotificationPreferencesScenario("error")
 export const SaveFailureKeepsSelection: Story = {
   beforeEach: failure.reset,
-  parameters: { msw: { handlers: failure.handlers } },
+  parameters: { msw: { handlers: { scenario: failure.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const checkbox = await canvas.findByRole("checkbox", {
@@ -72,7 +82,7 @@ export const SaveFailureKeepsSelection: Story = {
 const pending = createNotificationPreferencesScenario("pending")
 export const LocksPendingSelection: Story = {
   beforeEach: pending.reset,
-  parameters: { msw: { handlers: pending.handlers } },
+  parameters: { msw: { handlers: { scenario: pending.handlers } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const checkbox = await canvas.findByRole("checkbox", {

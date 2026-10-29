@@ -12,6 +12,7 @@ import { useUiLocale } from "@tenaro/i18n/react"
 import {
   createPlatformOrganizationScenario,
   createWorkspaceSessionHandlers,
+  createEmptyPlatformAnnouncementInboxHandler,
 } from "@tenaro/mocks"
 import { router as applicationRouter } from "./router"
 import { authClient } from "./lib/auth-client"
@@ -50,6 +51,7 @@ const meta = {
     layout: "fullscreen",
     msw: {
       handlers: [
+        createEmptyPlatformAnnouncementInboxHandler(),
         ...createWorkspaceSessionHandlers(),
         ...createPlatformOrganizationScenario().handlers,
       ],

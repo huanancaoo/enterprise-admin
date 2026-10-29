@@ -449,12 +449,136 @@ describe("Projects 导入导出：正式 HTTP 与持久任务", () => {
         `${environment.baseURL}/api/v1/organizations/${organization.id}/projects?name=Xlsx`,
         { headers: user.headers }
       )
-      expect(
-        (await result.json()).items.map((item) => item.name).sort()
-      ).toEqual(["Xlsx 一", "Xlsx 二"])
+      const imported = (await result.json()).items
+      expect(imported.map((item) => item.name).sort()).toEqual([
+        "Xlsx 一",
+        "Xlsx 二",
+      ])
+      for (const item of imported) {
+        const audit = await environment.observer.query(
+          "SELECT actor_id,fields FROM audit_events WHERE organization_id=$1 AND resource_id=$2 AND event_code='project.created'",
+          [organization.id, item.id]
+        )
+        const events = await environment.observer.query(
+          "SELECT actor_id,payload FROM domain_events WHERE organization_id=$1 AND resource_id=$2 AND type='project.created'",
+          [organization.id, item.id]
+        )
+        const facts = {
+          status: item.status,
+          contentLocale: item.contentLocale,
+        }
+        expect(audit.rows).toEqual([{ actor_id: user.user.id, fields: facts }])
+        expect(events.rows).toEqual([
+          { actor_id: user.user.id, payload: facts },
+        ])
+      }
     } finally {
       worker.kill("SIGTERM")
       await closed
+    }
+  })
+
+  test("导入第二行审计失败时整批项目、译文和创建事件回滚", async () => {
+    const counts = async () => {
+      const result = await environment.observer.query(
+        `SELECT
+          (SELECT count(*)::int FROM projects WHERE organization_id=$1) AS projects,
+          (SELECT count(*)::int FROM project_translations WHERE organization_id=$1) AS translations,
+          (SELECT count(*)::int FROM audit_events WHERE organization_id=$1 AND event_code='project.created') AS audits,
+          (SELECT count(*)::int FROM domain_events WHERE organization_id=$1 AND type='project.created') AS events`,
+        [organization.id]
+      )
+      return result.rows[0]
+    }
+    const before = await counts()
+    // 第一行已完成全部创建事实后才拒绝第二行，验证的是整批事务而非单行回滚。
+    await environment.migrator.query(`
+      CREATE SEQUENCE public.project_import_audit_rejections;
+      GRANT USAGE ON SEQUENCE public.project_import_audit_rejections TO app_runtime;
+      CREATE FUNCTION public.reject_project_import_audit() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN
+        -- 任务失败结算以独立角色和 search_path 执行，不应进入项目故障注入查询。
+        IF NEW.event_code='project.created' THEN
+          IF EXISTS (
+            SELECT 1 FROM public.project_translations
+            WHERE project_id=NEW.resource_id AND name='Audit rollback second'
+          ) THEN
+            PERFORM nextval('public.project_import_audit_rejections');
+            RAISE EXCEPTION 'PROJECT_IMPORT_AUDIT_REJECTED';
+          END IF;
+        END IF;
+        RETURN NEW;
+      END $$;
+      CREATE TRIGGER reject_project_import_audit BEFORE INSERT ON audit_events
+      FOR EACH ROW EXECUTE FUNCTION public.reject_project_import_audit();
+    `)
+    let worker, closed
+    try {
+      const response = await fetch(
+        `${environment.baseURL}/api/v1/organizations/${organization.id}/projects/imports`,
+        {
+          method: "POST",
+          headers: {
+            ...Object.fromEntries(user.headers),
+            "content-type": "application/json",
+            "Idempotency-Key": randomUUID(),
+          },
+          body: JSON.stringify({
+            format: "csv",
+            contentBase64: Buffer.from(
+              "name,description,contentLocale\nAudit rollback first,,en-US\nAudit rollback second,,en-US\n"
+            ).toString("base64"),
+          }),
+        }
+      )
+      expect(response.status).toBe(202)
+      const task = await response.json()
+      worker = spawn(process.execPath, ["apps/worker/dist/main.js"], {
+        env: {
+          ...process.env,
+          DATABASE_URL: environment.config.databaseURL,
+          REDIS_URL: environment.config.redisURL,
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      })
+      worker.stdout.resume()
+      worker.stderr.resume()
+      closed = new Promise((resolve) => worker.once("exit", resolve))
+      let terminal
+      await expect
+        .poll(
+          async () => {
+            const read = await fetch(
+              `${environment.baseURL}/api/v1/organizations/${organization.id}/tasks/${task.id}`,
+              { headers: user.headers }
+            )
+            expect(read.status).toBe(200)
+            terminal = await read.json()
+            return terminal.status
+          },
+          { timeout: 15000 }
+        )
+        .toBe("failed")
+      expect(terminal).toMatchObject({
+        errorCode: "EXECUTION_FAILED",
+        resultAvailable: false,
+      })
+      // 序列调用不随事务回滚，证明任务确实到达第二行的审计故障，而非提前失败。
+      const rejection = await environment.observer.query(
+        "SELECT is_called FROM public.project_import_audit_rejections"
+      )
+      expect(rejection.rows).toEqual([{ is_called: true }])
+      expect(await counts()).toEqual(before)
+    } finally {
+      if (worker) {
+        worker.kill("SIGTERM")
+        await closed
+      }
+      await environment.migrator.query(`
+        DROP TRIGGER reject_project_import_audit ON audit_events;
+        DROP FUNCTION public.reject_project_import_audit();
+        DROP SEQUENCE public.project_import_audit_rejections;
+      `)
     }
   })
 

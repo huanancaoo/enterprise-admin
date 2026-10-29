@@ -176,7 +176,7 @@ export function AnnouncementInbox({
               <SelectTrigger id="announcement-read-filter" className="h-9">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent aria-label={t("status")}>
                 <SelectItem value="all">{t("allReadStates")}</SelectItem>
 
                 <SelectItem value="unread">{t("unread")}</SelectItem>

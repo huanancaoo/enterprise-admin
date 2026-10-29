@@ -52,6 +52,7 @@ const organizationLocaleSchema = z.object({
 
 function LocaleSelect({
   id,
+  label,
   value,
   onChange,
   inheritLabel,
@@ -60,6 +61,7 @@ function LocaleSelect({
   disabled = false,
 }: {
   id: string
+  label: string
   value: string
   onChange: (value: string | null) => void
   inheritLabel: string
@@ -90,7 +92,7 @@ function LocaleSelect({
       >
         <SelectValue className="min-w-0 truncate" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent aria-label={label}>
         <SelectItem value="__inherit__">{inheritLabel}</SelectItem>
         {Object.entries(localeMeta).map(([locale, meta]) => (
           <SelectItem key={locale} value={locale}>
@@ -305,6 +307,7 @@ export function PersonalLocaleSettingsRoute() {
                         </FieldDescription>
                         <LocaleSelect
                           id={`${id}-locale`}
+                          label={t("language")}
                           value={field.state.value ?? "__inherit__"}
                           inheritLabel={t("followOrganization")}
                           invalid={invalid}
@@ -463,6 +466,7 @@ export function OrganizationLocaleSettingsRoute({
                         </FieldDescription>
                         <LocaleSelect
                           id={`${id}-locale`}
+                          label={t("language")}
                           value={field.state.value ?? "__inherit__"}
                           inheritLabel={t("followPlatform")}
                           invalid={invalid}

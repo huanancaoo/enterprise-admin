@@ -207,7 +207,7 @@ export function ScheduleEditor({
                       >
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent aria-label={t("monitor:scheduleStatus")}>
                         {statuses.map((status) => (
                           <SelectItem key={status.value} value={status.value}>
                             {status.label}

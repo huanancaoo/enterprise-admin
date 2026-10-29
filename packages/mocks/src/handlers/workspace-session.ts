@@ -34,26 +34,39 @@ export function createWorkspaceSessionHandlers(options?: {
       },
       { status: 403 }
     )
+  const user = {
+    id: "layout-user",
+    name: "布局测试用户",
+    email: "layout@example.com",
+    emailVerified: true,
+    createdAt: "2026-09-01T00:00:00.000Z",
+    updatedAt: "2026-09-01T00:00:00.000Z",
+  }
+  const session = () => ({
+    id: "layout-session",
+    token: "storybook-session",
+    userId: user.id,
+    activeOrganizationId: activeId,
+    expiresAt: "2099-01-01T00:00:00.000Z",
+    createdAt: "2026-09-01T00:00:00.000Z",
+    updatedAt: "2026-09-01T00:00:00.000Z",
+  })
   return [
+    http.get("*/api/auth/multi-session/list-device-sessions", () =>
+      HttpResponse.json([])
+    ),
     http.get("*/api/auth/get-session", () =>
       HttpResponse.json({
-        user: {
-          id: "layout-user",
-          name: "布局测试用户",
-          email: "layout@example.com",
-          emailVerified: true,
-          createdAt: "2026-09-01T00:00:00.000Z",
-          updatedAt: "2026-09-01T00:00:00.000Z",
-        },
-        session: {
-          id: "layout-session",
-          token: "storybook-session",
-          userId: "layout-user",
-          activeOrganizationId: activeId,
-          expiresAt: "2099-01-01T00:00:00.000Z",
-          createdAt: "2026-09-01T00:00:00.000Z",
-          updatedAt: "2026-09-01T00:00:00.000Z",
-        },
+        user,
+        session: session(),
+      })
+    ),
+    http.get("*/api/auth/list-sessions", () => HttpResponse.json([session()])),
+    http.get("*/api/auth/organization/get-full-organization", () =>
+      HttpResponse.json({
+        ...teams.find((team) => team.id === activeId),
+        members: [],
+        invitations: [],
       })
     ),
     http.get("*/api/v1/me/preferences", () =>

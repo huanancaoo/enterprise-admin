@@ -78,7 +78,7 @@ export function CatalogStatusField<TValue extends string>({
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent aria-label={t("status")}>
           {statuses.map((option) => (
             <SelectItem key={option.value} value={option.value}>
               {option.label}

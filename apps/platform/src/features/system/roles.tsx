@@ -1,7 +1,7 @@
 import { delegablePlatformPermissions } from "@tenaro/permissions"
-import { useCallback, useId, useMemo, useState } from "react"
+import { useId, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import {
   Link,
   useNavigate,
@@ -13,14 +13,7 @@ import { useTranslation } from "react-i18next"
 import {
   listPlatformRoles,
   getPlatformRole,
-  createPlatformRole,
-  updatePlatformRole,
-  setPlatformRoleStatus,
-  deletePlatformRole,
-  setPlatformRolePermissions,
   listPlatformRoleEmployees,
-  assignPlatformRoleEmployees,
-  revokePlatformRoleEmployees,
 } from "@tenaro/api-client"
 import {
   PlatformRoleSchema,
@@ -70,10 +63,9 @@ import { ArrowLeftIcon } from "lucide-react"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { PlatformExportButton } from "../tasks/task-actions"
 import { DirectoryError } from "./employee-role-fields"
-import {
-  localizedDirectoryValidation,
-  useRefreshPlatformAuthority,
-} from "./employee-role-utils"
+import { localizedDirectoryValidation } from "./employee-role-utils"
+
+import { usePlatformAuthorizationMutations } from "./use-platform-authorization-mutations"
 
 const roleColumns = createDataTableColumnHelper<PlatformRole>()
 const employeeColumns = createDataTableColumnHelper<PlatformEmployee>()
@@ -81,13 +73,12 @@ const EMPTY_ROLES: PlatformRole[] = []
 const EMPTY_EMPLOYEES: PlatformEmployee[] = []
 
 export function PlatformRolesPage() {
-  const refreshAuthority = useRefreshPlatformAuthority()
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation("roles")
   const session = useAuthenticatedSession()!
   const { platformAccess } = useRouteContext({ from: "/platform" })
   const search = useSearch({ from: "/platform/roles" })
   const navigate = useNavigate({ from: "/platform/roles" })
-  const queryClient = useQueryClient()
   const [editing, setEditing] = useState<PlatformRole | "new" | null>(null)
   const [deleting, setDeleting] = useState<PlatformRole | null>(null)
   const [pending, setPending] = useState(false)
@@ -107,11 +98,6 @@ export function PlatformRolesPage() {
     retry: false,
   })
   usePlatformAccessFailure(query.error ?? error)
-  const refresh = useCallback(async () => {
-    await queryClient.invalidateQueries({
-      queryKey: ["platform", session.user.id, "roles"],
-    })
-  }, [queryClient, session.user.id])
   const columns = useMemo(
     () =>
       roleColumns.columns([
@@ -209,12 +195,10 @@ export function PlatformRolesPage() {
                     setError(undefined)
                     try {
                       const role = row.original
-                      await setPlatformRoleStatus(role.id, {
+                      await authorization.setRoleStatus(role.id, {
                         status:
                           role.status === "active" ? "disabled" : "active",
                       })
-                      await refreshAuthority()
-                      await refresh()
                     } catch (failure) {
                       setError(failure)
                     } finally {
@@ -242,7 +226,7 @@ export function PlatformRolesPage() {
           ),
         }),
       ]),
-    [t, canUpdate, canDelete, canAuthorize, pending, refresh, refreshAuthority]
+    [t, canUpdate, canDelete, canAuthorize, pending, authorization]
   )
   const pagination = { pageIndex: search.page - 1, pageSize: search.pageSize }
   return (
@@ -306,7 +290,7 @@ export function PlatformRolesPage() {
             <SelectTrigger size="sm" aria-label={t("status")}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent aria-label={t("status")}>
               <SelectItem value="all">{t("allStatuses")}</SelectItem>
               <SelectItem value="active">{t("active")}</SelectItem>
               <SelectItem value="disabled">{t("disabled")}</SelectItem>
@@ -342,7 +326,6 @@ export function PlatformRolesPage() {
           onClose={() => setEditing(null)}
           onSaved={() => {
             setEditing(null)
-            void refresh()
           }}
         />
       )}
@@ -378,10 +361,8 @@ export function PlatformRolesPage() {
                 setPending(true)
                 setError(undefined)
                 try {
-                  await deletePlatformRole(deleting.id)
+                  await authorization.removeRole(deleting.id)
                   setDeleting(null)
-                  await refreshAuthority()
-                  await refresh()
                 } catch (failure) {
                   setError(failure)
                 } finally {
@@ -407,7 +388,7 @@ export function RoleEditor({
   onClose: () => void
   onSaved: () => void
 }) {
-  const refreshAuthority = useRefreshPlatformAuthority()
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation("roles")
   const id = useId()
   const [error, setError] = useState<unknown>()
@@ -430,9 +411,8 @@ export function RoleEditor({
     onSubmit: async ({ value }) => {
       setError(undefined)
       try {
-        if (role) await updatePlatformRole(role.id, value)
-        else await createPlatformRole(value)
-        if (role && value.status !== role.status) await refreshAuthority()
+        if (role) await authorization.updateRole(role.id, value)
+        else await authorization.createRole(value)
         onSaved()
       } catch (failure) {
         setError(failure)
@@ -554,7 +534,7 @@ export function RoleEditor({
                             >
                               <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent aria-label={t("status")}>
                               <SelectItem value="active">
                                 {t("active")}
                               </SelectItem>
@@ -728,7 +708,6 @@ export function PlatformRolePermissionsPage() {
             "platform.authorization:manage"
           ) && query.data.key !== "platform_admin"
         }
-        onSaved={() => void query.refetch()}
       />
     </RolePage>
   )
@@ -738,14 +717,12 @@ export function RolePermissionsForm({
   role,
   actions,
   editable,
-  onSaved,
 }: {
   role: PlatformRole
   actions: string[]
   editable: boolean
-  onSaved: () => void
 }) {
-  const refreshAuthority = useRefreshPlatformAuthority()
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation("roles")
   const id = useId()
   const [error, setError] = useState<unknown>()
@@ -762,10 +739,8 @@ export function RolePermissionsForm({
       setError(undefined)
       setSaved(false)
       try {
-        await setPlatformRolePermissions(role.id, value)
-        await refreshAuthority()
+        await authorization.setRolePermissions(role.id, value)
         setSaved(true)
-        onSaved()
       } catch (failure) {
         setError(failure)
       }
@@ -930,13 +905,12 @@ export function RolePermissionsForm({
 }
 
 export function PlatformRoleEmployeesPage() {
-  const refreshAuthority = useRefreshPlatformAuthority()
+  const authorization = usePlatformAuthorizationMutations()
   const { t } = useTranslation("roles")
   const { roleId } = useParams({ from: "/platform/roles/$roleId/employees" })
   const search = useSearch({ from: "/platform/roles/$roleId/employees" })
   const navigate = useNavigate({ from: "/platform/roles/$roleId/employees" })
   const session = useAuthenticatedSession()!
-  const queryClient = useQueryClient()
   const { platformAccess } = useRouteContext({ from: "/platform" })
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<unknown>()
@@ -1152,21 +1126,9 @@ export function PlatformRoleEmployeesPage() {
                     userIds: selected.map((employee) => employee.userId),
                   }
                   if (search.assigned)
-                    await revokePlatformRoleEmployees(roleId, body)
-                  else await assignPlatformRoleEmployees(roleId, body)
+                    await authorization.revokeRoleEmployees(roleId, body)
+                  else await authorization.assignRoleEmployees(roleId, body)
                   setSelected([])
-                  await refreshAuthority()
-                  await queryClient.invalidateQueries({
-                    queryKey: [
-                      "platform",
-                      session.user.id,
-                      "role-employees",
-                      roleId,
-                    ],
-                  })
-                  await queryClient.invalidateQueries({
-                    queryKey: ["platform", session.user.id, "employees"],
-                  })
                 } catch (failure) {
                   setError(failure)
                 } finally {

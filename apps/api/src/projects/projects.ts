@@ -18,6 +18,7 @@ import {
   type TenantTx,
 } from '@tenaro/database/tenant';
 import { projectRepository } from '@tenaro/database/repositories/projects';
+import { createProject } from '@tenaro/database/project-command';
 import { domainEventRepository } from '@tenaro/database/repositories/domain-events';
 import { auditRepository } from '@tenaro/database/repositories/audit';
 import { AuthRuntime } from '../identity/auth-runtime';
@@ -54,7 +55,7 @@ export class Projects {
       async (tx) => {
         const contentLocale =
           input.contentLocale ?? (await projectRepository.defaultLocale(tx));
-        const project = await projectRepository.create(tx, {
+        const project = await createProject(tx, {
           ...input,
           contentLocale,
         });
@@ -64,18 +65,6 @@ export class Projects {
             project.id,
             input.attachments,
           );
-        // 与项目和基础译文共用 TenantTx，审计失败必须回滚整个创建。
-        await auditRepository.record(tx, {
-          resourceType: 'project',
-          eventCode: 'project.created',
-          resourceId: project.id,
-          fields: { status: project.status, contentLocale },
-        });
-        await domainEventRepository.record(tx, {
-          type: 'project.created',
-          resourceId: project.id,
-          payload: { status: project.status, contentLocale },
-        });
         return {
           id: project.id,
           organizationId: project.organizationId,

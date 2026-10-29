@@ -138,6 +138,89 @@ describe("S8-09：浏览器中的个人与组织语言设置", () => {
     }
   })
 
+  it("个人设置页创建组织时，提前返回的新组织继承结果不覆盖当前语言", async () => {
+    const account = await signUpVerified(
+      environment.baseURL,
+      tenantOrigin,
+      environment.migrator,
+      { name: "创建语言管理员" }
+    )
+    await page.goto(`${tenantOrigin}/login`)
+    await page.getByLabel("邮箱", { exact: true }).fill(account.user.email)
+    await page.getByLabel("密码", { exact: true }).fill(account.password)
+    await page.getByRole("button", { name: "登录", exact: true }).click()
+    await expectUI(
+      page.getByRole("heading", { name: "创建组织", exact: true })
+    ).toBeVisible()
+    await page.getByLabel("组织名称", { exact: true }).fill("创建语言原组织")
+    await page.getByLabel("组织标识", { exact: true }).fill(randomUUID())
+    await page.getByRole("button", { name: "创建组织", exact: true }).click()
+    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    const originalId = new URL(page.url()).pathname.split("/").at(-1)
+    await page.goto(`${tenantOrigin}/app/settings/preferences`)
+    await expectUI(
+      page.getByRole("combobox", { name: "语言", exact: true })
+    ).toBeVisible()
+    await page.getByRole("button", { name: /创建语言管理员/ }).click()
+    await page.getByRole("menuitem", { name: "语言", exact: true }).click()
+    await page
+      .getByRole("menuitemradio", { name: "English", exact: true })
+      .click()
+    await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
+    await page.getByRole("button", { name: /创建语言原组织/ }).click()
+    await page
+      .getByRole("menuitem", { name: "Create organization", exact: true })
+      .click()
+    const dialog = page.getByRole("dialog")
+    await dialog
+      .getByLabel("Organization name", { exact: true })
+      .fill("创建语言新组织")
+    await dialog
+      .getByLabel("Organization identifier", { exact: true })
+      .fill(randomUUID())
+
+    const directoryRequested = Promise.withResolvers()
+    const releaseDirectory = Promise.withResolvers()
+    // 只延迟真实目录读回，让原生创建发布的新组织 access 先返回。
+    await page.route(
+      "**/api/v1/me/organizations",
+      async (route) => {
+        const response = await route.fetch()
+        directoryRequested.resolve()
+        await releaseDirectory.promise
+        await route.fulfill({ response })
+      },
+      { times: 1 }
+    )
+    try {
+      const inherited = page.waitForResponse(
+        (response) =>
+          /\/api\/v1\/organizations\/[^/]+\/access$/.test(response.url()) &&
+          !response.url().includes(originalId)
+      )
+      await dialog
+        .getByRole("button", { name: "Create organization", exact: true })
+        .click()
+      await directoryRequested.promise
+      const response = await inherited
+      expect(response.status()).toBe(200)
+      const access = await response.json()
+      expect(access.effectiveLocale).toBe("zh-CN")
+      await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
+      releaseDirectory.resolve()
+      await expectUI(page).toHaveURL(
+        new RegExp(`/app/projects/${access.organizationId}`)
+      )
+      await expectUI(
+        page.getByRole("heading", { name: "Projects", exact: true })
+      ).toBeVisible()
+      await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
+    } finally {
+      releaseDirectory.resolve()
+      await page.unrouteAll({ behavior: "wait" })
+    }
+  })
+
   it("切换到无偏好的无组织账号时按继承语言复位，响应语言仍跟随请求头", async () => {
     const accountA = await signUpVerified(
       environment.baseURL,

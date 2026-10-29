@@ -36,6 +36,10 @@
       "types": "./dist/repositories/projects.d.ts",
       "default": "./dist/repositories/projects.js"
     },
+    "./project-command": {
+      "types": "./dist/project-command.d.ts",
+      "default": "./dist/project-command.js"
+    },
     "./repositories/organization-settings": {
       "types": "./dist/repositories/organization-settings.d.ts",
       "default": "./dist/repositories/organization-settings.js"

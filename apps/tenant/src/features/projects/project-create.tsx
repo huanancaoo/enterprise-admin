@@ -177,7 +177,7 @@ export function ProjectCreate({ organizationId }: { organizationId: string }) {
                         >
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent aria-label={t("projects:contentLocale")}>
                           <SelectItem value="default">
                             {t("projects:organizationDefault")}
                           </SelectItem>

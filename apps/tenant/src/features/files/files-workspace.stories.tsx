@@ -373,6 +373,11 @@ export const RowMenuReturnsFocus: Story = {
     })
     for (const action of ["重命名", "覆盖文件"]) {
       await userEvent.click(trigger)
+      await waitFor(() =>
+        expect(screen.getByRole("menuitem", { name: action })).toHaveStyle({
+          pointerEvents: "auto",
+        })
+      )
       await userEvent.click(
         await screen.findByRole("menuitem", { name: action })
       )
@@ -381,6 +386,12 @@ export const RowMenuReturnsFocus: Story = {
         expect(dialog.contains(canvasElement.ownerDocument.activeElement)).toBe(
           true
         )
+      )
+      // 关闭动画中的旧菜单仍可被角色查询命中，下一轮必须从菜单已卸载开始。
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("menu", { hidden: true })
+        ).not.toBeInTheDocument()
       )
       await userEvent.keyboard("{Escape}")
       await waitFor(() =>

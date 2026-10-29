@@ -51,7 +51,13 @@ export async function startTestApplication({
       .withNetwork(containerNetwork)
       .withNetworkAliases("redis")
       .withExposedPorts(6379)
-      .withWaitStrategy(Wait.forLogMessage("Ready to accept connections"))
+      // Redis 日志就绪不代表宿主机端口已映射；生产者首次连接前必须等待两者。
+      .withWaitStrategy(
+        Wait.forAll([
+          Wait.forLogMessage("Ready to accept connections"),
+          Wait.forListeningPorts(),
+        ])
+      )
       .start()
     resources.defer(() => redis.stop())
     const runtimeURL = database.url("app_runtime", database.passwords[2])

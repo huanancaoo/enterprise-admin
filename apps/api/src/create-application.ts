@@ -97,7 +97,7 @@ export async function createApplication(
     app.enableShutdownHooks();
     return app;
   } catch (error) {
-    email?.onModuleDestroy();
+    await email?.onModuleDestroy();
     await files?.onApplicationShutdown();
     await runtime?.onApplicationShutdown();
     throw error;

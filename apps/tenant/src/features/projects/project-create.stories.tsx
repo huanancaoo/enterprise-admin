@@ -2,7 +2,11 @@ import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import { authClient } from "@/lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { createProjectHandler, organizations } from "@tenaro/mocks"
+import {
+  createAuthenticatedSessionHandler,
+  createProjectHandler,
+  organizations,
+} from "@tenaro/mocks"
 import {
   createProjectAttachmentsScenario,
   personalAvatarUser,
@@ -26,6 +30,7 @@ const meta = {
   parameters: {
     msw: {
       handlers: {
+        session: createAuthenticatedSessionHandler(personalAvatarUser),
         attachments: createProjectAttachmentsScenario().handlers,
         create: [createProjectHandler()],
       },

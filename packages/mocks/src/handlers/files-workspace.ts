@@ -8,6 +8,9 @@ import {
   type FileListQuery,
 } from "@tenaro/contracts"
 import { filePickerImage, filePickerRoot } from "./file-picker"
+import { personalAvatarUser } from "./personal-media"
+import { createEmptyTenantAnnouncementInboxHandler } from "./tenant-announcements"
+import { createAuthenticatedSessionHandler } from "./authenticated-session"
 
 const id = (value: number) =>
   `d7dd0a27-4f8a-4aef-8d4c-${String(value).padStart(12, "0")}`
@@ -139,6 +142,8 @@ function listEntries(request: Request) {
 }
 
 const handlers = [
+  createEmptyTenantAnnouncementInboxHandler(),
+  createAuthenticatedSessionHandler(personalAvatarUser, organizationId),
   http.get("*/api/v1/organizations/:organizationId/access", () =>
     HttpResponse.json({
       organizationId,
