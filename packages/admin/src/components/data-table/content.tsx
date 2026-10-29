@@ -59,7 +59,7 @@ function getColumnStyle<TData extends RowData, TValue>(
 type DataTableContentProps<TData extends RowData> = {
   hasFilters: boolean
   onResetFilters: () => void
-  empty?: React.ReactNode
+  empty?: DataTableProps<TData>["empty"]
   error?: string
   onRetry?: () => void
   renderExpandedRow?: DataTableProps<TData>["renderExpandedRow"]
@@ -101,6 +101,11 @@ function DataTableGrid<TData extends RowData>({
   const visibleColumns = table.getVisibleLeafColumns()
   const columnCount = Math.max(visibleColumns.length, 1)
   const skeletonRows = Math.min(gridState.pagination.pageSize, 10)
+  const showEmpty =
+    !isLoading &&
+    status !== "error" &&
+    visibleColumns.length > 0 &&
+    rows.length === 0
 
   // 原生滚动条交给独立外框裁剪，内层仍作为固定列和键盘操作的滚动容器。
   return (
@@ -246,20 +251,18 @@ function DataTableGrid<TData extends RowData>({
                   ) : null}
                 </React.Fragment>
               ))
-            ) : (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={columnCount} className="whitespace-normal">
-                  <DataTableEmpty
-                    empty={empty}
-                    hasFilters={hasFilters}
-                    onResetFilters={onResetFilters}
-                  />
-                </TableCell>
-              </TableRow>
-            )}
+            ) : null}
           </TableBody>
         </table>
       </div>
+      {/* 空态按可视区域居中，不随宽表横向滚动到屏幕之外。 */}
+      {showEmpty && (
+        <DataTableEmpty
+          empty={empty}
+          hasFilters={hasFilters}
+          onResetFilters={onResetFilters}
+        />
+      )}
     </div>
   )
 }

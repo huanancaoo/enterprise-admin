@@ -432,7 +432,7 @@ function CredentialManager({
         enableSorting={false}
         enableHiding={false}
         enableRowSelection={false}
-        empty={<p className="p-6 text-muted-foreground">{t("empty")}</p>}
+        empty={{ title: t("empty") }}
       />
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(pending) => (

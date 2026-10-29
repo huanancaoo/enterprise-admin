@@ -2,6 +2,7 @@ import { getProjectPermissionsOptions } from "@/features/projects/project-access
 import { useForm, useSelector } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import {
+  EmptyState,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
@@ -378,7 +379,7 @@ function ContentSession(props: PanelProps) {
                   />
                 </div>
               ) : (
-                <p>{t("projects:contentEmpty")}</p>
+                <EmptyState title={t("projects:contentEmpty")} />
               ))}
             {!draft && query.isError && (
               <Button variant="outline" onClick={() => void query.refetch()}>

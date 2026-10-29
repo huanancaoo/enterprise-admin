@@ -6,6 +6,7 @@ import type { FileVersionResponse, SupportedLocale } from "@workspace/contracts"
 import { createFormatter } from "@workspace/i18n"
 import { useUiLocale } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
+import { EmptyState } from "../components/empty-state"
 
 export type FileContentTarget = {
   file: { id: string; name: string }
@@ -283,15 +284,17 @@ function PreviewContent({
   const { t } = useTranslation("files")
   const { file, version } = target
   if (data.kind === "text")
-    return (
+    return data.text ? (
       <pre
         role="region"
         tabIndex={0}
         aria-label={t("textContent")}
         className="max-h-[60vh] overflow-auto rounded-md border bg-muted/40 p-4 text-sm [overflow-wrap:anywhere] whitespace-pre-wrap"
       >
-        {data.text || t("emptyText")}
+        {data.text}
       </pre>
+    ) : (
+      <EmptyState title={t("emptyText")} />
     )
   if (data.kind === "image")
     return (

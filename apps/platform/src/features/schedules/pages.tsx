@@ -262,7 +262,7 @@ export function PlatformSchedulesPage() {
           status={getDataTableQueryStatus(query)}
           error={query.error?.message}
           onRetry={() => void query.refetch()}
-          empty={<p>{t("monitor:noSchedules")}</p>}
+          empty={{ title: t("monitor:noSchedules") }}
           manualPagination
           manualFiltering
           manualSorting
@@ -675,7 +675,7 @@ export function PlatformScheduleRunsPage() {
         status={getDataTableQueryStatus(query)}
         error={query.error?.message}
         onRetry={() => void query.refetch()}
-        empty={<p>{t("monitor:noScheduleRuns")}</p>}
+        empty={{ title: t("monitor:noScheduleRuns") }}
         manualPagination
         manualFiltering
         enableSorting={false}

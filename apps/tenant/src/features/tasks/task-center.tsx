@@ -164,7 +164,10 @@ export function TaskCenter({
               : t("tasks:organizationTasks")}
           </p>
           {query.data.items.length === 0 ? (
-            <EmptyState />
+            <EmptyState
+              title={t("common:emptyTitle")}
+              description={t("common:emptyDescription")}
+            />
           ) : (
             <div className="rounded-xl border">
               <Table>

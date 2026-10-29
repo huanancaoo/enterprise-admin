@@ -84,7 +84,7 @@ export function AnnouncementReaders({
         status={status}
         error={error}
         onRetry={onRetry}
-        empty={<p>{t("noReaders")}</p>}
+        empty={{ title: t("noReaders") }}
         manualPagination
         enableSorting={false}
         enableRowSelection={false}

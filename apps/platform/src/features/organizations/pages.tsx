@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next"
 import { z } from "zod"
 import {
   ConfirmDangerAction,
+  EmptyState,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
@@ -663,9 +664,7 @@ export function PlatformOrganizationDetailPage() {
         </CardHeader>
         <CardContent>
           {organization.history.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {t("organization:platformHistoryEmpty")}
-            </p>
+            <EmptyState title={t("organization:platformHistoryEmpty")} />
           ) : (
             <ul className="space-y-3">
               {organization.history.map((event) => (

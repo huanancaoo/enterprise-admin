@@ -11,7 +11,6 @@ export {
   AppShell,
   AdminPage,
   WorkspacePage,
-  EmptyState,
   ErrorState,
   FilterBar,
   FormDialog,
@@ -23,6 +22,11 @@ export {
   RouterErrorComponent,
   RouterNotFoundComponent,
 } from "./components/page"
+export { EmptyState } from "./components/empty-state"
+export type {
+  EmptyStateContent,
+  EmptyStateProps,
+} from "./components/empty-state"
 export type {
   AppShellProps,
   AdminPageProps,

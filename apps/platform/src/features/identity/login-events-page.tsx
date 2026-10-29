@@ -156,9 +156,7 @@ export function PlatformLoginEventsPage() {
       <DataTable
         columns={columns}
         data={query.data?.items ?? EMPTY_LOGS}
-        empty={
-          <p className="text-sm text-muted-foreground">{t("noLoginEvents")}</p>
-        }
+        empty={{ title: t("noLoginEvents") }}
         getRowId={(row) => row.id}
         rowCount={query.data?.total ?? 0}
         status={status}

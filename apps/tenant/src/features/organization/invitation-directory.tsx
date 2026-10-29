@@ -503,7 +503,7 @@ export function InvitationDirectory({
               </>
             )
           }
-          empty={<p>{t("organization:noInvitations")}</p>}
+          empty={{ title: t("organization:noInvitations") }}
           columns={columns}
           data={invitations.data?.items ?? EMPTY_INVITATIONS}
           getRowId={(row) => row.id}

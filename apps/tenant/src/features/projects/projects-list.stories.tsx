@@ -130,7 +130,7 @@ export const SearchAndFilter: Story = {
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(canvas.getByText("No results")).toBeVisible())
     await userEvent.click(
-      within(canvas.getByRole("table")).getByRole("button", {
+      within(canvas.getByRole("status")).getByRole("button", {
         name: "Clear filters",
       })
     )

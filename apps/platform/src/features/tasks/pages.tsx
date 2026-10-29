@@ -165,7 +165,7 @@ export function PlatformTasksPage({
         status={getDataTableQueryStatus(query)}
         error={query.error?.message}
         onRetry={() => void query.refetch()}
-        empty={<p>{t("noTasks")}</p>}
+        empty={{ title: t("noTasks") }}
         manualPagination
         enableSorting={false}
         enableRowSelection={false}

@@ -217,7 +217,7 @@ function ScopedInbox({
         enableSorting={false}
         enableHiding={false}
         enableRowSelection={false}
-        empty={<p className="p-6 text-muted-foreground">{t("empty")}</p>}
+        empty={{ title: t("empty") }}
       />
       <NotificationPreferencesSettings organizationId={organizationId} />
     </AdminPage>

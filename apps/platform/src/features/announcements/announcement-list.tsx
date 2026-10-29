@@ -299,7 +299,7 @@ export function AnnouncementList({
         error={error}
         onRetry={onRetry}
         getRowId={(item) => item.id}
-        empty={<p>{t("noAnnouncements")}</p>}
+        empty={{ title: t("noAnnouncements") }}
         manualPagination
         manualFiltering
         manualSorting

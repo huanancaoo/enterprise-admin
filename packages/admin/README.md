@@ -10,7 +10,7 @@
 - `createDataTableSelectColumn<T>()`、`createDataTableRowControlsColumn<T>()` 创建固定尺寸、不可隐藏的选择列与行控制列。
 - `DataTable` 是唯一表格装配入口，内部按工具栏、列设置、表体、选择与反馈拆分。独立 `Pagination` 不依赖表格 Context。调用方提供稳定的 `getRowId`；切换租户或资源集合时用 React `key` 重建表格，避免沿用上一集合的视图状态。
 - `status` 为 `ready`（默认）、`loading`、`refreshing`、`error` 或 `forbidden`。首次/切换条件且无结果时使用 `loading`，保留工具栏与表头、显示骨架；同一查询后台请求时使用 `refreshing`，保留现有数据；`error` 展示失败与 `onRetry`，已有数据仍显示但禁用行操作；`forbidden` 隐藏数据、工具栏和分页，并清除选择。组件只呈现权限结果，授权仍由服务端执行。
-- 空数据使用 `empty` 或默认空态；存在已应用条件时显示筛选无结果与清除条件；总数大于零但当前页为空时提供返回第一页，不自动改写 URL；全部列隐藏时提供恢复列入口。
+- 空数据通过 `empty={{ title, description }}` 提供业务文案，`description` 可省略；布局统一由 `EmptyState` 呈现，不接收自定义空态 JSX。存在已应用条件时显示筛选无结果与清除条件；总数大于零但当前页为空时提供返回第一页，不自动改写 URL；全部列隐藏时提供恢复列入口。空态区域按当前可视宽度呈现，与表头和数据行的横向滚动分开。
 - 搜索用 TanStack Form 保存未提交草稿，Enter 或搜索按钮提交后再 trim。外部已应用搜索变化时同步草稿，输入法确认候选词不会触发提交；业务搜索有限长时通过 `searchMaxLength` 约束输入。`manualFiltering` 必须提供 `onResetFilters`，由页面在一次 URL 更新中清空全部筛选并回到第一页。
 - 本地全量数据的批量操作接收当前筛选结果中跨页选中的行；`manualPagination` 只支持当前页选择，页码、每页数量、排序或已应用筛选变化后清空选择。表头全选只选当前页，计数与 `renderSelectionActions` 参数保持一致。服务端分页/筛选不显示由页内数据计算的选项计数。
 - `isActionPending` 表示调用方的批量 Mutation 正在执行，冻结表格控件并保留选择；`renderSelectionActions` 提供业务操作、失败提示和重试入口。调用方负责异步结果，失败保留选择，成功后按操作语义清空选择；自行渲染的 Portal 菜单也应绑定同一 pending 状态。
@@ -40,7 +40,7 @@
 - `TenantSwitcher`、`LocaleSwitcher`、`PermissionGate`：工作区选择、UI 语言切换及展示权限；租户选择回调由应用连接 Router 或认证客户端，组件不自行授权。
 - `FilterBar`、`Pagination`：显式提交筛选表单与受控分页。`FilterBar` 用 `aria-busy` 表示请求进行中，不禁用输入；Enter 提交，操作按钮由调用方提供。`Pagination` 接收 `pageIndex/pageSize/rowCount/pageCount` 和修改回调，不复制调用方状态。
 - `FormDialog`：受控弹窗和提交外壳。字段、Zod Schema、TanStack Form 草稿、提交结果由调用方持有；提交期间禁用字段与关闭操作。
-- `LoadingState`、`EmptyState`、`ErrorState`、`PermissionDeniedState`、`NotFoundContent`：区域状态展示，不设置整页标题，也不创建 `main`。
+- `LoadingState`、`EmptyState`、`ErrorState`、`PermissionDeniedState`、`NotFoundContent`：区域状态展示，不设置整页标题，也不创建 `main`。`EmptyState` 必须提供 `title`，可选 `description`，子节点承载清除筛选等原有操作；页面、列表和详情中的空内容区域复用同一居中布局、最小高度和文字层级。
 
 应用先用 `@workspace/i18n/react` 的 `UiI18nProvider` 提供实例，再用 `AdminDirectionProvider` 同步 Base UI 的方向。只使用语言和工作区控件时，从 `@workspace/admin/workspace` 导入；表格和富文本编辑器分别使用独立入口，通用后台组件不初始化这些可选能力。此 Provider 不建立第二份 locale 状态。
 

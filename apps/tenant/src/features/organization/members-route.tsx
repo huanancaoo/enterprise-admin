@@ -230,7 +230,7 @@ export function MembersRoute() {
       )}
       <DataTable
         paginationLabel={`${t("organization:members")} ${t("common:pagination")}`}
-        empty={<p>{t("organization:noMembers")}</p>}
+        empty={{ title: t("organization:noMembers") }}
         columns={columns}
         data={
           directoryForbidden

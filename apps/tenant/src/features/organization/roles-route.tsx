@@ -391,7 +391,7 @@ export function RolesRoute() {
       }
     >
       <DataTable
-        empty={<p>{t("organization:rolesEmpty")}</p>}
+        empty={{ title: t("organization:rolesEmpty") }}
         columns={columns}
         data={forbidden ? EMPTY_ROLES : (roles.data?.items ?? EMPTY_ROLES)}
         getRowId={(row) => row.id}

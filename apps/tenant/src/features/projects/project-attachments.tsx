@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { ErrorState, LoadingState } from "@workspace/admin"
+import { EmptyState, ErrorState, LoadingState } from "@workspace/admin"
 import {
   getFileEntry,
   listFileVersions,
@@ -316,12 +316,7 @@ function AttachmentList({
   const { t } = useTranslation(["projects", "files"])
   const locale = useUiLocale()
   const format = createFormatter(locale)
-  if (!items.length)
-    return (
-      <p className="text-sm text-muted-foreground">
-        {t("projects:noAttachments")}
-      </p>
-    )
+  if (!items.length) return <EmptyState title={t("projects:noAttachments")} />
   return (
     <>
       <ul className="space-y-3">

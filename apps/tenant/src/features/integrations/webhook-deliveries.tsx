@@ -113,7 +113,10 @@ export function WebhookDeliveries({
         ) : (
           <>
             {query.data.items.length === 0 ? (
-              <EmptyState />
+              <EmptyState
+                title={t("common:emptyTitle")}
+                description={t("common:emptyDescription")}
+              />
             ) : (
               <Table tabIndex={0} aria-label={t("webhooks:history")}>
                 <TableHeader>

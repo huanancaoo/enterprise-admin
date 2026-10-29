@@ -254,7 +254,10 @@ function WebhookManager({
         {t("webhooks:description")}
       </p>
       {items.length === 0 ? (
-        <EmptyState />
+        <EmptyState
+          title={t("common:emptyTitle")}
+          description={t("common:emptyDescription")}
+        />
       ) : (
         <Table>
           <TableHeader>

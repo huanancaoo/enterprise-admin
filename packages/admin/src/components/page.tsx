@@ -18,7 +18,7 @@ import {
   SidebarTrigger,
 } from "@workspace/ui/components/sidebar"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
-import { Inbox, LoaderCircle, ShieldAlert, TriangleAlert } from "lucide-react"
+import { LoaderCircle, ShieldAlert, TriangleAlert } from "lucide-react"
 import { cn } from "cn"
 
 export interface PageHeaderProps {
@@ -219,23 +219,6 @@ export function LoadingState() {
       <div className="max-w-xl space-y-3">
         <Skeleton className="h-4 w-3/4" />
         <Skeleton className="h-4 w-1/2" />
-      </div>
-    </div>
-  )
-}
-export function EmptyState() {
-  const { t } = useTranslation("common")
-  return (
-    <div
-      role="status"
-      className="flex min-h-48 min-w-0 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card px-6 py-10 text-center"
-    >
-      <Inbox className="size-8 text-muted-foreground" aria-hidden="true" />
-      <div className="space-y-1.5">
-        <h2 className="font-semibold">{t("emptyTitle")}</h2>
-        <p className="max-w-md text-sm leading-relaxed wrap-anywhere text-muted-foreground">
-          {t("emptyDescription")}
-        </p>
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { ErrorState, LoadingState } from "@workspace/admin"
+import { EmptyState, ErrorState, LoadingState } from "@workspace/admin"
 import {
   type FileScope,
   referencesOptions,
@@ -29,6 +29,8 @@ export function FileReferenceLocations({
         />
       ) : !query.data ? (
         <LoadingState />
+      ) : query.data.total === 0 ? (
+        <EmptyState title={t("files:referencesEmpty")} />
       ) : (
         <>
           <p>{t("files:referenceWarning", { references: query.data.total })}</p>

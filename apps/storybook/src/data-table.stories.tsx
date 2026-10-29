@@ -74,7 +74,7 @@ function TableExample() {
         getRowCanExpand={() => true}
         status={loading ? "loading" : "ready"}
         searchPlaceholder="Search records"
-        empty={<p>No matching records</p>}
+        empty={{ title: "No matching records" }}
         initialState={{
           columnPinning: { start: ["row-controls", "select", "name"], end: [] },
         }}
@@ -408,7 +408,7 @@ export const NoResults: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("No results")).toBeVisible()
     await userEvent.click(
-      within(canvas.getByRole("table")).getByRole("button", {
+      within(canvas.getByRole("status")).getByRole("button", {
         name: "Clear filters",
       })
     )
@@ -468,6 +468,60 @@ export const EmptyPage: Story = {
     await userEvent.click(
       canvas.getByRole("button", { name: "Go to first page" })
     )
+    await expect(canvas.getByText("Record 01")).toBeVisible()
+  },
+}
+
+function NarrowNoResultsTable() {
+  return (
+    <section aria-label="Narrow table" className="w-80 max-w-full">
+      <DataTable
+        columns={columns}
+        data={records}
+        getRowId={(row) => row.id}
+        initialState={{ globalFilter: "missing" }}
+      />
+    </section>
+  )
+}
+
+async function narrowEmptyAction(canvasElement: HTMLElement) {
+  const canvas = within(canvasElement)
+  const container = canvas.getByRole("region", { name: "Narrow table" })
+  const status = within(container).getByRole("status")
+  const action = within(status).getByRole("button")
+  const bounds = container.getBoundingClientRect()
+  for (const element of [status, action]) {
+    const rect = element.getBoundingClientRect()
+    await expect(rect.left).toBeGreaterThanOrEqual(bounds.left)
+    await expect(rect.right).toBeLessThanOrEqual(bounds.right)
+  }
+  return { canvas, action }
+}
+
+export const NarrowNoResults: Story = {
+  render: () => <NarrowNoResultsTable />,
+  play: async ({ canvasElement }) => {
+    const { canvas, action } = await narrowEmptyAction(canvasElement)
+    await userEvent.click(action)
+    await expect(canvas.getByText("Record 01")).toBeVisible()
+  },
+}
+
+export const NarrowNoResultsRtl: Story = {
+  ...NarrowNoResults,
+  globals: { locale: "ar" },
+}
+
+export const NarrowEmptyPage: Story = {
+  render: () => (
+    <section aria-label="Narrow table" className="w-80 max-w-full">
+      <EmptyPageTable />
+    </section>
+  ),
+  play: async ({ canvasElement }) => {
+    const { canvas, action } = await narrowEmptyAction(canvasElement)
+    await userEvent.click(action)
     await expect(canvas.getByText("Record 01")).toBeVisible()
   },
 }

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import {
+  EmptyState,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
@@ -72,13 +73,15 @@ export function FileReferenceLocationList({
   const hidden = references.total - references.items.length
   return (
     <div className="space-y-3">
-      <p>
-        {references.total === 0
-          ? t("referencesEmpty")
-          : t("referencesCount", {
-              quantity: createFormatter(locale).number(references.total),
-            })}
-      </p>
+      {references.total === 0 ? (
+        <EmptyState title={t("referencesEmpty")} />
+      ) : (
+        <p>
+          {t("referencesCount", {
+            quantity: createFormatter(locale).number(references.total),
+          })}
+        </p>
+      )}
       {hidden > 0 && (
         <p className="text-sm text-muted-foreground">
           {t("referencesHidden", {

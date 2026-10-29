@@ -495,15 +495,13 @@ function Browser(props: BaseFileBrowserProps) {
                   renderSelectionActions(rows.map((row) => row.original))
               : undefined
           }
-          empty={
-            <p className="text-sm text-muted-foreground">
-              {search.name
-                ? t("files:noSearchResults")
-                : search.state === "trashed" && search.parentId === undefined
-                  ? t("files:emptyTrash")
-                  : t("files:emptyFolder")}
-            </p>
-          }
+          empty={{
+            title: search.name
+              ? t("files:noSearchResults")
+              : search.state === "trashed" && search.parentId === undefined
+                ? t("files:emptyTrash")
+                : t("files:emptyFolder"),
+          }}
         />
       </div>
     </BrowserCellContext>

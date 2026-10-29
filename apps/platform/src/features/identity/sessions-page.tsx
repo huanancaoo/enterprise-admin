@@ -202,9 +202,7 @@ export function PlatformSessionsPage() {
       <DataTable
         columns={columns}
         data={query.data?.items ?? EMPTY_SESSIONS}
-        empty={
-          <p className="text-sm text-muted-foreground">{t("noSessions")}</p>
-        }
+        empty={{ title: t("noSessions") }}
         getRowId={(row) => row.sessionId}
         rowCount={query.data?.total ?? 0}
         status={status}

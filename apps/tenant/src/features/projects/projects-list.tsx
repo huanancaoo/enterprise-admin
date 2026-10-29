@@ -20,12 +20,6 @@ import {
   type DataTableStatus,
 } from "@workspace/admin/data-table"
 import { Badge } from "@workspace/ui/components/badge"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@workspace/ui/components/empty"
 
 import { ProjectCreate } from "./project-create"
 
@@ -229,16 +223,10 @@ export function ProjectsList({
               sort?.id === undefined ? "desc" : sort.desc ? "desc" : "asc",
           }))
         }}
-        empty={
-          <Empty>
-            <EmptyHeader>
-              <EmptyTitle>{t("projects:emptyTitle")}</EmptyTitle>
-              <EmptyDescription>
-                {t("projects:emptyDescription")}
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        }
+        empty={{
+          title: t("projects:emptyTitle"),
+          description: t("projects:emptyDescription"),
+        }}
       />
     </AdminPage>
   )
