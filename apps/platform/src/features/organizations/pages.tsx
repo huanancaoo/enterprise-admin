@@ -1,7 +1,7 @@
 import { PlatformExportButton } from "../tasks/task-actions"
 import { useMemo, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import {
   Link,
   useNavigate,
@@ -23,15 +23,10 @@ import { nextIdempotencyAttempt } from "@workspace/admin"
 import { useAuthenticatedSession } from "@workspace/admin/auth"
 import {
   ApiClientError,
-  dropOrganizationQueries,
-  getPlatformOrganization,
-  listPlatformOrganizations,
   resumePlatformOrganization,
   suspendPlatformOrganization,
 } from "@workspace/api-client"
 import {
-  PlatformOrganizationDetailSchema,
-  PlatformOrganizationPageSchema,
   PlatformOrganizationQuerySchema,
   type PlatformOrganizationDetail,
   type PlatformOrganizationPage,
@@ -61,6 +56,11 @@ import {
 import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
+import {
+  platformOrganizationQueries,
+  usePlatformOrganizationChanges,
+} from "./organization-queries"
+
 type OrganizationRow = PlatformOrganizationPage["items"][number]
 const organizationColumns = createDataTableColumnHelper<OrganizationRow>()
 const EMPTY_ORGANIZATIONS: OrganizationRow[] = []
@@ -72,14 +72,9 @@ export function PlatformOrganizationsPage() {
   const session = useAuthenticatedSession()!
   const { platformAccess } = useRouteContext({ from: "/platform" })
   const locale = useUiLocale()
-  const query = useQuery({
-    queryKey: ["platform", session.user.id, "organizations", search],
-    queryFn: async ({ signal }) =>
-      PlatformOrganizationPageSchema.parse(
-        (await listPlatformOrganizations(search, { signal })).data
-      ),
-    retry: false,
-  })
+  const query = useQuery(
+    platformOrganizationQueries(session.user.id).page(search)
+  )
   usePlatformAccessFailure(query.error)
   const columns = useMemo(() => {
     const format = createFormatter(locale)
@@ -259,8 +254,7 @@ function OrganizationAction({
   onChanged: (message: string) => void
 }) {
   const { t } = useTranslation(["organization", "common", "auth"])
-  const queryClient = useQueryClient()
-  const session = useAuthenticatedSession()!
+  const changes = usePlatformOrganizationChanges()
   const [open, setOpen] = useState(false)
   const [action, setAction] = useState<"suspend" | "resume">("suspend")
   const [version, setVersion] = useState(organization.version)
@@ -314,16 +308,13 @@ function OrganizationAction({
         setUncertain(false)
         attempt.current = null
         form.reset()
-        dropOrganizationQueries(queryClient, organization.id)
         // 写入已确认成功；列表刷新失败由读取区域呈现，不把成功变更误报为提交失败。
         onChanged(
           result.data.changed
             ? actions[command.action].succeeded
             : t("organization:platformNoChange")
         )
-        void queryClient.invalidateQueries({
-          queryKey: ["platform", session.user.id],
-        })
+        void changes.committed(organization.id)
       } catch (failure) {
         const known = failure instanceof ApiClientError
         if (await rejectAccess(failure)) return
@@ -333,9 +324,7 @@ function OrganizationAction({
         setUncertain(!known)
         setConflict(known && failure.body.code === "VERSION_CONFLICT")
         if (known && failure.body.code === "VERSION_CONFLICT") {
-          void queryClient.invalidateQueries({
-            queryKey: ["platform", session.user.id],
-          })
+          void changes.refresh()
         }
       }
     },
@@ -482,14 +471,9 @@ export function PlatformOrganizationDetailPage() {
   const locale = useUiLocale()
   const format = createFormatter(locale)
   const [message, setMessage] = useState<string>()
-  const query = useQuery({
-    queryKey: ["platform", session.user.id, "organization", organizationId],
-    queryFn: async ({ signal }) =>
-      PlatformOrganizationDetailSchema.parse(
-        (await getPlatformOrganization(organizationId, { signal })).data
-      ),
-    retry: false,
-  })
+  const query = useQuery(
+    platformOrganizationQueries(session.user.id).detail(organizationId)
+  )
   usePlatformAccessFailure(query.error)
   if (query.isPending)
     return (

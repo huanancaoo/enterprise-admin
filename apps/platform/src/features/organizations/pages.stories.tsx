@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
@@ -22,6 +22,8 @@ import {
 } from "@workspace/mocks"
 import { PlatformAccessDeniedPage, PlatformLoginPage } from "../../App"
 import { authClient } from "../../lib/auth-client"
+import { OrganizationCombobox } from "../../components/organization-combobox"
+import { Button } from "@workspace/ui/components/button"
 import {
   PlatformOrganizationsPage,
   PlatformOrganizationDetailPage,
@@ -48,10 +50,15 @@ function StoryLogin() {
 function OrganizationsStory({
   detail = false,
   auditor = false,
+  embedded = false,
+  children,
 }: {
   detail?: boolean
   auditor?: boolean
+  embedded?: boolean
+  children?: ReactNode
 }) {
+  const PageContainer = embedded ? "div" : "main"
   const [router] = useState(() => {
     const root = createRootRoute()
     const platform = createRoute({
@@ -63,25 +70,30 @@ function OrganizationsStory({
           auditor
         ),
       }),
-      component: Outlet,
+      component: () => (
+        <>
+          {children}
+          <Outlet />
+        </>
+      ),
     })
     const list = createRoute({
       getParentRoute: () => platform,
       path: "organizations",
       validateSearch: (search) => PlatformOrganizationQuerySchema.parse(search),
       component: () => (
-        <main className="mx-auto max-w-6xl p-6">
+        <PageContainer className="mx-auto max-w-6xl p-6">
           <PlatformOrganizationsPage />
-        </main>
+        </PageContainer>
       ),
     })
     const organization = createRoute({
       getParentRoute: () => platform,
       path: "organizations/$organizationId",
       component: () => (
-        <main className="mx-auto max-w-6xl p-6">
+        <PageContainer className="mx-auto max-w-6xl p-6">
           <PlatformOrganizationDetailPage />
-        </main>
+        </PageContainer>
       ),
     })
     const denied = createRoute({
@@ -329,6 +341,98 @@ async function expectClosed(screen: ReturnType<typeof within>) {
     ).not.toBeInTheDocument()
   )
 }
+
+function OrganizationSelectionReader() {
+  const { t } = useTranslation(["organization", "common"])
+  const [value, setValue] = useState<string | null>(
+    platformOrganizationFixture.id
+  )
+  const [visible, setVisible] = useState(true)
+  return (
+    <div className="p-6">
+      <Button onClick={() => setVisible(false)}>{t("common:close")}</Button>
+      {visible && (
+        <>
+          <label htmlFor="concurrent-organization-reader">
+            {t("organization:platformEntityOrganizationPlaceholder")}
+          </label>
+          <OrganizationCombobox
+            id="concurrent-organization-reader"
+            value={value}
+            onValueChange={setValue}
+          />
+        </>
+      )}
+    </div>
+  )
+}
+
+function ConcurrentOrganizationReaders() {
+  return (
+    <main>
+      <OrganizationsStory detail embedded>
+        <OrganizationSelectionReader />
+      </OrganizationsStory>
+      <OrganizationsStory embedded />
+    </main>
+  )
+}
+
+export const OrganizationStatusUpdatesEveryReader: Story = {
+  globals: { locale: "en-US" },
+  render: () => <ConcurrentOrganizationReaders />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const selected = await canvas.findByRole("combobox", {
+      name: "Choose an organization",
+    })
+    await waitFor(() =>
+      expect(selected).toHaveTextContent(platformOrganizationFixture.name)
+    )
+    await canvas.findByRole("row", { name: /North workspace/ })
+    const { screen, confirm } = await fillConfirmation(canvasElement)
+    await userEvent.click(confirm)
+    await expectClosed(screen)
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("row", { name: /North workspace/ })
+      ).toHaveTextContent("Suspended")
+    )
+    await userEvent.click(selected)
+    const option = await screen.findByRole("option", {
+      name: /North workspace/,
+    })
+    await expect(option).toHaveTextContent("Suspended")
+    const popup = option.closest<HTMLElement>('[data-slot="combobox-content"]')!
+    const input = within(popup).getByPlaceholderText(/name.*slug/i)
+    await userEvent.type(input, platformOrganizationFixture.id)
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(1))
+    await expect(
+      screen.getByRole("option", { name: /North workspace/ })
+    ).toHaveTextContent("Suspended")
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() => expect(popup).not.toBeInTheDocument())
+    await expect(selected).toHaveFocus()
+  },
+}
+
+export const UnmountingSelectionKeepsDetailRead: Story = {
+  ...scenario("slow"),
+  globals: { locale: "en-US" },
+  render: () => <ConcurrentOrganizationReaders />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(await canvas.findByRole("button", { name: "Close" }))
+    await canvas.findByRole("heading", {
+      name: platformOrganizationFixture.name,
+    })
+    await canvas.findByRole("row", { name: /North workspace/ })
+    await expect(
+      canvas.queryByRole("combobox", { name: "Choose an organization" })
+    ).toBeNull()
+  },
+}
+
 export const SuspendWithKeyboard: Story = {
   args: { detail: true },
   globals: { locale: "en-US" },

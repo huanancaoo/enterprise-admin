@@ -10,15 +10,7 @@ import { useAuthenticatedSession } from "@workspace/admin/auth"
 import { PermissionDeniedState } from "@workspace/admin"
 import { ApiClientError } from "@workspace/api-client"
 import {
-  getPlatformOrganization,
-  getGetPlatformOrganizationQueryKey,
-  listPlatformOrganizations,
-  getListPlatformOrganizationsQueryKey,
-} from "@workspace/api-client"
-import {
   OrganizationIdSchema,
-  PlatformOrganizationDetailSchema,
-  PlatformOrganizationPageSchema,
   type PlatformOrganizationDetail,
   type PlatformUserDetail,
 } from "@workspace/contracts"
@@ -37,6 +29,7 @@ import {
 import { Button } from "@workspace/ui/components/button"
 import { InputGroupAddon } from "@workspace/ui/components/input-group"
 import { usePlatformAccessFailure } from "../lib/use-platform-access-failure"
+import { platformOrganizationQueries } from "../features/organizations/organization-queries"
 import { platformUserQueries } from "../features/users/user-queries"
 import {
   Building2Icon,
@@ -107,6 +100,15 @@ function useEntityDirectory(
     pageSize: PAGE_SIZE,
   })
   const userDetail = platformUserQueries(session.user.id).detail(value ?? "")
+  const organizationQueries = platformOrganizationQueries(session.user.id)
+  const organizationDirectory = organizationQueries.directory({
+    q: debouncedSearch || undefined,
+    pageSize: PAGE_SIZE,
+  })
+  const organizationDetail = organizationQueries.detail(value ?? "")
+  const exactOrganization = organizationQueries.detail(
+    exactOrganizationId ?? ""
+  )
 
   const listQueryKey = useMemo(() => {
     if (kind === "user")
@@ -114,16 +116,10 @@ function useEntityDirectory(
         q: debouncedSearch || undefined,
         pageSize: PAGE_SIZE,
       }).queryKey
-    return [
-      "platform",
-      session.user.id,
-      ...getListPlatformOrganizationsQueryKey({
-        q: debouncedSearch || undefined,
-        pageSize: PAGE_SIZE,
-        sortBy: "createdAt",
-        sortOrder: "desc",
-      }),
-    ]
+    return platformOrganizationQueries(session.user.id).directory({
+      q: debouncedSearch || undefined,
+      pageSize: PAGE_SIZE,
+    }).queryKey
   }, [debouncedSearch, kind, session.user.id])
 
   const listQuery = useInfiniteQuery({
@@ -131,22 +127,8 @@ function useEntityDirectory(
     enabled: open && searchIsSettled && !exactOrganizationId,
     initialPageParam: 1,
     queryFn: async ({ pageParam, signal }) => {
-      if (kind === "organization") {
-        return PlatformOrganizationPageSchema.parse(
-          (
-            await listPlatformOrganizations(
-              {
-                q: debouncedSearch || undefined,
-                page: pageParam,
-                pageSize: PAGE_SIZE,
-                sortBy: "createdAt",
-                sortOrder: "desc",
-              },
-              { signal }
-            )
-          ).data
-        )
-      }
+      if (kind === "organization")
+        return organizationDirectory.queryFn({ pageParam, signal })
       return userDirectory.queryFn({ pageParam, signal })
     },
     getNextPageParam: (lastPage) =>
@@ -156,94 +138,56 @@ function useEntityDirectory(
     retry: false,
   })
 
-  useEffect(() => {
-    if (searchIsSettled) return
-    void queryClient.cancelQueries({ queryKey: listQueryKey, exact: true })
-  }, [listQueryKey, queryClient, searchIsSettled])
-  useEffect(() => {
-    if (open) return
-    void queryClient.cancelQueries({ queryKey: listQueryKey, exact: true })
-  }, [listQueryKey, open, queryClient])
-  useEffect(
-    () => () => {
-      void queryClient.cancelQueries({ queryKey: listQueryKey, exact: true })
-    },
-    [listQueryKey, queryClient]
-  )
-
   const selectedKey = useMemo(
     () =>
       kind === "user"
         ? platformUserQueries(session.user.id).detail(value ?? "").queryKey
-        : [
-            "platform",
-            session.user.id,
-            ...getGetPlatformOrganizationQueryKey(value ?? ""),
-          ],
+        : platformOrganizationQueries(session.user.id).detail(value ?? "")
+            .queryKey,
     [kind, session.user.id, value]
   )
   const selectedQuery = useQuery({
     queryKey: selectedKey,
     enabled: Boolean(value),
     queryFn: async ({ signal }) => {
-      if (kind === "organization")
-        return PlatformOrganizationDetailSchema.parse(
-          (await getPlatformOrganization(value!, { signal })).data
-        )
+      if (kind === "organization") return organizationDetail.queryFn({ signal })
       return userDetail.queryFn({ signal })
     },
     retry: false,
   })
-  useEffect(() => {
-    // 用户详情也可能正由账号页面读取；其请求由最后一个观察者离开时取消。
-    if (kind === "user") return
-    return () => {
-      void queryClient.cancelQueries({ queryKey: selectedKey, exact: true })
-    }
-  }, [kind, queryClient, selectedKey])
-
   const exactOrganizationKey = useMemo(
-    () => [
-      "platform",
-      session.user.id,
-      ...getGetPlatformOrganizationQueryKey(exactOrganizationId ?? ""),
-    ],
+    () =>
+      platformOrganizationQueries(session.user.id).detail(
+        exactOrganizationId ?? ""
+      ).queryKey,
     [exactOrganizationId, session.user.id]
   )
   const exactOrganizationQuery = useQuery({
     queryKey: exactOrganizationKey,
     enabled: open && searchIsSettled && Boolean(exactOrganizationId),
-    queryFn: async ({ signal }) => {
-      return PlatformOrganizationDetailSchema.parse(
-        (await getPlatformOrganization(exactOrganizationId!, { signal })).data
-      )
-    },
+    queryFn: exactOrganization.queryFn,
     retry: false,
   })
   useEffect(() => {
-    if (exactOrganizationId === value) return
-    if (open && searchIsSettled && exactOrganizationId) return
-    void queryClient.cancelQueries({
-      queryKey: exactOrganizationKey,
-      exact: true,
-    })
-  }, [
-    exactOrganizationId,
-    exactOrganizationKey,
-    open,
-    queryClient,
-    searchIsSettled,
-    value,
-  ])
-  useEffect(() => {
-    if (exactOrganizationId === value) return
-    return () => {
-      void queryClient.cancelQueries({
-        queryKey: exactOrganizationKey,
+    // 弹层只取消已无人使用的读取；同一目录或详情可能仍由其他页面、选择器观察。
+    const cancelUnused = (queryKey: readonly unknown[]) =>
+      queryClient.cancelQueries({
+        queryKey,
         exact: true,
+        predicate: (query) => !query.isActive(),
       })
-    }
-  }, [exactOrganizationId, exactOrganizationKey, queryClient, value])
+    if (!open || !searchIsSettled || exactOrganizationId)
+      void cancelUnused(listQueryKey)
+    if (!open || !searchIsSettled || !exactOrganizationId)
+      void cancelUnused(exactOrganizationKey)
+  }, [
+    open,
+    searchIsSettled,
+    exactOrganizationId,
+    listQueryKey,
+    exactOrganizationKey,
+    queryClient,
+  ])
 
   const accessFailure = [
     listQuery.error,
