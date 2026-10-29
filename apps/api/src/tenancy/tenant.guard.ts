@@ -11,7 +11,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { Request, Response } from 'express';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import type { PermissionRequest } from '../authorization/authorization.service';
 import { getRequestLanguage } from '../http/request-language';
 import { TenantContextService } from './tenant-context.service';

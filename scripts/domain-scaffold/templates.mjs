@@ -162,10 +162,10 @@ export type ${E}Page = z.infer<typeof ${E}PageSchema>
   files.set(
     `apps/api/src/${d}/${d}.ts`,
     `import { Injectable, NotFoundException } from '@nestjs/common';
-import type { Create${E}, ${E}ListQuery, ${E}Page, ${E}Response } from '@workspace/contracts';
-import { createTenantRunner, type TenantContext } from '@workspace/database/tenant';
-import { ${e}Repository } from '@workspace/database/repositories/${d}';
-import { auditRepository } from '@workspace/database/repositories/audit';
+import type { Create${E}, ${E}ListQuery, ${E}Page, ${E}Response } from '@tenaro/contracts';
+import { createTenantRunner, type TenantContext } from '@tenaro/database/tenant';
+import { ${e}Repository } from '@tenaro/database/repositories/${d}';
+import { auditRepository } from '@tenaro/database/repositories/audit';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { TenantWrite } from '../tenancy/tenant-write';
 
@@ -208,8 +208,8 @@ export class ${D} {
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { IncomingHttpHeaders } from 'node:http';
-import { ApiErrorSchema, Create${E}Schema, ${E}IdSchema, ${E}ListQuerySchema, ${E}PageSchema, ${E}ResponseSchema, OrganizationIdSchema, type Create${E}, type ${E}ListQuery, type ${E}Page, type ${E}Response } from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+import { ApiErrorSchema, Create${E}Schema, ${E}IdSchema, ${E}ListQuerySchema, ${E}PageSchema, ${E}ResponseSchema, OrganizationIdSchema, type Create${E}, type ${E}ListQuery, type ${E}Page, type ${E}Response } from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { ${D} } from './${d}';
 
@@ -253,8 +253,8 @@ export class ${D}Module {}
   files.set(
     `apps/tenant/src/features/${d}/${d}-query.ts`,
     `import { queryOptions } from "@tanstack/react-query"
-import { organizationKeys, list${D} } from "@workspace/api-client"
-import type { ${E}ListQuery } from "@workspace/contracts"
+import { organizationKeys, list${D} } from "@tenaro/api-client"
+import type { ${E}ListQuery } from "@tenaro/contracts"
 
 export const ${e}Keys = { all: (organizationId: string) => [...organizationKeys.scope(organizationId), "${d}"] as const }
 export function ${e}ListOptions(organizationId: string, search: ${E}ListQuery, locale: string, authorizationVersion: number) {
@@ -269,7 +269,7 @@ export function ${e}ListOptions(organizationId: string, search: ${E}ListQuery, l
     `apps/tenant/src/features/${d}/${d}-route.tsx`,
     `import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ${D}List } from "./${d}-list"
-import type { ${E}ListQuery } from "@workspace/contracts"
+import type { ${E}ListQuery } from "@tenaro/contracts"
 const path = "/app/${d}/$organizationId"
 export function ${D}Route() {
   const { organizationId } = useParams({ from: path })
@@ -325,16 +325,16 @@ function listTemplate({ d, e, E, D, minimum, maximum }) {
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { FormDialog, ResourceList } from "@workspace/admin"
-import { DataTable, DataTableColumnHeader } from "@workspace/admin/data-table"
-import type { DataTableProps, DataTableStatus } from "@workspace/admin/data-table"
-import { ApiClientError, create${E}, delete${E}, getOrganizationAccessOptions, organizationKeys } from "@workspace/api-client"
-import { Create${E}Schema, create${E}NameSchema, type ${E}ListQuery, type ${E}Response } from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@workspace/ui/components/alert-dialog"
+import { FormDialog, ResourceList } from "@tenaro/admin"
+import { DataTable, DataTableColumnHeader } from "@tenaro/admin/data-table"
+import type { DataTableProps, DataTableStatus } from "@tenaro/admin/data-table"
+import { ApiClientError, create${E}, delete${E}, getOrganizationAccessOptions, organizationKeys } from "@tenaro/api-client"
+import { Create${E}Schema, create${E}NameSchema, type ${E}ListQuery, type ${E}Response } from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Field, FieldError, FieldLabel } from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@tenaro/ui/components/alert-dialog"
 import { authClient } from "@/lib/auth-client"
 import { ${e}Keys, ${e}ListOptions } from "./${d}-query"
 

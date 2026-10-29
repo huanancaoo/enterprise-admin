@@ -7,8 +7,8 @@ import {
   requestLanguageHeader,
   saveProjectContent,
   uploadOrganizationFile,
-} from "@workspace/api-client"
-import { SaveProjectEditorContentSchema } from "@workspace/rich-text"
+} from "@tenaro/api-client"
+import { SaveProjectEditorContentSchema } from "@tenaro/rich-text"
 import { downloadProtectedFile } from "../files/protected-file-download"
 import type {
   FileEntryResponse,
@@ -19,7 +19,7 @@ import type {
   SaveProjectContent,
   SupportedLocale,
   UploadFileFields,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export type ProjectContentPorts = {
   read: (

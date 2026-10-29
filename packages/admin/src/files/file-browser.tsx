@@ -15,18 +15,18 @@ import {
 } from "react"
 import { useTranslation } from "react-i18next"
 import type { RowSelectionState } from "@tanstack/react-table"
-import type { FileListQuery } from "@workspace/contracts"
-import { PermissionDeniedState } from "@workspace/admin"
+import type { FileListQuery } from "@tenaro/contracts"
+import { PermissionDeniedState } from "@tenaro/admin"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   createDataTableSelectColumn,
   type DataTableStatus,
-} from "@workspace/admin/data-table"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/data-table"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import { ChevronRightIcon, MapPinIcon } from "lucide-react"
 import { FileEntryIcon } from "./file-presentation"
 import { fileTypeLabel, formatFileSize } from "./file-format"

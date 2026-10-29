@@ -41,16 +41,16 @@ API 的 `MONITOR_PROMETHEUS_URL` 由部署指定，发行 Compose 使用内部 P
 
 ## 本机开发接入
 
-`compose.observability.yaml` 只包含 Collector、Prometheus 和 Jaeger，复用发行镜像配方与观测配置。使用当前 PostgreSQL、Redis、存储所在的 Compose 项目名启动这三个服务，不重建业务底座。以下命令中的 `enterprise-admin` 应与当前本机项目名一致；不要附加 `--remove-orphans`。
+`compose.observability.yaml` 只包含 Collector、Prometheus 和 Jaeger，复用发行镜像配方与观测配置。使用当前 PostgreSQL、Redis、存储所在的 Compose 项目名启动这三个服务，不重建业务底座。以下命令中的 `tenaro` 应与当前本机项目名一致；不要附加 `--remove-orphans`。
 
 ```sh
-docker compose -p enterprise-admin -f compose.observability.yaml up -d otel-collector prometheus tracing
+docker compose -p tenaro -f compose.observability.yaml up -d otel-collector prometheus tracing
 ```
 
 首次使用且本机尚无三个发行观测镜像时，先构建对应目标：
 
 ```sh
-docker compose -p enterprise-admin -f compose.observability.yaml build otel-collector prometheus tracing
+docker compose -p tenaro -f compose.observability.yaml build otel-collector prometheus tracing
 ```
 
 API 与独立 Worker 均需设置 `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318`，API 另需设置 `MONITOR_PROMETHEUS_URL=http://127.0.0.1:9090`。这些仅是本机进程连接配置，不进入前端环境变量。沿用各应用现有 `.env` 中的数据库、Redis 和存储配置启动：
@@ -63,5 +63,5 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 pnpm --filter worker dev
 默认指标每 10 秒导出，Prometheus 每 15 秒采集。首次启动需要等待实际采样；HTTP 速率与耗时需要请求和多个采样点，页面在此前显示“暂无数据”。`http://127.0.0.1:9090/-/ready` 可检查 Prometheus 就绪，Jaeger 查询界面位于 `http://127.0.0.1:16686`。停止开发观测时只停止这三个服务：
 
 ```sh
-docker compose -p enterprise-admin -f compose.observability.yaml stop otel-collector prometheus tracing
+docker compose -p tenaro -f compose.observability.yaml stop otel-collector prometheus tracing
 ```

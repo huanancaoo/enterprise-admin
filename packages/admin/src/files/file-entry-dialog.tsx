@@ -3,20 +3,20 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { FileNameSchema, FolderNameSchema } from "@workspace/contracts/files"
+import { FileNameSchema, FolderNameSchema } from "@tenaro/contracts/files"
 import {
   maxFileNameBytes,
   maxFolderNameBytes,
-} from "@workspace/contracts/file-path"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/contracts/file-path"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import type { ReactNode } from "react"
 import type { FilePathCommand } from "./use-file-path-operations"
 

@@ -6,7 +6,7 @@ import {
   platformUserFixture,
   platformUserFullEmail,
   type PlatformUsersScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { PlatformReadPageStory } from "../platform-read-page.story-fixture"
 import { UserCombobox } from "../../components/user-combobox"
 import { useState } from "react"

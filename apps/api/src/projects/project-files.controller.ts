@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Put, Headers } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { IncomingHttpHeaders } from 'node:http';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   ApiErrorSchema,
   OrganizationIdSchema,
@@ -14,8 +14,8 @@ import {
   type SaveProjectContent,
   type ProjectAttachmentsResponse,
   type ProjectContentResponse,
-} from '@workspace/contracts';
-import { SaveProjectEditorContentSchema } from '@workspace/rich-text';
+} from '@tenaro/contracts';
+import { SaveProjectEditorContentSchema } from '@tenaro/rich-text';
 import {
   CurrentTenant,
   RequireTenant,

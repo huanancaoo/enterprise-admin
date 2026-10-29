@@ -1,4 +1,4 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { useCallback, useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
@@ -28,7 +28,7 @@ import {
   deletePlatformParameter,
   refreshPlatformDictionaryCache,
   refreshPlatformParameterCache,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformSystemQuerySchema,
   PlatformDictionaryItemsQuerySchema,
@@ -45,15 +45,15 @@ import {
   type PlatformDictionary,
   type PlatformDictionaryItem,
   type PlatformParameter,
-} from "@workspace/contracts/platform-system"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/contracts/platform-system"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { PlatformExportButton } from "../tasks/task-actions"
 import {

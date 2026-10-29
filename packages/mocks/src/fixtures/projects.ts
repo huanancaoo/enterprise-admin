@@ -1,4 +1,4 @@
-import type { ProjectResponse, SupportedLocale } from "@workspace/contracts"
+import type { ProjectResponse, SupportedLocale } from "@tenaro/contracts"
 
 export const organizations = [
   { id: "11111111-1111-4111-8111-111111111111", name: "North workspace" },

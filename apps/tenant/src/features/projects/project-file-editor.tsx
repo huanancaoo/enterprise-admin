@@ -1,4 +1,4 @@
-import { fileRequestErrorMessage } from "@workspace/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/admin/files"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
@@ -7,14 +7,14 @@ import {
   RichTextEditor,
   type JSONContent,
   type RichTextEditorProps,
-} from "@workspace/admin/rich-text-editor"
+} from "@tenaro/admin/rich-text-editor"
 import {
   FileVersionsSchema,
   FileVersionReferenceSchema,
   type FolderResponse,
   type FileVersionReference,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -22,20 +22,20 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldDescription,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { z } from "zod"
 import {
   ConnectedFilePickerDialog,

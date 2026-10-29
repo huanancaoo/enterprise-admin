@@ -7,7 +7,7 @@ import {
 } from "bullmq"
 import { Redis } from "ioredis"
 import { BullMQOtel } from "bullmq-otel"
-import { observeQueue, recordTaskEvent } from "@workspace/observability"
+import { observeQueue, recordTaskEvent } from "@tenaro/observability"
 import {
   assertSameIntent,
   createTaskEnvelope,
@@ -119,7 +119,7 @@ export function createTaskProducer(options: TaskRuntimeOptions) {
   const queue = new Queue(config.queueName, {
     connection: client,
     prefix: config.queuePrefix,
-    telemetry: new BullMQOtel("enterprise-admin.tasks"),
+    telemetry: new BullMQOtel("tenaro.tasks"),
     defaultJobOptions: {
       attempts: config.attempts,
       backoff: { type: "exponential", delay: config.backoffMs },
@@ -310,7 +310,7 @@ export function createTaskWorker(options: TaskRuntimeOptions) {
       lockDuration: config.lockDurationMs,
       stalledInterval: config.stalledIntervalMs,
       maxStalledCount: config.maxStalledCount,
-      telemetry: new BullMQOtel("enterprise-admin.tasks"),
+      telemetry: new BullMQOtel("tenaro.tasks"),
     }
   )
   worker.on("error", () =>

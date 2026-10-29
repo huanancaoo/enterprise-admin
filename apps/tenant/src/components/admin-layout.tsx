@@ -11,19 +11,19 @@ import {
 } from "@/lib/organization-locale-sync"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, Outlet, useNavigate, useParams } from "@tanstack/react-router"
-import { AdminPage, AppShell, WorkspacePage } from "@workspace/admin"
+import { AdminPage, AppShell, WorkspacePage } from "@tenaro/admin"
 import {
   DeviceSessionActions,
   DeviceSessionMenu,
   useAuthenticatedSession,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   ApiClientError,
   getMyPreferencesOptions,
   getOrganizationAccessOptions,
   organizationKeys,
-} from "@workspace/api-client"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/api-client"
+import { useUiLocale } from "@tenaro/i18n/react"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -31,7 +31,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/ui/components/breadcrumb"
+} from "@tenaro/ui/components/breadcrumb"
 import {
   ListTodoIcon,
   ClipboardListIcon,

@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import type { createDatabase } from '@workspace/database';
+import type { createDatabase } from '@tenaro/database';
 import type { EmailConfig } from './email-config';
 import type { EmailProvider } from './email-provider';
 import { EmailService } from './email.service';
 
-vi.mock('@workspace/database', async (original) => ({
-  ...(await original<typeof import('@workspace/database')>()),
+vi.mock('@tenaro/database', async (original) => ({
+  ...(await original<typeof import('@tenaro/database')>()),
   readPlatformDefaultLocale: () => Promise.resolve('en-US'),
 }));
 const delivery = {

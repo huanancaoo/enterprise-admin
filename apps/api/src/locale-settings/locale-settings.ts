@@ -4,12 +4,12 @@ import type {
   OrganizationSettings,
   UpdateMyPreferences,
   UpdateOrganizationSettings,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
-import { organizationSettingsRepository } from '@workspace/database/repositories/organization-settings';
+} from '@tenaro/database/tenant';
+import { organizationSettingsRepository } from '@tenaro/database/repositories/organization-settings';
 import { ApiException } from '../http/api-exception';
 import { AuthRuntime } from '../identity/auth-runtime';
 import type { Identity } from '../identity/identity.service';

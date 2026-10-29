@@ -1,5 +1,5 @@
-import { localeMeta, type EmailLocale } from '@workspace/i18n';
-import { emailCatalog, type EmailTemplateKey } from '@workspace/i18n/email';
+import { localeMeta, type EmailLocale } from '@tenaro/i18n';
+import { emailCatalog, type EmailTemplateKey } from '@tenaro/i18n/email';
 
 export const EMAIL_TEMPLATE_VERSION = 1;
 

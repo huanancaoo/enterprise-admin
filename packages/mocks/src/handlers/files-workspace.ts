@@ -6,7 +6,7 @@ import {
   maxOrganizationUploadBytes,
   type FileEntryResponse,
   type FileListQuery,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { filePickerImage, filePickerRoot } from "./file-picker"
 
 const id = (value: number) =>

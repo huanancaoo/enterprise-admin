@@ -7,7 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/ui/components/empty"
+} from "@tenaro/ui/components/empty"
 
 export interface EmptyStateContent {
   title: string

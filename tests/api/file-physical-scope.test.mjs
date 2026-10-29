@@ -48,7 +48,7 @@ describe("Files physical scope uses real PostgreSQL session ownership", () => {
     try {
       await vi.waitFor(async () => {
         const blocked = await observer.query(
-          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name = 'enterprise-admin:files-physical-scope' AND wait_event = 'advisory'"
+          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name = 'tenaro:files-physical-scope' AND wait_event = 'advisory'"
         )
         expect(blocked.rows[0].count).toBe(1)
       })
@@ -83,7 +83,7 @@ describe("Files physical scope uses real PostgreSQL session ownership", () => {
     try {
       await vi.waitFor(async () => {
         const waiting = await observer.query(
-          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='enterprise-admin:files-physical-scope' AND wait_event='advisory'"
+          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='tenaro:files-physical-scope' AND wait_event='advisory'"
         )
         expect(waiting.rows[0].count).toBe(1)
       })
@@ -92,7 +92,7 @@ describe("Files physical scope uses real PostgreSQL session ownership", () => {
       expect(entered).toBe(false)
       await vi.waitFor(async () => {
         const waiting = await observer.query(
-          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='enterprise-admin:files-physical-scope' AND wait_event='advisory'"
+          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='tenaro:files-physical-scope' AND wait_event='advisory'"
         )
         expect(waiting.rows[0].count).toBe(0)
       })
@@ -131,7 +131,7 @@ describe("Files physical scope uses real PostgreSQL session ownership", () => {
       expect(workSignal.aborted).toBe(true)
       await vi.waitFor(async () => {
         const waiting = await observer.query(
-          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='enterprise-admin:files-physical-scope' AND wait_event='advisory'"
+          "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='tenaro:files-physical-scope' AND wait_event='advisory'"
         )
         expect(waiting.rows[0].count).toBe(1)
       })
@@ -233,7 +233,7 @@ describe("Files physical scope uses real PostgreSQL session ownership", () => {
     })
     await started.promise
     const holder = await observer.query(
-      "SELECT activity.pid FROM pg_stat_activity activity JOIN pg_locks locks ON locks.pid = activity.pid WHERE activity.application_name = 'enterprise-admin:files-physical-scope' AND locks.locktype = 'advisory' AND locks.granted"
+      "SELECT activity.pid FROM pg_stat_activity activity JOIN pg_locks locks ON locks.pid = activity.pid WHERE activity.application_name = 'tenaro:files-physical-scope' AND locks.locktype = 'advisory' AND locks.granted"
     )
     expect(holder.rows).toHaveLength(1)
     await observer.query("SELECT pg_terminate_backend($1)", [

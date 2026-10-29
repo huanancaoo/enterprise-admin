@@ -4,7 +4,7 @@ import { stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import type { Request, Response } from 'express';
 import { describe, expect, it, vi } from 'vitest';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { ApiException } from '../http/api-exception';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import type { z } from 'zod';

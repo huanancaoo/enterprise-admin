@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { LogOutIcon, PlusIcon, UsersIcon } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +15,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@tenaro/ui/components/dropdown-menu"
 import { PersonalAvatar } from "../components/personal-avatar"
 import { useWorkspaceAuthClient } from "./auth-client-context"
 import { useAuthAction } from "./use-auth-action"

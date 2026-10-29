@@ -1,5 +1,5 @@
 import { NotFoundException } from '@nestjs/common';
-import { ApiErrorCodeSchema } from '@workspace/contracts';
+import { ApiErrorCodeSchema } from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 import { rethrowFileError } from '../files/file-http-errors';
 import { StorageError } from '../files/storage/storage';

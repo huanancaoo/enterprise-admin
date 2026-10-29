@@ -1,18 +1,14 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import {
-  ErrorState,
-  LoadingState,
-  PermissionDeniedState,
-} from "@workspace/admin"
+import { ErrorState, LoadingState, PermissionDeniedState } from "@tenaro/admin"
 import {
   FilePickerBrowser,
   formatFileSize,
   type FileView,
-} from "@workspace/admin/files"
-import type { AnnouncementDetail } from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/files"
+import type { AnnouncementDetail } from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -20,14 +16,14 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import {
   type FileScope,
   workspaceOptions,
@@ -36,7 +32,7 @@ import {
   fileRequestErrorMessage,
   fileRequestIsDenied,
 } from "./queries"
-import { createFormatter } from "@workspace/i18n"
+import { createFormatter } from "@tenaro/i18n"
 type Attachment = AnnouncementDetail["attachments"][number]
 export type Request = {
   kind: "image" | "attachment"

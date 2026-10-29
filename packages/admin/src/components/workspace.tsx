@@ -1,16 +1,16 @@
 import { useId, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { localeMeta, supportedLocales } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+import { localeMeta, supportedLocales } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { DirectionProvider } from "@tenaro/ui/components/direction"
+import { Field, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -20,8 +20,8 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from "@workspace/ui/components/dropdown-menu"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/ui/components/dropdown-menu"
+import { Button } from "@tenaro/ui/components/button"
 import {
   GlobeIcon,
   ChevronDownIcon,
@@ -36,7 +36,7 @@ import {
   type ResolvedTheme,
   type ThemeProviderProps,
   type ThemeProviderState,
-} from "@workspace/ui/components/theme-provider"
+} from "@tenaro/ui/components/theme-provider"
 import { cn } from "cn"
 
 export { ThemeProvider }

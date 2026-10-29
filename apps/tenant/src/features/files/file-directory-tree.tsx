@@ -1,6 +1,6 @@
-import { FileDirectoryTree as Tree } from "@workspace/admin/files"
-import type { FolderResponse } from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
+import { FileDirectoryTree as Tree } from "@tenaro/admin/files"
+import type { FolderResponse } from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { getFileFolderChildrenOptions } from "./file-queries"
 type Props = {
   organizationId: string

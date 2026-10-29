@@ -14,8 +14,8 @@ import {
   type PlatformScheduleQuery,
   type PlatformScheduleRunsQuery,
   type PlatformScheduleRun,
-} from '@workspace/contracts';
-import { operationalLogger } from '@workspace/observability';
+} from '@tenaro/contracts';
+import { operationalLogger } from '@tenaro/observability';
 import { AuthRuntime } from '../../identity/auth-runtime';
 import type { PlatformPrincipal } from '../platform-access.service';
 import { PlatformMonitorService } from '../monitor/service';

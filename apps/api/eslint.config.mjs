@@ -1,3 +1,3 @@
-import { createNestConfig } from "@workspace/eslint-config/nest"
+import { createNestConfig } from '@tenaro/eslint-config/nest';
 
-export default createNestConfig(import.meta.dirname)
+export default createNestConfig(import.meta.dirname);

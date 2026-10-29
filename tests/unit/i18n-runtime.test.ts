@@ -43,7 +43,7 @@ function translationFiles(loaded: string[]) {
 describe("i18n runtime entry isolation", () => {
   it("keeps locale and formatting independent of UI, translations and i18next initialization", () => {
     const { loaded, result } = loadEntry(
-      "@workspace/i18n",
+      "@tenaro/i18n",
       'entry.createFormatter("en-US").number(1234)'
     )
     expect(result).toBe("1,234")
@@ -64,7 +64,7 @@ describe("i18n runtime entry isolation", () => {
 
   it("loads only error translations for server requests", () => {
     const { loaded, result } = loadEntry(
-      "@workspace/i18n/server",
+      "@tenaro/i18n/server",
       'entry.getTranslator("ar")("FORBIDDEN")'
     )
     expect(result).toBe("الوصول غير مسموح")
@@ -82,7 +82,7 @@ describe("i18n runtime entry isolation", () => {
 
   it("loads email copy without initializing UI or server translators", () => {
     const { loaded, result } = loadEntry(
-      "@workspace/i18n/email",
+      "@tenaro/i18n/email",
       'entry.emailCatalog["password-reset"]["en-US"].subject'
     )
     expect(result).toBe("Reset your password")
@@ -93,7 +93,7 @@ describe("i18n runtime entry isolation", () => {
   })
 
   it("uses built React helpers without importing the UI catalog", () => {
-    const { loaded } = loadEntry("@workspace/i18n/react")
+    const { loaded } = loadEntry("@tenaro/i18n/react")
     expect(translationFiles(loaded)).toEqual([])
     expect(loaded.filter((url) => /\/i18n\/src\//.test(url))).toEqual([])
     expect(

@@ -5,23 +5,23 @@ import { useMutation } from "@tanstack/react-query"
 import {
   CreatePlatformScheduleSchema,
   type CreatePlatformSchedule,
-} from "@workspace/contracts/platform-schedules"
-import { FormDialog } from "@workspace/admin"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/contracts/platform-schedules"
+import { FormDialog } from "@tenaro/admin"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 export function ScheduleEditor({

@@ -11,7 +11,7 @@ import {
   UpdateProjectSchema,
   type UpdateProject,
   type ProjectAttachment,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { organizations, projectFixtures } from "../fixtures/projects"
 import { filePickerImage, filePickerRoot } from "./file-picker"
 

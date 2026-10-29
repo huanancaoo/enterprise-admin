@@ -22,8 +22,8 @@ import {
   type UpdateWebhook,
   type CapabilityPageQuery,
   type CreateWebhook,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { Webhooks } from './webhooks';
 

@@ -13,8 +13,8 @@ import {
 import {
   ProjectListQuerySchema,
   type ProjectListQuery,
-} from "@workspace/contracts/project-query"
-import { organizations, projectScenarios } from "@workspace/mocks"
+} from "@tenaro/contracts/project-query"
+import { organizations, projectScenarios } from "@tenaro/mocks"
 import { useState } from "react"
 import { ProjectsList } from "./projects-list"
 

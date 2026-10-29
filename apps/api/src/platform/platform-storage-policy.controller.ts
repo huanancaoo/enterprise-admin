@@ -17,7 +17,7 @@ import {
   PlatformStoragePolicyUpdateResultSchema,
   UpdatePlatformStoragePolicySchema,
   type UpdatePlatformStoragePolicy,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 import { CurrentPlatform, RequirePlatform } from './platform.guard';
 import type { PlatformPrincipal } from './platform-access.service';

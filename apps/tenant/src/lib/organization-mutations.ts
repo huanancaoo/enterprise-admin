@@ -1,4 +1,4 @@
-import { authErrorMessage } from "@workspace/admin/auth"
+import { authErrorMessage } from "@tenaro/admin/auth"
 
 export function organizationWriteOptions(authorizationVersion: number) {
   return {

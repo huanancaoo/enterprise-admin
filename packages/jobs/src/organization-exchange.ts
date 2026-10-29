@@ -3,11 +3,11 @@ import {
   CreateMemberExportSchema,
   type CreateAuditExport,
   type CreateMemberExport,
-} from "@workspace/contracts"
-import { auditRepository } from "@workspace/database/repositories/audit"
-import { businessTaskRepository } from "@workspace/database/repositories/business-tasks"
-import { organizationExchangeRepository } from "@workspace/database/repositories/organization-exchange"
-import type { TenantTx } from "@workspace/database/tenant"
+} from "@tenaro/contracts"
+import { auditRepository } from "@tenaro/database/repositories/audit"
+import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
+import { organizationExchangeRepository } from "@tenaro/database/repositories/organization-exchange"
+import type { TenantTx } from "@tenaro/database/tenant"
 import type { TaskContext } from "./contract.ts"
 import { defineBusinessTask } from "./business-task.ts"
 import {

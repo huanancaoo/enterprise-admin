@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from "msw"
 import { taskCenterTask } from "../task-center"
-import { CreateOrganizationInvitationImportSchema } from "@workspace/contracts/organization-invitations"
+import { CreateOrganizationInvitationImportSchema } from "@tenaro/contracts/organization-invitations"
 
 export function createBulkInvitationScenario(
   scenario: "success" | "failure" | "pending" = "success"

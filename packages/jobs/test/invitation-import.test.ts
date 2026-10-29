@@ -3,8 +3,8 @@ import ExcelJS from "exceljs"
 import {
   CreateOrganizationInvitationImportSchema,
   ORGANIZATION_INVITATION_IMPORT_MAX_BYTES,
-} from "@workspace/contracts"
-import type { TenantTx } from "@workspace/database/tenant"
+} from "@tenaro/contracts"
+import type { TenantTx } from "@tenaro/database/tenant"
 import { createTaskEnvelope, taskContext } from "../src/contract.ts"
 import { createOrganizationInvitationImportTask } from "../src/organization-invitation-import.ts"
 import {
@@ -17,13 +17,13 @@ const mocks = vi.hoisted(() => ({
   query: vi.fn(),
   finish: vi.fn(),
 }))
-vi.mock("@workspace/database/invitation-command", () => ({
+vi.mock("@tenaro/database/invitation-command", () => ({
   createOrganizationInvitation: mocks.create,
   invitationTenantExecutor: () => ({ query: mocks.query }),
   nativeInvitationCreator: () => vi.fn(),
   invitationFailureCode: (error: { code?: string }) => error.code,
 }))
-vi.mock("@workspace/database/repositories/business-tasks", () => ({
+vi.mock("@tenaro/database/repositories/business-tasks", () => ({
   businessTaskRepository: {
     finish: mocks.finish,
   },

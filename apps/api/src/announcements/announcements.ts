@@ -12,13 +12,13 @@ import {
   AnnouncementReadersPageSchema,
   AnnouncementReadingSchema,
   AnnouncementReadResultSchema,
-} from '@workspace/contracts';
-import { AnnouncementEditorDocumentSchema } from '@workspace/rich-text';
+} from '@tenaro/contracts';
+import { AnnouncementEditorDocumentSchema } from '@tenaro/rich-text';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
-import { announcementRepository } from '@workspace/database/repositories/announcements';
+} from '@tenaro/database/tenant';
+import { announcementRepository } from '@tenaro/database/repositories/announcements';
 import { AuthRuntime } from '../identity/auth-runtime';
 import type { PlatformPrincipal } from '../platform/platform-access.service';
 import {

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { beginHttpRequest, operationalLogger } from '@workspace/observability';
+import { beginHttpRequest, operationalLogger } from '@tenaro/observability';
 import type { IRoute, NextFunction, Request, Response } from 'express';
 import onFinished from 'on-finished';
 

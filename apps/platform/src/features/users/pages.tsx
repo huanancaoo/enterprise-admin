@@ -11,43 +11,40 @@ import {
   useRouter,
 } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import {
-  ApiClientError,
-  getPlatformSensitiveProfile,
-} from "@workspace/api-client"
+import { ApiClientError, getPlatformSensitiveProfile } from "@tenaro/api-client"
 import {
   PlatformSensitiveProfileSchema,
   SensitiveProfileQuerySchema,
   type PlatformUsersPage,
   type PlatformUserDetail,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   ErrorState,
   LoadingState,
   NotFoundContent,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { ArrowLeftIcon } from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Card, CardContent, CardHeader } from "@workspace/ui/components/card"
-import { Button, buttonVariants } from "@workspace/ui/components/button"
-import { Textarea } from "@workspace/ui/components/textarea"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Card, CardContent, CardHeader } from "@tenaro/ui/components/card"
+import { Button, buttonVariants } from "@tenaro/ui/components/button"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldGroup,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import {
   Dialog,
   DialogContent,
@@ -56,7 +53,7 @@ import {
   DialogDescription,
   DialogTrigger,
   DialogClose,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import {
   CreatePlatformAccount,

@@ -8,21 +8,21 @@ import {
   updatePlatformUser,
   setPlatformUserStatus,
   requestPlatformUserPasswordReset,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformUserDetailSchema,
   type PlatformUserDetail,
-} from "@workspace/contracts/platform"
-import { PlatformUserMutationResultSchema } from "@workspace/contracts/identity-management"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/contracts/platform"
+import { PlatformUserMutationResultSchema } from "@tenaro/contracts/identity-management"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldGroup,
   FieldDescription,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogContent,
@@ -31,7 +31,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { usePlatformUserChanges } from "./user-queries"
 

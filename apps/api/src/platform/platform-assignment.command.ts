@@ -4,7 +4,7 @@ import { CommandRunner, Option, SubCommand } from 'nest-commander';
 import {
   managePlatformAssignment,
   type PlatformRole,
-} from '@workspace/database/platform-assignment-admin';
+} from '@tenaro/database/platform-assignment-admin';
 
 interface AssignmentOptions {
   userId: string;

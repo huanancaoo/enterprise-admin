@@ -3,15 +3,15 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { FormDialog } from "@workspace/admin"
-import { organizationKeys } from "@workspace/api-client"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+import { FormDialog } from "@tenaro/admin"
+import { organizationKeys } from "@tenaro/api-client"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { authClient } from "@/lib/auth-client"
 import {
   OrganizationMutationError,

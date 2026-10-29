@@ -1,8 +1,8 @@
-import { createUiI18n } from "@workspace/i18n/ui"
-import { UiI18nProvider } from "@workspace/i18n/react"
-import { AdminDirectionProvider } from "@workspace/admin/workspace"
-import { bindWorkspaceRequestLocale } from "@workspace/admin/auth"
-import { configureApiClient } from "@workspace/api-client"
+import { createUiI18n } from "@tenaro/i18n/ui"
+import { UiI18nProvider } from "@tenaro/i18n/react"
+import { AdminDirectionProvider } from "@tenaro/admin/workspace"
+import { bindWorkspaceRequestLocale } from "@tenaro/admin/auth"
+import { configureApiClient } from "@tenaro/api-client"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 

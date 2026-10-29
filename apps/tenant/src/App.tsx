@@ -14,7 +14,7 @@ import {
   ForgotPasswordPage,
   ResetPasswordPage,
   TotpChallengePage,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import { authClient } from "@/lib/auth-client"
 
 export function App() {

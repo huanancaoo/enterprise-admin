@@ -31,11 +31,11 @@ import {
   ParseUUIDPipe,
 } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { createDatabase } from '@workspace/database';
+import { createDatabase } from '@tenaro/database';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
+} from '@tenaro/database/tenant';
 import { configureApp } from '../src/http/configure-app';
 import { RequestLanguage } from '../src/http/request-language';
 import { Projects } from '../src/projects/projects';
@@ -47,7 +47,7 @@ import {
   RequireTenant,
   TenantGuard,
 } from '../src/tenancy/tenant.guard';
-import { projectRepository } from '@workspace/database/repositories/projects';
+import { projectRepository } from '@tenaro/database/repositories/projects';
 
 // 探针只在测试模块注册，不向正式应用增加业务或调试端点。
 @Controller('organizations/:organizationId/probe')
@@ -99,7 +99,7 @@ describe(
     const origin = 'http://localhost:3200';
     const emailConfig: EmailConfig = {
       smtp: { host: '127.0.0.1', port: 1025, secure: false },
-      from: { email: 'noreply@example.test', name: 'Enterprise Admin' },
+      from: { email: 'noreply@example.test', name: 'Tenaro' },
       encryptionKey: Buffer.alloc(32, 7),
       linkOrigin: origin,
       pollIntervalMs: 50,
@@ -165,7 +165,7 @@ describe(
         new GenericContainer(versions.postgresql.image)
           .withEnvironment({
             POSTGRES_USER: 'bootstrap_admin',
-            POSTGRES_DB: 'enterprise_admin',
+            POSTGRES_DB: 'tenaro',
             POSTGRES_PASSWORD: passwords[0],
             APP_MIGRATOR_PASSWORD: passwords[1],
             APP_RUNTIME_PASSWORD: passwords[2],
@@ -192,7 +192,7 @@ describe(
           .start(),
       ]);
       const url = (user: string, password: string) =>
-        `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/enterprise_admin`;
+        `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/tenaro`;
       await promisify(execFile)(
         process.execPath,
         [resolve('../../packages/database/src/migrate.ts')],

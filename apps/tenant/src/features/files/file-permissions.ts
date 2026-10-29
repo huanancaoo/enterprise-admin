@@ -1,10 +1,10 @@
 import { queryOptions } from "@tanstack/react-query"
-import { organizationKeys } from "@workspace/api-client"
+import { organizationKeys } from "@tenaro/api-client"
 import {
   canShowFileAction as canShowSharedFileAction,
   canPerformFileAction as canPerformSharedFileAction,
-} from "@workspace/admin/files"
-import type { FileEntryResponse } from "@workspace/contracts"
+} from "@tenaro/admin/files"
+import type { FileEntryResponse } from "@tenaro/contracts"
 import { authClient } from "@/lib/auth-client"
 import type { FilePathAction } from "./use-file-path-operations"
 

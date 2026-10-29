@@ -12,13 +12,13 @@ import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
-import { PersonalLoginLogsQuerySchema } from "@workspace/contracts/identity-management"
+} from "@tenaro/admin/auth"
+import { PersonalLoginLogsQuerySchema } from "@tenaro/contracts/identity-management"
 import {
   createPlatformIdentityScenario,
   taskCenterUser,
   type PlatformIdentityScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { PersonalLoginEventsRoute } from "./login-events-route"
 
 const authClient = createWorkspaceAuthClient()

@@ -7,7 +7,7 @@ import {
   type StartedTestContainer,
 } from "testcontainers"
 import { Pool } from "pg"
-import { platformPermissions } from "@workspace/permissions"
+import { platformPermissions } from "@tenaro/permissions"
 
 type Task = {
   id: string

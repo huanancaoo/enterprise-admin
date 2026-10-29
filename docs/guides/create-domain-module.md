@@ -20,7 +20,7 @@ pnpm domain:create --config scripts/domain-scaffold/example.json
 CLI 在写入前先运行认证 Schema 检查，再以临时 migration out 执行正式 Drizzle 生成探测。现有业务 Schema 与已记录快照不一致时拒绝生成，不把未迁移工作混入新领域。基线通过后使用正式 `pnpm db:generate` 生成结构 migration，再调用 `drizzle-kit generate --custom` 分配 RLS migration 的编号和 ledger，填入固定模板的 SELECT/INSERT/DELETE 授权、ENABLE/FORCE RLS 与组织策略。**CLI 不执行数据库迁移。** 生成完成后审查源码、权限授予和两份新迁移，再继续正式链：
 
 ```sh
-pnpm --filter @workspace/i18n exec i18next-cli types
+pnpm --filter @tenaro/i18n exec i18next-cli types
 pnpm api:openapi
 pnpm api:generate
 pnpm db:check
@@ -59,7 +59,7 @@ pnpm typecheck
 
 ```sh
 pnpm db:generate
-pnpm --filter @workspace/database exec drizzle-kit generate --custom --name=<domain>-access
+pnpm --filter @tenaro/database exec drizzle-kit generate --custom --name=<domain>-access
 pnpm db:check
 ```
 
@@ -122,7 +122,7 @@ pnpm api:check
 新 namespace 不仅要写三个 JSON，也必须注册 `resources.ts` 和 catalog 检查入口，再生成翻译类型：
 
 ```sh
-pnpm --filter @workspace/i18n exec i18next-cli types
+pnpm --filter @tenaro/i18n exec i18next-cli types
 pnpm i18n:check
 ```
 

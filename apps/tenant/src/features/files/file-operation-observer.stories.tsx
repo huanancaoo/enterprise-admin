@@ -6,9 +6,9 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import {
   FileOperationResponseSchema,
   type FileOperationResponse,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
-import { useFileOperationObserver } from "@workspace/admin/files/use-file-operation-observer"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
+import { useFileOperationObserver } from "@tenaro/admin/files/use-file-operation-observer"
 
 const operationId = "18d20750-837a-4489-8ddd-6c5e8d39df46"
 const date = "2026-10-03T00:00:00.000Z"

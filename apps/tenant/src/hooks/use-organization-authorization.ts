@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { getOrganizationAccess, organizationKeys } from "@workspace/api-client"
+import { getOrganizationAccess, organizationKeys } from "@tenaro/api-client"
 
 type Observation =
   "task-center" | "notifications" | "access-credentials" | "webhooks"

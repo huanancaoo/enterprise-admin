@@ -1,6 +1,8 @@
+name: tenaro
+
 services:
   otel-collector:
-    image: enterprise-admin-otel-collector:0.162.0-security-1
+    image: tenaro-otel-collector:0.162.0-security-1
     pull_policy: never
     build:
       context: .
@@ -12,7 +14,7 @@ services:
     ports:
       - "127.0.0.1:4318:4318"
   prometheus:
-    image: enterprise-admin-prometheus:3.15.0-security-1
+    image: tenaro-prometheus:3.15.0-security-1
     pull_policy: never
     build:
       context: .
@@ -28,7 +30,7 @@ services:
     ports:
       - "127.0.0.1:9090:9090"
   tracing:
-    image: enterprise-admin-tracing:2.22.0-security-1
+    image: tenaro-tracing:2.22.0-security-1
     pull_policy: never
     build:
       context: .

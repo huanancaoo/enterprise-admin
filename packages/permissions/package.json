@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/permissions",
+  "name": "@tenaro/permissions",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -15,8 +15,8 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3"
   },

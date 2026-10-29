@@ -1,15 +1,15 @@
 groups:
-  - name: enterprise-admin
+  - name: tenaro
     rules:
       - alert: ApiTelemetryMissing
-        expr: absent_over_time(app_process_uptime_seconds{service_name="enterprise-admin-api"}[2m])
+        expr: absent_over_time(app_process_uptime_seconds{service_name="tenaro-api"}[2m])
         for: 1m
         labels:
           severity: critical
         annotations:
           summary: API 连续缺少运行信号
       - alert: WorkerTelemetryMissing
-        expr: absent_over_time(app_process_uptime_seconds{service_name="enterprise-admin-worker"}[2m])
+        expr: absent_over_time(app_process_uptime_seconds{service_name="tenaro-worker"}[2m])
         for: 1m
         labels:
           severity: critical

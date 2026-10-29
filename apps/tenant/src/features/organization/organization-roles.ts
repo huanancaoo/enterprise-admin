@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query"
 import {
   getOrganizationRoleAccess,
   type OrganizationRoleAccess,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import { authClient } from "@/lib/auth-client"
 
 export type OrganizationRole = {

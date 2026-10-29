@@ -5,7 +5,7 @@ date: 2026-09-18
 
 # 租户后台目录用 tenant，后台领域组件仍叫 admin
 
-租户后台和后台领域组件都叫 admin 时，平台后台依赖 `@workspace/admin` 会被读成依赖租户应用。决定把租户后台目录改为 `apps/tenant`，不改 `packages/admin`。包名表示两边共用的后台组合层；应用名表示租户操作面。路由 `/app` 不随目录改。
+租户后台和后台领域组件都叫 admin 时，平台后台依赖 `@tenaro/admin` 会被读成依赖租户应用。决定把租户后台目录改为 `apps/tenant`，不改 `packages/admin`。包名表示两边共用的后台组合层；应用名表示租户操作面。路由 `/app` 不随目录改。
 
 ## Considered Options
 

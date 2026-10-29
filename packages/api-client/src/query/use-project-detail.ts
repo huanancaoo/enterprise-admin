@@ -1,5 +1,5 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query"
-import type { SupportedLocale } from "@workspace/contracts"
+import type { SupportedLocale } from "@tenaro/contracts"
 import { ApiClientError } from "../http/client"
 import { getProject } from "../generated/endpoints/projects/projects"
 import { projectKeys } from "./projects"

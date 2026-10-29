@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { FileOperationResponse } from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { FileOperationResponse } from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { FileWriteExecutor } from './file-write-executor';
 import { newUploadInput, runUpload } from './file-operation-runs';
 import type { OrganizationFileUpload } from './file-upload-stream';

@@ -3,8 +3,8 @@ import type {
   MonitorProbe,
   MonitorQueue,
   PlatformMonitor,
-} from '@workspace/contracts';
-import { createQueueMonitor, type WorkerConfig } from '@workspace/jobs';
+} from '@tenaro/contracts';
+import { createQueueMonitor, type WorkerConfig } from '@tenaro/jobs';
 import type { PoolClient } from 'pg';
 import { FilesRuntime } from '../../files/files-runtime';
 import { ApiException } from '../../http/api-exception';

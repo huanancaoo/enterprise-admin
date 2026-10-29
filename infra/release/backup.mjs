@@ -87,7 +87,7 @@ await withProjectLock(project, async () => {
     "-U",
     "bootstrap_admin",
     "-d",
-    "enterprise_admin",
+    "tenaro",
     "--format=custom"
   )
   runtime.output(

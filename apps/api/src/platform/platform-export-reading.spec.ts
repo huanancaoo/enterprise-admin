@@ -1,4 +1,4 @@
-import type { PlatformExportFilters } from '@workspace/contracts';
+import type { PlatformExportFilters } from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
 import { describe, expect, it, vi } from 'vitest';
 import type { AuthRuntime } from '../identity/auth-runtime';

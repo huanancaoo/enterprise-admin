@@ -1,5 +1,5 @@
 import { type DynamicModule, Module } from '@nestjs/common';
-import type { WorkerConfig } from '@workspace/jobs';
+import type { WorkerConfig } from '@tenaro/jobs';
 import { PlatformAccessModule } from '../platform-access.module';
 import { PlatformSystemModule } from '../system/platform-system.module';
 import { PLATFORM_TASK_CONFIG, PlatformTasks } from './platform-tasks';

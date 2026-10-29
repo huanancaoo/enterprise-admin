@@ -8,20 +8,20 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthGate, AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthGate, AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   PlatformAuditQuerySchema,
   PlatformUsersQuerySchema,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   LoginLogsQuerySchema,
   PlatformSessionsQuerySchema,
-} from "@workspace/contracts/identity-management"
+} from "@tenaro/contracts/identity-management"
 import {
   platformOrganizationActor,
   createPlatformAccessFixture,
   platformUserFixture,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { PlatformAccessDeniedPage, PlatformLoginPage } from "../App"
 import { authClient } from "../lib/auth-client"
 import { PlatformUsersPage, PlatformUserDetailPage } from "./users/pages"

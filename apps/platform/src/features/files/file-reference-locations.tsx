@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { EmptyState, ErrorState, LoadingState } from "@workspace/admin"
+import { EmptyState, ErrorState, LoadingState } from "@tenaro/admin"
 import {
   type FileScope,
   referencesOptions,

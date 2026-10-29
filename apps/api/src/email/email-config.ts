@@ -1,4 +1,4 @@
-import type { EmailLocale } from '@workspace/i18n';
+import type { EmailLocale } from '@tenaro/i18n';
 
 export type SmtpConfig = {
   host: string;

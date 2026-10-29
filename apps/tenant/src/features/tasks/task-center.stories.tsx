@@ -4,12 +4,12 @@ import { expect, userEvent, within, waitFor } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   createTaskCenterScenario,
   taskCenterOrganizationId,
   taskCenterUser,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { TaskCenter } from "./task-center"
 import type { TaskCenterSearch } from "./task-center-search"
 function TaskStory() {

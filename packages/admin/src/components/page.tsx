@@ -2,22 +2,22 @@ import { Suspense, useId, type ComponentProps, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { useDocumentTitle } from "../hooks/use-document-title"
 import { AppSidebar, type AppSidebarProps } from "./app-sidebar"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@workspace/ui/components/dialog"
-import { Skeleton } from "@workspace/ui/components/skeleton"
-import { Separator } from "@workspace/ui/components/separator"
+} from "@tenaro/ui/components/dialog"
+import { Skeleton } from "@tenaro/ui/components/skeleton"
+import { Separator } from "@tenaro/ui/components/separator"
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@workspace/ui/components/sidebar"
-import { TooltipProvider } from "@workspace/ui/components/tooltip"
+} from "@tenaro/ui/components/sidebar"
+import { TooltipProvider } from "@tenaro/ui/components/tooltip"
 import { LoaderCircle, ShieldAlert, TriangleAlert } from "lucide-react"
 import { cn } from "cn"
 

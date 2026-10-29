@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within, userEvent } from "storybook/test"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 
 const meta = {
   title: "UI/Button",

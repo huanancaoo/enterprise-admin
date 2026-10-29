@@ -8,7 +8,7 @@ import {
   getFileReferenceLocations,
   organizationKeys,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import type {
   FileBreadcrumbs,
   FileEntryResponse,
@@ -19,7 +19,7 @@ import type {
   FileReferenceLocations,
   FolderResponse,
   SupportedLocale,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export const fileKeys = {
   scope: (organizationId: string) =>

@@ -2,9 +2,9 @@ import {
   executePlatformFileBatch,
   getPlatformFileBatch,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import type { FileBatchPorts } from "@workspace/admin/files"
-import type { SupportedLocale } from "@workspace/contracts"
+} from "@tenaro/api-client"
+import type { FileBatchPorts } from "@tenaro/admin/files"
+import type { SupportedLocale } from "@tenaro/contracts"
 export function createFileBatchPorts(locale: SupportedLocale): FileBatchPorts {
   const options = (signal: AbortSignal) => ({
     signal,

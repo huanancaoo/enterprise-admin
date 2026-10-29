@@ -5,7 +5,7 @@ import {
   type MyPreferences,
   type OrganizationAccess,
   type OrganizationSettings,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { organizations } from "../fixtures/projects"
 
 export const localeSettingsUser = {

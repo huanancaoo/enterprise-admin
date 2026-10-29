@@ -2,8 +2,8 @@ import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import type {
   OrganizationRoleAccess,
   OrganizationStatus,
-} from '@workspace/contracts';
-import { delegableRolePermissions } from '@workspace/permissions';
+} from '@tenaro/contracts';
+import { delegableRolePermissions } from '@tenaro/permissions';
 import { ApiException } from '../http/api-exception';
 import { AuthRuntime } from './auth-runtime';
 import {

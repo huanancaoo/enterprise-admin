@@ -18,8 +18,8 @@ import {
   OrganizationIdSchema,
   type ExecuteFileBatch,
   type FileBatchResponse,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentTenant, RequireTenantAny } from '../tenancy/tenant.guard';
 import { FileBatches } from './file-batches';
 

@@ -9,7 +9,7 @@ import {
   restoreFileEntry,
   purgeFileEntry,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import type {
   FileEntryResponse,
   FolderResponse,
@@ -19,8 +19,8 @@ import type {
   RestoreFileEntry,
   PurgeFileEntry,
   FileOperationResponse,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { FileReferenceLocations } from "./file-reference-locations"
 import { fileKeys } from "./file-queries"
 import {
@@ -34,7 +34,7 @@ import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import {
   FilePathOperations as SharedFilePathOperations,
   type FilePathAdapter,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 export function FilePathOperations({
   userId,
   organizationId,

@@ -2,16 +2,16 @@ import { useId, useState, type ChangeEvent, type ComponentProps } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Textarea } from "@workspace/ui/components/textarea"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogContent,
@@ -19,14 +19,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 export type CatalogValues = {

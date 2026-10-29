@@ -152,7 +152,7 @@ Local 产品测试在固定 Linux Node 镜像内启动生产 API，物理根目�
 
 ```sh
 pnpm verify
-pnpm --filter @workspace/database test:compose
+pnpm --filter @tenaro/database test:compose
 ```
 
 本机 OrbStack 运行 Testcontainers 时需将 `DOCKER_HOST` 指向当前用户的 `.orbstack/run/docker.sock`，并设置 `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock`。这是运行前提，不代表任何用例通过。

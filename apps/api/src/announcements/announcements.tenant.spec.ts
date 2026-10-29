@@ -15,8 +15,8 @@ import {
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
-import { announcementRepository } from '@workspace/database/repositories/announcements';
+} from '@tenaro/database/tenant';
+import { announcementRepository } from '@tenaro/database/repositories/announcements';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { configureApp } from '../http/configure-app';
 import { TenantGuard } from '../tenancy/tenant.guard';

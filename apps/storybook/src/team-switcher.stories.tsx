@@ -1,8 +1,8 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { TeamSwitcher } from "@workspace/admin"
-import { SidebarProvider } from "@workspace/ui/components/sidebar"
+import { TeamSwitcher } from "@tenaro/admin"
+import { SidebarProvider } from "@tenaro/ui/components/sidebar"
 
 const teams = [
   { id: "north", name: "北区组织" },

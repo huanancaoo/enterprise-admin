@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import {
   type CreateFolder,
   type FileOperationResponse,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { FileWriteExecutor } from './file-write-executor';
 import { runCreateFolder } from './file-operation-runs';
 

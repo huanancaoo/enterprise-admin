@@ -14,11 +14,11 @@ export function testTemplates(input) {
     `apps/api/src/${d}/${d}.spec.ts`,
     `import { describe, expect, it, vi, afterEach } from 'vitest';
 import { ${D} } from './${d}';
-import { ${e}Repository } from '@workspace/database/repositories/${d}';
-import { auditRepository } from '@workspace/database/repositories/audit';
+import { ${e}Repository } from '@tenaro/database/repositories/${d}';
+import { auditRepository } from '@tenaro/database/repositories/audit';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import type { TenantWrite } from '../tenancy/tenant-write';
-import type { TenantContext, TenantTx } from '@workspace/database/tenant';
+import type { TenantContext, TenantTx } from '@tenaro/database/tenant';
 
 afterEach(() => vi.restoreAllMocks());
 describe('${D} write authorization and audit', () => {
@@ -120,7 +120,7 @@ describe("${D}: generated module HTTP and runtime isolation", () => {
   files.set(
     `packages/mocks/src/handlers/${d}.ts`,
     `import { http, HttpResponse, delay } from "msw"
-import { ${E}ListQuerySchema, type ${E}Response } from "@workspace/contracts"
+import { ${E}ListQuerySchema, type ${E}Response } from "@tenaro/contracts"
 const organizationId = "00000000-0000-4000-8000-000000000001"
 const row = { id: "00000000-0000-4000-8000-000000000002", organizationId, name: "${sample}", createdAt: "2026-01-01T00:00:00.000Z" }
 export function create${D}Scenario(scenario: "success" | "empty" | "loading" | "denied" | "failure" = "success") {
@@ -151,8 +151,8 @@ export function create${D}Scenario(scenario: "success" | "empty" | "loading" | "
     `import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
-import { ${E}ListQuerySchema } from "@workspace/contracts"
-import { create${D}Scenario } from "@workspace/mocks"
+import { ${E}ListQuerySchema } from "@tenaro/contracts"
+import { create${D}Scenario } from "@tenaro/mocks"
 import { ${D}List } from "./${d}-list"
 const organizationId = "00000000-0000-4000-8000-000000000001"
 function Story() {

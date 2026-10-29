@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/admin",
+  "name": "@tenaro/admin",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -32,8 +32,8 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3"
   },
@@ -44,7 +44,7 @@
     "@tiptap/extension-file-handler": "3.31.3",
     "@tiptap/pm": "3.31.3",
     "@tiptap/react": "3.31.3",
-    "@workspace/ui": "workspace:*",
+    "@tenaro/ui": "workspace:*",
     "cn": "0.3.0",
     "lucide-react": "1.46.0",
     "react": "19.3.0",
@@ -54,12 +54,12 @@
     "@tanstack/react-query": "5.102.8",
     "@tanstack/react-router": "1.170.36",
     "zod": "4.6.5",
-    "@workspace/api-client": "workspace:*",
-    "@workspace/permissions": "workspace:*",
-    "@workspace/i18n": "workspace:*",
+    "@tenaro/api-client": "workspace:*",
+    "@tenaro/permissions": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
     "react-i18next": "17.0.14",
-    "@workspace/contracts": "workspace:*",
-    "@workspace/rich-text": "workspace:*"
+    "@tenaro/contracts": "workspace:*",
+    "@tenaro/rich-text": "workspace:*"
   },
   "intent": {
     "skills": [

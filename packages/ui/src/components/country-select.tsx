@@ -15,17 +15,17 @@ import {
   ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
-} from "@workspace/ui/components/combobox"
-import { InputGroupAddon } from "@workspace/ui/components/input-group"
-import { Button } from "@workspace/ui/components/button"
-import { cn } from "@workspace/ui/lib/utils"
+} from "@tenaro/ui/components/combobox"
+import { InputGroupAddon } from "@tenaro/ui/components/input-group"
+import { Button } from "@tenaro/ui/components/button"
+import { cn } from "@tenaro/ui/lib/utils"
 import {
   COUNTRIES,
   Country,
   getCountryFlag,
   getCountryName,
   matchCountry,
-} from "@workspace/ui/lib/countries"
+} from "@tenaro/ui/lib/countries"
 import { ChevronsUpDownIcon, SearchIcon } from "lucide-react"
 
 export interface CountrySelectProps {

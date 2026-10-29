@@ -6,14 +6,14 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { PermissionDeniedState } from "@workspace/admin"
-import { ApiClientError } from "@workspace/api-client"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { PermissionDeniedState } from "@tenaro/admin"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   OrganizationIdSchema,
   type PlatformOrganizationDetail,
   type PlatformUserDetail,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import {
   Combobox,
   ComboboxClear,
@@ -25,9 +25,9 @@ import {
   ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
-} from "@workspace/ui/components/combobox"
-import { Button } from "@workspace/ui/components/button"
-import { InputGroupAddon } from "@workspace/ui/components/input-group"
+} from "@tenaro/ui/components/combobox"
+import { Button } from "@tenaro/ui/components/button"
+import { InputGroupAddon } from "@tenaro/ui/components/input-group"
 import { usePlatformAccessFailure } from "../lib/use-platform-access-failure"
 import { platformOrganizationQueries } from "../features/organizations/organization-queries"
 import { platformUserQueries } from "../features/users/user-queries"

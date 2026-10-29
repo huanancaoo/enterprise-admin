@@ -5,7 +5,7 @@ import {
   PlatformSessionsQuerySchema,
   type LoginLog,
   type PlatformSession,
-} from "@workspace/contracts/identity-management"
+} from "@tenaro/contracts/identity-management"
 
 const userId = "c7dd0a27-4f8a-4aef-8d4c-000000001001"
 const loginEvents: LoginLog[] = Array.from({ length: 25 }, (_, index) => ({

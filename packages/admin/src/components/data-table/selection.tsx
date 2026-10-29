@@ -1,8 +1,8 @@
 "use client"
 
 import { useTranslation } from "react-i18next"
-import { useUiLocale } from "@workspace/i18n/react"
-import { createFormatter } from "@workspace/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { createFormatter } from "@tenaro/i18n"
 import {
   Subscribe,
   type Row,
@@ -10,8 +10,8 @@ import {
   type Table as TanStackTable,
 } from "@tanstack/react-table"
 import { XIcon } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+import { Button } from "@tenaro/ui/components/button"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   useDataTableContext,
   type DataTableFeatures,

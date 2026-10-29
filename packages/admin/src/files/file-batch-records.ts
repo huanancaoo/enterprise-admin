@@ -2,8 +2,8 @@ import { z } from "zod"
 import {
   FileBatchActionSchema,
   FileBatchIdSchema,
-} from "@workspace/contracts/file-batches"
-import { FileOperationIdSchema } from "@workspace/contracts/files"
+} from "@tenaro/contracts/file-batches"
+import { FileOperationIdSchema } from "@tenaro/contracts/files"
 
 export const fileBatchRecordSchema = z.strictObject({
   batchId: FileBatchIdSchema,

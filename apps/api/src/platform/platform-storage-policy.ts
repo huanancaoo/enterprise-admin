@@ -4,7 +4,7 @@ import {
   type PlatformStoragePolicy,
   type PlatformStoragePolicyUpdateResult,
   type UpdatePlatformStoragePolicy,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { ApiException } from '../http/api-exception';
 import type { PlatformPrincipal } from './platform-access.service';

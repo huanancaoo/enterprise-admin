@@ -4,7 +4,7 @@ import {
   ApiErrorSchema,
   PlatformAccessSchema,
   type PlatformAccess,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { CurrentPlatform, RequirePlatform } from './platform.guard';
 import type { PlatformPrincipal } from './platform-access.service';
 

@@ -1,4 +1,4 @@
-import * as contracts from '@workspace/contracts';
+import * as contracts from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
 import {
   PlatformSystemDatabase,

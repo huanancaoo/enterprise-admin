@@ -3,9 +3,9 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'app_process_uptime_seconds{service_name="enterprise-admin-api"}'
+      - series: 'app_process_uptime_seconds{service_name="tenaro-api"}'
         values: 0+60x10
-      - series: 'app_process_uptime_seconds{service_name="enterprise-admin-worker"}'
+      - series: 'app_process_uptime_seconds{service_name="tenaro-worker"}'
         values: 0+60x10
       - series: 'task_queue_depth{queue="organization-tasks",state="waiting"}'
         values: 0+0x10
@@ -31,14 +31,12 @@ tests:
       - eval_time: 6m
         alertname: ApiTelemetryMissing
         exp_alerts:
-          - exp_labels:
-              { severity: critical, service_name: enterprise-admin-api }
+          - exp_labels: { severity: critical, service_name: tenaro-api }
             exp_annotations: { summary: API 连续缺少运行信号 }
       - eval_time: 6m
         alertname: WorkerTelemetryMissing
         exp_alerts:
-          - exp_labels:
-              { severity: critical, service_name: enterprise-admin-worker }
+          - exp_labels: { severity: critical, service_name: tenaro-worker }
             exp_annotations: { summary: Worker 连续缺少运行信号 }
       - eval_time: 6m
         alertname: TaskBacklog

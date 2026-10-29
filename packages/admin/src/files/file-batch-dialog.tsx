@@ -8,14 +8,14 @@ import {
   ExecuteFileBatchSchema,
   type ExecuteFileBatch,
   type FileBatchActionSchema,
-} from "@workspace/contracts/file-batches"
+} from "@tenaro/contracts/file-batches"
 import {
   FileEntryImpactSchema,
   type FileEntryImpact,
-} from "@workspace/contracts/files"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+} from "@tenaro/contracts/files"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Dialog,
   DialogContent,
@@ -23,14 +23,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { fileRequestErrorMessage } from "./file-errors"
 
 type Action = z.infer<typeof FileBatchActionSchema>

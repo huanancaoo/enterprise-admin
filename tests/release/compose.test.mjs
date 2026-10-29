@@ -11,7 +11,7 @@ import { firstHttpUrl, waitForMail } from "../setup/mailpit.mjs"
 import { platformTotp } from "../setup/platform-operator.mjs"
 
 const rollbackRef = process.env.RELEASE_ROLLBACK_REF
-const project = `enterprise-release-${randomBytes(6).toString("hex")}`
+const project = `tenaro-release-${randomBytes(6).toString("hex")}`
 const root = process.cwd()
 const require = createRequire(
   new URL("../../apps/api/package.json", import.meta.url)
@@ -228,7 +228,7 @@ const query = (sql) =>
     "-U",
     "bootstrap_admin",
     "-d",
-    "enterprise_admin",
+    "tenaro",
     "-v",
     "ON_ERROR_STOP=1",
     "-Atc",
@@ -348,7 +348,7 @@ async function assignment(action) {
     "--rm",
     "--no-deps",
     "-e",
-    `PLATFORM_ASSIGNMENT_DATABASE_URL=postgresql://platform_deployer:${env.PLATFORM_DEPLOYER_PASSWORD}@postgres:5432/enterprise_admin`,
+    `PLATFORM_ASSIGNMENT_DATABASE_URL=postgresql://platform_deployer:${env.PLATFORM_DEPLOYER_PASSWORD}@postgres:5432/tenaro`,
     "api",
     "node",
     "dist/console.js",
@@ -415,7 +415,7 @@ describe.sequential("local Compose release and S8 rollback", () => {
       directory = process.env.RELEASE_EVIDENCE_DIR
       await mkdir(directory, { mode: 0o700 })
     } else {
-      directory = await mkdtemp(join(tmpdir(), "enterprise-admin-release-"))
+      directory = await mkdtemp(join(tmpdir(), "tenaro-release-"))
     }
     console.log(`Release evidence: ${directory}`)
     const tenantPort = await reservePort(),
@@ -440,7 +440,7 @@ describe.sequential("local Compose release and S8 rollback", () => {
       RELEASE_TENANT_ORIGIN: `http://127.0.0.1:${tenantPort}`,
       RELEASE_PLATFORM_ORIGIN: `http://127.0.0.1:${platformPort}`,
     }
-    env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/enterprise_admin`
+    env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/tenaro`
     const previous = join(directory, "previous")
     await mkdir(previous)
     const revision = await checked("git", [
@@ -1222,11 +1222,8 @@ describe.sequential("local Compose release and S8 rollback", () => {
     const sourceCompose = (
       await readFile(join(executionRoot, "compose.release.yaml"), "utf8")
     )
-      .replace(
-        /^    image: enterprise-admin-postgres:.*$/m,
-        `    image: ${postgres}`
-      )
-      .replace(/^    image: enterprise-admin-redis:.*$/m, `    image: ${redis}`)
+      .replace(/^    image: tenaro-postgres:.*$/m, `    image: ${postgres}`)
+      .replace(/^    image: tenaro-redis:.*$/m, `    image: ${redis}`)
     await writeFile(join(legacyRoot, "compose.release.yaml"), sourceCompose)
     const sourceProject = project + "-bookworm",
       targetProject = project + "-alpine-migrated"

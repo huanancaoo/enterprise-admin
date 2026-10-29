@@ -4,7 +4,7 @@ import {
   SensitiveProfileQuerySchema,
   UpdatePlatformUserSchema,
   type PlatformUserDetail,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export const platformUserFullEmail = "mina.chen@example.test"
 export const platformUserFixture: PlatformUserDetail = {

@@ -1,6 +1,6 @@
-import type { FileEntryView as FileEntryResponse } from "@workspace/admin/files"
+import type { FileEntryView as FileEntryResponse } from "@tenaro/admin/files"
 import { createContext, useContext } from "react"
-import type { ExecuteFileBatch } from "@workspace/contracts"
+import type { ExecuteFileBatch } from "@tenaro/contracts"
 
 export const BatchActionsContext = createContext<{
   triggerId: string

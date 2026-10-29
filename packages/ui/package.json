@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/ui",
+  "name": "@tenaro/ui",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -36,8 +36,8 @@
     "@types/node": "26.5.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3"

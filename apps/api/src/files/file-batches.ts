@@ -6,13 +6,13 @@ import {
   type ExecuteFileBatch,
   type FileBatchItemResponse,
   type FileBatchResponse,
-} from '@workspace/contracts';
-import { type TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import { type TenantContext } from '@tenaro/database/tenant';
 import {
   fileRepository,
   type FileBatch,
   type FileBatchItem,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import {
   AuthorizationService,
   type PermissionRequest,

@@ -10,7 +10,7 @@ import {
   LoginMethodSchema,
   LoginResultSchema,
   type PersonalLoginLogsQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { IdentityService } from '../identity/identity.service';
 import { PlatformIdentityManagement } from './platform-identity-management';
 

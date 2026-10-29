@@ -1,4 +1,4 @@
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import { authClient } from "@/lib/auth-client"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -18,12 +18,12 @@ import {
   createProjectEditHandlers,
   organizations,
   projectFixtures,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import {
   createProjectAttachmentsScenario,
   personalAvatarUser,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 import { ProjectDetail } from "./project-detail"
 import { ProjectEditForm } from "./project-edit"
 

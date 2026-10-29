@@ -8,10 +8,10 @@ import {
   ReadAnnouncementSchema,
   type AnnouncementInboxQuery,
   type AnnouncementReading,
-} from "@workspace/contracts/platform-announcements"
-import { getDataTableQueryStatus } from "@workspace/admin/data-table"
-import type { FileContentPorts } from "@workspace/admin/rich-text-editor"
-import type { DataTableStatus } from "@workspace/admin/data-table"
+} from "@tenaro/contracts/platform-announcements"
+import { getDataTableQueryStatus } from "@tenaro/admin/data-table"
+import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
+import type { DataTableStatus } from "@tenaro/admin/data-table"
 
 type InboxPage = z.infer<typeof AnnouncementInboxPageSchema>
 

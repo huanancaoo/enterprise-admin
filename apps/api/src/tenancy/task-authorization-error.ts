@@ -1,5 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
-import { TaskAuthorizationError } from '@workspace/database/task-tenant';
+import { TaskAuthorizationError } from '@tenaro/database/task-tenant';
 import { ApiException } from '../http/api-exception';
 
 // 通知与 Webhook 只公开组织停用，其余授权拒绝保留 Nest 的 403 响应体。

@@ -4,8 +4,8 @@ import rangeParser from 'range-parser';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
-import { fileRepository } from '@workspace/database/repositories/files';
+} from '@tenaro/database/tenant';
+import { fileRepository } from '@tenaro/database/repositories/files';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { ApiException } from '../http/api-exception';
 import { FilesRuntime } from './files-runtime';

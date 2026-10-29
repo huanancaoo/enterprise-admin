@@ -1,7 +1,7 @@
 import { defineTask } from "../src/contract.ts"
 import { z } from "zod"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import type { TenantTx } from "@workspace/database/tenant"
+import type { TenantTx } from "@tenaro/database/tenant"
 import type { TaskTenantRunner } from "../src/contract.ts"
 import { readWorkerConfig } from "../src/config.ts"
 import { startBusinessTaskDispatch } from "../src/business-task-dispatch.ts"
@@ -13,13 +13,13 @@ const mocks = vi.hoisted(() => ({
   submit: vi.fn(),
   close: vi.fn(),
 }))
-vi.mock("@workspace/database/task-tenant", () => ({
+vi.mock("@tenaro/database/task-tenant", () => ({
   createTaskTenantRunner: () => mocks.run,
 }))
-vi.mock("@workspace/database/business-task-control", () => ({
+vi.mock("@tenaro/database/business-task-control", () => ({
   pendingBusinessTaskScopes: mocks.scopes,
 }))
-vi.mock("@workspace/database/repositories/business-tasks", () => ({
+vi.mock("@tenaro/database/repositories/business-tasks", () => ({
   businessTaskRepository: { find: mocks.find },
 }))
 vi.mock("../src/runtime.ts", () => ({

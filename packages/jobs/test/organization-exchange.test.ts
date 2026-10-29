@@ -5,7 +5,7 @@ import {
   createTenantExchangeTasks,
   tenantTaskPermissions,
 } from "../src/tenant-exchange.ts"
-import type { TenantTx } from "@workspace/database/tenant"
+import type { TenantTx } from "@tenaro/database/tenant"
 
 const tenantExchangeTasks = createTenantExchangeTasks({
   organization: 100,
@@ -18,15 +18,15 @@ const mocks = vi.hoisted(() => ({
   members: vi.fn(),
   countMembers: vi.fn(),
 }))
-vi.mock("@workspace/database/repositories/business-tasks", () => ({
+vi.mock("@tenaro/database/repositories/business-tasks", () => ({
   businessTaskRepository: {
     finish: mocks.finish,
   },
 }))
-vi.mock("@workspace/database/repositories/audit", () => ({
+vi.mock("@tenaro/database/repositories/audit", () => ({
   auditRepository: { listPage: mocks.listPage },
 }))
-vi.mock("@workspace/database/repositories/organization-exchange", () => ({
+vi.mock("@tenaro/database/repositories/organization-exchange", () => ({
   organizationExchangeRepository: {
     members: mocks.members,
     countMembers: mocks.countMembers,

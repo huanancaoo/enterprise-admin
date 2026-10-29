@@ -3,13 +3,13 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
-import { auditRepository } from '@workspace/database/repositories/audit';
+} from '@tenaro/database/tenant';
+import { auditRepository } from '@tenaro/database/repositories/audit';
 import type {
   AuditEvent,
   AuditEventsPage,
   AuditEventsQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 
 function filterMetadata(eventCode: string, fields: Record<string, unknown>) {

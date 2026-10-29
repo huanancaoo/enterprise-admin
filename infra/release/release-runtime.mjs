@@ -68,7 +68,7 @@ export async function sha256(path) {
 export async function withProjectLock(project, operation) {
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(project))
     throw new Error("INVALID_COMPOSE_PROJECT")
-  const path = join(tmpdir(), `enterprise-admin-release-lock-${project}`)
+  const path = join(tmpdir(), `tenaro-release-lock-${project}`)
   // 同一主机的发布、维护快照与恢复共用排他锁，不能在停写快照中途重新开启业务进程。
   await mkdir(path, { mode: 0o700 })
   try {

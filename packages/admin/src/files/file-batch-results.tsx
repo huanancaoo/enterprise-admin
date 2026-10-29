@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
-import type { FileBatchItemResponse } from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
+import type { FileBatchItemResponse } from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Table,
   TableBody,
@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 import { fileRequestErrorMessage } from "./file-errors"
 import type { FileBatchState } from "./use-file-batch"
 

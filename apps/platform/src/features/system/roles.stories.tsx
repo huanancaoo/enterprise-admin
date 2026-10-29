@@ -4,7 +4,7 @@ import {
   createPlatformEmployeesRolesScenario,
   createWorkspaceSessionHandlers,
   type PlatformEmployeesRolesScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { EmployeeRoleStory } from "./employees-roles.story-fixture"
 
 const scenario = (name: PlatformEmployeesRolesScenario = "success") => {

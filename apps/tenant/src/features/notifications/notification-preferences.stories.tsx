@@ -4,8 +4,8 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
-import { createNotificationPreferencesScenario } from "@workspace/mocks"
+} from "@tenaro/admin/auth"
+import { createNotificationPreferencesScenario } from "@tenaro/mocks"
 import { NotificationPreferencesSettings } from "./notification-preferences"
 const organizationId = "c7dd0a27-4f8a-4aef-8d4c-000000000001"
 const user = {

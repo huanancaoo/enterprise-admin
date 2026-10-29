@@ -5,17 +5,12 @@ import {
   listWebhookDeliveries,
   organizationKeys,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import { WebhookDeliveryPageSchema } from "@workspace/contracts/framework-capabilities"
-import {
-  LoadingState,
-  EmptyState,
-  ErrorState,
-  Pagination,
-} from "@workspace/admin"
-import { useUiLocale } from "@workspace/i18n/react"
-import { createFormatter } from "@workspace/i18n"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/api-client"
+import { WebhookDeliveryPageSchema } from "@tenaro/contracts/framework-capabilities"
+import { LoadingState, EmptyState, ErrorState, Pagination } from "@tenaro/admin"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { createFormatter } from "@tenaro/i18n"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -23,7 +18,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Table,
   TableBody,
@@ -31,7 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 export function WebhookDeliveries({
   organizationId,
   webhookId,

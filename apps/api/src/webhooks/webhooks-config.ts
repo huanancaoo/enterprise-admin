@@ -1,4 +1,4 @@
-import type { WorkerConfig } from '@workspace/jobs';
+import type { WorkerConfig } from '@tenaro/jobs';
 export type WebhooksConfig = {
   worker: WorkerConfig;
   timeoutMs: number;

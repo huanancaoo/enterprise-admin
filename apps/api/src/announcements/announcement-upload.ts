@@ -12,7 +12,7 @@ import { verifyImageContent } from '../media/verify-image-content';
 
 const maximumBytes = 100 * 1024 ** 2;
 export async function readAnnouncementUpload(request: Request) {
-  const directory = await mkdtemp(join(tmpdir(), 'enterprise-announcement-'));
+  const directory = await mkdtemp(join(tmpdir(), 'tenaro-announcement-'));
   const path = join(directory, 'content');
   const dispose = () => rm(directory, { recursive: true, force: true });
   let name = '';

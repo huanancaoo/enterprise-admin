@@ -1,8 +1,8 @@
 import { StoryProviders } from "./providers"
-import type { SupportedLocale } from "@workspace/i18n"
+import type { SupportedLocale } from "@tenaro/i18n"
 import "./preview.css"
 import type { Preview, Decorator } from "@storybook/react-vite"
-import { configureApiClient } from "@workspace/api-client"
+import { configureApiClient } from "@tenaro/api-client"
 import { mswLoader } from "msw-storybook-addon/csf3"
 
 configureApiClient({ baseUrl: window.location.origin })

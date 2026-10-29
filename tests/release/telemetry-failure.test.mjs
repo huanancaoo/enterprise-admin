@@ -12,7 +12,7 @@ import { shutdownTelemetry } from "../../packages/observability/dist/index.js"
 
 const { createTaskProducer, readWorkerConfig } = createRequire(
   resolve("packages/jobs/package.json")
-)("@workspace/jobs")
+)("@tenaro/jobs")
 const { Queue } = createRequire(resolve("packages/jobs/package.json"))("bullmq")
 
 test("真实独立 Worker 的 SQL 失败保留失败与关联标识，OTLP 不导出原错误/输入/结果/状态消息", async () => {

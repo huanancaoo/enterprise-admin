@@ -4,12 +4,12 @@ import type {
   BusinessTaskResult,
   CreateProjectExport,
   CreateProjectImport,
-} from "@workspace/contracts"
-import type { TenantTx } from "@workspace/database/tenant"
-import { domainEventRepository } from "@workspace/database/repositories/domain-events"
-import { auditRepository } from "@workspace/database/repositories/audit"
-import { projectRepository } from "@workspace/database/repositories/projects"
-import { businessTaskRepository } from "@workspace/database/repositories/business-tasks"
+} from "@tenaro/contracts"
+import type { TenantTx } from "@tenaro/database/tenant"
+import { domainEventRepository } from "@tenaro/database/repositories/domain-events"
+import { auditRepository } from "@tenaro/database/repositories/audit"
+import { projectRepository } from "@tenaro/database/repositories/projects"
+import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
 import type { TaskContext } from "./contract.ts"
 import { decodeProjectImport } from "./import-projects.ts"
 

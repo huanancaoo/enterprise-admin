@@ -2,9 +2,9 @@ import {
   FormDialog,
   PermissionGate,
   PermissionDeniedState,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import { useState } from "react"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { FormDialogExample } from "./form-dialog-example"

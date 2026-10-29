@@ -3,13 +3,13 @@ import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 import { useTranslation } from "react-i18next"
 import { SearchIcon } from "lucide-react"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@tenaro/ui/components/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/ui/components/input-group"
+import { Button } from "@tenaro/ui/components/button"
 
 const schema = z.object({ query: z.string() })
 

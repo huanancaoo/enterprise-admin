@@ -5,8 +5,8 @@ import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react"
 import {
   FileVersionReferenceSchema,
   type FileVersionReference,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import { useTranslation } from "react-i18next"
 
 import { FileContentContext } from "./file-context"

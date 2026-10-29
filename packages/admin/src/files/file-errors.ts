@@ -1,4 +1,4 @@
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 export function fileRequestErrorMessage(error: unknown, generic: string) {
   return error instanceof ApiClientError ? error.body.message : generic
 }

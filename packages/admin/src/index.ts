@@ -1,4 +1,4 @@
-export { useTheme } from "@workspace/ui/components/theme-provider"
+export { useTheme } from "@tenaro/ui/components/theme-provider"
 export { AppSidebar } from "./components/app-sidebar"
 export type { AppSidebarProps } from "./components/app-sidebar"
 export { ConfirmDangerAction } from "./components/confirm-danger-action"

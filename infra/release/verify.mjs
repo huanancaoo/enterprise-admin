@@ -19,7 +19,7 @@ execFileSync(
   ["rev-parse", `${process.env.RELEASE_ROLLBACK_REF}^{commit}`],
   { stdio: "ignore" }
 )
-const evidence = await mkdtemp(join(tmpdir(), "enterprise-admin-release-gate-"))
+const evidence = await mkdtemp(join(tmpdir(), "tenaro-release-gate-"))
 const env = {
   ...process.env,
   RELEASE_EVIDENCE_DIR: join(evidence, "acceptance"),

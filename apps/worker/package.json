@@ -12,15 +12,15 @@
     "dev": "node --env-file=.env --watch src/main.ts"
   },
   "dependencies": {
-    "@workspace/database": "workspace:*",
-    "@workspace/jobs": "workspace:*",
+    "@tenaro/database": "workspace:*",
+    "@tenaro/jobs": "workspace:*",
     "pg": "8.23.0",
-    "@workspace/observability": "workspace:*"
+    "@tenaro/observability": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "26.5.1",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3",
     "@types/pg": "8.23.1"

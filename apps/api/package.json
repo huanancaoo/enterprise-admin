@@ -6,7 +6,7 @@
   "private": true,
   "license": "Apache-2.0",
   "bin": {
-    "ea": "dist/console.js"
+    "tenaro": "dist/console.js"
   },
   "scripts": {
     "build": "nest build",
@@ -32,12 +32,12 @@
     "@nestjs/platform-express": "12.0.2",
     "@nestjs/schedule": "12.0.2",
     "@nestjs/swagger": "12.0.1",
-    "@workspace/contracts": "workspace:*",
-    "@workspace/rich-text": "workspace:*",
-    "@workspace/database": "workspace:*",
-    "@workspace/i18n": "workspace:*",
-    "@workspace/jobs": "workspace:*",
-    "@workspace/permissions": "workspace:*",
+    "@tenaro/contracts": "workspace:*",
+    "@tenaro/rich-text": "workspace:*",
+    "@tenaro/database": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
+    "@tenaro/jobs": "workspace:*",
+    "@tenaro/permissions": "workspace:*",
     "better-auth": "1.7.5",
     "busboy": "1.6.0",
     "content-disposition": "3.0.0",
@@ -52,7 +52,7 @@
     "rxjs": "7.8.2",
     "sharp": "0.35.5",
     "zod": "4.6.5",
-    "@workspace/observability": "workspace:*",
+    "@tenaro/observability": "workspace:*",
     "on-finished": "2.4.1"
   },
   "devDependencies": {
@@ -67,8 +67,8 @@
     "@types/range-parser": "1.2.7",
     "@types/supertest": "7.2.1",
     "@vitest/coverage-v8": "4.1.11",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "prettier": "3.9.6",
     "source-map-support": "0.5.21",

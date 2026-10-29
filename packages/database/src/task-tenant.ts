@@ -5,7 +5,7 @@ import {
   builtInOrganizationRoleKeys,
   builtInOrganizationRolePermissions,
   type PermissionRequest,
-} from "@workspace/permissions"
+} from "@tenaro/permissions"
 import { role, type Statements } from "better-auth/plugins/access"
 import type { TenantContext, TenantTx } from "./tenant.ts"
 import { initializeTenantTransaction } from "./tenant-transaction.ts"
@@ -54,7 +54,9 @@ function membershipKernel(connection: Pool | PoolClient) {
         )
       } catch (error) {
         const message =
-          error instanceof Error && "cause" in error && error.cause instanceof Error
+          error instanceof Error &&
+          "cause" in error &&
+          error.cause instanceof Error
             ? error.cause.message
             : error instanceof Error
               ? error.message

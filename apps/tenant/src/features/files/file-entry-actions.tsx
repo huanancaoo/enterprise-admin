@@ -1,8 +1,8 @@
 import {
   FileEntryActions as SharedFileEntryActions,
   type FileEntryActionProps,
-} from "@workspace/admin/files"
-import type { FileResponse, FolderResponse } from "@workspace/contracts"
+} from "@tenaro/admin/files"
+import type { FileResponse, FolderResponse } from "@tenaro/contracts"
 import { useFilePathActions } from "./path-context"
 import { useFileUploadActions } from "./upload-context"
 

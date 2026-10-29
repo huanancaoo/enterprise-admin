@@ -1,13 +1,10 @@
 import { queryOptions, useQuery } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   getOrganizationAccessOptions,
   organizationKeys,
-} from "@workspace/api-client"
-import type {
-  FileVersionReference,
-  ProjectAttachment,
-} from "@workspace/contracts"
+} from "@tenaro/api-client"
+import type { FileVersionReference, ProjectAttachment } from "@tenaro/contracts"
 import { authClient } from "@/lib/auth-client"
 import { getFilePermissionsOptions } from "@/features/files/file-permissions"
 

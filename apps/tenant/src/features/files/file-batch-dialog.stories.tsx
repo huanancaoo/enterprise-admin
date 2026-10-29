@@ -2,23 +2,23 @@ import { useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { onlineManager } from "@tanstack/react-query"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   ExecuteFileBatchSchema,
   FileBatchResponseSchema,
   type ExecuteFileBatch,
   type FileBatchResponse,
-} from "@workspace/contracts/file-batches"
+} from "@tenaro/contracts/file-batches"
 import {
   FileResponseSchema,
   FolderResponseSchema,
   type FileEntryResponse,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
-import { FileBatchDialog } from "@workspace/admin/files/file-batch-dialog"
-import { FileBatchResults } from "@workspace/admin/files/file-batch-results"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
+import { FileBatchDialog } from "@tenaro/admin/files/file-batch-dialog"
+import { FileBatchResults } from "@tenaro/admin/files/file-batch-results"
 import { useFileBatch, type FileBatchPorts } from "./use-file-batch"
-import { fileBatchRecordKey } from "@workspace/admin/files/file-batch-records"
+import { fileBatchRecordKey } from "@tenaro/admin/files/file-batch-records"
 
 const id = (value: number) =>
   `d938c694-95d8-45b4-9ab8-${String(value).padStart(12, "0")}`

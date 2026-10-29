@@ -2,9 +2,9 @@ import { useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { ConfirmDangerAction } from "@workspace/admin"
-import { createProjectMutations } from "@workspace/api-client"
-import { useUiLocale } from "@workspace/i18n/react"
+import { ConfirmDangerAction } from "@tenaro/admin"
+import { createProjectMutations } from "@tenaro/api-client"
+import { useUiLocale } from "@tenaro/i18n/react"
 
 type ProjectDeleteProps = {
   organizationId: string

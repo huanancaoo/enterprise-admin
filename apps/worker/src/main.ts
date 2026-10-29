@@ -1,22 +1,22 @@
 import { Pool } from "pg"
-import { readWorkerConfig } from "@workspace/jobs"
-import { startBusinessTaskRuntime } from "@workspace/jobs/business-task-runtime"
+import { readWorkerConfig } from "@tenaro/jobs"
+import { startBusinessTaskRuntime } from "@tenaro/jobs/business-task-runtime"
 import { taskRegistry } from "./registry.ts"
 import {
   initializeTelemetry,
   shutdownTelemetry,
   operationalLogger,
-} from "@workspace/observability"
+} from "@tenaro/observability"
 
 async function main() {
-  initializeTelemetry("enterprise-admin-worker")
+  initializeTelemetry("tenaro-worker")
   const config = readWorkerConfig(process.env)
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL_REQUIRED")
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     connectionTimeoutMillis: config.producerTimeoutMs,
     max: config.concurrency,
-    application_name: "enterprise-admin-worker",
+    application_name: "tenaro-worker",
   })
   pool.on("error", () =>
     operationalLogger.error({

@@ -1018,7 +1018,7 @@ describe.each(["Local", "RustFS"])(
       )
       expect(writes).toHaveLength(1)
       expect(reads).toEqual([writes[0].operationId])
-      const key = `enterprise-admin:file-path-operations:${JSON.stringify([f.owner.user.id, f.organization.id])}`
+      const key = `tenaro:file-path-operations:${JSON.stringify([f.owner.user.id, f.organization.id])}`
       const ledger = await page.evaluate(
         (key) => JSON.parse(localStorage.getItem(key)),
         key
@@ -1100,7 +1100,7 @@ describe.each(["Local", "RustFS"])(
           })
           .click()
         expect(await received.promise).toBe(200)
-        const key = `enterprise-admin:file-path-operations:${JSON.stringify([f.owner.user.id, f.organization.id])}`
+        const key = `tenaro:file-path-operations:${JSON.stringify([f.owner.user.id, f.organization.id])}`
         expect(
           await page.evaluate(
             (key) => JSON.parse(localStorage.getItem(key))[0].phase,

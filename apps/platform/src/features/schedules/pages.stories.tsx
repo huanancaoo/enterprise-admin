@@ -9,11 +9,11 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   PlatformScheduleQuerySchema,
   PlatformScheduleRunsQuerySchema,
-} from "@workspace/contracts/platform-schedules"
+} from "@tenaro/contracts/platform-schedules"
 import {
   createScheduleScenario,
   createWorkspaceSessionHandlers,
@@ -21,7 +21,7 @@ import {
   scheduleFixtureId,
   scheduleFixture,
   type ScheduleScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
 import { PlatformSchedulesPage, PlatformScheduleRunsPage } from "./pages"
 import { PlatformPermission } from "../system/permission"

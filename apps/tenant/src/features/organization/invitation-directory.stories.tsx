@@ -3,7 +3,7 @@ import {
   createInvitationsScenario,
   longInvitationEmail,
   type InvitationsScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { InvitationsStory } from "./invitations.story-fixture"
 

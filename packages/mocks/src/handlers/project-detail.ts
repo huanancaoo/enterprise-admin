@@ -4,7 +4,7 @@ import {
   UpdateProjectSchema,
   type ApiError,
   type ProjectResponse,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { projectFixtures } from "../fixtures/projects"
 
 export type ProjectDetailScenario =

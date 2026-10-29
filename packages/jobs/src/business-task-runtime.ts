@@ -1,4 +1,4 @@
-import { createTaskTenantRunner } from "@workspace/database/task-tenant"
+import { createTaskTenantRunner } from "@tenaro/database/task-tenant"
 import { startBusinessTaskDispatch } from "./business-task-dispatch.ts"
 import { observeBusinessTasks } from "./business-task-observer.ts"
 import { createTaskWorker, type TaskRuntimeOptions } from "./runtime.ts"

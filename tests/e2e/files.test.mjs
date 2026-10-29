@@ -1717,7 +1717,7 @@ describe.each(["RustFS", "Local"])(
     async function records(f) {
       return page.evaluate(
         (key) => JSON.parse(localStorage.getItem(key)),
-        `enterprise-admin:file-uploads:${JSON.stringify([f.owner.user.id, f.organization.id])}`
+        `tenaro:file-uploads:${JSON.stringify([f.owner.user.id, f.organization.id])}`
       )
     }
     async function journal(f, id) {

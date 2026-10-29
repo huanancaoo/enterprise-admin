@@ -1,4 +1,4 @@
-import { createBaseConfig } from "@workspace/eslint-config/base"
+import { createBaseConfig } from "@tenaro/eslint-config/base"
 import { defineConfig } from "eslint/config"
 
 export default defineConfig([
@@ -12,12 +12,11 @@ export default defineConfig([
         {
           paths: [
             {
-              name: "@workspace/i18n",
-              message:
-                "Import @workspace/i18n/locale or @workspace/i18n/catalog.",
+              name: "@tenaro/i18n",
+              message: "Import @tenaro/i18n/locale or @tenaro/i18n/catalog.",
             },
             {
-              name: "@workspace/i18n/react",
+              name: "@tenaro/i18n/react",
               message: "Database must not import the UI i18n runtime.",
             },
           ],

@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/api-client",
+  "name": "@tenaro/api-client",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -19,13 +19,13 @@
     "@tanstack/react-query": "5.102.8",
     "@types/node": "26.5.1",
     "@types/react": "19.3.0",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "react": "19.3.0",
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "@workspace/contracts": "workspace:*"
+    "@tenaro/contracts": "workspace:*"
   }
 }

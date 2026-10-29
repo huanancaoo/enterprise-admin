@@ -4,8 +4,8 @@ import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
-import { fileRepository } from '@workspace/database/repositories/files';
+} from '@tenaro/database/tenant';
+import { fileRepository } from '@tenaro/database/repositories/files';
 import { AuthRuntime } from '../identity/auth-runtime';
 import {
   IdentityService,

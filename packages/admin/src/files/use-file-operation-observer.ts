@@ -6,7 +6,7 @@ import {
   useState,
 } from "react"
 import { QueryObserver, useQueryClient } from "@tanstack/react-query"
-import type { FileOperationResponse } from "@workspace/contracts"
+import type { FileOperationResponse } from "@tenaro/contracts"
 
 type Observation =
   | { state: "checking" }

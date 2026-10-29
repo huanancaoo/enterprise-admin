@@ -5,9 +5,9 @@ import {
   type FilePickerProps,
   type FolderPickerProps,
   fileRequestErrorMessage,
-} from "@workspace/admin/files"
-import type { FileResponse, FolderResponse } from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/admin/files"
+import type { FileResponse, FolderResponse } from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { getFilePickerAdapter } from "./file-queries"
 
 type Owner = { organizationId: string; authorizationVersion: number }

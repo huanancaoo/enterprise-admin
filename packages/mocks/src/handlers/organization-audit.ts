@@ -3,7 +3,7 @@ import {
   AuditEventsQuerySchema,
   type AuditEvent,
   type AuditEventsQuery,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { organizations } from "../fixtures/projects"
 
 export const organizationAuditFixture: AuditEvent = {

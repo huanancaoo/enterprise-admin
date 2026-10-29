@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import type { AnnouncementDetail } from "@workspace/contracts"
+import type { AnnouncementDetail } from "@tenaro/contracts"
 import { useFileScope } from "./queries"
 import {
   AnnouncementFilePickerDialog,

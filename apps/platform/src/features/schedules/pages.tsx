@@ -8,14 +8,14 @@ import {
 } from "@tanstack/react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { AdminPage, ConfirmDangerAction } from "@workspace/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { AdminPage, ConfirmDangerAction } from "@tenaro/admin"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import {
   createPlatformSchedule,
   deletePlatformSchedule,
@@ -24,7 +24,7 @@ import {
   listPlatformScheduleRuns,
   runPlatformSchedule,
   updatePlatformSchedule,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformSchedulePageSchema,
   PlatformScheduleRunPageSchema,
@@ -32,11 +32,11 @@ import {
   type CreatePlatformSchedule,
   type PlatformSchedule,
   type PlatformScheduleRun,
-} from "@workspace/contracts/platform-schedules"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/platform-schedules"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { ScheduleEditor } from "./editor"
 

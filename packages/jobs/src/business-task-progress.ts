@@ -1,10 +1,7 @@
-import { BusinessTaskErrorCodeSchema } from "@workspace/contracts"
-import { recordBusinessTaskAttempt } from "@workspace/database/business-task-control"
-import { businessTaskRepository } from "@workspace/database/repositories/business-tasks"
-import {
-  createTenantRunner,
-  type TenantContext,
-} from "@workspace/database/tenant"
+import { BusinessTaskErrorCodeSchema } from "@tenaro/contracts"
+import { recordBusinessTaskAttempt } from "@tenaro/database/business-task-control"
+import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
+import { createTenantRunner, type TenantContext } from "@tenaro/database/tenant"
 import type { TaskSubmission } from "./runtime.ts"
 
 type BusinessTaskBinding = Parameters<typeof recordBusinessTaskAttempt>[1]

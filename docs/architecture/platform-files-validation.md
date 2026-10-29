@@ -57,7 +57,7 @@ pnpm --filter docs check:content
 pnpm test:unit
 pnpm --filter api test:e2e
 pnpm exec vitest run --config vitest.config.mjs --project api
-pnpm --filter @workspace/database test:database
+pnpm --filter @tenaro/database test:database
 pnpm --filter storybook test --maxWorkers=2
 pnpm exec vitest run --config vitest.config.e2e.mjs
 pnpm exec vitest run --config vitest.config.e2e.mjs tests/e2e/auth.test.mjs tests/e2e/platform-settings.test.mjs tests/e2e/navigation.test.mjs tests/e2e/files.test.mjs

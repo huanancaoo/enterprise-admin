@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { createMembershipTenantRunner } from '@workspace/database/task-tenant';
-import { notificationRepository } from '@workspace/database/repositories/notifications';
-import type { TenantContext, TenantTx } from '@workspace/database/tenant';
+import { createMembershipTenantRunner } from '@tenaro/database/task-tenant';
+import { notificationRepository } from '@tenaro/database/repositories/notifications';
+import type { TenantContext, TenantTx } from '@tenaro/database/tenant';
 import {
   NotificationPageSchema,
   NotificationSchema,
   type CapabilityPageQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { rethrowCapabilityAuthorizationError } from '../tenancy/task-authorization-error';
 

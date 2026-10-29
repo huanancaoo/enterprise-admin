@@ -18,41 +18,41 @@ import {
   LoadingState,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
-import { nextIdempotencyAttempt } from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/admin"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   ApiClientError,
   resumePlatformOrganization,
   suspendPlatformOrganization,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformOrganizationQuerySchema,
   type PlatformOrganizationDetail,
   type PlatformOrganizationPage,
   type TransitionOrganization,
-} from "@workspace/contracts/platform"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/contracts/platform"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { ArrowLeftIcon } from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Card, CardContent, CardHeader } from "@workspace/ui/components/card"
-import { Button, buttonVariants } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Textarea } from "@workspace/ui/components/textarea"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Card, CardContent, CardHeader } from "@tenaro/ui/components/card"
+import { Button, buttonVariants } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 

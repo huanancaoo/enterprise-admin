@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { PoolClient } from 'pg';
-import type { FileOperationResponse } from '@workspace/contracts';
-import { type TenantContext, type TenantTx } from '@workspace/database/tenant';
+import type { FileOperationResponse } from '@tenaro/contracts';
+import { type TenantContext, type TenantTx } from '@tenaro/database/tenant';
 import {
   fileBatchRootRequest,
   fileRepository,
   type FileBatch,
   type FileBatchItem,
   type FileOperation,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import { filePathPermissions } from './file-path-writes';
 import {
   AuthorizationService,

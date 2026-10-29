@@ -1,5 +1,5 @@
-import type { TenantContext } from '@workspace/database/tenant';
-import { readWorkerConfig } from '@workspace/jobs';
+import type { TenantContext } from '@tenaro/database/tenant';
+import { readWorkerConfig } from '@tenaro/jobs';
 import { beforeEach, expect, it, vi } from 'vitest';
 import type { AuthorizationService } from '../authorization/authorization.service';
 import type { AuthRuntime } from '../identity/auth-runtime';
@@ -10,8 +10,8 @@ beforeEach(() => {
   create.mockReset();
 });
 
-vi.mock('@workspace/database/task-tenant', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@workspace/database/task-tenant')>()),
+vi.mock('@tenaro/database/task-tenant', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tenaro/database/task-tenant')>()),
   createTaskTenantRunner:
     () =>
     async (
@@ -21,7 +21,7 @@ vi.mock('@workspace/database/task-tenant', async (importOriginal) => ({
     ) =>
       work(tx),
 }));
-vi.mock('@workspace/database/repositories/business-tasks', () => ({
+vi.mock('@tenaro/database/repositories/business-tasks', () => ({
   businessTaskRepository: { create },
 }));
 

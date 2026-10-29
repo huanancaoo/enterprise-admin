@@ -2,7 +2,7 @@ import { ReactNodeViewRenderer } from "@tiptap/react"
 import {
   ProjectFileAttachment,
   ProjectFileImage,
-} from "@workspace/rich-text/extensions"
+} from "@tenaro/rich-text/extensions"
 import { FileAttachmentView, FileImageView } from "./file-content"
 
 export const FileImage = ProjectFileImage.extend({

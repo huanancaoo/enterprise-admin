@@ -2,20 +2,20 @@ import { taskCenterKeys, taskIsActive } from "./task-queries"
 import { useEffect, useMemo } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   AdminPage,
   LoadingState,
   ErrorState,
   EmptyState,
   Pagination,
-} from "@workspace/admin"
-import { listTaskCenter, requestLanguageHeader } from "@workspace/api-client"
+} from "@tenaro/admin"
+import { listTaskCenter, requestLanguageHeader } from "@tenaro/api-client"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
-import { TaskCenterPageSchema } from "@workspace/contracts/framework-capabilities"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { TaskCenterPageSchema } from "@tenaro/contracts/framework-capabilities"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Table,
   TableBody,
@@ -23,8 +23,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/ui/components/table"
+import { Badge } from "@tenaro/ui/components/badge"
 import { TaskDetails } from "./task-details"
 import type { TaskCenterSearch, TaskCenterItem } from "./task-center-search"
 

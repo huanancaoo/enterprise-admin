@@ -9,32 +9,32 @@ import { getOrganizationRolesOptions } from "@/features/organization/organizatio
 import { authClient } from "@/lib/auth-client"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ConfirmDangerAction, FormDialog } from "@workspace/admin"
-import { authErrorMessage } from "@workspace/admin/auth"
+import { ConfirmDangerAction, FormDialog } from "@tenaro/admin"
+import { authErrorMessage } from "@tenaro/admin/auth"
 import {
   createDataTableColumnHelper,
   DataTable,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import { ApiClientError } from "@workspace/api-client"
-import { OrganizationInvitationDirectoryQuerySchema } from "@workspace/contracts"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/data-table"
+import { ApiClientError } from "@tenaro/api-client"
+import { OrganizationInvitationDirectoryQuerySchema } from "@tenaro/contracts"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import {
   createContext,
   useCallback,

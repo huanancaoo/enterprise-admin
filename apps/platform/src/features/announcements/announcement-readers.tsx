@@ -1,16 +1,16 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import type { z } from "zod"
-import type { AnnouncementReadersPageSchema } from "@workspace/contracts/platform-announcements"
+import type { AnnouncementReadersPageSchema } from "@tenaro/contracts/platform-announcements"
 import {
   DataTable,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@workspace/admin/data-table"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/data-table"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 
 type Reader = z.infer<typeof AnnouncementReadersPageSchema>["items"][number]
 const helper = createDataTableColumnHelper<Reader>()

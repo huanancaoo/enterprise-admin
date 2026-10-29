@@ -1,22 +1,22 @@
 import { useId, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Checkbox } from "@workspace/ui/components/checkbox"
-import { Badge } from "@workspace/ui/components/badge"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-} from "@workspace/ui/components/empty"
+} from "@tenaro/ui/components/empty"
 import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@workspace/ui/components/popover"
+} from "@tenaro/ui/components/popover"
 import {
   ChevronDownIcon,
   ChevronRightIcon,

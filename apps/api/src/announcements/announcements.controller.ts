@@ -44,8 +44,8 @@ import {
   type AnnouncementQuery,
   type CreateAnnouncement,
   type UpdateAnnouncement,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentPlatform, RequirePlatform } from '../platform/platform.guard';
 import type { PlatformPrincipal } from '../platform/platform-access.service';
 import {

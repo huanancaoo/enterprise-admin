@@ -459,7 +459,7 @@ it("shows the real unknown SMTP result after creation and reload without claimin
     await page.keyboard.press("Escape")
     await expectUI(page.getByRole("menu")).toHaveCount(0)
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-s8-invitation-unknown-ar.png"),
+      path: join(tmpdir(), "tenaro-s8-invitation-unknown-ar.png"),
       animations: "disabled",
       fullPage: true,
     })

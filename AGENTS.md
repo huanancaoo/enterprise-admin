@@ -63,7 +63,7 @@ pnpm dev
 
 浏览器测试前运行 `pnpm --filter storybook exec playwright install chromium`；涉及 Testcontainers 的测试需要可用 Docker。API 单测可用 `pnpm --filter api test -- -t "测试名称"` 聚焦。
 
-完整检查使用 `pnpm verify`。CI 还执行 `pnpm --filter @workspace/database test:compose`，具体步骤以 [CI 配置](.github/workflows/ci.yml) 为准。缺少运行前提时报告阻塞与未执行项。
+完整检查使用 `pnpm verify`。CI 还执行 `pnpm --filter @tenaro/database test:compose`，具体步骤以 [CI 配置](.github/workflows/ci.yml) 为准。缺少运行前提时报告阻塞与未执行项。
 
 ## 发布与协作
 

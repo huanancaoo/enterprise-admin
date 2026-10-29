@@ -158,7 +158,7 @@ describe(suiteName, { concurrent: false }, () => {
     )
       .withEnvironment({
         POSTGRES_USER: "bootstrap_admin",
-        POSTGRES_DB: "enterprise_admin",
+        POSTGRES_DB: "tenaro",
         POSTGRES_PASSWORD: passwords[0],
         APP_MIGRATOR_PASSWORD: passwords[1],
         APP_RUNTIME_PASSWORD: passwords[2],
@@ -181,7 +181,7 @@ describe(suiteName, { concurrent: false }, () => {
       )
       .start()
     const url = (user: string, password: string) =>
-      `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/enterprise_admin`
+      `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/tenaro`
     owner = new Pool({ connectionString: url("bootstrap_admin", passwords[0]) })
     migrationUrl = url("app_migrator", passwords[1])
     migrator = new Pool({ connectionString: migrationUrl })
@@ -210,7 +210,7 @@ describe(suiteName, { concurrent: false }, () => {
         "-U",
         "bootstrap_admin",
         "-d",
-        "enterprise_admin",
+        "tenaro",
         "-v",
         "ON_ERROR_STOP=1",
         "-f",
@@ -1100,7 +1100,7 @@ describe(suiteName, { concurrent: false }, () => {
       "CREATE DATABASE organization_status_backfill OWNER app_migrator"
     )
     const backfillUrl = migrationUrl.replace(
-      /\/enterprise_admin$/,
+      /\/tenaro$/,
       "/organization_status_backfill"
     )
     const dir = await mkdtemp(join(tmpdir(), "organization-status-backfill-"))
@@ -1196,7 +1196,7 @@ describe(suiteName, { concurrent: false }, () => {
         "SELECT * FROM drizzle.__drizzle_migrations ORDER BY id"
       )
     ).rows
-    temp = await mkdtemp(join(tmpdir(), "enterprise-migration-failure-"))
+    temp = await mkdtemp(join(tmpdir(), "tenaro-migration-failure-"))
     await mkdir(join(temp, "src"))
     await cp("src/migrate.ts", join(temp, "src/migrate.ts"))
     await cp("migrations", join(temp, "migrations"), { recursive: true })

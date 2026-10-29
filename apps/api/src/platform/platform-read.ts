@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from '@workspace/contracts';
+import type { ApiErrorCode } from '@tenaro/contracts';
 import type { Pool } from 'pg';
 import { rethrowPlatformDatabaseError } from './platform-database-error';
 

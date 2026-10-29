@@ -1,4 +1,4 @@
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import type { DataTableStatus } from "../components/data-table"
 
 export function getDataTableQueryStatus(query: {

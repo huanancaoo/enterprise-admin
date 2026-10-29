@@ -2,7 +2,7 @@ import { z } from "zod"
 import {
   FileOperationIdSchema,
   FileOperationPhaseSchema,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 
 const uploadRecordSchema = z.strictObject({
   id: FileOperationIdSchema,
@@ -22,7 +22,7 @@ export type UploadRecordStorage = Pick<Storage, "getItem" | "setItem">
 export type FileUploadRecord = z.infer<typeof uploadRecordSchema>
 
 export function uploadRecordKey(userId: string, ownerKey: string) {
-  return `enterprise-admin:file-uploads:${JSON.stringify([userId, ownerKey])}`
+  return `tenaro:file-uploads:${JSON.stringify([userId, ownerKey])}`
 }
 export function readUploadRecords(
   storage: UploadRecordStorage,

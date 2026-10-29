@@ -7,10 +7,10 @@ import {
 import {
   createMembershipTenantRunner,
   TaskAuthorizationError,
-} from '@workspace/database/task-tenant';
-import { notificationRepository } from '@workspace/database/repositories/notifications';
-import { localeMeta, type EmailLocale } from '@workspace/i18n';
-import { taskEmailCatalog } from '@workspace/i18n/email';
+} from '@tenaro/database/task-tenant';
+import { notificationRepository } from '@tenaro/database/repositories/notifications';
+import { localeMeta, type EmailLocale } from '@tenaro/i18n';
+import { taskEmailCatalog } from '@tenaro/i18n/email';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { SmtpEmailProvider } from '../email/smtp-email.provider';
 import {

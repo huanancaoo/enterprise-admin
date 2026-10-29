@@ -1,1 +1,1 @@
-export * from "@workspace/admin/files/upload-records"
+export * from "@tenaro/admin/files/upload-records"

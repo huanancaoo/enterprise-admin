@@ -180,7 +180,7 @@ importers:
       '@swc/core':
         specifier: 1.16.2
         version: 1.16.2(@swc/helpers@0.5.23)
-      '@workspace/typescript-config':
+      '@tenaro/typescript-config':
         specifier: workspace:*
         version: link:packages/typescript-config
       orval:
@@ -240,25 +240,25 @@ importers:
       '@nestjs/swagger':
         specifier: 12.0.1
         version: 12.0.1(@nestjs/common@12.0.2(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.0.2)(reflect-metadata@0.2.2)
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@workspace/database':
+      '@tenaro/database':
         specifier: workspace:*
         version: link:../../packages/database
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@workspace/jobs':
+      '@tenaro/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
-      '@workspace/observability':
+      '@tenaro/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@workspace/permissions':
+      '@tenaro/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions
-      '@workspace/rich-text':
+      '@tenaro/rich-text':
         specifier: workspace:*
         version: link:../../packages/rich-text
       better-auth:
@@ -316,6 +316,12 @@ importers:
       '@nestjs/testing':
         specifier: 12.0.2
         version: 12.0.2(@nestjs/common@12.0.2(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.0.2)(@nestjs/platform-express@12.0.2)
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/busboy':
         specifier: 1.5.4
         version: 1.5.4
@@ -343,12 +349,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: 4.1.11
         version: 4.1.11(@vitest/browser@4.1.11)(vitest@4.1.11)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -461,6 +461,12 @@ importers:
       '@tailwindcss/postcss':
         specifier: 4.3.3
         version: 4.3.3
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/hast':
         specifier: 3.0.5
         version: 3.0.5
@@ -476,12 +482,6 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -515,25 +515,25 @@ importers:
       '@tanstack/react-router':
         specifier: 1.170.36
         version: 1.170.36(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@workspace/admin':
+      '@tenaro/admin':
         specifier: workspace:*
         version: link:../../packages/admin
-      '@workspace/announcements':
+      '@tenaro/announcements':
         specifier: workspace:*
         version: link:../../packages/announcements
-      '@workspace/api-client':
+      '@tenaro/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@workspace/permissions':
+      '@tenaro/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions
-      '@workspace/ui':
+      '@tenaro/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -558,6 +558,15 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/mocks':
+        specifier: workspace:*
+        version: link:../../packages/mocks
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
@@ -570,15 +579,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: 6.1.1
         version: 6.1.1(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/mocks':
-        specifier: workspace:*
-        version: link:../../packages/mocks
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -600,22 +600,22 @@ importers:
       '@tanstack/react-query':
         specifier: 5.102.8
         version: 5.102.8(react@19.3.0)
-      '@workspace/admin':
+      '@tenaro/admin':
         specifier: workspace:*
         version: link:../../packages/admin
-      '@workspace/api-client':
+      '@tenaro/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@workspace/mocks':
+      '@tenaro/mocks':
         specifier: workspace:*
         version: link:../../packages/mocks
-      '@workspace/ui':
+      '@tenaro/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -643,6 +643,12 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
@@ -655,12 +661,6 @@ importers:
       '@vitest/browser-playwright':
         specifier: 4.1.11
         version: 4.1.11(msw@2.15.0(@types/node@26.5.1)(typescript@6.0.3))(playwright@1.63.0)(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))(vitest@4.1.11)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -697,28 +697,28 @@ importers:
       '@tanstack/react-router':
         specifier: 1.170.36
         version: 1.170.36(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@workspace/admin':
+      '@tenaro/admin':
         specifier: workspace:*
         version: link:../../packages/admin
-      '@workspace/announcements':
+      '@tenaro/announcements':
         specifier: workspace:*
         version: link:../../packages/announcements
-      '@workspace/api-client':
+      '@tenaro/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@workspace/permissions':
+      '@tenaro/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions
-      '@workspace/rich-text':
+      '@tenaro/rich-text':
         specifier: workspace:*
         version: link:../../packages/rich-text
-      '@workspace/ui':
+      '@tenaro/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       content-disposition:
@@ -746,6 +746,15 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/mocks':
+        specifier: workspace:*
+        version: link:../../packages/mocks
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
@@ -758,15 +767,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: 6.1.1
         version: 6.1.1(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/mocks':
-        specifier: workspace:*
-        version: link:../../packages/mocks
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -782,31 +782,31 @@ importers:
 
   apps/worker:
     dependencies:
-      '@workspace/database':
+      '@tenaro/database':
         specifier: workspace:*
         version: link:../../packages/database
-      '@workspace/jobs':
+      '@tenaro/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
-      '@workspace/observability':
+      '@tenaro/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       pg:
         specifier: 8.23.0
         version: 8.23.0
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -834,6 +834,24 @@ importers:
       '@tanstack/react-table':
         specifier: 9.2.4
         version: 9.2.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tenaro/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@tenaro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@tenaro/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@tenaro/permissions':
+        specifier: workspace:*
+        version: link:../permissions
+      '@tenaro/rich-text':
+        specifier: workspace:*
+        version: link:../rich-text
+      '@tenaro/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@tiptap/extension-file-handler':
         specifier: 3.31.3
         version: 3.31.3(@tiptap/core@3.31.3(@tiptap/pm@3.31.3))(@tiptap/extension-text-style@3.31.3(@tiptap/core@3.31.3(@tiptap/pm@3.31.3)))(@tiptap/pm@3.31.3)
@@ -843,24 +861,6 @@ importers:
       '@tiptap/react':
         specifier: 3.31.3
         version: 3.31.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@workspace/api-client':
-        specifier: workspace:*
-        version: link:../api-client
-      '@workspace/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@workspace/i18n':
-        specifier: workspace:*
-        version: link:../i18n
-      '@workspace/permissions':
-        specifier: workspace:*
-        version: link:../permissions
-      '@workspace/rich-text':
-        specifier: workspace:*
-        version: link:../rich-text
-      '@workspace/ui':
-        specifier: workspace:*
-        version: link:../ui
       better-auth:
         specifier: 1.7.5
         version: 1.7.5(@opentelemetry/api@1.9.1)(drizzle-orm@0.45.2(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.5)(pg@8.23.0))(pg@8.23.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -883,18 +883,18 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -907,16 +907,16 @@ importers:
       '@tanstack/react-query':
         specifier: 5.102.8
         version: 5.102.8(react@19.3.0)
-      '@workspace/admin':
+      '@tenaro/admin':
         specifier: workspace:*
         version: link:../admin
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../i18n
-      '@workspace/ui':
+      '@tenaro/ui':
         specifier: workspace:*
         version: link:../ui
       lucide-react:
@@ -935,18 +935,18 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -956,25 +956,25 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:
       '@tanstack/react-query':
         specifier: 5.102.8
         version: 5.102.8(react@19.3.0)
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -991,10 +991,10 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
-      '@workspace/eslint-config':
+      '@tenaro/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@workspace/typescript-config':
+      '@tenaro/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       eslint:
@@ -1015,10 +1015,10 @@ importers:
       '@better-auth/i18n':
         specifier: 1.7.5
         version: 1.7.5(@better-auth/core@1.7.5(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.2)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.6.5))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(better-auth@1.7.5(@opentelemetry/api@1.9.1)(drizzle-orm@0.45.2(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.5)(pg@8.23.0))(pg@8.23.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../i18n
-      '@workspace/permissions':
+      '@tenaro/permissions':
         specifier: workspace:*
         version: link:../permissions
       better-auth:
@@ -1034,18 +1034,18 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       auth:
         specifier: 1.7.5
         version: 1.7.5(@better-fetch/fetch@1.3.2)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.6.5))(chokidar@5.0.0)(drizzle-orm@0.45.2(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.5)(pg@8.23.0))(jose@6.2.12)(kysely@0.29.5)(magicast@0.5.5)(nanostores@1.5.3)(pg@8.23.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@8.1.1)
@@ -1111,15 +1111,15 @@ importers:
         specifier: 17.0.14
         version: 17.0.14(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -1132,19 +1132,19 @@ importers:
 
   packages/jobs:
     dependencies:
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@workspace/database':
+      '@tenaro/database':
         specifier: workspace:*
         version: link:../database
-      '@workspace/i18n':
+      '@tenaro/i18n':
         specifier: workspace:*
         version: link:../i18n
-      '@workspace/observability':
+      '@tenaro/observability':
         specifier: workspace:*
         version: link:../observability
-      '@workspace/permissions':
+      '@tenaro/permissions':
         specifier: workspace:*
         version: link:../permissions
       bullmq:
@@ -1169,15 +1169,15 @@ importers:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -1190,17 +1190,17 @@ importers:
 
   packages/mocks:
     dependencies:
-      '@workspace/contracts':
+      '@tenaro/contracts':
         specifier: workspace:*
         version: link:../contracts
       msw:
         specifier: 2.15.0
         version: 2.15.0(@types/node@26.5.1)(typescript@6.0.3)
     devDependencies:
-      '@workspace/eslint-config':
+      '@tenaro/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@workspace/typescript-config':
+      '@tenaro/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       eslint:
@@ -1234,15 +1234,15 @@ importers:
         specifier: 10.4.0
         version: 10.4.0
     devDependencies:
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@types/node':
         specifier: 26.5.1
         version: 26.5.1
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -1256,10 +1256,10 @@ importers:
         specifier: 1.7.5
         version: 1.7.5(@opentelemetry/api@1.9.1)(drizzle-orm@0.45.2(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.5)(pg@8.23.0))(pg@8.23.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
     devDependencies:
-      '@workspace/eslint-config':
+      '@tenaro/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@workspace/typescript-config':
+      '@tenaro/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       eslint:
@@ -1271,6 +1271,9 @@ importers:
 
   packages/rich-text:
     dependencies:
+      '@tenaro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@tiptap/core':
         specifier: 3.31.3
         version: 3.31.3(@tiptap/pm@3.31.3)
@@ -1283,17 +1286,14 @@ importers:
       '@tiptap/starter-kit':
         specifier: 3.31.3
         version: 3.31.3
-      '@workspace/contracts':
-        specifier: workspace:*
-        version: link:../contracts
       zod:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
-      '@workspace/eslint-config':
+      '@tenaro/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@workspace/typescript-config':
+      '@tenaro/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       eslint:
@@ -1368,6 +1368,12 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.0(@types/node@26.5.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1))
+      '@tenaro/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@tenaro/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       '@turbo/gen':
         specifier: 2.10.13
         version: 2.10.13(@types/node@26.5.1)
@@ -1380,12 +1386,6 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)(supports-color@8.1.1)

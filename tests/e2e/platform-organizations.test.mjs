@@ -124,7 +124,7 @@ describe("platform organizations browser flow", () => {
       ).status
     ).toBe(200)
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-issue20-en.png"),
+      path: join(tmpdir(), "tenaro-issue20-en.png"),
       fullPage: true,
     })
     await page.context().close()
@@ -313,7 +313,7 @@ describe("platform organizations browser flow", () => {
     )
     expect(violations).toEqual([])
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-issue20-ar.png"),
+      path: join(tmpdir(), "tenaro-issue20-ar.png"),
       fullPage: true,
     })
     await confirm.focus()

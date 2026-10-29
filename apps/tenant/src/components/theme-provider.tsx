@@ -6,4 +6,4 @@ export {
   type ResolvedTheme,
   type ThemeProviderProps,
   type ThemeProviderState,
-} from "@workspace/ui/components/theme-provider"
+} from "@tenaro/ui/components/theme-provider"

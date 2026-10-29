@@ -4,14 +4,14 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import {
   CountrySelect,
   type CountrySelectProps,
-} from "@workspace/ui/components/country-select"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/ui/components/country-select"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldDescription,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 

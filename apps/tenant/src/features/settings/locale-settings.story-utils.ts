@@ -5,7 +5,7 @@ import {
   securityUser,
   type LocaleSettingsScenario,
   type LocaleSettingsTarget,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
 export function localeScenario(

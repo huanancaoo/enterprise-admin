@@ -38,16 +38,10 @@ describe("S8-00: 2FA plugin session evidence (isolated PostgreSQL adapter)", () 
       await bootstrap.end()
     }
     migrator = createDatabase(
-      url("app_migrator", passwords[1]).replace(
-        "/enterprise_admin",
-        "/mfa_probe"
-      )
+      url("app_migrator", passwords[1]).replace("/tenaro", "/mfa_probe")
     ).pool
     pool = createDatabase(
-      url("app_runtime", passwords[2]).replace(
-        "/enterprise_admin",
-        "/mfa_probe"
-      )
+      url("app_runtime", passwords[2]).replace("/tenaro", "/mfa_probe")
     ).pool
     const options = {
       baseURL: origin,

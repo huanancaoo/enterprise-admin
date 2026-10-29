@@ -1,17 +1,17 @@
 import { randomUUID } from 'node:crypto';
-import type { FileOperationResponse } from '@workspace/contracts';
+import type { FileOperationResponse } from '@tenaro/contracts';
 import type {
   MoveFileEntry,
   PurgeFileEntry,
   RenameFileEntry,
   RestoreFileEntry,
   TrashFileEntry,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   fileRepository,
   type FileEntry,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import { ApiException } from '../http/api-exception';
 import type { FileWriteScope } from './file-write-executor';
 import { createFileWriteObjectPlan } from './file-object-plan';

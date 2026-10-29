@@ -1,25 +1,25 @@
-import { fileRequestErrorMessage } from "@workspace/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/admin/files"
 import { useRef, useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { EmptyState, ErrorState, LoadingState } from "@workspace/admin"
+import { EmptyState, ErrorState, LoadingState } from "@tenaro/admin"
 import {
   getFileEntry,
   listFileVersions,
   getProjectAttachmentsOptions,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   ProjectAttachmentSchema,
   type ProjectAttachment,
-} from "@workspace/contracts/project-files"
+} from "@tenaro/contracts/project-files"
 import {
   type FileVersionReference,
   type FolderResponse,
-} from "@workspace/contracts/files"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Sheet,
   SheetContent,
@@ -27,7 +27,7 @@ import {
   SheetTitle,
   SheetDescription,
   SheetClose,
-} from "@workspace/ui/components/sheet"
+} from "@tenaro/ui/components/sheet"
 import { ConnectedFilePickerDialog } from "@/features/files/connected-file-picker"
 import {
   FileDownloadButton,

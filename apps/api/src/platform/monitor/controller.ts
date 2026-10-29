@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { ApiErrorSchema, PlatformMonitorSchema } from '@workspace/contracts';
+import { ApiErrorSchema, PlatformMonitorSchema } from '@tenaro/contracts';
 import type { PlatformPrincipal } from '../platform-access.service';
 import { CurrentPlatform, RequirePlatform } from '../platform.guard';
 import { PlatformMonitorService } from './service';

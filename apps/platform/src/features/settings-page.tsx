@@ -10,39 +10,39 @@ import {
   getPlatformSettings,
   updatePlatformSettings,
   localeSettingsKeys,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformSettingsSchema,
   PlatformSettingsUpdateResultSchema,
   UpdatePlatformSettingsSchema,
   type PlatformSettings,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { nextIdempotencyAttempt } from "@workspace/admin"
-import { localeMeta } from "@workspace/i18n"
-import { Card, CardContent } from "@workspace/ui/components/card"
-import { Button } from "@workspace/ui/components/button"
-import { Textarea } from "@workspace/ui/components/textarea"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { localeMeta } from "@tenaro/i18n"
+import { Card, CardContent } from "@tenaro/ui/components/card"
+import { Button } from "@tenaro/ui/components/button"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { usePlatformAccessFailure } from "../lib/use-platform-access-failure"
 
 const formSchema = UpdatePlatformSettingsSchema.omit({ expectedVersion: true })

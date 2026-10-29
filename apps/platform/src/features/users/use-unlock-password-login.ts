@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
-import { unlockPlatformUserPasswordLogin } from "@workspace/api-client"
-import { PasswordLoginUnlockResultSchema } from "@workspace/contracts/identity-management"
+import { unlockPlatformUserPasswordLogin } from "@tenaro/api-client"
+import { PasswordLoginUnlockResultSchema } from "@tenaro/contracts/identity-management"
 import { usePlatformUserChanges } from "./user-queries"
 
 export function useUnlockPasswordLogin(userId: string) {

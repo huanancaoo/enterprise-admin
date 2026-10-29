@@ -34,7 +34,7 @@ import {
   builtInOrganizationRolePermissions,
   delegableRolePermissions,
   permissionStatements,
-} from "@workspace/permissions"
+} from "@tenaro/permissions"
 import {
   isOrganizationMember,
   readOrganizationStatus,
@@ -1356,7 +1356,7 @@ export function createAuth(
         rateLimit: { enabled: false },
       }) as BetterAuthPlugin,
       organizationPlugin,
-      twoFactor({ issuer: "Enterprise Admin" }) as BetterAuthPlugin,
+      twoFactor({ issuer: "Tenaro" }) as BetterAuthPlugin,
       // 先完成 MFA 的登录收尾，再保存可切换会话；挑战中的临时 Session 不能进入账号列表。
       multiSession() as BetterAuthPlugin,
       createAuthI18n(() =>

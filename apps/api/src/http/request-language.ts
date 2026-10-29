@@ -11,7 +11,7 @@ import {
   type InheritedLocaleResolution,
   type LocaleResolution,
   type SupportedLocale,
-} from '@workspace/i18n';
+} from '@tenaro/i18n';
 
 export class RequestLanguage {
   private platformLocale: SupportedLocale = 'zh-CN';

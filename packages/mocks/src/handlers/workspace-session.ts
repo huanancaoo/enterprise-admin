@@ -4,7 +4,7 @@ import type {
   MyPreferences,
   OrganizationStatus,
   SupportedLocale,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export function createWorkspaceSessionHandlers(options?: {
   suspendedIds?: readonly string[]

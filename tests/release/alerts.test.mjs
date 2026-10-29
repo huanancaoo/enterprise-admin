@@ -12,7 +12,7 @@ beforeAll(() =>
       "--target",
       "prometheus",
       "-t",
-      "enterprise-admin-prometheus:3.15.0-security-1",
+      "tenaro-prometheus:3.15.0-security-1",
       ".",
     ],
     { stdio: ["ignore", "ignore", "pipe"] }

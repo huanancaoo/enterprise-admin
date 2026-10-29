@@ -4,11 +4,11 @@ import {
   createRolesScenario,
   longRoleKey,
   type RolesScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import {
   builtInOrganizationRolePermissions,
   delegableRolePermissions,
-} from "@workspace/permissions"
+} from "@tenaro/permissions"
 import { RolesStory } from "./roles.story-fixture"
 
 const scenario = (name: RolesScenario = "success") => {
@@ -145,7 +145,9 @@ export const AccessLoading: Story = {
     await expect(
       within(canvasElement).getByRole("heading", { level: 1, name: "Roles" })
     ).toBeVisible()
-    await waitFor(() => expect(canvasElement.ownerDocument.title).toBe("Roles"))
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.title).toBe("Tenaro · Roles")
+    )
     await expect(within(canvasElement).queryByRole("table")).toBeNull()
   },
 }

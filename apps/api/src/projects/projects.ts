@@ -11,15 +11,15 @@ import type {
   ProjectListQuery,
   ProjectPage,
   SupportedLocale,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
-import { projectRepository } from '@workspace/database/repositories/projects';
-import { domainEventRepository } from '@workspace/database/repositories/domain-events';
-import { auditRepository } from '@workspace/database/repositories/audit';
+} from '@tenaro/database/tenant';
+import { projectRepository } from '@tenaro/database/repositories/projects';
+import { domainEventRepository } from '@tenaro/database/repositories/domain-events';
+import { auditRepository } from '@tenaro/database/repositories/audit';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { ProjectFiles } from './project-files';
 import type { PermissionRequest } from '../authorization/authorization.service';

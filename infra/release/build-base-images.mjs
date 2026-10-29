@@ -5,32 +5,16 @@ if (process.argv.length !== 2)
 // 配方固定官方源、工具链与修复依赖；不接受替换基础镜像或源码的运行参数。
 // OCI attestation 时间戳会改变缓存构建身份；源码/配方校验和 SBOM 在发行 manifest 中绑定。
 for (const [target, image, dockerfile] of [
-  [
-    "postgres",
-    "enterprise-admin-postgres:18.6-security-2",
-    "Dockerfile.database",
-  ],
-  ["redis", "enterprise-admin-redis:7.4.5-security-3", "Dockerfile.database"],
-  [
-    "mailpit",
-    "enterprise-admin-mailpit:1.30.4-security-1",
-    "Dockerfile.telemetry",
-  ],
+  ["postgres", "tenaro-postgres:18.6-security-2", "Dockerfile.database"],
+  ["redis", "tenaro-redis:7.4.5-security-3", "Dockerfile.database"],
+  ["mailpit", "tenaro-mailpit:1.30.4-security-1", "Dockerfile.telemetry"],
   [
     "otel-collector",
-    "enterprise-admin-otel-collector:0.162.0-security-1",
+    "tenaro-otel-collector:0.162.0-security-1",
     "Dockerfile.telemetry",
   ],
-  [
-    "prometheus",
-    "enterprise-admin-prometheus:3.15.0-security-1",
-    "Dockerfile.telemetry",
-  ],
-  [
-    "tracing",
-    "enterprise-admin-tracing:2.22.0-security-1",
-    "Dockerfile.telemetry",
-  ],
+  ["prometheus", "tenaro-prometheus:3.15.0-security-1", "Dockerfile.telemetry"],
+  ["tracing", "tenaro-tracing:2.22.0-security-1", "Dockerfile.telemetry"],
 ])
   execFileSync(
     "docker",

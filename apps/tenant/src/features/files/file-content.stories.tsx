@@ -1,15 +1,15 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { getOrganizationAccessOptions } from "@workspace/api-client"
+import { getOrganizationAccessOptions } from "@tenaro/api-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test"
 import {
   createFileContentScenario,
   fileContentBytes,
   filePickerImage,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { ProjectFileEditor } from "../projects/project-file-editor"
 import { FileDownloadButton, type FileContentTarget } from "./file-content"
 import { createProjectFilePorts } from "../projects/project-content-ports"

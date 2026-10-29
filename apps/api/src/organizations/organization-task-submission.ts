@@ -3,12 +3,12 @@ import type {
   CreateAuditExport,
   CreateMemberExport,
   CreateOrganizationInvitationImport,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   assertInvitationRole,
   invitationTenantExecutor,
-} from '@workspace/database/invitation-command';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/database/invitation-command';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { APIError } from 'better-auth/api';
 import { BusinessTasks } from '../business/business-tasks';
 import { ApiException } from '../http/api-exception';

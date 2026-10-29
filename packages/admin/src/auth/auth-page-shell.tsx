@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { useTranslation } from "react-i18next"
 import { GalleryVerticalEnd } from "lucide-react"
 import { useDocumentTitle } from "../hooks/use-document-title"
 import { LocaleSwitcher } from "../components/workspace"
@@ -10,6 +11,7 @@ export function AuthPageShell({
   title: string
   children: ReactNode
 }) {
+  const { t } = useTranslation("common")
   useDocumentTitle(title)
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
@@ -20,7 +22,7 @@ export function AuthPageShell({
               <GalleryVerticalEnd className="size-4" aria-hidden="true" />
             </div>
             <span className="text-sm font-semibold tracking-tight wrap-anywhere">
-              {title}
+              {t("appTitle", { title })}
             </span>
           </div>
           <LocaleSwitcher align="end" />

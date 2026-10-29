@@ -20,7 +20,7 @@ node infra/release/backup.mjs <compose-project> <release.env> <new-backup-direct
 node infra/release/publish.mjs <compose-project> <release.env>
 ```
 
-发布、备份与恢复使用同一主机的项目排他锁。进程被外部强杀后，维护者核对该进程已结束，再移除其系统临时目录中的 `enterprise-admin-release-lock-<project>`；不要在快照执行中解除锁。
+发布、备份与恢复使用同一主机的项目排他锁。进程被外部强杀后，维护者核对该进程已结束，再移除其系统临时目录中的 `tenaro-release-lock-<project>`；不要在快照执行中解除锁。
 
 ## 新安装恢复
 

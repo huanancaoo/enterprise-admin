@@ -278,7 +278,7 @@ for (const kind of ["Local", "RustFS"])
       try {
         await vi.waitFor(async () => {
           const waiting = await environment.observer.query(
-            "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='enterprise-admin:files-physical-scope' AND wait_event='advisory'"
+            "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='tenaro:files-physical-scope' AND wait_event='advisory'"
           )
           expect(waiting.rows[0].count).toBe(1)
         })
@@ -384,7 +384,7 @@ for (const kind of ["Local", "RustFS"])
         await vi.waitFor(
           async () => {
             const waiting = await environment.observer.query(
-              "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='enterprise-admin:files-physical-scope' AND wait_event_type='Lock' AND query LIKE '%file_storage_usage%'"
+              "SELECT count(*)::int AS count FROM pg_stat_activity WHERE application_name='tenaro:files-physical-scope' AND wait_event_type='Lock' AND query LIKE '%file_storage_usage%'"
             )
             expect(waiting.rows[0].count).toBe(1)
           },

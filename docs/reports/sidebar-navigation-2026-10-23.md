@@ -30,7 +30,7 @@ Platform 保留七个一级入口和 17 个业务页面：
 
 ## 删除动态菜单管理
 
-移除菜单管理页、菜单 CRUD/registry/navigation HTTP 接口、动态外链及 iframe 路由、菜单导出入口与工作簿列、相关契约和生成客户端。角色授权页从现有 `@workspace/permissions` 目录读取可授予动作，服务端仍校验授权写入。
+移除菜单管理页、菜单 CRUD/registry/navigation HTTP 接口、动态外链及 iframe 路由、菜单导出入口与工作簿列、相关契约和生成客户端。角色授权页从现有 `@tenaro/permissions` 目录读取可授予动作，服务端仍校验授权写入。
 
 迁移 `0109_remove-dynamic-menu-functions` 替换仍在使用的系统目录、角色授权与任务函数，删除菜单专用协议和函数，并从所有角色清理 `platform.menu:*`。内置角色保护触发器仅在迁移事务持锁清理期间暂停，随后恢复。
 

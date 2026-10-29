@@ -1,8 +1,8 @@
-import type { JSONContent } from "@workspace/admin/rich-text-editor"
+import type { JSONContent } from "@tenaro/admin/rich-text-editor"
 import {
   FileVersionReferenceSchema,
   type FileVersionReference,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 
 export type ProjectFileNode = {
   path: number[]

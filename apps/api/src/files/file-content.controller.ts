@@ -15,8 +15,8 @@ import {
   FileEntryIdSchema,
   FileVersionIdSchema,
   OrganizationIdSchema,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import type { Response } from 'express';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { FileContent, FileRangeError } from './file-content';

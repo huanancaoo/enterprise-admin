@@ -1,4 +1,4 @@
-import { createDatabase } from '@workspace/database';
+import { createDatabase } from '@tenaro/database';
 import type { EmailConfig } from './email-config';
 
 type RuntimePool = ReturnType<typeof createDatabase>['pool'];

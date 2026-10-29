@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { createMembersScenario, type MembersScenario } from "@workspace/mocks"
+import { createMembersScenario, type MembersScenario } from "@tenaro/mocks"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { MembersStory } from "./members.story-fixture"
 

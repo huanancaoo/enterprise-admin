@@ -2,7 +2,7 @@ import { delay, http, HttpResponse } from "msw"
 import {
   PlatformAuditQuerySchema,
   type PlatformAuditEvent,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import {
   platformOrganizationActor,
   platformOrganizationFixture,

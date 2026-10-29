@@ -3,7 +3,7 @@ import type { Pool, PoolClient } from 'pg';
 import {
   FileOperationResponseSchema,
   type FileOperationResponse,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { FileObjectPlan, type PlannedObject } from '../files/file-object-plan';
 import { FileLease } from '../files/file-lease';
 import type { FilesRuntime } from '../files/files-runtime';

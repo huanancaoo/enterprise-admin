@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-router"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { PersonalLoginLogsQuerySchema } from "@workspace/contracts/identity-management"
+import { PersonalLoginLogsQuerySchema } from "@tenaro/contracts/identity-management"
 import {
   arabicSaved,
   chooseLocale,

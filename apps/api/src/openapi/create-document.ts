@@ -7,7 +7,7 @@ import {
 
 export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
-    .setTitle('Enterprise Foundation API')
+    .setTitle('Tenaro API')
     .setVersion('0.1.0')
     .build();
 

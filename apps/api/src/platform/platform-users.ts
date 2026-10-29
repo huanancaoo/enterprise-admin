@@ -5,7 +5,7 @@ import {
   type PlatformUsersPage,
   type PlatformUserDetail,
   type PlatformSensitiveProfile,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
 import type { Identity } from '../identity/identity.service';
 import { AuthRuntime } from '../identity/auth-runtime';

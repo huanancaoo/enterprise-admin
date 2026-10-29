@@ -1,4 +1,4 @@
-# `@workspace/typescript-config`
+# `@tenaro/typescript-config`
 
 工作区 TypeScript 共享配置，适用于当前 Vite 应用和以源码方式导出的 React UI 包。
 
@@ -14,13 +14,13 @@
 
 ## 使用方式
 
-使用方声明 `@workspace/typescript-config: workspace:*`，然后通过包名继承对应预设：
+使用方声明 `@tenaro/typescript-config: workspace:*`，然后通过包名继承对应预设：
 
 ```json
 {
-  "extends": "@workspace/typescript-config/react-library.json",
+  "extends": "@tenaro/typescript-config/react-library.json",
   "compilerOptions": {
-    "paths": { "@workspace/ui/*": ["./src/*"] }
+    "paths": { "@tenaro/ui/*": ["./src/*"] }
   },
   "include": ["."],
   "exclude": ["node_modules", "dist"]

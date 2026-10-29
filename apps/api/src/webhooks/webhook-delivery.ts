@@ -8,8 +8,8 @@ import { createHmac } from 'node:crypto';
 import {
   createTaskTenantRunner,
   TaskAuthorizationError,
-} from '@workspace/database/task-tenant';
-import { webhookRepository } from '@workspace/database/repositories/webhooks';
+} from '@tenaro/database/task-tenant';
+import { webhookRepository } from '@tenaro/database/repositories/webhooks';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { webhooksConfig, type WebhooksConfig } from './webhooks-config';
 import { DeliveryLoop } from '../delivery/delivery-loop';

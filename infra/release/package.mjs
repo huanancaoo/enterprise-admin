@@ -79,7 +79,7 @@ execFileSync(
       PLATFORM_RUNTIME_PASSWORD: "package-not-running",
       PLATFORM_DEPLOYER_PASSWORD: "package-not-running",
       MIGRATION_DATABASE_URL:
-        "postgresql://not-running:not-running@postgres/enterprise_admin",
+        "postgresql://not-running:not-running@postgres/tenaro",
       BETTER_AUTH_SECRET: "package-not-running",
       EMAIL_PAYLOAD_ENCRYPTION_KEY: "package-not-running",
       GITHUB_CLIENT_ID: "package-not-running",
@@ -132,7 +132,7 @@ for (const [service, reference] of Object.entries(selected)) {
         "--volume",
         `${directory}:/release`,
         "--volume",
-        "enterprise-admin-trivy-cache:/root/.cache/trivy",
+        "tenaro-trivy-cache:/root/.cache/trivy",
         scanner,
         "image",
         "--input",

@@ -2,8 +2,8 @@ import {
   BusinessTaskResultSchema,
   type BusinessTask,
   type BusinessTaskResult,
-} from "@workspace/contracts/framework-capabilities"
-import { businessTaskRepository } from "@workspace/database/repositories/business-tasks"
+} from "@tenaro/contracts/framework-capabilities"
+import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
 import {
   defineTask,
   TaskPermanentError,

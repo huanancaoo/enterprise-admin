@@ -77,7 +77,7 @@ await restoreSnapshot(
   },
   (runtime, manifest, target) => {
     // 系统排序库改变时不复用旧卷或刷新版本号；逻辑恢复后的索引必须在目标规则下完整重建。
-    databaseQuery(runtime, "REINDEX DATABASE enterprise_admin")
+    databaseQuery(runtime, "REINDEX DATABASE tenaro")
     const invalidIndexes = Number(
       databaseQuery(
         runtime,

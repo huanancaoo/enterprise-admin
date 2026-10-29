@@ -1,8 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import {
-  AnnouncementArticle,
-  AnnouncementInbox,
-} from "@workspace/announcements"
+import { AnnouncementArticle, AnnouncementInbox } from "@tenaro/announcements"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import {
   AnnouncementEditor,

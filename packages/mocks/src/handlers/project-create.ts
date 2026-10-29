@@ -1,5 +1,5 @@
 import { delay, http, HttpResponse } from "msw"
-import { CreateProjectSchema, type CreateProject } from "@workspace/contracts"
+import { CreateProjectSchema, type CreateProject } from "@tenaro/contracts"
 
 export function createProjectHandler(
   scenario: "success" | "error" | "pending" = "success",

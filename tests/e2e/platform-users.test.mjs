@@ -101,7 +101,7 @@ describe("platform user directory browser flow", () => {
     ).toBeVisible()
     expect(await page.locator("main").innerText()).not.toContain(target.email)
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-issue21-en.png"),
+      path: join(tmpdir(), "tenaro-issue21-en.png"),
       fullPage: true,
     })
   })
@@ -245,7 +245,7 @@ describe("platform user directory browser flow", () => {
       await page.keyboard.press("Enter")
       await expectUI(dialog.getByRole("status")).toHaveText(target.email)
       await page.screenshot({
-        path: join(tmpdir(), `enterprise-admin-issue21-${locale}.png`),
+        path: join(tmpdir(), `tenaro-issue21-${locale}.png`),
         fullPage: true,
       })
     })

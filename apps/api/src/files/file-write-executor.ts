@@ -1,16 +1,16 @@
 import { Injectable, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
-import type { FileOperationResponse } from '@workspace/contracts';
+import type { FileOperationResponse } from '@tenaro/contracts';
 import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
+} from '@tenaro/database/tenant';
 import {
   fileRepository,
   type FileOperation,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import { type PermissionRequest } from '../authorization/authorization.service';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { ApiException } from '../http/api-exception';

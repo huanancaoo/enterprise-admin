@@ -12,7 +12,7 @@ import {
 } from "testcontainers"
 import { Pool } from "pg"
 import type { SecondaryStorage } from "better-auth"
-import { platformPermissions } from "@workspace/permissions"
+import { platformPermissions } from "@tenaro/permissions"
 import { createAuth, noopAuthEmailHooks } from "../src/auth.ts"
 import { createDatabase } from "../src/index.ts"
 import {
@@ -293,7 +293,7 @@ describe(
       )
         .withEnvironment({
           POSTGRES_USER: "bootstrap_admin",
-          POSTGRES_DB: "enterprise_admin",
+          POSTGRES_DB: "tenaro",
           POSTGRES_PASSWORD: secrets[0]!,
           APP_MIGRATOR_PASSWORD: secrets[1]!,
           APP_RUNTIME_PASSWORD: secrets[2]!,
@@ -315,7 +315,7 @@ describe(
         )
         .start()
       const url = (user: string, secret: string) =>
-        `postgresql://${user}:${secret}@${container!.getHost()}:${container!.getMappedPort(5432)}/enterprise_admin`
+        `postgresql://${user}:${secret}@${container!.getHost()}:${container!.getMappedPort(5432)}/tenaro`
       owner = new Pool({
         connectionString: url("bootstrap_admin", secrets[0]!),
       })

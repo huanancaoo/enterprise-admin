@@ -7,10 +7,10 @@ import {
   LoadingState,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
-import { type FileView, formatFileSize } from "@workspace/admin/files"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin"
+import { type FileView, formatFileSize } from "@tenaro/admin/files"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Table,
   TableHeader,
@@ -18,8 +18,8 @@ import {
   TableBody,
   TableRow,
   TableCell,
-} from "@workspace/ui/components/table"
-import { createFormatter } from "@workspace/i18n"
+} from "@tenaro/ui/components/table"
+import { createFormatter } from "@tenaro/i18n"
 import {
   useFileScope,
   type FileScope,

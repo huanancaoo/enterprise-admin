@@ -1,4 +1,4 @@
-# Enterprise Admin
+# Tenaro
 
 开源自托管的多租户企业应用基础框架。它不是后台 UI 模板，也不是以 Landing Page 为中心的 SaaS boilerplate，而是一套给二次开发用的 TypeScript 骨架：租户后台、平台后台、唯一 API Host、PostgreSQL 隔离，以及可复制的业务模块范式。
 
@@ -9,6 +9,10 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18.6-4169E1)
 
 [功能](#功能) · [仓库结构](#仓库结构) · [快速开始](#快速开始) · [环境配置](#环境配置) · [验证](#验证) · [文档](#文档)
+
+项目正式名称为 **Tenaro**，根包名与管理 CLI 为 `tenaro`，共享包统一使用 `@tenaro/*`，数据库和默认 Compose 项目名为 `tenaro`；GitHub 仓库地址保持现状。历史验收记录中的原始资源名、证据路径与镜像身份保留原值。范围与实际验证见[更名验证记录](docs/architecture/tenaro-rename-validation.md)。
+
+已有部署须完成数据库、命名卷和 S3 桶的数据迁移并更新环境配置后再切换，修改配置不会自动迁移已有资源。API 与 Worker 须同批切换，避免文件锁命名空间混用。浏览器上传记录与路径操作记录使用新的 `tenaro:` 存储键，不再读取原命名空间中的本地记录。
 
 > [!NOTE]
 > 截至 2026-10-13，确认的八项能力已完成本地实施与分层质量验证，并形成 0.1.0 自托管本地候选包：Alpine 正式发行验收 20/20 通过，同批 11 个实际镜像的 SBOM 与零 HIGH/CRITICAL 扫描通过，最终 manifest 已生成，包内公开加载入口完成镜像身份、平台与 1792 个文件的哈希核对。独立 Worker 是必需核心运行时，API HTTP 启动入口自动运行业务投递。完整证据见 [八项能力验收记录](docs/architecture/framework-completion-validation.md)；这些本机结果不代表远端 CI、GitHub 发行或实际生产部署。已有功能的历史证据见 [S8 验收矩阵](docs/architecture/s8-acceptance-matrix.md) 和 [S9 文件管理验收](docs/architecture/s9-files-validation.md)。
@@ -40,7 +44,7 @@
 ```text
 apps/tenant          租户后台（组织成员操作面）
 apps/platform        平台后台（平台管理员操作面）
-apps/api             NestJS API Host 与 ea CLI
+apps/api             NestJS API Host 与 tenaro CLI
 apps/docs            开发者文档站（Fumadocs）
 apps/storybook       公共组件工作台
 apps/worker          核心后台任务运行时（独立 Node/BullMQ）
@@ -79,8 +83,8 @@ flowchart LR
 需要 **Node 26.8.2**、**pnpm 12.11.2** 和可用的 **Docker**。版本以根目录 [package.json](package.json) 的 `engines` / `packageManager` 为准。
 
 ```sh
-git clone https://github.com/huanancaoo/enterprise-admin.git
-cd enterprise-admin
+git clone https://github.com/huanancaoo/enterprise-admin.git tenaro
+cd tenaro
 npm install --global pnpm@12.11.2
 pnpm install --frozen-lockfile
 ```
@@ -152,7 +156,7 @@ RustFS 只监听 `127.0.0.1:9000`，数据保存在 `rustfs_data` 持久卷。�
 FILES_STORAGE_BACKEND=s3
 FILES_S3_ENDPOINT=http://127.0.0.1:9000
 FILES_S3_REGION=us-east-1
-FILES_S3_BUCKET=enterprise-admin
+FILES_S3_BUCKET=tenaro
 FILES_S3_PREFIX=private
 FILES_S3_ACCESS_KEY_ID=<与 RUSTFS_ACCESS_KEY 相同>
 FILES_S3_SECRET_ACCESS_KEY=<与 RUSTFS_SECRET_KEY 相同>
@@ -217,7 +221,7 @@ unset PLATFORM_ADMIN_PASSWORD
 
 ```sh
 pnpm --filter api build
-PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@127.0.0.1:5432/enterprise_admin' \
+PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@127.0.0.1:5432/tenaro' \
   node apps/api/dist/console.js platform assignment grant \
   --user-id '<verified-user-uuid>' \
   --role platform_admin \
@@ -271,7 +275,7 @@ pnpm --filter storybook exec playwright install chromium
 pnpm verify
 ```
 
-`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，并额外运行 `pnpm --filter @workspace/database test:compose`。
+`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，并额外运行 `pnpm --filter @tenaro/database test:compose`。
 
 | 范围                 | 入口                                        |
 | -------------------- | ------------------------------------------- |

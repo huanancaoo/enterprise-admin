@@ -2,13 +2,13 @@ import { queryOptions } from "@tanstack/react-query"
 import {
   listOrganizationRoleDirectory,
   listOrganizationInvitationDirectory,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   OrganizationRoleDirectoryPageSchema,
   OrganizationInvitationDirectoryPageSchema,
   type OrganizationRoleDirectoryQuery,
   type OrganizationInvitationDirectoryQuery,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { organizationRolesKey } from "./organization-roles"
 import { invitationDirectoryKey } from "./organization-directory"
 

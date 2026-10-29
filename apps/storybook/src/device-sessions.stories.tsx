@@ -7,7 +7,7 @@ import {
   createWorkspaceAuthClient,
   DeviceAccountSwitcher,
   useAuthAction,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 
 const accounts = ["Alice", "Bob"].map((name) => ({
   user: {

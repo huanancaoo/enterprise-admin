@@ -3,26 +3,26 @@ import {
   BusinessTaskSchema,
   TaskCenterPageSchema,
   type CapabilityPageQuery,
-} from '@workspace/contracts';
-import { businessTaskRepository } from '@workspace/database/repositories/business-tasks';
-import { createTaskTenantRunner } from '@workspace/database/task-tenant';
+} from '@tenaro/contracts';
+import { businessTaskRepository } from '@tenaro/database/repositories/business-tasks';
+import { createTaskTenantRunner } from '@tenaro/database/task-tenant';
 import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
+} from '@tenaro/database/tenant';
 import {
   createTaskEnvelope,
   createTaskProducer,
   taskJobId,
   TaskPermanentError,
   type WorkerConfig,
-} from '@workspace/jobs';
-import { recordBusinessTaskProgress } from '@workspace/jobs/business-task-progress';
+} from '@tenaro/jobs';
+import { recordBusinessTaskProgress } from '@tenaro/jobs/business-task-progress';
 import {
   createTenantExchangeTasks,
   tenantTaskPermissions,
-} from '@workspace/jobs/tenant-exchange';
+} from '@tenaro/jobs/tenant-exchange';
 import { AuthorizationService } from '../authorization/authorization.service';
 import { ApiException } from '../http/api-exception';
 import { AuthRuntime } from '../identity/auth-runtime';

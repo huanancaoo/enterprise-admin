@@ -2,19 +2,19 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { cn } from "cn"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-} from "@workspace/ui/components/empty"
+} from "@tenaro/ui/components/empty"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
+} from "@tenaro/ui/components/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon, InboxIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root

@@ -3,9 +3,9 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { z } from "zod"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { FormDialog } from "@workspace/admin"
-import { nextIdempotencyAttempt } from "@workspace/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { FormDialog } from "@tenaro/admin"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
 import {
   ApiClientError,
   createProjectImport,
@@ -13,7 +13,7 @@ import {
   getOrganizationAccessOptions,
   organizationKeys,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   BusinessTaskSchema,
   CreateProjectImportSchema,
@@ -22,25 +22,25 @@ import {
   PROJECT_IMPORT_MAX_BYTES,
   ProjectExportFilterSchema,
   type BusinessTask,
-} from "@workspace/contracts/framework-capabilities"
-import { type ProjectListQuery } from "@workspace/contracts/project-query"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/framework-capabilities"
+import { type ProjectListQuery } from "@tenaro/contracts/project-query"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldLabel,
   FieldGroup,
   FieldError,
   FieldDescription,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { authClient } from "@/lib/auth-client"
 
 type Props = {
@@ -214,7 +214,7 @@ function ExchangeDialog(
       intent.current = nextIdempotencyAttempt(
         intent.current,
         intent.current?.fingerprint === fingerprint,
-        (key) => ({ fingerprint, key }),
+        (key) => ({ fingerprint, key })
       )
       const headers = { "Idempotency-Key": intent.current.key }
       const options = {

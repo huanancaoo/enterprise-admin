@@ -44,7 +44,7 @@ const projection = (resource: PlatformResource) => ({
   path: [resource.name],
 });
 
-import { normalizeFileName } from '@workspace/contracts/file-path';
+import { normalizeFileName } from '@tenaro/contracts/file-path';
 import { Announcements } from './announcements';
 import {
   PlatformAnnouncementInboxController,

@@ -4,12 +4,12 @@ import {
   OrganizationRoleDirectoryPageSchema,
   type OrganizationInvitationDirectoryQuery,
   type OrganizationRoleDirectoryQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   listOrganizationInvitationDirectory,
   listOrganizationRoleDirectory,
-} from '@workspace/database';
-import type { TenantContext, TenantTx } from '@workspace/database/tenant';
+} from '@tenaro/database';
+import type { TenantContext, TenantTx } from '@tenaro/database/tenant';
 import { TenantWrite } from '../tenancy/tenant-write';
 
 @Injectable()

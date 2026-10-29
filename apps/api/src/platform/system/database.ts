@@ -2,7 +2,7 @@ import {
   type ApiErrorCode,
   type PlatformEmployeeOptionsQuery,
   type PlatformExportFilters,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod';
 import type { AuthRuntime } from '../../identity/auth-runtime';

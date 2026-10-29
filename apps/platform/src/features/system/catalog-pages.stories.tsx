@@ -9,19 +9,19 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   createPlatformCatalogScenario,
   createWorkspaceSessionHandlers,
   platformOrganizationActor,
   catalogDictionaryId,
   type PlatformCatalogScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import {
   PlatformSystemQuerySchema,
   PlatformDictionaryItemsQuerySchema,
   PlatformSystemTreeQuerySchema,
-} from "@workspace/contracts/platform-system"
+} from "@tenaro/contracts/platform-system"
 import { authClient } from "../../lib/auth-client"
 import {
   PlatformPostsPage,

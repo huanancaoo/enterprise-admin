@@ -2,14 +2,14 @@ import type { FileView, FolderView } from "./types"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useMutation } from "@tanstack/react-query"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   OverwriteFileFieldsSchema,
   UploadFileFieldsSchema,
   type FileOperationResponse,
   type OverwriteFileFields,
   type UploadFileFields,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 import { fileRequestErrorMessage } from "./file-errors"
 import {
   readUploadRecords,

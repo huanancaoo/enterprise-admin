@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-const dir = mkdtempSync(join(tmpdir(), "enterprise-auth-schema-"))
+const dir = mkdtempSync(join(tmpdir(), "tenaro-auth-schema-"))
 try {
   const output = join(dir, "auth.ts")
   execFileSync(

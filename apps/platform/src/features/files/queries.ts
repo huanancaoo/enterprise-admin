@@ -1,11 +1,11 @@
 import { useMemo } from "react"
 import { queryOptions, type UseQueryOptions } from "@tanstack/react-query"
 import { useRouteContext } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   type FileContentAccess,
   fileRequestErrorMessage,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   getPlatformFileWorkspace,
   listPlatformFileEntries,
@@ -17,7 +17,7 @@ import {
   getPlatformFileVersionContent,
   getGetPlatformFileVersionContentUrl,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformFileWorkspaceSchema,
   PlatformFilePageSchema,
@@ -28,9 +28,9 @@ import {
   FileOperationResponseSchema,
   type FileListQuery,
   type SupportedLocale,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
-import { saveAnnouncementResource } from "@workspace/announcements"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { saveAnnouncementResource } from "@tenaro/announcements"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 export function useFileScope() {
@@ -196,7 +196,7 @@ export function useFileContentAccess(): FileContentAccess {
 export {
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 export { createFileBatchPorts } from "./batch-ports"
 export const trashBreadcrumbOptions = (
   scope: FileScope,

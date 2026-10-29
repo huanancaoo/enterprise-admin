@@ -1,4 +1,4 @@
-import { AdminPage, PermissionDeniedState } from "@workspace/admin"
+import { AdminPage, PermissionDeniedState } from "@tenaro/admin"
 import { useTranslation } from "react-i18next"
 
 export function PlatformHomePage() {

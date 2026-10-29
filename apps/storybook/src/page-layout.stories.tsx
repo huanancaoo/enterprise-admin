@@ -8,8 +8,8 @@ import {
   ErrorState,
   PermissionDeniedState,
   WorkspacePage,
-} from "@workspace/admin"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin"
+import { Button } from "@tenaro/ui/components/button"
 
 function LayoutExample({ workspace = false }: { workspace?: boolean }) {
   const { t } = useTranslation("common")
@@ -79,15 +79,15 @@ export const TitleAndAccessBoundary: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const doc = canvasElement.ownerDocument
-    await waitFor(() => expect(doc.title).toBe("已授权实体"))
+    await waitFor(() => expect(doc.title).toBe("Tenaro · 已授权实体"))
     await expect(canvas.getAllByRole("main")).toHaveLength(1)
     await expect(canvas.getAllByRole("heading", { level: 1 })).toHaveLength(1)
     await userEvent.click(canvas.getByRole("button", { name: "模拟失败" }))
-    await waitFor(() => expect(doc.title).toBe("加载失败"))
+    await waitFor(() => expect(doc.title).toBe("Tenaro · 加载失败"))
     await expect(canvas.queryByText("业务内容 1", { exact: true })).toBeNull()
     await userEvent.click(canvas.getByRole("button", { name: "重试" }))
     await userEvent.click(canvas.getByRole("button", { name: "撤回访问" }))
-    await waitFor(() => expect(doc.title).toBe("无权访问"))
+    await waitFor(() => expect(doc.title).toBe("Tenaro · 无权访问"))
     await expect(canvas.queryByText("已授权实体")).toBeNull()
     await expect(canvas.queryByRole("button", { name: "模拟失败" })).toBeNull()
     await expect(
@@ -183,7 +183,7 @@ const verifyPendingHeader: Story["play"] = async ({ canvasElement }) => {
   await expect(heading).toBeVisible()
   await expect(back).toBeVisible()
   await waitFor(() =>
-    expect(canvasElement.ownerDocument.title).toBe("岗位管理")
+    expect(canvasElement.ownerDocument.title).toBe("Tenaro · 岗位管理")
   )
   await expect(canvas.getAllByRole("heading", { level: 1 })).toHaveLength(1)
   await userEvent.click(canvas.getByRole("button", { name: "完成正文加载" }))
@@ -191,7 +191,7 @@ const verifyPendingHeader: Story["play"] = async ({ canvasElement }) => {
   await expect(canvas.queryByRole("status")).toBeNull()
   await expect(canvas.getByRole("heading", { level: 1 })).toBe(heading)
   await expect(canvas.getByRole("button", { name: "返回列表" })).toBe(back)
-  await expect(canvasElement.ownerDocument.title).toBe("岗位管理")
+  await expect(canvasElement.ownerDocument.title).toBe("Tenaro · 岗位管理")
 }
 
 export const PageHeaderDuringContentLoading: Story = {

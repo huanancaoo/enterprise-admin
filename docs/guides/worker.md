@@ -14,7 +14,7 @@ Worker 验证数据库连接、真实运行身份和 Redis 就绪后输出 `work
 
 ## 业务模块接入
 
-API Host 与 Worker 共用服务端专用的 `@workspace/jobs`。一个任务定义应完成下列约束：
+API Host 与 Worker 共用服务端专用的 `@tenaro/jobs`。一个任务定义应完成下列约束：
 
 1. 固定任务类型、严格输入 Schema 与所需组织动作。Schema 的 JSON 规范化应确定且幂等，生产者和消费者必须对同一输入得到同一业务意图。
 2. 从可信服务端上下文提供 organizationId、actorId、resourceId、locale、requestId 和业务 idempotencyKey，不把 Session token 或凭据放入任务。
@@ -45,7 +45,7 @@ Projects 交换任务先在 PostgreSQL 持久化意图，再由正式生产者�
 ## 生产构建与发布
 
 ```sh
-docker build -f infra/release/Dockerfile --target worker -t enterprise-admin-worker:local .
+docker build -f infra/release/Dockerfile --target worker -t tenaro-worker:local .
 node infra/release/publish.mjs <compose-project> <env-file>
 ```
 
@@ -57,7 +57,7 @@ Redis 配置 AOF、数据卷和 noeviction，任务 key 使用与认证分开的
 
 ```sh
 pnpm test:worker
-pnpm --filter @workspace/database test:database
+pnpm --filter @tenaro/database test:database
 pnpm exec vitest run --config vitest.config.mjs --project release tests/release/worker.test.mjs
 ```
 

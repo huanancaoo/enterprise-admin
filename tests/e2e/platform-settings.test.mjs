@@ -246,7 +246,7 @@ describe("platform settings browser workflow", () => {
       await expectUI(page.getByText(savedLabel, { exact: true })).toBeVisible()
       await axe()
       await page.screenshot({
-        path: join(tmpdir(), `enterprise-admin-issue23-${locale}.png`),
+        path: join(tmpdir(), `tenaro-issue23-${locale}.png`),
         fullPage: true,
       })
     })

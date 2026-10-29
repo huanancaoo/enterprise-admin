@@ -1,5 +1,5 @@
 import { type DynamicModule, Module } from '@nestjs/common';
-import type { WorkerConfig } from '@workspace/jobs';
+import type { WorkerConfig } from '@tenaro/jobs';
 import type { FilesRuntime } from '../../files/files-runtime';
 import { AuthRuntime } from '../../identity/auth-runtime';
 import { PlatformAccessModule } from '../platform-access.module';

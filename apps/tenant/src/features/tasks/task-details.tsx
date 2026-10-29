@@ -2,21 +2,21 @@ import type { TaskCenterItem } from "./task-center-search"
 import { useEffect, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { ErrorState, LoadingState } from "@workspace/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { ErrorState, LoadingState } from "@tenaro/admin"
 import {
   getBusinessTask,
   getBusinessTaskResult,
   getFileOperation,
   getFileBatch,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import { BusinessTaskSchema } from "@workspace/contracts/framework-capabilities"
-import { FileOperationResponseSchema } from "@workspace/contracts/files"
-import { FileBatchResponseSchema } from "@workspace/contracts/file-batches"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/api-client"
+import { BusinessTaskSchema } from "@tenaro/contracts/framework-capabilities"
+import { FileOperationResponseSchema } from "@tenaro/contracts/files"
+import { FileBatchResponseSchema } from "@tenaro/contracts/file-batches"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { parse as parseContentDisposition } from "content-disposition"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Table,
   TableBody,
@@ -32,7 +32,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 import { taskCenterKeys, taskIsActive } from "./task-queries"
 
 type Props = {

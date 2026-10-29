@@ -4,7 +4,7 @@ import {
   ORGANIZATION_INVITATION_IMPORT_MAX_BYTES,
   ORGANIZATION_INVITATION_IMPORT_MAX_ROWS,
   type InvitationImportReport,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export type InvitationImportSourceRow = {
   row: number

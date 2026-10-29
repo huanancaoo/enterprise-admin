@@ -271,7 +271,7 @@ describe("platform audit browser investigation", () => {
     await expectFiltersReady(page)
     await axe(page)
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-platform-audit-datatable.png"),
+      path: join(tmpdir(), "tenaro-platform-audit-datatable.png"),
       fullPage: true,
     })
   })
@@ -389,7 +389,7 @@ describe("platform audit browser investigation", () => {
     expect(shared.has("mode")).toBe(false)
     await axe(page, 'form[aria-label="Filters"]')
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-platform-combobox-history.png"),
+      path: join(tmpdir(), "tenaro-platform-combobox-history.png"),
       fullPage: true,
     })
   })
@@ -453,7 +453,7 @@ describe("platform audit browser investigation", () => {
       ).toBeVisible()
       await axe(page, '[role="dialog"]')
       await page.screenshot({
-        path: join(tmpdir(), `enterprise-admin-issue22-${locale}.png`),
+        path: join(tmpdir(), `tenaro-issue22-${locale}.png`),
         fullPage: true,
       })
       await dialog

@@ -108,7 +108,7 @@ export async function restoreSnapshot(
       "-U",
       "bootstrap_admin",
       "-d",
-      "enterprise_admin",
+      "tenaro",
       "--clean",
       "--if-exists",
       "--single-transaction",

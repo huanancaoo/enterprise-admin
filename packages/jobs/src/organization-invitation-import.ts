@@ -5,14 +5,14 @@ import {
   InvitationImportRowCodeSchema,
   type InvitationImportReport,
   type InvitationImportRow,
-} from "@workspace/contracts"
-import { businessTaskRepository } from "@workspace/database/repositories/business-tasks"
+} from "@tenaro/contracts"
+import { businessTaskRepository } from "@tenaro/database/repositories/business-tasks"
 import {
   createOrganizationInvitation,
   invitationFailureCode,
   invitationTenantExecutor,
   nativeInvitationCreator,
-} from "@workspace/database/invitation-command"
+} from "@tenaro/database/invitation-command"
 import { defineBusinessTask } from "./business-task.ts"
 import { parseInvitationImportWorkbook } from "./invitation-import-workbook.ts"
 

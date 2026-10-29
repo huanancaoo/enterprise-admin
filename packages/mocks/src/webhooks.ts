@@ -7,7 +7,7 @@ import {
   WebhookSchema,
   OrganizationAccessSchema,
   WebhookDeliveryPageSchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { taskCenterOrganizationId } from "./task-center"
 export const webhookSigningSecret =
   "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="

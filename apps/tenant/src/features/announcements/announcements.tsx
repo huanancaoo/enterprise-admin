@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { AdminPage, ErrorState, LoadingState } from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { AdminPage, ErrorState, LoadingState } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   AnnouncementArticle,
   AnnouncementEntry,
@@ -10,14 +10,14 @@ import {
   useAnnouncementReading,
   useAnnouncementUnreadQuery,
   type AnnouncementInboxSearch,
-} from "@workspace/announcements"
+} from "@tenaro/announcements"
 import {
   getTenantAnnouncement,
   getTenantAnnouncementMedia,
   listTenantAnnouncements,
   readTenantAnnouncement,
-} from "@workspace/api-client"
-import { ReadAnnouncementSchema } from "@workspace/contracts/platform-announcements"
+} from "@tenaro/api-client"
+import { ReadAnnouncementSchema } from "@tenaro/contracts/platform-announcements"
 import { useTranslation } from "react-i18next"
 
 const keys = {

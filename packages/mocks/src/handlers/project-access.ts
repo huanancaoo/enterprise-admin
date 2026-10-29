@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw"
-import { OrganizationAccessSchema } from "@workspace/contracts"
+import { OrganizationAccessSchema } from "@tenaro/contracts"
 import { organizations } from "../fixtures/projects"
 import {
   createProjectAttachmentsScenario,

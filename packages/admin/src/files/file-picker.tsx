@@ -8,8 +8,8 @@ import {
   type FileListQuery,
   FileVersionReferenceSchema,
   type FileVersionReference,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -18,7 +18,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { FileBrowser, type FileBrowserProps } from "./file-browser"
 
 export type FilePickerAdapter<

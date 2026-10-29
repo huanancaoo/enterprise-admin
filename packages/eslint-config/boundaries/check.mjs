@@ -159,7 +159,7 @@ export function checkBoundaries(root) {
         /^(drizzle-orm|drizzle-kit|pg|bullmq|ioredis|@nestjs\/[^/]+)(\/|$)/.test(
           specifier
         ) ||
-        /^@workspace\/i18n\/(?:server|email)(?:\/|$)/.test(specifier) ||
+        /^@tenaro\/i18n\/(?:server|email)(?:\/|$)/.test(specifier) ||
         /^packages\/i18n\/(?:src|dist)\/(?:server|email|task-email)(?:[./-]|$)/.test(
           resolvedPath ?? ""
         )

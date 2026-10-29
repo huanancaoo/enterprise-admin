@@ -9,12 +9,12 @@ locale: en-US
 status: published
 ---
 
-The TypeScript SDK is `@workspace/api-client`. Orval generates it from the OpenAPI snapshot. Do not edit files under `packages/api-client/src/generated`.
+The TypeScript SDK is `@tenaro/api-client`. Orval generates it from the OpenAPI snapshot. Do not edit files under `packages/api-client/src/generated`.
 
 ## Configure
 
 ```ts
-import { configureApiClient } from "@workspace/api-client"
+import { configureApiClient } from "@tenaro/api-client"
 
 configureApiClient({
   baseUrl: "/api",
@@ -33,13 +33,13 @@ import {
   getProjectsListOptions,
   getProjectDetailOptions,
   createProjectMutations,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 ```
 
 Use them with TanStack Query in the tenant console. Query keys live next to the hooks so cache invalidation stays in the client package.
 
 ## Models
 
-Generated document types are re-exported from `@workspace/api-client`. After an OpenAPI change, regenerate with `pnpm api:generate` and typecheck the app that imports the client.
+Generated document types are re-exported from `@tenaro/api-client`. After an OpenAPI change, regenerate with `pnpm api:generate` and typecheck the app that imports the client.
 
 Endpoint, request, and response contracts are in the [API reference](./index.mdx).

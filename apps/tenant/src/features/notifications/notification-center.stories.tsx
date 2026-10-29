@@ -1,13 +1,13 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within, fn, userEvent } from "storybook/test"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   createNotificationCenterScenario,
   notificationOrganizationId,
   notificationUser,
   notificationTaskId,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
 import { NotificationCenter } from "./notification-center"
 const fixture = createNotificationCenterScenario()

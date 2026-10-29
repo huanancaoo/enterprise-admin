@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 
 export type PlatformAccessDestination =
   { to: "/platform/access-denied" } | { to: "/login" }

@@ -1,6 +1,6 @@
 import { createElement } from "react"
 import { Link, useLocation, useRouteContext } from "@tanstack/react-router"
-import type { NavMainItem } from "@workspace/admin"
+import type { NavMainItem } from "@tenaro/admin"
 import { useTranslation } from "react-i18next"
 import { platformNavigationModel } from "./platform-pages"
 

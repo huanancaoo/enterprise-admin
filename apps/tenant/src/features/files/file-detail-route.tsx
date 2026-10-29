@@ -1,7 +1,7 @@
 import {
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import { useRef, useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
@@ -11,24 +11,24 @@ import {
   LoadingState,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import {
   ApiClientError,
   getOrganizationAccessOptions,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   type FileResponse,
   type FileVersionResponse,
   type FolderResponse,
   type FileEntryResponse,
-} from "@workspace/contracts"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/contracts"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import { FileDownloadButton } from "./file-content"
 import { FilePreviewSheet } from "./file-preview-sheet"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Table,
   TableBody,
@@ -36,7 +36,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 import {
   getFileEntryOptions,
   getFileVersionsOptions,

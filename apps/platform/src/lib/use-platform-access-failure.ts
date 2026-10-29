@@ -1,8 +1,8 @@
 import { useCallback, useEffect } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouter } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { ApiClientError } from "@workspace/api-client"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { ApiClientError } from "@tenaro/api-client"
 import { authClient } from "./auth-client"
 import { rejectPlatformAccess } from "./platform-access-failure"
 

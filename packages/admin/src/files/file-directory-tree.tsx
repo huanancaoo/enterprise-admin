@@ -12,7 +12,7 @@ import {
   LoaderCircleIcon,
 } from "lucide-react"
 import type { FolderView } from "./types"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import { fileRequestErrorMessage } from "./file-errors"
 
 type Props<F extends FolderView, Q extends QueryKey> = {

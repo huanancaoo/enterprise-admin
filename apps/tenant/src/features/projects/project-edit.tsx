@@ -9,38 +9,38 @@ import {
   createProjectMutations,
   getProjectAttachmentsOptions,
   organizationKeys,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   ProjectStatusSchema,
   type ProjectResponse,
-} from "@workspace/contracts/projects"
+} from "@tenaro/contracts/projects"
 import {
   ProjectAttachmentSchema,
   type ProjectAttachmentsResponse,
-} from "@workspace/contracts/project-files"
+} from "@tenaro/contracts/project-files"
 import {
   SupportedLocaleSchema,
   type SupportedLocale,
-} from "@workspace/contracts/locale"
-import { localeMeta } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { FormDialog, LoadingState, LocaleSwitcher } from "@workspace/admin"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/locale"
+import { localeMeta } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { FormDialog, LoadingState, LocaleSwitcher } from "@tenaro/admin"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
-import { Textarea } from "@workspace/ui/components/textarea"
+} from "@tenaro/ui/components/select"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import { z } from "zod"
 import { ProjectAttachmentsField } from "./project-attachments"
 

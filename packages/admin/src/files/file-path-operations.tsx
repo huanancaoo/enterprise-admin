@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react"
 import { useQueryClient, type QueryKey } from "@tanstack/react-query"
-import type { FileOperationResponse } from "@workspace/contracts"
+import type { FileOperationResponse } from "@tenaro/contracts"
 import type { FileEntryView, FolderView } from "./types"
 import { FileEntryDialog } from "./file-entry-dialog"
 import { FileDeleteDialog } from "./file-delete-dialog"

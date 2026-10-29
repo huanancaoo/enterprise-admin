@@ -2,9 +2,9 @@ import { authClient } from "@/lib/auth-client"
 import {
   dropOrganizationQueries,
   getWorkspaceOrganizationsOptions,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useAuthAction } from "@workspace/admin/auth"
+import { useAuthAction } from "@tenaro/admin/auth"
 import { useEffect, useRef } from "react"
 
 // QueryClient 由 AuthGate 按账号隔离；此 Key 仅持有当前账号的组织事实。

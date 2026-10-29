@@ -1,7 +1,7 @@
 import {
   CreateProjectExportSchema,
   CreateProjectImportSchema,
-} from "@workspace/contracts/framework-capabilities"
+} from "@tenaro/contracts/framework-capabilities"
 import type { RegisteredTask } from "./contract.ts"
 import { defineBusinessTask } from "./business-task.ts"
 

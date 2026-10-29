@@ -20,9 +20,9 @@ import {
   BusinessTaskSchema,
   CreateOrganizationInvitationImportSchema,
   type CreateOrganizationInvitationImport,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
-import { invitationImportTemplate } from '@workspace/jobs/invitation-import-workbook';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
+import { invitationImportTemplate } from '@tenaro/jobs/invitation-import-workbook';
 import type { Request, Response } from 'express';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { OrganizationTaskSubmission } from './organization-task-submission';

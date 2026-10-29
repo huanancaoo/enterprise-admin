@@ -13,7 +13,7 @@ const migrationCount = String(
     )
   ).entries.length
 )
-const project = `enterprise-s2-${randomBytes(6).toString("hex")}`
+const project = `tenaro-s2-${randomBytes(6).toString("hex")}`
 const env = {
   ...process.env,
   POSTGRES_PASSWORD: randomBytes(24).toString("hex"),
@@ -23,7 +23,7 @@ const env = {
   PLATFORM_DEPLOYER_PASSWORD: randomBytes(24).toString("hex"),
   POSTGRES_PORT: "0",
 }
-env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/enterprise_admin`
+env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/tenaro`
 const args = [
   "compose",
   "-p",
@@ -49,7 +49,7 @@ const query = (sql) =>
     "-U",
     "bootstrap_admin",
     "-d",
-    "enterprise_admin",
+    "tenaro",
     "-v",
     "ON_ERROR_STOP=1",
     "-Atc",
@@ -85,7 +85,7 @@ try {
     cwd,
     env: {
       ...env,
-      MIGRATION_DATABASE_URL: `postgresql://app_runtime:${env.APP_RUNTIME_PASSWORD}@postgres:5432/enterprise_admin`,
+      MIGRATION_DATABASE_URL: `postgresql://app_runtime:${env.APP_RUNTIME_PASSWORD}@postgres:5432/tenaro`,
     },
     encoding: "utf8",
   })

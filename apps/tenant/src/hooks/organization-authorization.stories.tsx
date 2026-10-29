@@ -2,7 +2,7 @@ import { useId, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within, waitFor } from "storybook/test"
-import { createOrganizationAuthorizationScenario } from "@workspace/mocks"
+import { createOrganizationAuthorizationScenario } from "@tenaro/mocks"
 import { useOrganizationAuthorization } from "./use-organization-authorization"
 
 const organizationId = "c1c1c1c1-1111-4111-8111-c1c1c1c1c1c1"

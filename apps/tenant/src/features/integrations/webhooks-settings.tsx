@@ -4,7 +4,7 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   LoadingState,
   ErrorState,
@@ -12,7 +12,7 @@ import {
   PermissionDeniedState,
   FormDialog,
   ConfirmDangerAction,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import {
   ApiClientError,
   createWebhook,
@@ -21,7 +21,7 @@ import {
   listWebhooks,
   organizationKeys,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   CreateWebhookSchema,
   UpdateWebhookSchema,
@@ -30,18 +30,18 @@ import {
   WebhookListSchema,
   WebhookEventTypeSchema,
   webhookEventTypes,
-} from "@workspace/contracts/framework-capabilities"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Checkbox } from "@workspace/ui/components/checkbox"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/contracts/framework-capabilities"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Field,
   FieldGroup,
   FieldLabel,
   FieldError,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogContent,
@@ -49,7 +49,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Table,
   TableBody,
@@ -57,7 +57,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 import { authClient } from "@/lib/auth-client"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
 

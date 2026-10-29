@@ -30,7 +30,7 @@ import {
   SetPersonalAvatarSchema,
   type PersonalMediaContentQuery,
   type SetPersonalAvatar,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type { Request, Response } from 'express';
 import { Readable } from 'node:stream';
 import type { Identity } from '../identity/identity.service';

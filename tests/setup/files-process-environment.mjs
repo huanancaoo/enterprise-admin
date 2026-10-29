@@ -276,7 +276,7 @@ export async function startFilesProcessEnvironment(kind, resources) {
     },
     ownerLockAvailable: async (organizationId) => {
       const client = await environment.observer.connect()
-      const key = `enterprise-admin:files:organization:${organizationId}`
+      const key = `tenaro:files:organization:${organizationId}`
       try {
         const result = await client.query(
           "SELECT pg_try_advisory_lock(hashtextextended($1,0)) AS acquired",

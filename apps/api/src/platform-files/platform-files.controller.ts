@@ -60,7 +60,7 @@ import {
   type FileContentQuery,
   type CreateFolder,
   type FileListQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type { Request, Response } from 'express';
 import { CurrentPlatform, RequirePlatform } from '../platform/platform.guard';
 import type { PlatformPrincipal } from '../platform/platform-access.service';

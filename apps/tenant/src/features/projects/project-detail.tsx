@@ -2,18 +2,18 @@ import { lazy, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { ApiClientError, getProjectDetailOptions } from "@workspace/api-client"
-import { createFormatter, localeMeta } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
+import { ApiClientError, getProjectDetailOptions } from "@tenaro/api-client"
+import { createFormatter, localeMeta } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
 import {
   ErrorState,
   LoadingState,
   AdminPage,
   PermissionDeniedState,
-} from "@workspace/admin"
-import { Badge } from "@workspace/ui/components/badge"
-import { buttonVariants } from "@workspace/ui/components/button"
-import { Card, CardContent } from "@workspace/ui/components/card"
+} from "@tenaro/admin"
+import { Badge } from "@tenaro/ui/components/badge"
+import { buttonVariants } from "@tenaro/ui/components/button"
+import { Card, CardContent } from "@tenaro/ui/components/card"
 import { ProjectAttachmentsSection } from "./project-attachments"
 import { ProjectEdit } from "./project-edit"
 import { ProjectDelete } from "./project-delete"

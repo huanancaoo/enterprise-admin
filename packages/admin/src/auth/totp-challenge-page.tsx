@@ -1,14 +1,14 @@
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { AuthPageShell } from "./auth-page-shell"
 import { useWorkspaceAuthClient } from "./auth-client-context"
 import { useAuthAction } from "./use-auth-action"

@@ -20,20 +20,20 @@ import {
 import { type Column, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
 import { GripVerticalIcon, Settings2Icon, RotateCcwIcon } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+import { Button } from "@tenaro/ui/components/button"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@workspace/ui/components/popover"
+} from "@tenaro/ui/components/popover"
 import {
   useDataTableContext,
   type DataTableFeatures,

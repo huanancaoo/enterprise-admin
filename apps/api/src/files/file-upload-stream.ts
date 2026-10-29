@@ -8,7 +8,7 @@ import {
   UploadFileFieldsSchema,
   type OverwriteFileFields,
   type UploadFileFields,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 import {
   StorageError,

@@ -32,7 +32,7 @@ test("正式HTTP经本地Collector到达Prometheus指标与Jaeger关联trace", a
     PLATFORM_RUNTIME_PASSWORD: randomBytes(32).toString("hex"),
     PLATFORM_DEPLOYER_PASSWORD: randomBytes(32).toString("hex"),
     MIGRATION_DATABASE_URL:
-      "postgresql://not-started:not-started@postgres/enterprise_admin",
+      "postgresql://not-started:not-started@postgres/tenaro",
     BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
     EMAIL_PAYLOAD_ENCRYPTION_KEY: randomBytes(32).toString("hex"),
     GITHUB_CLIENT_ID: "not-started",
@@ -104,7 +104,7 @@ test("正式HTTP经本地Collector到达Prometheus指标与Jaeger关联trace", a
       .poll(
         async () => {
           const result = await fetch(
-            `http://127.0.0.1:${env.RELEASE_PROMETHEUS_PORT}/api/v1/query?query=${encodeURIComponent('http_server_request_duration_seconds_count{service_name="enterprise-admin-api"}')}`
+            `http://127.0.0.1:${env.RELEASE_PROMETHEUS_PORT}/api/v1/query?query=${encodeURIComponent('http_server_request_duration_seconds_count{service_name="tenaro-api"}')}`
           )
           return (await result.json()).data.result.length
         },
@@ -115,7 +115,7 @@ test("正式HTTP经本地Collector到达Prometheus指标与Jaeger关联trace", a
       .poll(
         async () => {
           const query = new URLSearchParams({
-            "query.service_name": "enterprise-admin-api",
+            "query.service_name": "tenaro-api",
             "query.start_time_min": new Date(Date.now() - 60_000).toISOString(),
             "query.start_time_max": new Date(Date.now() + 60_000).toISOString(),
           })

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, within } from "storybook/test"
-import type { PlatformMonitor } from "@workspace/contracts/platform-monitor"
+import type { PlatformMonitor } from "@tenaro/contracts/platform-monitor"
 import { PlatformMonitorView } from "./page"
 
 const data: PlatformMonitor = {

@@ -5,8 +5,8 @@ import {
   FileResponseSchema,
   FolderResponseSchema,
   maxOrganizationUploadBytes,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import {
   UploadSelectionDialog,
   type FileUploadSelection,

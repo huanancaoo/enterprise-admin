@@ -8,15 +8,15 @@ import {
   type RenameFileEntry,
   type RestoreFileEntry,
   type TrashFileEntry,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   createTenantRunner,
   type TenantContext,
-} from '@workspace/database/tenant';
+} from '@tenaro/database/tenant';
 import {
   fileRepository,
   type FileEntry,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import { AuthRuntime } from '../identity/auth-runtime';
 import {
   AuthorizationService,

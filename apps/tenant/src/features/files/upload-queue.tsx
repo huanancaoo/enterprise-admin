@@ -1,6 +1,6 @@
-export { UploadQueue } from "@workspace/admin/files/upload-queue"
+export { UploadQueue } from "@tenaro/admin/files/upload-queue"
 
 export type {
   FileUploadStatus,
   FileUploadJobView,
-} from "@workspace/admin/files/upload-queue"
+} from "@tenaro/admin/files/upload-queue"

@@ -16,25 +16,25 @@ test("拒绝前端数据库依赖，包括相对路径、动态导入和契约�
     write("pnpm-workspace.yaml", 'packages:\n  - "apps/*"\n  - "packages/*"\n')
     for (const [path, name] of [
       ["apps/tenant", "tenant"],
-      ["packages/database", "@workspace/database"],
-      ["packages/contracts", "@workspace/contracts"],
-      ["packages/ui", "@workspace/ui"],
+      ["packages/database", "@tenaro/database"],
+      ["packages/contracts", "@tenaro/contracts"],
+      ["packages/ui", "@tenaro/ui"],
     ]) {
       write(`${path}/package.json`, JSON.stringify({ name }))
       write(`${path}/src/index.ts`, "export {}")
     }
-    write("apps/tenant/src/index.ts", 'import "@workspace/ui"')
+    write("apps/tenant/src/index.ts", 'import "@tenaro/ui"')
     assert.deepEqual(checkBoundaries(root), [])
     for (const source of [
-      'import "@workspace/database"',
+      'import "@tenaro/database"',
       'import "../../../packages/database/src/index"',
-      'import("@workspace/database")',
-      'type DB = import("@workspace/database")',
+      'import("@tenaro/database")',
+      'type DB = import("@tenaro/database")',
     ]) {
       write("apps/tenant/src/index.ts", source)
       assert.equal(checkBoundaries(root).length, 1, source)
     }
-    write("apps/tenant/src/index.ts", 'import "@workspace/contracts"')
+    write("apps/tenant/src/index.ts", 'import "@tenaro/contracts"')
     write("packages/contracts/src/index.ts", 'import "drizzle-orm"')
     assert.equal(checkBoundaries(root).length, 1)
     write("packages/contracts/src/index.ts", "export {}")
@@ -42,7 +42,7 @@ test("拒绝前端数据库依赖，包括相对路径、动态导入和契约�
       "apps/tenant/package.json",
       JSON.stringify({
         name: "tenant",
-        dependencies: { "@workspace/database": "workspace:*" },
+        dependencies: { "@tenaro/database": "workspace:*" },
       })
     )
     assert.equal(checkBoundaries(root).length, 1)
@@ -75,14 +75,14 @@ function withWorkspace(patterns, run) {
 
 test("富文本能力可以依赖协议，协议不能反向依赖编辑器", () => {
   withWorkspace(["packages/*"], ({ root, write, pkg }) => {
-    pkg("packages/contracts", "@workspace/contracts")
-    pkg("packages/rich-text", "@workspace/rich-text", {
-      dependencies: { "@workspace/contracts": "workspace:*" },
+    pkg("packages/contracts", "@tenaro/contracts")
+    pkg("packages/rich-text", "@tenaro/rich-text", {
+      dependencies: { "@tenaro/contracts": "workspace:*" },
     })
-    write("packages/rich-text/src/index.ts", 'import "@workspace/contracts"')
+    write("packages/rich-text/src/index.ts", 'import "@tenaro/contracts"')
     assert.deepEqual(checkBoundaries(root), [])
     for (const dependency of [
-      "@workspace/rich-text",
+      "@tenaro/rich-text",
       "@tiptap/core",
       "@tiptap/starter-kit",
       "prosemirror-model",
@@ -92,15 +92,15 @@ test("富文本能力可以依赖协议，协议不能反向依赖编辑器", ()
       write("packages/contracts/src/index.ts", `import "${dependency}"`)
       assert.equal(checkBoundaries(root).length, 1, dependency)
       write("packages/contracts/src/index.ts", "export {}")
-      pkg("packages/contracts", "@workspace/contracts", {
+      pkg("packages/contracts", "@tenaro/contracts", {
         dependencies: {
-          [dependency]: dependency.startsWith("@workspace/")
+          [dependency]: dependency.startsWith("@tenaro/")
             ? "workspace:*"
             : "1.0.0",
         },
       })
       assert.equal(checkBoundaries(root).length, 1, dependency)
-      pkg("packages/contracts", "@workspace/contracts")
+      pkg("packages/contracts", "@tenaro/contracts")
     }
   })
 })
@@ -109,7 +109,7 @@ test("服务端翻译与邮件目录不能进入浏览器，路径别名也受�
   withWorkspace(["apps/*", "packages/*"], ({ root, write, pkg }) => {
     pkg("apps/tenant", "tenant")
     pkg("apps/api", "api")
-    pkg("packages/i18n", "@workspace/i18n")
+    pkg("packages/i18n", "@tenaro/i18n")
     write("packages/i18n/src/server.ts", "export {}")
     write("packages/i18n/src/email.ts", "export {}")
     write(
@@ -121,16 +121,16 @@ test("服务端翻译与邮件目录不能进入浏览器，路径别名也受�
       })
     )
     for (const source of [
-      'import "@workspace/i18n/server"',
-      'import "@workspace/i18n/email"',
+      'import "@tenaro/i18n/server"',
+      'import "@tenaro/i18n/email"',
       'import "../../../packages/i18n/src/server"',
       'import "@server-i18n"',
     ]) {
       write("apps/tenant/src/index.ts", source)
       assert.equal(checkBoundaries(root).length, 1, source)
     }
-    write("apps/tenant/src/index.ts", 'import "@workspace/i18n/react"')
-    write("apps/api/src/index.ts", 'import "@workspace/i18n/server"')
+    write("apps/tenant/src/index.ts", 'import "@tenaro/i18n/react"')
+    write("apps/api/src/index.ts", 'import "@tenaro/i18n/server"')
     assert.deepEqual(checkBoundaries(root), [])
   })
 })
@@ -153,7 +153,7 @@ test("新增 workspace 即使尚未被依赖，也必须声明边界策略", () 
 test("未登记包不能通过源码导入、路径别名或 manifest 绕过边界", () => {
   withWorkspace(["apps/*", "packages/*"], ({ root, write, pkg }) => {
     pkg("apps/tenant", "tenant")
-    pkg("packages/new-server", "@workspace/new-server")
+    pkg("packages/new-server", "@tenaro/new-server")
     write(
       "apps/tenant/tsconfig.json",
       JSON.stringify({
@@ -163,11 +163,11 @@ test("未登记包不能通过源码导入、路径别名或 manifest 绕过边�
       })
     )
     for (const source of [
-      'import "@workspace/new-server"',
-      'export * from "@workspace/new-server/subpath"',
-      'import("@workspace/new-server")',
-      'require("@workspace/new-server")',
-      'type Server = import("@workspace/new-server")',
+      'import "@tenaro/new-server"',
+      'export * from "@tenaro/new-server/subpath"',
+      'import("@tenaro/new-server")',
+      'require("@tenaro/new-server")',
+      'type Server = import("@tenaro/new-server")',
       'import "../../../packages/new-server/src/index"',
       'import "@new-server"',
     ]) {
@@ -189,7 +189,7 @@ test("未登记包不能通过源码导入、路径别名或 manifest 绕过边�
       "optionalDependencies",
     ]) {
       pkg("apps/tenant", "tenant", {
-        [section]: { "@workspace/new-server": "workspace:*" },
+        [section]: { "@tenaro/new-server": "workspace:*" },
       })
       assert.equal(checkBoundaries(root).length, 2, section)
     }
@@ -199,7 +199,7 @@ test("未登记包不能通过源码导入、路径别名或 manifest 绕过边�
 test("嵌套 workspace 使用自身包边界，不被父包的合法依赖掩盖", () => {
   withWorkspace(["apps/*", "packages/**"], ({ root, write, pkg }) => {
     pkg("apps/tenant", "tenant")
-    pkg("packages/ui", "@workspace/ui")
+    pkg("packages/ui", "@tenaro/ui")
     pkg("packages/ui/nested", "nested")
     write("packages/ui/nested/src/index.ts", 'import "drizzle-orm"')
     write(
@@ -223,7 +223,7 @@ test("嵌套 workspace 使用自身包边界，不被父包的合法依赖掩盖
 
 test("租户 Repository 禁止导入 Pool、db 工厂和租户事务运行入口", () => {
   withWorkspace(["packages/*"], ({ root, write, pkg }) => {
-    pkg("packages/database", "@workspace/database")
+    pkg("packages/database", "@tenaro/database")
     write(
       "packages/database/src/tenant.ts",
       "export type TenantTx = {}; export function createTenantRunner() {}"
@@ -275,11 +275,11 @@ test("区分同名 npm 工具和 workspace 应用，仍拒绝应用间源码依�
 
 test("本地 file/link 依赖不能以显式版本名绕过边界", () => {
   withWorkspace(["apps/*", "packages/*"], ({ root, pkg }) => {
-    pkg("packages/database", "@workspace/database")
+    pkg("packages/database", "@tenaro/database")
     for (const protocol of ["file", "link"]) {
       pkg("apps/tenant", "tenant", {
         dependencies: {
-          "@workspace/database": `${protocol}:../../packages/database`,
+          "@tenaro/database": `${protocol}:../../packages/database`,
         },
       })
       assert.equal(checkBoundaries(root).length, 1)

@@ -2,35 +2,35 @@ import { useMemo, useState, type ReactNode } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { FormDialog, AdminPage } from "@workspace/admin"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { FormDialog, AdminPage } from "@tenaro/admin"
 import {
   DataTable,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 
 import type {
   AnnouncementSummary,
   AnnouncementQuery,
-} from "@workspace/contracts/platform-announcements"
+} from "@tenaro/contracts/platform-announcements"
 export type AnnouncementManagementItem = AnnouncementSummary
 export type AnnouncementManagementSearch = AnnouncementQuery
 export type AnnouncementPublishValue = {

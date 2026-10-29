@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router"
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Button, buttonVariants } from "@tenaro/ui/components/button"
 import { BellIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { TenantAnnouncementEntry } from "../features/announcements/announcements"

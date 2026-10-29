@@ -9,10 +9,10 @@ import {
   builtInOrganizationRoleKeys,
   builtInOrganizationRolePermissions,
   type PermissionRequest,
-} from '@workspace/permissions';
+} from '@tenaro/permissions';
 import { AuthRuntime } from './auth-runtime';
-import { AccessCredentialPermissionsSchema } from '@workspace/contracts';
-import { hashAccessCredential } from '@workspace/database/auth';
+import { AccessCredentialPermissionsSchema } from '@tenaro/contracts';
+import { hashAccessCredential } from '@tenaro/database/auth';
 import { ApiException } from '../http/api-exception';
 
 export type CredentialIdentity = {

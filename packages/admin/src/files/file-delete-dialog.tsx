@@ -2,10 +2,10 @@ import type { FileEntryView } from "./types"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import type { FileEntryImpact } from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import type { FileEntryImpact } from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { fileRequestErrorMessage } from "./file-errors"
 import type { FilePathCommand } from "./use-file-path-operations"
 

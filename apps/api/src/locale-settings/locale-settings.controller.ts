@@ -22,8 +22,8 @@ import {
   type OrganizationSettings,
   type UpdateMyPreferences,
   type UpdateOrganizationSettings,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { getRequestLanguage } from '../http/request-language';
 import { IdentityService } from '../identity/identity.service';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';

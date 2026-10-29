@@ -3,9 +3,9 @@ import type { z } from "zod"
 import {
   ProjectRichTextDocumentSchema,
   SaveProjectContentSchema,
-} from "@workspace/contracts/project-files"
+} from "@tenaro/contracts/project-files"
 import { createProjectRichTextExtensions } from "./extensions.js"
-import { AnnouncementRichTextDocumentSchema } from "@workspace/contracts/platform-announcements"
+import { AnnouncementRichTextDocumentSchema } from "@tenaro/contracts/platform-announcements"
 
 const editorSchema = getSchema(createProjectRichTextExtensions())
 

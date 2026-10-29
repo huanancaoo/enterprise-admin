@@ -1,9 +1,9 @@
 import type { Pool } from 'pg';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   fileRepository,
   type FileOperationObject,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 import type { FileWriteScope } from './file-write-executor';
 import {
   StorageError,

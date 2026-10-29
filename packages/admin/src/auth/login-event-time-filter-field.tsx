@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+import { Field, FieldError, FieldLabel } from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 
 export function LoginEventTimeFilterField({
   id,

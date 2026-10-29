@@ -2,13 +2,13 @@ import { createElement, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
-import { NavMain, type NavMainItem } from "@workspace/admin"
+import { NavMain, type NavMainItem } from "@tenaro/admin"
 import {
   Sidebar,
   SidebarContent,
   SidebarProvider,
   SidebarTrigger,
-} from "@workspace/ui/components/sidebar"
+} from "@tenaro/ui/components/sidebar"
 import { platformNavigationModel, platformPages } from "./platform-pages"
 
 function NavigationStory({

@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/rich-text",
+  "name": "@tenaro/rich-text",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -23,12 +23,12 @@
     "@tiptap/extension-table": "3.31.3",
     "@tiptap/pm": "3.31.3",
     "@tiptap/starter-kit": "3.31.3",
-    "@workspace/contracts": "workspace:*",
+    "@tenaro/contracts": "workspace:*",
     "zod": "4.6.5"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3"
   }

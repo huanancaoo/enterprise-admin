@@ -2,9 +2,9 @@ import type { NestApplicationOptions } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { toNodeHandler } from 'better-auth/node';
-import { readPlatformDefaultLocale } from '@workspace/database';
+import { readPlatformDefaultLocale } from '@tenaro/database';
 import { readDeploymentSummary } from './config/deployment-summary';
-import { runWithAuthRequestContext } from '@workspace/database/auth';
+import { runWithAuthRequestContext } from '@tenaro/database/auth';
 import { AppModule } from './app.module';
 import type { ApplicationConfig } from './config/application-config';
 import { EmailRuntime } from './email/email-runtime';
@@ -13,18 +13,18 @@ import { contentTypeEssence } from './http/content-type';
 import { AuthRuntime } from './identity/auth-runtime';
 import { setupSwagger } from './openapi/setup-swagger';
 import { createFilesRuntime, FilesRuntime } from './files/files-runtime';
-import { readWorkerConfig } from '@workspace/jobs';
+import { readWorkerConfig } from '@tenaro/jobs';
 import {
   ORGANIZATION_INVITATION_IMPORT_MAX_BYTES,
   PROJECT_IMPORT_MAX_BYTES,
-} from '@workspace/contracts';
-import { initializeTelemetry } from '@workspace/observability';
+} from '@tenaro/contracts';
+import { initializeTelemetry } from '@tenaro/observability';
 
 export async function createApplication(
   config: ApplicationConfig,
   options: NestApplicationOptions = {},
 ): Promise<NestExpressApplication> {
-  initializeTelemetry('enterprise-admin-api');
+  initializeTelemetry('tenaro-api');
   let email: EmailRuntime | undefined;
   let runtime: AuthRuntime | undefined;
   let files: FilesRuntime | undefined;

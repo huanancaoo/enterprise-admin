@@ -1,8 +1,8 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { listOrganizationMemberOptions } from "@workspace/api-client"
-import { OrganizationMemberOptionsPageSchema } from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { listOrganizationMemberOptions } from "@tenaro/api-client"
+import { OrganizationMemberOptionsPageSchema } from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Combobox,
   ComboboxClear,
@@ -14,7 +14,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
-} from "@workspace/ui/components/combobox"
+} from "@tenaro/ui/components/combobox"
 import { ChevronDownIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { authPasswordPolicy } from '@workspace/database';
-import { createPlatformAdmin } from '@workspace/database/platform-assignment-admin';
+import { authPasswordPolicy } from '@tenaro/database';
+import { createPlatformAdmin } from '@tenaro/database/platform-assignment-admin';
 import { readFileSync } from 'node:fs';
 import { CommandRunner, Option, SubCommand } from 'nest-commander';
 import { Pool } from 'pg';

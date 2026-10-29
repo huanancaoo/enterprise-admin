@@ -1,7 +1,7 @@
 import type { ComponentType } from "react"
 import { useTranslation } from "react-i18next"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Sheet,
   SheetContent,
@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetDescription,
   SheetClose,
-} from "@workspace/ui/components/sheet"
+} from "@tenaro/ui/components/sheet"
 import type { FileContentTarget } from "./file-content"
 
 export type FilePreviewSheetProps<

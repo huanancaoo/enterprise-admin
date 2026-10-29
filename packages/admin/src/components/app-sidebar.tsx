@@ -5,7 +5,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
-} from "@workspace/ui/components/sidebar"
+} from "@tenaro/ui/components/sidebar"
 import { NavMain, type NavMainProps } from "./nav-main"
 import { NavUser, type NavUserProps } from "./nav-user"
 import { TeamSwitcher, type TeamSwitcherProps } from "./team-switcher"

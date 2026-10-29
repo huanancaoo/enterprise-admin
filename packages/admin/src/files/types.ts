@@ -1,8 +1,4 @@
-import type {
-  FileResponse,
-  FolderResponse,
-  FilePage,
-} from "@workspace/contracts"
+import type { FileResponse, FolderResponse, FilePage } from "@tenaro/contracts"
 export type FileView = Omit<FileResponse, "organizationId">
 export type FolderView = Omit<FolderResponse, "organizationId">
 export type FileEntryView = FileView | FolderView

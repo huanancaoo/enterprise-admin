@@ -1,5 +1,5 @@
 {
-  "extends": "@workspace/typescript-config/base.json",
+  "extends": "@tenaro/typescript-config/base.json",
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true

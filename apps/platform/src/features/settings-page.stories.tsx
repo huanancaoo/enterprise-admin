@@ -4,7 +4,7 @@ import {
   createPlatformSettingsScenario,
   createWorkspaceSessionHandlers,
   type PlatformSettingsScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { PlatformReadPageStory } from "./platform-read-page.story-fixture"
 
 const scenario = (name: PlatformSettingsScenario = "success") => {

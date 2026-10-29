@@ -6,15 +6,15 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { APIError } from 'better-auth/api';
-import type { TenantContext } from '@workspace/database/tenant';
-import { AccessCredentialPermissionsSchema } from '@workspace/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
+import { AccessCredentialPermissionsSchema } from '@tenaro/contracts';
 import type {
   CreateAccessCredential,
   IssuedAccessCredential,
   AccessCredentialList,
   AccessCredentialListQuery,
-} from '@workspace/contracts';
-import { permissionStatements } from '@workspace/permissions';
+} from '@tenaro/contracts';
+import { permissionStatements } from '@tenaro/permissions';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { IdentityService } from '../identity/identity.service';
 import { AuthorizationService } from '../authorization/authorization.service';

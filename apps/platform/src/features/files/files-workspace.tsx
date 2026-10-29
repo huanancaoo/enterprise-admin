@@ -15,25 +15,25 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import {
   FileWorkspaceBrowser as SharedFileWorkspaceBrowser,
   FileDirectoryTree,
   type FileView as FileResponse,
   type FolderView as FolderResponse,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   createPlatformFileFolder,
   getPlatformFileOperation,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import type {
   FileListQuery,
   PlatformFileWorkspace,
   FileVersionReference,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
-import { buttonVariants } from "@workspace/ui/components/button"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { buttonVariants } from "@tenaro/ui/components/button"
 import { FileUploads } from "./file-uploads"
 import { FilePathOperations } from "./file-path-operations"
 import { FileEntryActions } from "./file-entry-actions"

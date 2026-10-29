@@ -1,7 +1,7 @@
 import { ListTodoIcon } from "lucide-react"
 import { Fragment, useEffect, useRef } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { getMyPreferencesOptions } from "@workspace/api-client"
+import { getMyPreferencesOptions } from "@tenaro/api-client"
 import { useTranslation } from "react-i18next"
 import {
   Link,
@@ -11,7 +11,7 @@ import {
   useSearch,
   useLocation,
 } from "@tanstack/react-router"
-import { AppShell } from "@workspace/admin"
+import { AppShell } from "@tenaro/admin"
 import { usePlatformNavigation } from "./features/system/use-platform-navigation"
 import {
   AuthenticatedSessionProvider,
@@ -25,7 +25,7 @@ import {
   TotpChallengePage,
   DeviceAccountSwitcher,
   useAuthAction,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -33,8 +33,8 @@ import {
   BreadcrumbLink,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/ui/components/breadcrumb"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/ui/components/breadcrumb"
+import { Button } from "@tenaro/ui/components/button"
 import { authClient } from "./lib/auth-client"
 import { PlatformAnnouncementEntry } from "./features/announcements/pages"
 

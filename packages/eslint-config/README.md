@@ -1,4 +1,4 @@
-# `@workspace/eslint-config`
+# `@tenaro/eslint-config`
 
 所有 TypeScript 预设启用类型感知的 `@typescript-eslint/no-deprecated: error`，阻止调用声明为 `@deprecated` 的 API。文件须纳入所属包的 TSConfig；不要通过关闭规则绕过弃用检查。
 
@@ -6,10 +6,10 @@
 
 ## 使用方式
 
-在使用方声明 `@workspace/eslint-config: workspace:*`，并保留 `eslint`、`typescript` 开发依赖：
+在使用方声明 `@tenaro/eslint-config: workspace:*`，并保留 `eslint`、`typescript` 开发依赖：
 
 ```js
-import { createReactConfig } from "@workspace/eslint-config/react-internal"
+import { createReactConfig } from "@tenaro/eslint-config/react-internal"
 
 export default createReactConfig(import.meta.dirname)
 ```

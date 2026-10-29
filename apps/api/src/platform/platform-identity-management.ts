@@ -17,7 +17,7 @@ import {
   type PlatformSessionsPage,
   type SessionRevokeResult,
   type PasswordLoginUnlockResult,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 import type { Identity } from '../identity/identity.service';
 import { ApiException } from '../http/api-exception';

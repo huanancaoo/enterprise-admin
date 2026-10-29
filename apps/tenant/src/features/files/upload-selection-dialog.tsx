@@ -1,3 +1,3 @@
-export { UploadSelectionDialog } from "@workspace/admin/files/upload-selection-dialog"
+export { UploadSelectionDialog } from "@tenaro/admin/files/upload-selection-dialog"
 
-export type { FileUploadSelection } from "@workspace/admin/files/upload-selection-dialog"
+export type { FileUploadSelection } from "@tenaro/admin/files/upload-selection-dialog"

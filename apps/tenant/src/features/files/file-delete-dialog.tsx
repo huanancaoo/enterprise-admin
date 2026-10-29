@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react"
-import { FileDeleteDialog as Shared } from "@workspace/admin/files/file-delete-dialog"
-import type { FileEntryResponse } from "@workspace/contracts/files"
+import { FileDeleteDialog as Shared } from "@tenaro/admin/files/file-delete-dialog"
+import type { FileEntryResponse } from "@tenaro/contracts/files"
 type Props = ComponentProps<typeof Shared<FileEntryResponse>> & {
   authorizationVersion: number
 }

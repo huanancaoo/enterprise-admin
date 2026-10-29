@@ -28,7 +28,7 @@ import {
   type UpdatePlatformSchedule,
   type PlatformScheduleQuery,
   type PlatformScheduleRunsQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type { PlatformPrincipal } from '../platform-access.service';
 import { CurrentPlatform, RequirePlatform } from '../platform.guard';
 import { PlatformSchedules } from './service';

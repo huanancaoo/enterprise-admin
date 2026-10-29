@@ -7,8 +7,8 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
-import { memberDirectoryUser, organizations } from "@workspace/mocks"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { memberDirectoryUser, organizations } from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
 import { memberDirectorySearchSchema } from "./organization-directory"
 import { MembersRoute } from "./members-route"

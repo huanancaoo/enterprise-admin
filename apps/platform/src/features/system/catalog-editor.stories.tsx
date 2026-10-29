@@ -8,11 +8,11 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   createWorkspaceSessionHandlers,
   platformOrganizationActor,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
 import { CatalogEditorDialog } from "./catalog-components"
 

@@ -48,11 +48,11 @@ export class PlatformCommand extends CommandRunner {
 }
 
 @RootCommand({
-  name: 'ea',
+  name: 'tenaro',
   subCommands: [PlatformCommand],
 })
 @Injectable()
-export class EnterpriseAdminCommand extends CommandRunner {
+export class TenaroCommand extends CommandRunner {
   override setCommand(
     command: Parameters<CommandRunner['setCommand']>[0],
   ): this {

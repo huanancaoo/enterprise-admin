@@ -10,17 +10,17 @@ import {
   RouterNotFoundComponent,
   NotFoundState,
   RouterErrorComponent,
-} from "@workspace/admin"
-import type { WorkspaceRouterContext } from "@workspace/admin/auth"
-import { ForgotPasswordPage } from "@workspace/admin/auth"
-import { getWorkspaceOrganizationsOptions } from "@workspace/api-client"
-import { OrganizationRoleDirectoryQuerySchema } from "@workspace/contracts"
-import { AuditEventsQuerySchema } from "@workspace/contracts/audit"
-import { FileListQuerySchema } from "@workspace/contracts/files"
-import { CapabilityPageQuerySchema } from "@workspace/contracts/framework-capabilities"
-import { PersonalLoginLogsQuerySchema } from "@workspace/contracts/identity-management"
-import { AnnouncementInboxQuerySchema } from "@workspace/contracts/platform-announcements"
-import { ProjectListQuerySchema } from "@workspace/contracts/project-query"
+} from "@tenaro/admin"
+import type { WorkspaceRouterContext } from "@tenaro/admin/auth"
+import { ForgotPasswordPage } from "@tenaro/admin/auth"
+import { getWorkspaceOrganizationsOptions } from "@tenaro/api-client"
+import { OrganizationRoleDirectoryQuerySchema } from "@tenaro/contracts"
+import { AuditEventsQuerySchema } from "@tenaro/contracts/audit"
+import { FileListQuerySchema } from "@tenaro/contracts/files"
+import { CapabilityPageQuerySchema } from "@tenaro/contracts/framework-capabilities"
+import { PersonalLoginLogsQuerySchema } from "@tenaro/contracts/identity-management"
+import { AnnouncementInboxQuerySchema } from "@tenaro/contracts/platform-announcements"
+import { ProjectListQuerySchema } from "@tenaro/contracts/project-query"
 import {
   App,
   TenantAcceptInvitationPage,

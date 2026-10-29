@@ -54,7 +54,7 @@ API 测试显式从 Vitest 导入测试函数；共享 Nest TypeScript/ESLint �
 
 ## S2 数据库验收
 
-S2 新增 1 个 Vitest 文件、5 个真实数据库测试，见 [S2 验收记录](s2-validation.md)。独立镜像与 Compose 持久化验证运行 `pnpm --filter @workspace/database test:compose`；使用随机项目名、随机密码和随机本机端口，结束只清理本次创建的资源。
+S2 新增 1 个 Vitest 文件、5 个真实数据库测试，见 [S2 验收记录](s2-validation.md)。独立镜像与 Compose 持久化验证运行 `pnpm --filter @tenaro/database test:compose`；使用随机项目名、随机密码和随机本机端口，结束只清理本次创建的资源。
 
 ## S4-02 浏览器流程
 

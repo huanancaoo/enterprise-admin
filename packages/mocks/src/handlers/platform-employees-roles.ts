@@ -8,9 +8,9 @@ import {
   PlatformEmployeeOptionsQuerySchema,
   type PlatformEmployee,
   type PlatformRole,
-} from "@workspace/contracts/platform-system"
+} from "@tenaro/contracts/platform-system"
 import { platformUserFixture } from "./platform-users"
-import { UpdatePlatformUserSchema } from "@workspace/contracts/identity-management"
+import { UpdatePlatformUserSchema } from "@tenaro/contracts/identity-management"
 
 const employeeId = "c7dd0a27-4f8a-4aef-8d4c-000000008001"
 const departmentId = "c7dd0a27-4f8a-4aef-8d4c-000000008101"

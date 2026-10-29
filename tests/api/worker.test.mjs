@@ -12,7 +12,7 @@ import { platformOperator } from "../setup/platform-operator.mjs"
 import { redisResponseGate } from "../setup/worker-redis-gate.mjs"
 import { createTaskTenantRunner } from "../../packages/database/dist/task-tenant.js"
 const { createTaskProducer, createTaskEnvelope, taskJobId, readWorkerConfig } =
-  createRequire(resolve("apps/api/package.json"))("@workspace/jobs")
+  createRequire(resolve("apps/api/package.json"))("@tenaro/jobs")
 import { counterTask } from "../setup/worker-task-fixture.mjs"
 
 const { Queue } = createRequire(resolve("packages/jobs/package.json"))("bullmq")

@@ -8,28 +8,28 @@ import {
   organizationKeys,
   createProjectMutations,
   dropOrganizationQueries,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   ProjectContentResponseSchema,
   type ProjectContentResponse,
-} from "@workspace/contracts/projects"
+} from "@tenaro/contracts/projects"
 import {
   ProjectRichTextDocumentSchema,
   type SaveProjectContent,
-} from "@workspace/contracts/project-files"
+} from "@tenaro/contracts/project-files"
 import {
   FileOperationResponseSchema,
   type UploadFileFields,
-} from "@workspace/contracts/files"
-import { type SupportedLocale } from "@workspace/contracts/locale"
+} from "@tenaro/contracts/files"
+import { type SupportedLocale } from "@tenaro/contracts/locale"
 import {
   createFilePickerScenario,
   createProjectDeleteHandler,
   filePickerRoot,
   filePickerFolder,
   filePickerImage,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 import { ProjectContentPanel } from "./project-content"
 import { uploadRecordKey } from "../files/upload-records"
 import type {

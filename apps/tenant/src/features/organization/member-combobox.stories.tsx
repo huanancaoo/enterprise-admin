@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   createOrganizationAuditControlsScenario,
   organizationAuditMembers,
   organizationAuditUser,
   organizations,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { MemberCombobox } from "./member-combobox"

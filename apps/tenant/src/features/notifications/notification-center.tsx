@@ -1,28 +1,28 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   ApiClientError,
   listNotifications,
   readNotification,
   type Notification,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   NotificationPageSchema,
   type CapabilityPageQuery,
-} from "@workspace/contracts/framework-capabilities"
+} from "@tenaro/contracts/framework-capabilities"
 import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import {
   DataTable,
   createDataTableColumnHelper,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
 import { NotificationPreferencesSettings } from "./notification-preferences"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
 

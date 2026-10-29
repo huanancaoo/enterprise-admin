@@ -1,5 +1,5 @@
 import { Module, type DynamicModule } from '@nestjs/common';
-import type { WorkerConfig } from '@workspace/jobs';
+import type { WorkerConfig } from '@tenaro/jobs';
 import { AuthorizationModule } from '../authorization/authorization.module';
 import { TenancyModule } from '../tenancy/tenancy.module';
 import { businessWorkerConfig } from './business-config';

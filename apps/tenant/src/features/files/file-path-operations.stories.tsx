@@ -1,7 +1,7 @@
 import { StrictMode, useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   FileEntryImpactSchema,
   FileOperationResponseSchema,
@@ -9,16 +9,16 @@ import {
   FolderResponseSchema,
   type FileEntryResponse,
   type FileOperationResponse,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 import {
   createFilePickerScenario,
   filePickerRoot,
   filePickerFolder,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 import { FileEntryDialog } from "./file-entry-dialog"
 import { FileDeleteDialog } from "./file-delete-dialog"
-import { FilePathQueue } from "@workspace/admin/files/file-path-queue"
+import { FilePathQueue } from "@tenaro/admin/files/file-path-queue"
 import {
   filePathRecordKey,
   useFilePathOperations,

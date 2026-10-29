@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { FileResponse, FolderResponse } from "@workspace/contracts/files"
+import type { FileResponse, FolderResponse } from "@tenaro/contracts/files"
 import {
   canPerformFileAction,
   canShowFileAction,

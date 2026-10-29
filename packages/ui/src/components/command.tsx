@@ -10,17 +10,14 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-} from "@workspace/ui/components/empty"
-import {
-  InputGroup,
-  InputGroupAddon,
-} from "@workspace/ui/components/input-group"
+} from "@tenaro/ui/components/empty"
+import { InputGroup, InputGroupAddon } from "@tenaro/ui/components/input-group"
 import { SearchIcon, CheckIcon, InboxIcon } from "lucide-react"
 
 function Command({

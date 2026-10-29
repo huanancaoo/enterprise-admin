@@ -3,7 +3,7 @@ import {
   UpdatePlatformSettingsSchema,
   type PlatformSettings,
   type PlatformSettingsUpdateResult,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export type PlatformSettingsScenario =
   | "success"

@@ -288,6 +288,8 @@ describe("platform MFA browser flow", () => {
       headers: { origin: platformOrigin },
     })
     await page.goto(`${platformOrigin}/login`)
+    await expectUI(page.getByText(/^Tenaro · /)).toBeVisible()
+    await expectUI(page).toHaveTitle(/^Tenaro · /)
     await selectArabic()
     await signInArabic(target)
     await expectUI(

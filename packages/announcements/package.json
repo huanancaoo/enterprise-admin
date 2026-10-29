@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/announcements",
+  "name": "@tenaro/announcements",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@workspace/admin": "workspace:*",
-    "@workspace/ui": "workspace:*",
-    "@workspace/contracts": "workspace:*",
-    "@workspace/i18n": "workspace:*",
+    "@tenaro/admin": "workspace:*",
+    "@tenaro/ui": "workspace:*",
+    "@tenaro/contracts": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
     "@tanstack/react-query": "5.102.8",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -25,8 +25,8 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3"
   }

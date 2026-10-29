@@ -1,9 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
-import {
-  FilePathError,
-  normalizeFileName,
-} from '@workspace/contracts/file-path';
+import { FilePathError, normalizeFileName } from '@tenaro/contracts/file-path';
 import type { PoolClient } from 'pg';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { FilesRuntime } from '../files/files-runtime';

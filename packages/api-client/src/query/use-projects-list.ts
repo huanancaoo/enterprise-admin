@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import type { SupportedLocale } from "@workspace/contracts"
+import type { SupportedLocale } from "@tenaro/contracts"
 import type { ListProjectsParams } from "../generated/models"
 import { getListProjectsQueryOptions } from "../generated/endpoints/projects/projects"
 import { requestLanguageHeaders } from "../http/request-locale"

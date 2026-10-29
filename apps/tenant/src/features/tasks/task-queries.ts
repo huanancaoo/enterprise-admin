@@ -1,4 +1,4 @@
-import { organizationKeys } from "@workspace/api-client"
+import { organizationKeys } from "@tenaro/api-client"
 export const taskCenterKeys = {
   scope: (organizationId: string, userId: string) =>
     [...organizationKeys.scope(organizationId), "task-center", userId] as const,

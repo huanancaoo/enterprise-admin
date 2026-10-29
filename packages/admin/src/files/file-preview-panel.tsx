@@ -2,9 +2,9 @@ import { useEffect, useRef, type ReactElement, type ReactNode } from "react"
 import type { UseQueryResult } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { HistoryIcon, LinkIcon, XIcon } from "lucide-react"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   ErrorState,
   LoadingState,

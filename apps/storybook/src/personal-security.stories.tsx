@@ -3,9 +3,9 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
-import { PersonalSecuritySettings } from "@workspace/admin"
-import { createPersonalSecurityScenario, securityUser } from "@workspace/mocks"
+} from "@tenaro/admin/auth"
+import { PersonalSecuritySettings } from "@tenaro/admin"
+import { createPersonalSecurityScenario, securityUser } from "@tenaro/mocks"
 const authClient = createWorkspaceAuthClient()
 
 function PersonalSecurityStory() {

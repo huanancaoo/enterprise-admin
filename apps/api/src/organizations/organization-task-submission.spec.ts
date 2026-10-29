@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { APIError } from 'better-auth/api';
-import type { TenantContext, TenantTx } from '@workspace/database/tenant';
+import type { TenantContext, TenantTx } from '@tenaro/database/tenant';
 import type { BusinessTasks } from '../business/business-tasks';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import { OrganizationTaskSubmission } from './organization-task-submission';
@@ -9,7 +9,7 @@ const { assertRole, executor } = vi.hoisted(() => ({
   assertRole: vi.fn(),
   executor: vi.fn((tx: unknown) => tx),
 }));
-vi.mock('@workspace/database/invitation-command', () => ({
+vi.mock('@tenaro/database/invitation-command', () => ({
   assertInvitationRole: assertRole,
   invitationTenantExecutor: executor,
 }));

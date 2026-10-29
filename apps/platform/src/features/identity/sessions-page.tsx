@@ -1,34 +1,31 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { PlatformExportButton } from "../tasks/task-actions"
 import { useEffect, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext, useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import {
-  listPlatformSessions,
-  revokePlatformSession,
-} from "@workspace/api-client"
+import { listPlatformSessions, revokePlatformSession } from "@tenaro/api-client"
 import {
   PlatformSessionsPageSchema,
   PlatformSessionsQuerySchema,
   SessionRevokeResultSchema,
   type PlatformSession,
-} from "@workspace/contracts/identity-management"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/contracts/identity-management"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { UserCombobox } from "../../components/user-combobox"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Field, FieldError, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogClose,
@@ -37,7 +34,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 
 const sessionColumns = createDataTableColumnHelper<PlatformSession>()
 const EMPTY_SESSIONS: PlatformSession[] = []

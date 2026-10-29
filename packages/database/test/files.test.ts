@@ -63,7 +63,7 @@ beforeAll(async () => {
   )
     .withEnvironment({
       POSTGRES_USER: "bootstrap_admin",
-      POSTGRES_DB: "enterprise_admin",
+      POSTGRES_DB: "tenaro",
       POSTGRES_PASSWORD: passwords[0]!,
       APP_MIGRATOR_PASSWORD: passwords[1]!,
       APP_RUNTIME_PASSWORD: passwords[2]!,
@@ -83,7 +83,7 @@ beforeAll(async () => {
     .withStartupTimeout(120_000)
     .start()
   const url = (user: string, password: string) =>
-    `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/enterprise_admin`
+    `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/tenaro`
   owner = new Pool({
     connectionString: url("bootstrap_admin", passwords[0]!),
     max: 2,

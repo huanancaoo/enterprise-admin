@@ -1,4 +1,4 @@
-import { builtInOrganizationRolePermissions } from "@workspace/permissions"
+import { builtInOrganizationRolePermissions } from "@tenaro/permissions"
 import type { TenantTx } from "./tenant.ts"
 import { sql } from "drizzle-orm"
 

@@ -1,6 +1,6 @@
 import { FileHandler } from "@tiptap/extension-file-handler"
 import type { Extensions } from "@tiptap/react"
-import { createProjectRichTextExtensions } from "@workspace/rich-text/extensions"
+import { createProjectRichTextExtensions } from "@tenaro/rich-text/extensions"
 
 import { IMAGE_MIME_TYPES } from "./insert-image"
 import { FileAttachment, FileImage } from "./file-nodes"

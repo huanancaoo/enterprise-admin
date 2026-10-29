@@ -7,7 +7,7 @@
 应用启动时配置公开 API origin；同源部署可使用 `window.location.origin`。浏览器请求统一携带会话凭据，Node 测试可通过 `getHeaders` 提供测试会话。
 
 ```ts
-import { configureApiClient, useProjectsList } from "@workspace/api-client"
+import { configureApiClient, useProjectsList } from "@tenaro/api-client"
 
 configureApiClient({ baseUrl: window.location.origin })
 

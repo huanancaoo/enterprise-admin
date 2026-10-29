@@ -2,10 +2,10 @@ import {
   executeFileBatch,
   getFileBatch,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import type { SupportedLocale } from "@workspace/contracts/locale"
-import type { FileBatchPorts } from "@workspace/admin/files/use-file-batch"
-export * from "@workspace/admin/files/use-file-batch"
+} from "@tenaro/api-client"
+import type { SupportedLocale } from "@tenaro/contracts/locale"
+import type { FileBatchPorts } from "@tenaro/admin/files/use-file-batch"
+export * from "@tenaro/admin/files/use-file-batch"
 export function createFileBatchPorts(
   organizationId: string,
   locale: SupportedLocale

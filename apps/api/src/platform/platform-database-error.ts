@@ -1,4 +1,4 @@
-import { ApiErrorCodeSchema, type ApiErrorCode } from '@workspace/contracts';
+import { ApiErrorCodeSchema, type ApiErrorCode } from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 
 type Statuses = Readonly<Partial<Record<ApiErrorCode, number>>>;

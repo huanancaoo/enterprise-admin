@@ -1,5 +1,5 @@
 import { Injectable, type OnApplicationShutdown } from '@nestjs/common';
-import { shutdownTelemetry } from '@workspace/observability';
+import { shutdownTelemetry } from '@tenaro/observability';
 
 @Injectable()
 export class TelemetryRuntime implements OnApplicationShutdown {

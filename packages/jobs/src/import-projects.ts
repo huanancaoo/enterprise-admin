@@ -5,7 +5,7 @@ import {
   SupportedLocaleSchema,
   type CreateProjectImport,
   type ImportIssue,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 const rowSchema = z.strictObject({
   name: z.string().trim().min(1),

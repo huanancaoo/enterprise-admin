@@ -1,5 +1,5 @@
 import type { QueryExecutor } from "./organization-status.ts"
-import type { SupportedLocale } from "@workspace/i18n/locale"
+import type { SupportedLocale } from "@tenaro/i18n/locale"
 
 export async function readPlatformDefaultLocale(
   pool: QueryExecutor

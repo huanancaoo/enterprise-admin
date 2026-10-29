@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "@workspace/i18n"
+import type { SupportedLocale } from "@tenaro/i18n"
 
 type OrganizationLocaleSnapshot = {
   userId: string

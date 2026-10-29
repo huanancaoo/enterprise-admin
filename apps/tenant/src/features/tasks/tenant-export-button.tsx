@@ -5,14 +5,14 @@ import { useTranslation } from "react-i18next"
 import {
   createOrganizationAuditExport,
   createOrganizationMemberExport,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   BusinessTaskSchema,
   CreateAuditExportSchema,
   CreateMemberExportSchema,
-} from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
-import { nextIdempotencyAttempt } from "@workspace/admin"
+} from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
 import { authClient } from "@/lib/auth-client"
 
 export function TenantExportButton({
@@ -57,7 +57,7 @@ export function TenantExportButton({
       request.current = nextIdempotencyAttempt(
         request.current,
         request.current?.signature === signature,
-        (key) => ({ signature, key }),
+        (key) => ({ signature, key })
       )
       const headers = { "Idempotency-Key": request.current.key }
       const task = BusinessTaskSchema.parse(

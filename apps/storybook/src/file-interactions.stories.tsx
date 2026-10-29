@@ -7,10 +7,10 @@ import {
   FileUploads,
   type FileUploadActions,
   type FilePathActions,
-} from "@workspace/admin/files"
-import { FileOperationResponseSchema } from "@workspace/contracts"
-import { filePickerRoot, filePickerFolder } from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/files"
+import { FileOperationResponseSchema } from "@tenaro/contracts"
+import { filePickerRoot, filePickerFolder } from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 
 const UploadContext = createContext<FileUploadActions | null>(null)
 const PathContext = createContext<FilePathActions<

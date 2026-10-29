@@ -34,8 +34,8 @@ import {
   type FileWorkspace,
   type CreateFolder,
   type FileReferenceLocations,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   CurrentTenant,
   RequireTenant,

@@ -4,32 +4,32 @@ import { useForm } from "@tanstack/react-form"
 import { useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { FormDialog } from "@workspace/admin"
-import { createProjectMutations } from "@workspace/api-client"
+import { FormDialog } from "@tenaro/admin"
+import { createProjectMutations } from "@tenaro/api-client"
 import {
   ProjectAttachmentSchema,
   type ProjectAttachment,
-} from "@workspace/contracts/project-files"
-import { SupportedLocaleSchema } from "@workspace/contracts/locale"
+} from "@tenaro/contracts/project-files"
+import { SupportedLocaleSchema } from "@tenaro/contracts/locale"
 import { ProjectAttachmentsField } from "./project-attachments"
-import { localeMeta } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { localeMeta } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { Textarea } from "@workspace/ui/components/textarea"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 
 function createSchema(nameMessage: string) {
   return z.object({

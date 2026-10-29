@@ -3,19 +3,19 @@ import type {
   PlatformExportResource,
   PlatformTask,
   PlatformTaskResult,
-} from '@workspace/contracts';
-import { readWorkerConfig } from '@workspace/jobs';
+} from '@tenaro/contracts';
+import { readWorkerConfig } from '@tenaro/jobs';
 import {
   createPlatformEmployeeImportTemplate,
   parsePlatformEmployeeImportWorkbook,
   PLATFORM_XLSX_MEDIA_TYPE,
   writePlatformExportWorkbook,
-} from '@workspace/jobs/platform-exchange';
+} from '@tenaro/jobs/platform-exchange';
 import {
   createPlatformTaskRuntime,
   type PlatformTaskReference,
-} from '@workspace/jobs/platform-runtime';
-import { platformPermissions } from '@workspace/permissions';
+} from '@tenaro/jobs/platform-runtime';
+import { platformPermissions } from '@tenaro/permissions';
 import { verifyPassword } from 'better-auth/crypto';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
@@ -40,16 +40,16 @@ import {
 import { PlatformTasks } from './platform-tasks';
 
 // 测试穿过正式执行回调，Redis 调度本身由任务运行时测试覆盖。
-vi.mock('@workspace/jobs/platform-runtime', () => ({
+vi.mock('@tenaro/jobs/platform-runtime', () => ({
   createPlatformTaskRuntime: vi.fn(() => ({
     worker: { isRunning: () => true },
     close: vi.fn(),
   })),
 }));
 
-vi.mock('@workspace/jobs/platform-exchange', async (importOriginal) => {
+vi.mock('@tenaro/jobs/platform-exchange', async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import('@workspace/jobs/platform-exchange')>();
+    await importOriginal<typeof import('@tenaro/jobs/platform-exchange')>();
   return {
     ...actual,
     writePlatformExportWorkbook: vi.fn(actual.writePlatformExportWorkbook),

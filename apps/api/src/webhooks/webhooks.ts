@@ -8,11 +8,11 @@ import {
   type UpdateWebhook,
   type CapabilityPageQuery,
   type CreateWebhook,
-} from '@workspace/contracts';
-import { createTaskTenantRunner } from '@workspace/database/task-tenant';
-import { webhookRepository } from '@workspace/database/repositories/webhooks';
-import type { TenantContext, TenantTx } from '@workspace/database/tenant';
-import type { PermissionRequest } from '@workspace/permissions';
+} from '@tenaro/contracts';
+import { createTaskTenantRunner } from '@tenaro/database/task-tenant';
+import { webhookRepository } from '@tenaro/database/repositories/webhooks';
+import type { TenantContext, TenantTx } from '@tenaro/database/tenant';
+import type { PermissionRequest } from '@tenaro/permissions';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { rethrowCapabilityAuthorizationError } from '../tenancy/task-authorization-error';
 

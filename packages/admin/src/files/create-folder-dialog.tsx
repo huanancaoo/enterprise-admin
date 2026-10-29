@@ -3,15 +3,15 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   CreateFolderSchema,
   FolderNameSchema,
   type CreateFolder,
   type FileOperationResponse,
-} from "@workspace/contracts/files"
-import { maxFolderNameBytes } from "@workspace/contracts/file-path"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { maxFolderNameBytes } from "@tenaro/contracts/file-path"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogContent,
@@ -19,14 +19,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import { fileRequestErrorMessage } from "./file-errors"
 import { useFileOperationObserver } from "./use-file-operation-observer"
 

@@ -10,7 +10,7 @@ export function databaseQuery(runtime, sql) {
       "-U",
       "bootstrap_admin",
       "-d",
-      "enterprise_admin",
+      "tenaro",
       "-v",
       "ON_ERROR_STOP=1",
       "-Atc",

@@ -3,7 +3,7 @@ import {
   FileErrorDetailsSchema,
   type ApiErrorCode,
   type FileErrorDetails,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 
 export class ApiException extends HttpException {
   readonly details?: FileErrorDetails;

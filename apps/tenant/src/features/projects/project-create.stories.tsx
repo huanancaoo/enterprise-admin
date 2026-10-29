@@ -1,12 +1,12 @@
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import { authClient } from "@/lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { createProjectHandler, organizations } from "@workspace/mocks"
+import { createProjectHandler, organizations } from "@tenaro/mocks"
 import {
   createProjectAttachmentsScenario,
   personalAvatarUser,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { ProjectCreate } from "./project-create"
 
 const meta = {

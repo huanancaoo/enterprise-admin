@@ -1,10 +1,10 @@
-# @workspace/admin
+# @tenaro/admin
 
-业务无关的后台组合组件，依赖 `@workspace/ui` 的基础组件。双端公告协议与阅读状态编排归入 `@workspace/announcements`，应用从该业务包接入。
+业务无关的后台组合组件，依赖 `@tenaro/ui` 的基础组件。双端公告协议与阅读状态编排归入 `@tenaro/announcements`，应用从该业务包接入。
 
 ## DataTable
 
-从 `@workspace/admin/data-table` 导入 `DataTable`、`DataTableColumnHeader` 和列定义 helper。
+从 `@tenaro/admin/data-table` 导入 `DataTable`、`DataTableColumnHeader` 和列定义 helper。
 
 - `createDataTableColumnHelper<T>()` 定义业务字段；列的 `meta.facetOptions` 声明筛选选项。`meta.facetMode` 省略时为 `"multiple"`，以 `string[]` 和 `arrHas` 匹配；设为 `"single"` 时以标量字符串和 `equalsString` 匹配。筛选器按列定义顺序显示，无需另配 `filterFn` 或列 ID。
 - `createDataTableSelectColumn<T>()`、`createDataTableRowControlsColumn<T>()` 创建固定尺寸、不可隐藏的选择列与行控制列。
@@ -17,7 +17,7 @@
 - `renderExpandedRow` 负责业务展开内容。列重排只移动可配置列，控制列的位置和固定状态保留；列宽方向由当前 UI 语言统一决定。带 `facetOptions` 的列由封装根据 `facetMode` 配置筛选算法。
 - 保留 TanStack 的受控状态与 `manualPagination/manualFiltering/manualSorting`。Router 持有已应用查询条件，Query 持有请求事实，Table 持有视图状态；不在组件内调用 API、做路由跳转或复制服务端数据。
 
-使用方在导入 `@workspace/ui/globals.css` 的样式入口中，将本包源码加入 Tailwind `@source`。接入示例见 `apps/tenant/src/styles.css`；交互测试见 `apps/storybook/src/data-table.stories.tsx`。
+使用方在导入 `@tenaro/ui/globals.css` 的样式入口中，将本包源码加入 Tailwind `@source`。接入示例见 `apps/tenant/src/styles.css`；交互测试见 `apps/storybook/src/data-table.stories.tsx`。
 
 ## 页面布局
 
@@ -42,7 +42,7 @@
 - `FormDialog`：受控弹窗和提交外壳。字段、Zod Schema、TanStack Form 草稿、提交结果由调用方持有；提交期间禁用字段与关闭操作。
 - `LoadingState`、`EmptyState`、`ErrorState`、`PermissionDeniedState`、`NotFoundContent`：区域状态展示，不设置整页标题，也不创建 `main`。`EmptyState` 必须提供 `title`，可选 `description`，子节点承载清除筛选等原有操作；页面、列表和详情中的空内容区域复用同一居中布局、最小高度和文字层级。
 
-应用先用 `@workspace/i18n/react` 的 `UiI18nProvider` 提供实例，再用 `AdminDirectionProvider` 同步 Base UI 的方向。只使用语言和工作区控件时，从 `@workspace/admin/workspace` 导入；表格和富文本编辑器分别使用独立入口，通用后台组件不初始化这些可选能力。此 Provider 不建立第二份 locale 状态。
+应用先用 `@tenaro/i18n/react` 的 `UiI18nProvider` 提供实例，再用 `AdminDirectionProvider` 同步 Base UI 的方向。只使用语言和工作区控件时，从 `@tenaro/admin/workspace` 导入；表格和富文本编辑器分别使用独立入口，通用后台组件不初始化这些可选能力。此 Provider 不建立第二份 locale 状态。
 
 DataTable 自带文案使用翻译目录。列标题、业务状态与选项由调用方翻译；名称等租户内容直接来自 API。没有名称搜索能力的页面使用 `showSearch={false}`；使用内置搜索时，调用方将受控状态连接到 URL 与请求，不能额外添加平行的筛选栏。请求使用 `manualFiltering/manualSorting/manualPagination` 和受控分页。列宽拖拽及键盘调整遵循当前文字方向。
 

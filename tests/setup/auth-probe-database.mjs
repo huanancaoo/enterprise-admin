@@ -16,7 +16,7 @@ export async function startAuthProbeDatabase(network) {
   )
     .withEnvironment({
       POSTGRES_USER: "bootstrap_admin",
-      POSTGRES_DB: "enterprise_admin",
+      POSTGRES_DB: "tenaro",
       POSTGRES_PASSWORD: passwords[0],
       APP_MIGRATOR_PASSWORD: passwords[1],
       APP_RUNTIME_PASSWORD: passwords[2],
@@ -36,6 +36,6 @@ export async function startAuthProbeDatabase(network) {
   if (network) database.withNetwork(network).withNetworkAliases("database")
   const container = await database.start()
   const url = (user, password) =>
-    `postgresql://${user}:${password}@${container.getHost()}:${container.getMappedPort(5432)}/enterprise_admin`
+    `postgresql://${user}:${password}@${container.getHost()}:${container.getMappedPort(5432)}/tenaro`
   return { container, url, passwords }
 }

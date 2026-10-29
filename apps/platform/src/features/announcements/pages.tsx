@@ -8,10 +8,10 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { getDataTableQueryStatus } from "@workspace/admin/data-table"
-import type { FileContentPorts } from "@workspace/admin/rich-text-editor"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { getDataTableQueryStatus } from "@tenaro/admin/data-table"
+import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
 import {
   AnnouncementArticle,
   AnnouncementEntry,
@@ -21,7 +21,7 @@ import {
   useAnnouncementReading,
   useAnnouncementUnreadQuery,
   type AnnouncementInboxSearch,
-} from "@workspace/announcements"
+} from "@tenaro/announcements"
 import {
   ApiClientError,
   createPlatformAnnouncement,
@@ -38,7 +38,7 @@ import {
   updatePlatformAnnouncement,
   uploadPlatformAnnouncementMedia,
   withdrawPlatformAnnouncement,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   AnnouncementAttachmentSchema,
   AnnouncementDetailSchema,
@@ -50,7 +50,7 @@ import {
   PublishAnnouncementSchema,
   ReadAnnouncementSchema,
   UpdateAnnouncementSchema,
-} from "@workspace/contracts/platform-announcements"
+} from "@tenaro/contracts/platform-announcements"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"

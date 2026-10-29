@@ -1,28 +1,28 @@
 import { useEffect, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import type { TFunction } from "@workspace/i18n"
-import type { OrganizationSummary } from "@workspace/contracts"
-import { getMyPreferencesOptions } from "@workspace/api-client"
+import type { TFunction } from "@tenaro/i18n"
+import type { OrganizationSummary } from "@tenaro/contracts"
+import { getMyPreferencesOptions } from "@tenaro/api-client"
 import { useOrganizationWorkspace } from "@/hooks/use-organization-workspace"
 import {
   DeviceAccountSwitcher,
   useAuthAction,
   useAuthenticatedSession,
-} from "@workspace/admin/auth"
-import { FormDialog, LocaleSwitcher, useDocumentTitle } from "@workspace/admin"
+} from "@tenaro/admin/auth"
+import { FormDialog, LocaleSwitcher, useDocumentTitle } from "@tenaro/admin"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { Link, Navigate } from "@tanstack/react-router"
 import { GalleryVerticalEnd } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import * as z from "zod"
 import {
   preserveLocaleOnManualSelection,

@@ -1,11 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { ErrorState, LoadingState } from "@workspace/admin"
-import type { FileVersionResponse, SupportedLocale } from "@workspace/contracts"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { ErrorState, LoadingState } from "@tenaro/admin"
+import type { FileVersionResponse, SupportedLocale } from "@tenaro/contracts"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import { EmptyState } from "../components/empty-state"
 
 export type FileContentTarget = {

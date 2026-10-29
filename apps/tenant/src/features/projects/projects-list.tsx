@@ -3,23 +3,23 @@ import { useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { ApiClientError, getProjectsListOptions } from "@workspace/api-client"
+import { ApiClientError, getProjectsListOptions } from "@tenaro/api-client"
 import {
   ProjectStatusSchema,
   type ProjectListQuery,
   type ProjectResponse,
-} from "@workspace/contracts/projects"
-import { type BusinessTask } from "@workspace/contracts/framework-capabilities"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { AdminPage } from "@workspace/admin"
+} from "@tenaro/contracts/projects"
+import { type BusinessTask } from "@tenaro/contracts/framework-capabilities"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { AdminPage } from "@tenaro/admin"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@workspace/admin/data-table"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { Badge } from "@tenaro/ui/components/badge"
 
 import { ProjectCreate } from "./project-create"
 

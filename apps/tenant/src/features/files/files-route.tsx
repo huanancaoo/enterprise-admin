@@ -1,5 +1,5 @@
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import type { FileListQuery } from "@workspace/contracts"
+import type { FileListQuery } from "@tenaro/contracts"
 import { FilesWorkspace } from "./files-workspace"
 
 const filesPath = "/app/files/$organizationId"

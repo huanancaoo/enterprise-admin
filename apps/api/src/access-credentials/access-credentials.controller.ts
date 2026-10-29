@@ -27,8 +27,8 @@ import {
   OrganizationIdSchema,
   AccessCredentialIdSchema,
   type CreateAccessCredential,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   CurrentTenant,
   RequireTenant,

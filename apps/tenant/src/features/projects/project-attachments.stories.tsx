@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
-import type { CreateProject } from "@workspace/contracts"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import type { CreateProject } from "@tenaro/contracts"
 import {
   createProjectAttachmentsScenario,
   createProjectHandler,
@@ -10,7 +10,7 @@ import {
   personalAvatarUser,
   projectAttachmentItem,
   projectFixtures,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { authClient } from "@/lib/auth-client"
 import { ProjectCreate } from "./project-create"
 import { ProjectEdit, ProjectEditForm } from "./project-edit"

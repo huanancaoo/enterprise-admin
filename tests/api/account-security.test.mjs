@@ -284,14 +284,13 @@ describe("native account security", () => {
       body: JSON.stringify({
         password: account.password,
         method: "totp",
-        issuer: "Enterprise Admin",
       }),
     })
     expect(enable.status).toBe(200)
     const setupCookie = responseCookie(enable) || account.cookie
-    const secret = new URL((await enable.json()).totpURI).searchParams.get(
-      "secret"
-    )
+    const totpURI = new URL((await enable.json()).totpURI)
+    expect(totpURI.searchParams.get("issuer")).toBe("Tenaro")
+    const secret = totpURI.searchParams.get("secret")
     const enrollment = await fetch(
       `${baseURL}/api/auth/two-factor/verify-totp`,
       {

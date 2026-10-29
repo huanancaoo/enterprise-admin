@@ -36,13 +36,13 @@ describe("Local：生产存储模块连接 Linux 私有文件系统", () => {
         },
         {
           source: resolve("packages/contracts/dist"),
-          target: "/app/node_modules/@workspace/contracts/dist",
+          target: "/app/node_modules/@tenaro/contracts/dist",
         },
       ])
       .withCopyFilesToContainer([
         {
           source: resolve("packages/contracts/package.json"),
-          target: "/app/node_modules/@workspace/contracts/package.json",
+          target: "/app/node_modules/@tenaro/contracts/package.json",
         },
         {
           source: resolve("tests/setup/file-storage-matrix.mjs"),

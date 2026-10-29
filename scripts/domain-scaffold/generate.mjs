@@ -49,8 +49,8 @@ export async function planDomain(root, rawConfig) {
   const manifest = JSON.parse(
     await readFile(join(root, "package.json"), "utf8")
   )
-  if (manifest.name !== "enterprise-admin")
-    throw new Error("run from the enterprise-admin repository root")
+  if (manifest.name !== "tenaro")
+    throw new Error("run from the tenaro repository root")
   const files = new Map([...templates(config), ...testTemplates(config)])
   const original = new Map()
   for (const path of files.keys()) {

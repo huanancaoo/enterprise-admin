@@ -11,11 +11,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@workspace/ui/components",
-    "utils": "@workspace/ui/lib/utils",
-    "hooks": "@workspace/ui/hooks",
-    "lib": "@workspace/ui/lib",
-    "ui": "@workspace/ui/components"
+    "components": "@tenaro/ui/components",
+    "utils": "@tenaro/ui/lib/utils",
+    "hooks": "@tenaro/ui/hooks",
+    "lib": "@tenaro/ui/lib",
+    "ui": "@tenaro/ui/components"
   },
   "rtl": true,
   "menuColor": "default",

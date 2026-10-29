@@ -7,10 +7,10 @@ COPY apps/tenant apps/tenant
 COPY apps/platform apps/platform
 COPY apps/worker apps/worker
 COPY packages packages
-RUN --mount=type=cache,id=enterprise-admin-pnpm,target=/pnpm/store,sharing=locked pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter api... --filter tenant... --filter platform... --filter worker...
+RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter api... --filter tenant... --filter platform... --filter worker...
 RUN pnpm -r --filter api... --filter tenant... --filter platform... --filter worker... build
-RUN --mount=type=cache,id=enterprise-admin-pnpm,target=/pnpm/store,sharing=locked pnpm --filter api deploy --prod --store-dir=/pnpm/store /runtime-api
-RUN --mount=type=cache,id=enterprise-admin-pnpm,target=/pnpm/store,sharing=locked pnpm --filter @workspace/database deploy --prod --store-dir=/pnpm/store /runtime-database
+RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm --filter api deploy --prod --store-dir=/pnpm/store /runtime-api
+RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm --filter @tenaro/database deploy --prod --store-dir=/pnpm/store /runtime-database
 
 FROM node:26.8.2-alpine3.24@sha256:ef24c5053d50fdc3e4e56eb4e7ddb7861874ab0fdc797046ba897581deb8e868 AS runtime
 # 运行镜像保留 Node、实际依赖与已修复 TLS 库；构建/安装工具不会用于应用运行。
@@ -57,9 +57,9 @@ WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/worker apps/worker
 COPY packages packages
-RUN --mount=type=cache,id=enterprise-admin-pnpm,target=/pnpm/store,sharing=locked pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter worker...
+RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter worker...
 RUN pnpm -r --filter worker... build
-RUN --mount=type=cache,id=enterprise-admin-pnpm,target=/pnpm/store,sharing=locked pnpm --filter worker deploy --prod --store-dir=/pnpm/store /runtime-worker
+RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm --filter worker deploy --prod --store-dir=/pnpm/store /runtime-worker
 
 FROM runtime AS worker
 WORKDIR /workspace/apps/worker

@@ -3,7 +3,7 @@ import {
   PersonalMediaUploadResultSchema,
   type PersonalMediaUploadResult,
   type SetPersonalAvatar,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
 import type { Identity } from '../identity/identity.service';

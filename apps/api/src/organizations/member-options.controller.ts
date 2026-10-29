@@ -5,10 +5,10 @@ import {
   OrganizationMemberOptionsQuerySchema,
   OrganizationMemberOptionsPageSchema,
   type OrganizationMemberOptionsQuery,
-} from '@workspace/contracts';
-import { createTaskTenantRunner } from '@workspace/database/task-tenant';
-import type { TenantContext } from '@workspace/database/tenant';
-import { organizationExchangeRepository } from '@workspace/database/repositories/organization-exchange';
+} from '@tenaro/contracts';
+import { createTaskTenantRunner } from '@tenaro/database/task-tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
+import { organizationExchangeRepository } from '@tenaro/database/repositories/organization-exchange';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { AuthRuntime } from '../identity/auth-runtime';
 

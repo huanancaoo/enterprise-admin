@@ -2,7 +2,7 @@
 
 ## 依据与范围
 
-本文是用户提供的《Enterprise Admin Framework Email 基础能力 PRD 与 Technical Spec》的格式化归档。研究引用标记已去除，章节结构与原文一致。
+本文是用户提供的《Tenaro Framework Email 基础能力 PRD 与 Technical Spec》的格式化归档。研究引用标记已去除，章节结构与原文一致。
 
 该文档是归档研究。实施决策以用户确认的两周 Vertical Slice 和当前代码为准；精确配置以仓库为准。原文中的 SES、Resend、Webhook、Helm、metrics、`/email/send`、租户自带凭据、suppression、独立 `email_worker` 等建议不自动成为任务范围。
 
@@ -47,12 +47,12 @@
 **GitHub Issue / Epic 标题**
 
 ```text
-[Email Infrastructure] 为 Enterprise Admin Framework 增加基础邮件能力并完成 Better Auth 认证闭环
+[Email Infrastructure] 为 Tenaro Framework 增加基础邮件能力并完成 Better Auth 认证闭环
 ```
 
 **背景**
 
-当前 Enterprise Admin Framework 已确定以 NestJS + Better Auth + 多租户 Organization 为身份与租户基础。这里存在一个架构上的实际依赖：邮箱验证、Forgot Password / Reset Password、Organization Invitation 都需要真正的邮件投递通道，否则认证功能虽然有 API，却无法形成完整的用户闭环。Better Auth 的邮箱验证配置会把 `{ user, url, token }` 传给 `sendVerificationEmail`；密码重置会把 `{ user, url, token }` 传给 `sendResetPassword`；Organization 插件则暴露 `sendInvitationEmail` 用于发送邀请链接。
+当前 Tenaro Framework 已确定以 NestJS + Better Auth + 多租户 Organization 为身份与租户基础。这里存在一个架构上的实际依赖：邮箱验证、Forgot Password / Reset Password、Organization Invitation 都需要真正的邮件投递通道，否则认证功能虽然有 API，却无法形成完整的用户闭环。Better Auth 的邮箱验证配置会把 `{ user, url, token }` 传给 `sendVerificationEmail`；密码重置会把 `{ user, url, token }` 传给 `sendResetPassword`；Organization 插件则暴露 `sendInvitationEmail` 用于发送邀请链接。
 
 因此需要重新区分两个概念：
 
@@ -162,7 +162,7 @@ v0.1 不建设营销邮件平台、不建设拖拽式模板编辑器、不实现
 
 ## PRD：关键用例与用户流程
 
-Better Auth 默认可以挂载 `/api/auth/*` handler。以下路径按这一默认 base path 表达；Better Auth 原生响应字段应以当前锁定版本生成的 OpenAPI/Test snapshot 为准，以下 JSON 重点定义 Enterprise Admin 所依赖的**语义契约**，避免未来直接绑定 Better Auth 的内部返回结构。
+Better Auth 默认可以挂载 `/api/auth/*` handler。以下路径按这一默认 base path 表达；Better Auth 原生响应字段应以当前锁定版本生成的 OpenAPI/Test snapshot 为准，以下 JSON 重点定义 Tenaro 所依赖的**语义契约**，避免未来直接绑定 Better Auth 的内部返回结构。
 
 **邮件发送总事件流**
 
@@ -438,7 +438,7 @@ Cookie: better-auth.session_token=...
 }
 ```
 
-Better Auth 的默认邀请有效期当前文档为 48 小时，并支持 `requireEmailVerificationOnInvitation`；Enterprise Admin 建议显式设置 48 小时且开启邀请邮箱验证要求。
+Better Auth 的默认邀请有效期当前文档为 48 小时，并支持 `requireEmailVerificationOnInvitation`；Tenaro 建议显式设置 48 小时且开启邀请邮箱验证要求。
 
 对于“重新发送邀请”，不能一直使用同一个发送 idempotency key，否则用户主动 resend 可能被去重。建议：
 
@@ -623,7 +623,7 @@ export interface EmailAddress {
 
 export interface EmailSendRequest {
   /**
-   * Enterprise Admin 自己的 message id。
+   * Tenaro 自己的 message id。
    * 不应使用 provider message id 作为业务主键。
    */
   messageId: string
@@ -774,7 +774,7 @@ export class SmtpEmailProvider implements EmailProvider {
         text: request.text,
         headers: {
           ...request.headers,
-          "X-Enterprise-Email-Id": request.messageId,
+          "X-Tenaro-Email-Id": request.messageId,
         },
 
         // 防止模板意外要求 Nodemailer 访问服务器本地文件或 URL。
@@ -858,7 +858,7 @@ export class SmtpEmailProvider implements EmailProvider {
 | 本地开发                  | Mailpit            | 不需要         | Test mode 可辅助 |
 | Credentials               | Secret             | IAM/Secret     | API Key          |
 
-Resend 当前明确支持 `Idempotency-Key`；相同 key 在 24 小时内重复调用时可以返回原结果而不重复发送，且 key 支持最多 256 字符。因此 `ResendEmailProvider` 应直接把 Enterprise Admin 的 `idempotencyKey` 传给 SDK。
+Resend 当前明确支持 `Idempotency-Key`；相同 key 在 24 小时内重复调用时可以返回原结果而不重复发送，且 key 支持最多 256 字符。因此 `ResendEmailProvider` 应直接把 Tenaro 的 `idempotencyKey` 传给 SDK。
 
 SES 则应该通过 SES event publishing 统一转换为内部事件：
 
@@ -1126,7 +1126,7 @@ export const BETTER_AUTH = Symbol("BETTER_AUTH")
           emailAndPassword: {
             enabled: true,
 
-            // Enterprise Admin v0.1 要形成完整邮箱验证闭环。
+            // Tenaro v0.1 要形成完整邮箱验证闭环。
             requireEmailVerification: true,
 
             resetPasswordTokenExpiresIn: 60 * 60,
@@ -1836,7 +1836,7 @@ EMAIL_PROVIDER=smtp
 EMAIL_DEFAULT_LOCALE=zh-CN
 
 EMAIL_FROM_ADDRESS=no-reply@example.com
-EMAIL_FROM_NAME="Enterprise Admin"
+EMAIL_FROM_NAME="Tenaro"
 EMAIL_REPLY_TO=support@example.com
 
 # Dispatch
@@ -1928,7 +1928,7 @@ services:
   postgres:
     image: postgres:17
     environment:
-      POSTGRES_DB: enterprise_admin
+      POSTGRES_DB: tenaro
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -1960,9 +1960,9 @@ services:
       EMAIL_SMTP_REQUIRE_TLS: "false"
 
       EMAIL_FROM_ADDRESS: "no-reply@local.test"
-      EMAIL_FROM_NAME: "Enterprise Admin Local"
+      EMAIL_FROM_NAME: "Tenaro Local"
 
-      DATABASE_URL: "postgres://postgres:postgres@postgres:5432/enterprise_admin"
+      DATABASE_URL: "postgres://postgres:postgres@postgres:5432/tenaro"
 ```
 
 浏览：
@@ -1985,7 +1985,7 @@ email:
 
   from:
     address: no-reply@example.com
-    name: Enterprise Admin
+    name: Tenaro
     replyTo: support@example.com
 
   defaultLocale: zh-CN
@@ -1999,7 +1999,7 @@ email:
     region: us-east-1
 
   secrets:
-    existingSecret: enterprise-admin-email
+    existingSecret: tenaro-email
 ```
 
 Deployment：
@@ -2300,7 +2300,7 @@ AWS 基础设施整合程度
         └── Mailpit
 ```
 
-不要自建互联网邮件服务器作为默认方案。所谓“自建 SMTP”如果意味着自己维护公网 MTA，还会增加 IP reputation、反垃圾、DNS、bounce、complaint 和 deliverability 运维成本；对 Enterprise Admin Framework 而言，Provider Adapter + 托管投递通常是更合适的边界。
+不要自建互联网邮件服务器作为默认方案。所谓“自建 SMTP”如果意味着自己维护公网 MTA，还会增加 IP reputation、反垃圾、DNS、bounce、complaint 和 deliverability 运维成本；对 Tenaro Framework 而言，Provider Adapter + 托管投递通常是更合适的边界。
 
 ## 交付计划、风险、验收与责任表
 

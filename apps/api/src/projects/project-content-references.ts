@@ -1,9 +1,9 @@
 import {
   FileVersionReferenceSchema,
   type ProjectRichTextNode,
-} from '@workspace/contracts';
-import { ProjectEditorDocumentSchema } from '@workspace/rich-text';
-import type { FileReferenceInput } from '@workspace/database/repositories/files';
+} from '@tenaro/contracts';
+import { ProjectEditorDocumentSchema } from '@tenaro/rich-text';
+import type { FileReferenceInput } from '@tenaro/database/repositories/files';
 
 export function projectContentReferences(input: unknown) {
   const document = ProjectEditorDocumentSchema.parse(input);

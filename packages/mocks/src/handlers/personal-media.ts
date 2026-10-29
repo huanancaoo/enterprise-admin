@@ -7,7 +7,7 @@ import {
   SetPersonalAvatarSchema,
   personalMediaMaximumBytes,
   type ApiErrorCode,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export const personalAvatarUser = {
   id: "e430c8b4-8de4-4eb4-a0f2-c5017656a700",

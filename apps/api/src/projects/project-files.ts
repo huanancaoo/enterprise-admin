@@ -11,16 +11,16 @@ import type {
   ProjectContentResponse,
   SaveProjectContent,
   SupportedLocale,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
-import { fileRepository } from '@workspace/database/repositories/files';
-import { projectRepository } from '@workspace/database/repositories/projects';
-import { auditRepository } from '@workspace/database/repositories/audit';
-import { domainEventRepository } from '@workspace/database/repositories/domain-events';
+} from '@tenaro/database/tenant';
+import { fileRepository } from '@tenaro/database/repositories/files';
+import { projectRepository } from '@tenaro/database/repositories/projects';
+import { auditRepository } from '@tenaro/database/repositories/audit';
+import { domainEventRepository } from '@tenaro/database/repositories/domain-events';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { IdentityService } from '../identity/identity.service';
 import {

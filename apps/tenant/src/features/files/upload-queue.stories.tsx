@@ -4,7 +4,7 @@ import { expect, userEvent, within } from "storybook/test"
 import {
   FileVersionReferenceSchema,
   type FileVersionReference,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 import {
   UploadQueue,
   type FileUploadJobView,

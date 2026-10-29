@@ -216,6 +216,10 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
   it("切换语言保留 URL 和表单草稿，同步 HTML 方向", async () => {
     await page.goto(tenantOrigin + "/" + "login")
     await page.getByRole("heading", { name: "登录", exact: true }).waitFor()
+    await expectUI(
+      page.getByText("Tenaro · 组织管理", { exact: true })
+    ).toBeVisible()
+    await expectUI(page).toHaveTitle("Tenaro · 组织管理")
     const originalURL = page.url()
     await page
       .getByLabel("邮箱", { exact: true })
@@ -232,6 +236,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     )
     expect(page.url()).toBe(originalURL)
     await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
+    await expectUI(page).toHaveTitle("Tenaro · Organization management")
     await page.getByRole("button", { name: "Language" }).click()
     await page
       .getByRole("menuitemradio", { name: "العربية", exact: true })

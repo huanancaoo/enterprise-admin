@@ -3,8 +3,8 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import type { TenantContext } from '@workspace/database/tenant';
-import { OrganizationIdSchema } from '@workspace/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
+import { OrganizationIdSchema } from '@tenaro/contracts';
 import {
   AuthorizationService,
   type PermissionRequest,

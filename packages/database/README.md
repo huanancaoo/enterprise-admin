@@ -1,6 +1,6 @@
 # Database（S2–S3）
 
-`@workspace/database` 仅供服务端使用。认证配置采用 [Better Auth Drizzle 生成链](https://better-auth.com/docs/adapters/drizzle)，认证 Schema 不手改。部署只执行本包的 `migrations`。
+`@tenaro/database` 仅供服务端使用。认证配置采用 [Better Auth Drizzle 生成链](https://better-auth.com/docs/adapters/drizzle)，认证 Schema 不手改。部署只执行本包的 `migrations`。
 
 ## 本地 PostgreSQL
 
@@ -28,7 +28,7 @@ pnpm db:generate
 结构迁移生成后，需要新增授权或其他手写 SQL 时运行：
 
 ```sh
-pnpm --filter @workspace/database exec drizzle-kit generate --custom --name=describe-the-grant
+pnpm --filter @tenaro/database exec drizzle-kit generate --custom --name=describe-the-grant
 ```
 
 把授权 SQL 写入生成的文件，与结构迁移一起审查。已执行的 migration 不修改；新变更使用新文件。按提交顺序发布迁移；one-shot 在同一个连接持有数据库 advisory lock，使误启动的第二个 Migrator 等待首个进程结束，再重新读取 ledger，避免重复执行 SQL。
@@ -68,10 +68,10 @@ API / Worker 启动脚本不运行迁移。运行账号、平台账号、迁移�
 已有用户通过正常认证完成注册和邮箱验证后，仍使用 `platform assignment grant/revoke` 以精确 UUID 管理任职；它们不创建账号或修改邮箱验证状态。平台任职保存在独立 `platform_assignment`，角色存于 `platform_role`，多角色关联存于 `platform_assignment_role`。grant/revoke 分别添加或撤销指定角色；最后角色撤销时终止任职。每次 grant/revoke 都把操作者、角色变化、原因和结果写入内部 `platform_assignment_audit`，写入与任职变更使用同一事务。创建账号不初始化 MFA 或登录会话；MFA 由用户自主启用，未启用者密码登录后即可进入平台。
 
 ```sh
-PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@db/enterprise_admin' \
+PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@db/tenaro' \
   node apps/api/dist/console.js platform assignment grant \
   --user-id '<verified-user-uuid>' --role platform_admin --reason 'ticket reference'
-PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@db/enterprise_admin' \
+PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@db/tenaro' \
   node apps/api/dist/console.js platform assignment revoke \
   --user-id '<verified-user-uuid>' --role platform_admin --reason 'assignment ended'
 ```
@@ -97,7 +97,7 @@ API 的认证、租户与平台模块统一使用 `DATABASE_URL` 对应的 `app_
 ```sh
 env PLATFORM_RUNTIME_PASSWORD='...' PLATFORM_DEPLOYER_PASSWORD='...' \
   psql "$DBA_DATABASE_URL" -v ON_ERROR_STOP=1 -f infra/postgres/upgrade-platform-roles.sql
-MIGRATION_DATABASE_URL='postgresql://app_migrator:...@db/enterprise_admin' pnpm db:migrate
+MIGRATION_DATABASE_URL='postgresql://app_migrator:...@db/tenaro' pnpm db:migrate
 ```
 
 `PLATFORM_RUNTIME_PASSWORD` 仅供上述 DBA 角色升级脚本配置历史 `platform_runtime` 角色，API 不使用该身份；`PLATFORM_DEPLOYER_PASSWORD` 配置部署 CLI 使用的 `platform_deployer` 角色密码。`PLATFORM_ASSIGNMENT_DATABASE_URL` 只注入部署授权命令，在线 API 使用 `DATABASE_URL`。迁移 0022 保留旧平台任职并记录迁移来源；旧记录未保存原角色、操作者和原因，因此按 `platform_admin` 迁移并明确标记其历史信息缺失。`app_migrator` 不能创建数据库角色；角色升级脚本必须成功后才能运行迁移。
@@ -196,15 +196,15 @@ pnpm test:database
 
 先检查 Better Auth Schema 生成漂移，再在新的 Testcontainers PostgreSQL 中执行真实 bootstrap、两次 one-shot migration、Owner/权限断言、runtime 认证/组织操作、平台列权限、新表默认无授权、失败迁移回滚及非零退出。测试使用随机密码、随机映射端口，不读取开发数据库 URL；结束后销毁测试容器。
 
-独立镜像与 Compose 持久化复现：`pnpm --filter @workspace/database test:compose`。它构建镜像，使用随机项目名与端口，验证容器删除重建后的数据保留及 migrator 非零退出，最终删除本次测试创建的容器、卷和镜像。
+独立镜像与 Compose 持久化复现：`pnpm --filter @tenaro/database test:compose`。它构建镜像，使用随机项目名与端口，验证容器删除重建后的数据保留及 migrator 非零退出，最终删除本次测试创建的容器、卷和镜像。
 
 ## 租户事务与 Repository（S3）
 
-组合入口从 `@workspace/database/tenant` 导入 `createTenantRunner(pool)`，得到 `runInTenant(context, work)`。context 必须包含 organizationId、userId、membershipId、requestId、locale。S4-04 的 `TenantGuard` / `TenantContextService` 按目标组织验证身份、成员、组织状态和权限后生成上下文，业务处理器通过 `CurrentTenant` 获取；请求体不能直接构造可信上下文。S3 数据库测试仍使用内部测试上下文。
+组合入口从 `@tenaro/database/tenant` 导入 `createTenantRunner(pool)`，得到 `runInTenant(context, work)`。context 必须包含 organizationId、userId、membershipId、requestId、locale。S4-04 的 `TenantGuard` / `TenantContextService` 按目标组织验证身份、成员、组织状态和权限后生成上下文，业务处理器通过 `CurrentTenant` 获取；请求体不能直接构造可信上下文。S3 数据库测试仍使用内部测试上下文。
 
 `runInTenant` 冻结上下文副本，在同一 Drizzle 事务内执行 transaction-local `set_config`，再将 TenantTx 交给 work；成功提交，抛错回滚。回调必须等待所有查询完成，不能保存事务供回调结束后使用。它不负责登录、成员资格或组织权限验证。
 
-`@workspace/database/repositories/projects` 提供 S3 的最小创建、读取、译文读取和删除操作。所有读取和删除显式限定组织，插入的 organizationId 取自事务上下文；创建时同时写基础译文，失败一起回滚。完整业务筛选、分页、授权、审计与 HTTP 接口按 S4–S7 实施。
+`@tenaro/database/repositories/projects` 提供 S3 的最小创建、读取、译文读取和删除操作。所有读取和删除显式限定组织，插入的 organizationId 取自事务上下文；创建时同时写基础译文，失败一起回滚。完整业务筛选、分页、授权、审计与 HTTP 接口按 S4–S7 实施。
 
 TenantTx 品牌阻止普通 db/Pool 作为 Repository 参数；`pnpm lint:boundaries` 约束 `src/repositories/` 只依赖 Schema、Drizzle 查询表达式和 TenantTx 类型，不能导入全局连接或事务工厂。新增租户 Repository 放在这个目录内。
 

@@ -8,15 +8,15 @@ import {
   type TableState,
 } from "@tanstack/react-table"
 import { cn } from "cn"
-import { Button } from "@workspace/ui/components/button"
-import { Skeleton } from "@workspace/ui/components/skeleton"
+import { Button } from "@tenaro/ui/components/button"
+import { Skeleton } from "@tenaro/ui/components/skeleton"
 import {
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@workspace/ui/components/table"
+} from "@tenaro/ui/components/table"
 import {
   useDataTableContext,
   type DataTableFeatures,

@@ -1,16 +1,16 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   dropOrganizationQueries,
   getPlatformOrganization,
   listPlatformOrganizations,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformOrganizationDetailSchema,
   PlatformOrganizationPageSchema,
   type PlatformOrganizationQuery,
   type PlatformOrganizationPage,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 
 function organizationReadScope(actorId: string) {
   return ["platform", actorId, "organizations"] as const

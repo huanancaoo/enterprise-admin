@@ -6,19 +6,19 @@ import {
   getNotificationPreferences,
   updateNotificationPreferences,
   organizationKeys,
-} from "@workspace/api-client"
-import { NotificationPreferencesSchema } from "@workspace/contracts/framework-capabilities"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { ErrorState, LoadingState } from "@workspace/admin"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+} from "@tenaro/api-client"
+import { NotificationPreferencesSchema } from "@tenaro/contracts/framework-capabilities"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { ErrorState, LoadingState } from "@tenaro/admin"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 
 export function NotificationPreferencesSettings({
   organizationId,

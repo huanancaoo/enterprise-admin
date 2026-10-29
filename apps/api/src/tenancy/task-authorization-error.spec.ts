@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { TaskAuthorizationError } from '@workspace/database/task-tenant';
-import type { TenantContext } from '@workspace/database/tenant';
+import { TaskAuthorizationError } from '@tenaro/database/task-tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import { Notifications } from '../notifications/notifications';
 import { Webhooks } from '../webhooks/webhooks';
 import { rethrowTaskAuthorizationError } from './task-authorization-error';
 
 const { run } = vi.hoisted(() => ({ run: vi.fn() }));
-vi.mock('@workspace/database/task-tenant', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@workspace/database/task-tenant')>()),
+vi.mock('@tenaro/database/task-tenant', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tenaro/database/task-tenant')>()),
   createMembershipTenantRunner: () => run,
   createTaskTenantRunner: () => run,
 }));

@@ -1,32 +1,32 @@
 import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
-import { FormDialog, nextIdempotencyAttempt } from "@workspace/admin"
+import { FormDialog, nextIdempotencyAttempt } from "@tenaro/admin"
 import {
   createOrganizationInvitationImport,
   getOrganizationInvitationImportTemplate,
-} from "@workspace/api-client"
-import { BusinessTaskSchema } from "@workspace/contracts"
+} from "@tenaro/api-client"
+import { BusinessTaskSchema } from "@tenaro/contracts"
 import {
   CreateOrganizationInvitationImportSchema,
   ORGANIZATION_INVITATION_IMPORT_MAX_BYTES,
   ORGANIZATION_INVITATION_IMPORT_MAX_ROWS,
-} from "@workspace/contracts/organization-invitations"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/organization-invitations"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { parse as parseContentDisposition } from "content-disposition"
 import { useId, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"

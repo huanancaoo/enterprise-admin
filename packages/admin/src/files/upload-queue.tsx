@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next"
 import type {
   FileOperationResponse,
   FileVersionReference,
-} from "@workspace/contracts"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 
 export type FileUploadStatus =
   | "needs-file"

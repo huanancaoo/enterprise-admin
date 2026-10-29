@@ -11,12 +11,12 @@ import {
   type PlatformTask,
   type PlatformTaskQuery,
   type PlatformTaskResult,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import {
   canonicalJsonHash,
   TaskPermanentError,
   type WorkerConfig,
-} from '@workspace/jobs';
+} from '@tenaro/jobs';
 import {
   createPlatformEmployeeImportTemplate,
   executePlatformEmployeeImport,
@@ -29,12 +29,12 @@ import {
   writePlatformExportWorkbook,
   type PlatformEmployeeImportFailureCode,
   type PlatformEmployeeImportOutcome,
-} from '@workspace/jobs/platform-exchange';
+} from '@tenaro/jobs/platform-exchange';
 import {
   createPlatformTaskRuntime,
   type PlatformTaskReference,
-} from '@workspace/jobs/platform-runtime';
-import { operationalLogger } from '@workspace/observability';
+} from '@tenaro/jobs/platform-runtime';
+import { operationalLogger } from '@tenaro/observability';
 import { hashPassword } from 'better-auth/crypto';
 import { createHash, createHmac } from 'node:crypto';
 import { Readable } from 'node:stream';

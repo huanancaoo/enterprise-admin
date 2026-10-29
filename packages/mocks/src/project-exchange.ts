@@ -4,7 +4,7 @@ import {
   CreateProjectImportSchema,
   CreateProjectExportSchema,
   OrganizationAccessSchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { taskCenterOrganizationId, taskCenterTask } from "./task-center"
 export function createProjectExchangeScenario() {
   const requests: {

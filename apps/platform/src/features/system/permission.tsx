@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import type { ReactNode } from "react"
 import { useRouteContext } from "@tanstack/react-router"
-import { AdminPage, PermissionDeniedState } from "@workspace/admin"
+import { AdminPage, PermissionDeniedState } from "@tenaro/admin"
 
 export function PlatformPermission({
   action,

@@ -1,18 +1,18 @@
 import type { OnApplicationShutdown } from '@nestjs/common';
 import { Logger } from '@nestjs/common';
 import { redisStorage } from '@better-auth/redis-storage';
-import { createDatabase } from '@workspace/database';
+import { createDatabase } from '@tenaro/database';
 import {
   createAuth,
   getAuthRequestContext,
   type AuthEmailHooks,
-} from '@workspace/database/auth';
+} from '@tenaro/database/auth';
 import { isIP } from 'node:net';
 import { createHmac } from 'node:crypto';
 import {
   readInvitationLimits,
   defaultInvitationLimits,
-} from '@workspace/database/invitation-command';
+} from '@tenaro/database/invitation-command';
 import { z } from 'zod';
 import { parseEnvironment } from '../config/environment';
 import Redis from 'ioredis';

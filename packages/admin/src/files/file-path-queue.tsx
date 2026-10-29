@@ -1,8 +1,8 @@
 import { useId, useRef } from "react"
 import { useTranslation } from "react-i18next"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import type { FilePathJob } from "./use-file-path-operations"
 
 export function FilePathQueue({

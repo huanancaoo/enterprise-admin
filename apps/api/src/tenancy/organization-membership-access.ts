@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable, Logger } from '@nestjs/common';
-import type { OrganizationStatus } from '@workspace/contracts';
+import type { OrganizationStatus } from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 import type { RequestLanguage } from '../http/request-language';
 import { AuthRuntime } from '../identity/auth-runtime';

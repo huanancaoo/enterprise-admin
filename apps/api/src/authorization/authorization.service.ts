@@ -8,9 +8,9 @@ import { APIError } from 'better-auth/api';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { CredentialPrincipal } from '../identity/credential-principal';
 import type { PoolClient } from 'pg';
-import type { PermissionRequest } from '@workspace/permissions';
+import type { PermissionRequest } from '@tenaro/permissions';
 
-export type { PermissionRequest } from '@workspace/permissions';
+export type { PermissionRequest } from '@tenaro/permissions';
 
 @Injectable()
 export class AuthorizationService {

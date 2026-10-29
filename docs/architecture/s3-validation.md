@@ -33,7 +33,7 @@
 - 真实数据库测试 13/13 通过：S2 回归 5 项，S3 隔离 8 项。
 - `pnpm verify` 的边界、类型、lint 和数据库测试通过；后续新增的跨组织 UPDATE/DELETE 用例也在完整验证中通过。
 - 认证 Schema 重生成无漂移。
-- `pnpm --filter @workspace/database test:compose` 通过：独立镜像构建、四条迁移、数据卷重建持久化、重复迁移、错误身份退出；临时容器、卷和镜像已清理。
+- `pnpm --filter @tenaro/database test:compose` 通过：独立镜像构建、四条迁移、数据卷重建持久化、重复迁移、错误身份退出；临时容器、卷和镜像已清理。
 - `git diff --check` 通过。
 
 ## 复现与边界

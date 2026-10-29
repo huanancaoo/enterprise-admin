@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import type { PlatformAccess } from '@workspace/contracts';
+import type { PlatformAccess } from '@tenaro/contracts';
 import { ApiException } from '../http/api-exception';
 import type { Identity } from '../identity/identity.service';
 import { AuthRuntime } from '../identity/auth-runtime';

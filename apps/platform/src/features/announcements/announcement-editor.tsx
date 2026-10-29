@@ -1,4 +1,4 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
@@ -8,29 +8,29 @@ import {
   type JSONContent,
   type RichTextEditorProps,
   type FileContentPorts,
-} from "@workspace/admin/rich-text-editor"
+} from "@tenaro/admin/rich-text-editor"
 import {
   AnnouncementAttachmentSchema,
   AnnouncementRichTextDocumentSchema,
   type AnnouncementDetail,
-} from "@workspace/contracts/platform-announcements"
+} from "@tenaro/contracts/platform-announcements"
 type AnnouncementAttachment = AnnouncementDetail["attachments"][number]
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/select"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 
 export type AnnouncementDraftValue = Pick<
   AnnouncementDetail,

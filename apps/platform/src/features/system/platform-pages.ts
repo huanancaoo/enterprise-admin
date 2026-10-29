@@ -1,22 +1,22 @@
-import { FileListQuerySchema } from "@workspace/contracts/files"
+import { FileListQuerySchema } from "@tenaro/contracts/files"
 import { z } from "zod"
 import {
   PlatformOrganizationQuerySchema,
   PlatformUsersQuerySchema,
   PlatformAuditQuerySchema,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   LoginLogsQuerySchema,
   PlatformSessionsQuerySchema,
-} from "@workspace/contracts/identity-management"
+} from "@tenaro/contracts/identity-management"
 import {
   PlatformEmployeesQuerySchema,
   PlatformSystemQuerySchema,
   PlatformSystemTreeQuerySchema,
-} from "@workspace/contracts/platform-system"
-import { AnnouncementQuerySchema } from "@workspace/contracts/platform-announcements"
-import { PlatformTaskQuerySchema } from "@workspace/contracts/platform-tasks"
-import { PlatformScheduleQuerySchema } from "@workspace/contracts/platform-schedules"
+} from "@tenaro/contracts/platform-system"
+import { AnnouncementQuerySchema } from "@tenaro/contracts/platform-announcements"
+import { PlatformTaskQuerySchema } from "@tenaro/contracts/platform-tasks"
+import { PlatformScheduleQuerySchema } from "@tenaro/contracts/platform-schedules"
 import {
   BuildingIcon,
   SettingsIcon,

@@ -10,11 +10,11 @@ import {
   listAccessCredentials,
   revokeAccessCredential,
   getOrganizationRoleAccess,
-} from "@workspace/api-client"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/api-client"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
-import type { AccessCredential } from "@workspace/contracts"
-import { permissionStatements } from "@workspace/permissions"
+import type { AccessCredential } from "@tenaro/contracts"
+import { permissionStatements } from "@tenaro/permissions"
 import {
   FormDialog,
   ConfirmDangerAction,
@@ -22,15 +22,15 @@ import {
   LoadingState,
   PermissionDeniedState,
   ErrorState,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import {
   DataTable,
   createDataTableColumnHelper,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Checkbox } from "@workspace/ui/components/checkbox"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Field,
   FieldLabel,
@@ -39,7 +39,7 @@ import {
   FieldDescription,
   FieldSet,
   FieldLegend,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogContent,
@@ -47,7 +47,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 
 const supportedScopes = new Set([
   "project",

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   ExecuteFileBatchSchema,
   FileBatchResponseSchema,
   type ExecuteFileBatch,
   type FileBatchResponse,
-} from "@workspace/contracts/file-batches"
+} from "@tenaro/contracts/file-batches"
 import {
   readFileBatchRecords,
   saveFileBatchRecord,

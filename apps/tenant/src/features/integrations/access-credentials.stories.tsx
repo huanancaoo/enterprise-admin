@@ -1,6 +1,6 @@
 import { focusManager } from "@tanstack/react-query"
 import { useState } from "react"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import { authClient } from "../../lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, spyOn, userEvent, within, waitFor } from "storybook/test"
@@ -9,7 +9,7 @@ import {
   accessCredentialOrganizationId,
   accessCredentialUser,
   otherAccessCredentialUser,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { AccessCredentialsSettings } from "./access-credentials"
 
 const organizationId = accessCredentialOrganizationId

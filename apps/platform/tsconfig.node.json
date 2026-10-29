@@ -1,5 +1,5 @@
 {
-  "extends": "@workspace/typescript-config/vite-node.json",
+  "extends": "@tenaro/typescript-config/vite-node.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },

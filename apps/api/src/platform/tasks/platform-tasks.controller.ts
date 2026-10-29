@@ -22,8 +22,8 @@ import {
   type CreatePlatformEmployeeImportTask,
   type CreatePlatformExportTask,
   type PlatformTaskQuery,
-} from '@workspace/contracts';
-import { PLATFORM_XLSX_MEDIA_TYPE } from '@workspace/jobs/platform-exchange';
+} from '@tenaro/contracts';
+import { PLATFORM_XLSX_MEDIA_TYPE } from '@tenaro/jobs/platform-exchange';
 import type { Response } from 'express';
 import type { PlatformPrincipal } from '../platform-access.service';
 import { CurrentPlatform, RequirePlatform } from '../platform.guard';

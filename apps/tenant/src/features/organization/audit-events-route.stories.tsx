@@ -12,8 +12,8 @@ import {
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
-import { AuditEventsQuerySchema } from "@workspace/contracts/audit"
+} from "@tenaro/admin/auth"
+import { AuditEventsQuerySchema } from "@tenaro/contracts/audit"
 import {
   createOrganizationAuditControlsScenario,
   createOrganizationAuditScenario,
@@ -23,7 +23,7 @@ import {
   organizationAuditUser,
   organizations,
   type OrganizationAuditScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { useState } from "react"
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import { AuditEventsRoute } from "./audit-events-route"

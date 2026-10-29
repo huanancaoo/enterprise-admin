@@ -1,16 +1,16 @@
 import { useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   CreateFolderSchema,
   FileOperationResponseSchema,
   FolderResponseSchema,
   type CreateFolder,
   type FileOperationResponse,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
-import { CreateFolderDialog } from "@workspace/admin/files/create-folder-dialog"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
+import { CreateFolderDialog } from "@tenaro/admin/files/create-folder-dialog"
 
 const id = (value: number) =>
   `28b09a98-1cfa-4b40-8c1a-${String(value).padStart(12, "0")}`

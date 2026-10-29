@@ -8,7 +8,7 @@ import {
   ApiClientError,
   uploadPersonalMedia,
   setPersonalAvatar,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   personalMediaMaximumBytes,
   PersonalMediaContentTypeSchema,
@@ -16,16 +16,16 @@ import {
   PersonalAvatarResultSchema,
   type PersonalMediaUploadResult,
   type SetPersonalAvatar,
-} from "@workspace/contracts/personal-media"
-import type { TFunction } from "@workspace/i18n"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/contracts/personal-media"
+import type { TFunction } from "@tenaro/i18n"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { useAuthenticatedSession } from "../auth/authenticated-session"
 import type { WorkspaceAuthClient } from "../auth/client"
 import { PersonalAvatar } from "./personal-avatar"

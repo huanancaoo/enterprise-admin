@@ -1,40 +1,40 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { PlatformExportButton } from "../tasks/task-actions"
 import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate, useRouteContext, useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { listPlatformLoginEvents } from "@workspace/api-client"
+import { listPlatformLoginEvents } from "@tenaro/api-client"
 import {
   PlatformLoginLogsPageSchema,
   LoginLogsQuerySchema,
   type PlatformLoginLog,
   type LoginLogsQuery,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import {
   useAuthenticatedSession,
   useLoginEventColumns,
   utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
   LoginEventTimeFilterField,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { UserCombobox } from "../../components/user-combobox"
 import { PlatformPasswordLoginLock } from "../users/password-login-lock"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 
 const loginColumns = createDataTableColumnHelper<PlatformLoginLog>()
 const EMPTY_LOGS: PlatformLoginLog[] = []

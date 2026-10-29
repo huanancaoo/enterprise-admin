@@ -1,4 +1,4 @@
-# @workspace/mocks
+# @tenaro/mocks
 
 S6 的共享网络模拟来源，仅依赖 HTTP Contracts，不访问数据库。
 

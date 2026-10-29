@@ -2,8 +2,8 @@ import { queryOptions } from "@tanstack/react-query"
 import {
   getOrganizationAuditEvent,
   listOrganizationAuditEvents,
-} from "@workspace/api-client"
-import type { AuditEventsQuery } from "@workspace/contracts"
+} from "@tenaro/api-client"
+import type { AuditEventsQuery } from "@tenaro/contracts"
 
 export const organizationAuditKey = (organizationId: string) =>
   ["organizations", organizationId, "audit-events"] as const

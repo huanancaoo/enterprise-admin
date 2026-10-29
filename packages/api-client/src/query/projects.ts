@@ -1,5 +1,5 @@
-import { ProjectListQuerySchema } from "@workspace/contracts/project-query"
-import { type SupportedLocale } from "@workspace/contracts/locale"
+import { ProjectListQuerySchema } from "@tenaro/contracts/project-query"
+import { type SupportedLocale } from "@tenaro/contracts/locale"
 import type {
   GetProjectHeaders,
   ListProjectsHeaders,

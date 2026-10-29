@@ -3,7 +3,7 @@ import type {
   CreateProject,
   UpdateProject,
   SupportedLocale,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import {
   createProject,
   updateProject,

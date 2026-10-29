@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import { EmptyState, type EmptyStateContent } from "../empty-state"
 import { useDataTableContext } from "../../hooks/use-data-table"
 

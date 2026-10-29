@@ -1,4 +1,4 @@
-import { delegablePlatformPermissions } from "@workspace/permissions"
+import { delegablePlatformPermissions } from "@tenaro/permissions"
 import { useCallback, useId, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -21,7 +21,7 @@ import {
   listPlatformRoleEmployees,
   assignPlatformRoleEmployees,
   revokePlatformRoleEmployees,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformRoleSchema,
   PlatformRolesPageSchema,
@@ -30,33 +30,33 @@ import {
   SetPlatformRolePermissionsSchema,
   type PlatformRole,
   type PlatformEmployee,
-} from "@workspace/contracts/platform-system"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { ErrorState, LoadingState, AdminPage } from "@workspace/admin"
+} from "@tenaro/contracts/platform-system"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { ErrorState, LoadingState, AdminPage } from "@tenaro/admin"
 import {
   DataTable,
   getDataTableQueryStatus,
   getPaginationSearch,
   createDataTableColumnHelper,
   createDataTableSelectColumn,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Badge } from "@workspace/ui/components/badge"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Field,
   FieldLabel,
   FieldGroup,
   FieldError,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import {
   Dialog,
   DialogContent,
@@ -64,8 +64,8 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@workspace/ui/components/dialog"
-import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
+} from "@tenaro/ui/components/dialog"
+import { Tabs, TabsList, TabsTrigger } from "@tenaro/ui/components/tabs"
 import { ArrowLeftIcon } from "lucide-react"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { PlatformExportButton } from "../tasks/task-actions"

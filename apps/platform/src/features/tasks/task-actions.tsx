@@ -2,18 +2,18 @@ import { savePlatformDownload, platformTaskKeys } from "./task-utils"
 import { useRef } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { nextIdempotencyAttempt } from "@workspace/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
 import {
   createPlatformExportTask,
   createPlatformEmployeeImportTask,
   getPlatformEmployeeImportTemplate,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   CreatePlatformExportTaskSchema,
   CreatePlatformEmployeeImportTaskSchema,
   PlatformTaskSchema,
-} from "@workspace/contracts/platform-tasks"
+} from "@tenaro/contracts/platform-tasks"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import {
   PlatformExportAction,

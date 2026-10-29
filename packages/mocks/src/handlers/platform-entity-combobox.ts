@@ -2,7 +2,7 @@ import { delay, http, HttpResponse } from "msw"
 import {
   PlatformOrganizationQuerySchema,
   PlatformUsersQuerySchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { platformOrganizationFixture } from "./platform-organizations"
 import { platformUserFixture } from "./platform-users"
 

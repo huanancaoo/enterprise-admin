@@ -14,7 +14,7 @@ import {
 } from "@tanstack/react-query"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   FileOperationResponseSchema,
   FileResponseSchema,
@@ -22,8 +22,8 @@ import {
   type FileOperationResponse,
   type OverwriteFileFields,
   type UploadFileFields,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import { UploadQueue } from "./upload-queue"
 import { saveUploadRecords, uploadRecordKey } from "./upload-records"
 import { useUploadQueue, type FileUploadTarget } from "./use-upload-queue"

@@ -42,7 +42,7 @@ try {
     expect(result.exitCode, result.output).toBe(0)
     expect(JSON.parse(result.output.trim())).toEqual({
       role: "app_runtime",
-      name: "enterprise_admin",
+      name: "tenaro",
       redis: "PONG",
     })
   } finally {

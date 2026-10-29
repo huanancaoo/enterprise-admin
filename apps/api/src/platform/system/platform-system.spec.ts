@@ -6,7 +6,7 @@ import {
   PlatformSystemTreeQuerySchema,
   UpdatePlatformEmployeeSchema,
   type PlatformEmployee,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { verifyPassword } from 'better-auth/crypto';
 import type { Server } from 'node:http';
 import type { PoolClient } from 'pg';

@@ -1,16 +1,16 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { PersonalAvatarSettings } from "@workspace/admin"
+import { PersonalAvatarSettings } from "@tenaro/admin"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   createPersonalAvatarScenario,
   personalAvatarImage,
   type PersonalAvatarScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 
 function AvatarSettingsStory() {
   const [client] = useState(createWorkspaceAuthClient)

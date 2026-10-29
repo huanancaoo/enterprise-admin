@@ -8,11 +8,11 @@
 
 ```sh
 node infra/release/build-base-images.mjs
-docker build -f infra/release/Dockerfile --target api --build-arg RELEASE_REVISION='<来源>' -t enterprise-admin-api:candidate .
-docker build -f infra/release/Dockerfile --target worker --build-arg RELEASE_REVISION='<来源>' -t enterprise-admin-worker:candidate .
-docker build -f infra/release/Dockerfile --target tenant --build-arg RELEASE_REVISION='<来源>' -t enterprise-admin-tenant:candidate .
-docker build -f infra/release/Dockerfile --target platform --build-arg RELEASE_REVISION='<来源>' -t enterprise-admin-platform:candidate .
-docker build -f infra/release/Dockerfile --target migrator --build-arg RELEASE_REVISION='<来源>' -t enterprise-admin-migrator:candidate .
+docker build -f infra/release/Dockerfile --target api --build-arg RELEASE_REVISION='<来源>' -t tenaro-api:candidate .
+docker build -f infra/release/Dockerfile --target worker --build-arg RELEASE_REVISION='<来源>' -t tenaro-worker:candidate .
+docker build -f infra/release/Dockerfile --target tenant --build-arg RELEASE_REVISION='<来源>' -t tenaro-tenant:candidate .
+docker build -f infra/release/Dockerfile --target platform --build-arg RELEASE_REVISION='<来源>' -t tenaro-platform:candidate .
+docker build -f infra/release/Dockerfile --target migrator --build-arg RELEASE_REVISION='<来源>' -t tenaro-migrator:candidate .
 ```
 
 复制 `infra/release/.env.example` 到私有环境文件，填写随机数据库密码、认证密钥、邮件加密密钥与五个实际 image ID。迁移 URL 密码须对应 migrator 角色，URL 特殊字符需编码。GitHub OAuth、外部邮件和 S3 连接由部署方提供；Mailpit 用于本地邮件验收。
@@ -20,7 +20,7 @@ docker build -f infra/release/Dockerfile --target migrator --build-arg RELEASE_R
 同一安装的升级和回退继续使用同一份数据库、认证及加密配置。空卷 bootstrap 创建角色，已有数据库不重设密码。CLI、Migrator、API 与 Worker 分别得到其运行所需凭据。
 
 ```sh
-node infra/release/publish.mjs enterprise-admin-local-release /private/path/release.env
+node infra/release/publish.mjs tenaro-local-release /private/path/release.env
 ```
 
 基础镜像仅由上述固定配方准备入口构建；Compose 配置与发布入口不提供第二条构建路径。重复 Compose 构建会增加部署标签并改变镜像身份，导致升级前重建基础服务；发布因此只消费已经准备或离线加载的镜像。
@@ -51,6 +51,6 @@ RELEASE_ROLLBACK_REF=<已接受的真实提交> pnpm test:release
 - S3 私有对象停写备份到新空 prefix，正式 HTTP 下载原字节。
 - Worker 任务目录阻断、独立进程、真实 Redis 持久状态、正式遥测传输与本地告警规则。
 
-证据在系统临时目录 `enterprise-admin-release-*`；完整验收和资源清理成功后 `result.json` 才标为 accepted。只清理该轮资源，不执行全局 Docker 清理。备份目录含私有数据，按 [备份恢复指南](backup-restore.md)保存；用于发行的源码包不包含备份或凭据。
+证据在系统临时目录 `tenaro-release-*`；完整验收和资源清理成功后 `result.json` 才标为 accepted。只清理该轮资源，不执行全局 Docker 清理。备份目录含私有数据，按 [备份恢复指南](backup-restore.md)保存；用于发行的源码包不包含备份或凭据。
 
 不可变产物扫描及 SBOM 见 [发行包](release-package.md)，安装/升级见 [升级指南](upgrade.md)，观测端口及规则见 [观测指南](observability.md)。本轮交付与证据为本机回环 HTTP/Compose；真实服务器、TLS、外部 OAuth/邮件和外部告警投递仍需对应环境的实际验收。

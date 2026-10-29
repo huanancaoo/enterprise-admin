@@ -9,38 +9,38 @@ import {
   ApiClientError,
   getPlatformAuditEvent,
   listPlatformAuditEvents,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformAuditQuerySchema,
   PlatformAuditPageSchema,
   PlatformAuditEventSchema,
   type PlatformAuditQuery,
   type PlatformAuditEvent,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   ErrorState,
   LoadingState,
   NotFoundContent,
   PermissionDeniedState,
   AdminPage,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import {
   Dialog,
   DialogContent,
@@ -48,7 +48,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { OrganizationCombobox } from "../../components/organization-combobox"
 import { UserCombobox } from "../../components/user-combobox"

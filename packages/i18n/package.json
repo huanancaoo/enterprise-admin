@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/i18n",
+  "name": "@tenaro/i18n",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -40,8 +40,8 @@
     "check": "i18next-cli lint && i18next-cli extract --ci --dry-run && i18next-cli types --ci && i18next-cli status && node scripts/check-catalogs.mjs"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3",
     "@types/react": "19.3.0",

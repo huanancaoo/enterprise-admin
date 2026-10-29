@@ -273,7 +273,7 @@ describe("business domain scaffold", { timeout: 30_000 }, () => {
     expect(calls[0]).toEqual(["db:check"])
     expect(calls[1]?.slice(0, 5)).toEqual([
       "--filter",
-      "@workspace/database",
+      "@tenaro/database",
       "exec",
       "drizzle-kit",
       "generate",
@@ -370,7 +370,7 @@ describe("business domain scaffold", { timeout: 30_000 }, () => {
       ["db:generate"],
       [
         "--filter",
-        "@workspace/database",
+        "@tenaro/database",
         "exec",
         "drizzle-kit",
         "generate",

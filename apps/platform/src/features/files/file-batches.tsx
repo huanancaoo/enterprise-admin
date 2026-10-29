@@ -3,18 +3,18 @@ import {
   FileBatches as SharedFileBatches,
   type FileBatchAdapter,
   canPerformFileAction,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import type {
   FileEntryView as FileEntryResponse,
   FolderView as FolderResponse,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import { createFileBatchPorts, type FileScope } from "./queries"
 import {
   getPlatformFileEntry,
   getPlatformFileEntryImpact,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/api-client"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { BatchActionsContext } from "./batch-context"
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import { type FilePermissions } from "./file-permissions"

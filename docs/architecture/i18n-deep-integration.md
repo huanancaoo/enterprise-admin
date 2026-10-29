@@ -24,7 +24,7 @@ flowchart TD
         Format["Intl 格式化 (数字/货币/日期)"]
     end
 
-    subgraph Core["词条与契约中枢 (@workspace/i18n)"]
+    subgraph Core["词条与契约中枢 (@tenaro/i18n)"]
         Catalogs["三语词典 (zh-CN / en-US / ar)"]
         Namespaces["6 大命名空间 (common/auth/org/projects/validation/errors)"]
         TypeGen["i18next-cli 编译期类型生成"]
@@ -310,7 +310,7 @@ export function createAuth(...) {
 在前端 React 应用中，当用户切换语言且处于登录状态时，可调用 Better Auth Client 提供的标准 API 无刷新持久化并联动更新缓存：
 
 ```typescript
-import { authClient } from "@workspace/admin/auth/client"
+import { authClient } from "@tenaro/admin/auth/client"
 
 export async function changeUserLanguage(newLocale: "zh-CN" | "en-US" | "ar") {
   // 1. 同步更新 Better Auth 用户资料
@@ -405,9 +405,9 @@ export class EmailService {
 
 在社区中，`nestjs-i18n` 是一个常见选择。然而在严格的 Monorepo 工程（Turborepo + pnpm workspace）中，深度评估表明自建轻量共享包（基于 `i18next` 官方内核）具有压倒性优势：
 
-| 评估维度           | 社区生态 `nestjs-i18n`                      | 本项目自建 `@workspace/i18n` + `getFixedT`                                       |
+| 评估维度           | 社区生态 `nestjs-i18n`                      | 本项目自建 `@tenaro/i18n` + `getFixedT`                                          |
 | :----------------- | :------------------------------------------ | :------------------------------------------------------------------------------- |
-| **词典与类型复用** | 独立维护后端 YAML/JSON 目录，与前端词典割裂 | **100% 共享**。前端与后端引用同一个 `@workspace/i18n` 包                         |
+| **词典与类型复用** | 独立维护后端 YAML/JSON 目录，与前端词典割裂 | **100% 共享**。前端与后端引用同一个 `@tenaro/i18n` 包                            |
 | **构建与打包体积** | 引入文件加载器、各类解析器及复杂反射元数据  | **零冗余**。仅依赖轻量级 `i18next` 纯运行时，无额外副作用                        |
 | **编译期强类型**   | 依赖其特定的 AST 命令行工具生成类型         | 使用统一的 `i18next-cli types`，前后端完全一致的代码提示                         |
 | **并发安全性**     | 依赖其内部的异步上下文或装饰器提取          | **数学级不可变**。通过 `instance.getFixedT(locale, ns)` 生成闭包函数，零状态争用 |
@@ -469,7 +469,7 @@ export class ApiErrorFilter implements ExceptionFilter {
       this.logger.error({ event: "api.request.failed", requestId, error })
     }
 
-    // 严密对齐 @workspace/contracts 定义的 ApiError 契约
+    // 严密对齐 @tenaro/contracts 定义的 ApiError 契约
     const body: ApiError = {
       code,
       message: getTranslator(locale)(code), // 纯函数无副作用翻译
@@ -703,10 +703,10 @@ declare module "i18next" {
 在 CI 流水线中，`pnpm i18n:check` 被纳入必经的 `pnpm verify` 环节，依次执行以下 5 项测试：
 
 ```sh
-pnpm --filter @workspace/i18n exec i18next-cli lint
-pnpm --filter @workspace/i18n exec i18next-cli extract --ci --dry-run
-pnpm --filter @workspace/i18n exec i18next-cli types --ci
-pnpm --filter @workspace/i18n exec i18next-cli status
+pnpm --filter @tenaro/i18n exec i18next-cli lint
+pnpm --filter @tenaro/i18n exec i18next-cli extract --ci --dry-run
+pnpm --filter @tenaro/i18n exec i18next-cli types --ci
+pnpm --filter @tenaro/i18n exec i18next-cli status
 node packages/i18n/scripts/check-catalogs.mjs
 ```
 
@@ -726,7 +726,7 @@ node packages/i18n/scripts/check-catalogs.mjs
 
 | 关注维度              | 朴素集成方案（反模式）                           | 本方案生产落地标准                                              |
 | :-------------------- | :----------------------------------------------- | :-------------------------------------------------------------- |
-| **共享事实源**        | 各端各自维护一套 JSON 文件，容易版本脱节         | 统一维护在 `@workspace/i18n`，CLI 统一提取与类型生成            |
+| **共享事实源**        | 各端各自维护一套 JSON 文件，容易版本脱节         | 统一维护在 `@tenaro/i18n`，CLI 统一提取与类型生成               |
 | **类型安全保障**      | 纯字符串入参 `t('some.key')`，靠人工对账         | 强类型补丁生成，编译期校验键名有效性及插值变量                  |
 | **并发隔离机制**      | 服务端调用 `changeLanguage()` 产生并发竞争       | 服务端通过 `getFixedT(locale)` 导出无状态纯函数闭包             |
 | **协商状态机**        | 中间件单点决定，忽略后续鉴权产生的身份与租户偏好 | `RequestLanguage` 渐进式累积状态，随生命周期管道逐步丰富        |

@@ -224,7 +224,7 @@ describe("platform assignment access boundary", () => {
     )
     const enabled = await fetchJson(
       "two-factor/enable",
-      { password: member.password, method: "totp", issuer: "Enterprise Admin" },
+      { password: member.password, method: "totp", issuer: "Tenaro" },
       member.cookie
     )
     expect(enabled.status).toBe(200)
@@ -338,7 +338,7 @@ describe("platform assignment access boundary", () => {
       {
         password: user.password,
         method: "totp",
-        issuer: "Enterprise Admin",
+        issuer: "Tenaro",
       },
       user.cookie
     )
@@ -417,7 +417,7 @@ describe("platform assignment access boundary", () => {
       {
         password: user.password,
         method: "totp",
-        issuer: "Enterprise Admin",
+        issuer: "Tenaro",
       },
       user.cookie
     )
@@ -522,7 +522,7 @@ describe("platform assignment access boundary", () => {
     )
     const enabled = await fetchJson(
       "two-factor/enable",
-      { password: user.password, method: "totp", issuer: "Enterprise Admin" },
+      { password: user.password, method: "totp", issuer: "Tenaro" },
       user.cookie
     )
     expect(enabled.status).toBe(200)

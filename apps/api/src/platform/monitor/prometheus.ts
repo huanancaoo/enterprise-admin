@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { PlatformMonitor } from '@workspace/contracts';
+import type { PlatformMonitor } from '@tenaro/contracts';
 import type { MonitorConfig } from './config';
 
 const responseSchema = z.object({
@@ -10,18 +10,18 @@ const responseSchema = z.object({
   }),
 });
 const count =
-  'http_server_request_duration_seconds_count{service_name="enterprise-admin-api"}';
+  'http_server_request_duration_seconds_count{service_name="tenaro-api"}';
 const sum =
-  'http_server_request_duration_seconds_sum{service_name="enterprise-admin-api"}';
+  'http_server_request_duration_seconds_sum{service_name="tenaro-api"}';
 const queries = {
   worker:
-    'max(timestamp(app_process_uptime_seconds{service_name="enterprise-admin-worker"}))',
+    'max(timestamp(app_process_uptime_seconds{service_name="tenaro-worker"}))',
   samples: `sum(increase(${count}[5m]))`,
   rate: `sum(rate(${count}[5m]))`,
   errors:
-    'sum(rate(http_server_request_duration_seconds_count{service_name="enterprise-admin-api",http_response_status_code=~"5.."}[5m]))',
+    'sum(rate(http_server_request_duration_seconds_count{service_name="tenaro-api",http_response_status_code=~"5.."}[5m]))',
   average: `sum(rate(${sum}[5m])) / sum(rate(${count}[5m]))`,
-  p95: 'histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{service_name="enterprise-admin-api"}[5m])))',
+  p95: 'histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{service_name="tenaro-api"}[5m])))',
 } as const;
 
 export async function readPrometheusMonitor(

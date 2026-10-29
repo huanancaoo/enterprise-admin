@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
-import { Button } from "@workspace/ui/components/button"
-import { useTheme } from "@workspace/ui/components/theme-provider"
+import { Button } from "@tenaro/ui/components/button"
+import { useTheme } from "@tenaro/ui/components/theme-provider"
 
 const systemQuery = "(prefers-color-scheme: dark)"
 let changeSystemPreference: (dark: boolean) => void

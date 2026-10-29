@@ -4,14 +4,14 @@ import { EllipsisIcon, PencilIcon } from "lucide-react"
 import type { FileView, FolderView } from "./types"
 import type { FilePathActions } from "./file-path-operations"
 import type { FileUploadActions } from "./file-uploads"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@tenaro/ui/components/dropdown-menu"
 import type { FilePathAction } from "./use-file-path-operations"
 
 export type FileEntryActionProps<

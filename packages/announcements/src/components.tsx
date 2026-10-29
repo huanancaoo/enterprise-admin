@@ -1,31 +1,31 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { useUiLocale } from "@workspace/i18n/react"
-import { createFormatter } from "@workspace/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { createFormatter } from "@tenaro/i18n"
 import { Bell } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Field, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
-import { DataTable } from "@workspace/admin/data-table"
-import { createDataTableColumnHelper } from "@workspace/admin/data-table"
-import type { DataTableStatus } from "@workspace/admin/data-table"
-import { RichTextEditor } from "@workspace/admin/rich-text-editor"
-import type { FileContentPorts } from "@workspace/admin/rich-text-editor"
+} from "@tenaro/ui/components/select"
+import { DataTable } from "@tenaro/admin/data-table"
+import { createDataTableColumnHelper } from "@tenaro/admin/data-table"
+import type { DataTableStatus } from "@tenaro/admin/data-table"
+import { RichTextEditor } from "@tenaro/admin/rich-text-editor"
+import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
 
-export type { AnnouncementReading } from "@workspace/contracts/platform-announcements"
+export type { AnnouncementReading } from "@tenaro/contracts/platform-announcements"
 import type {
   AnnouncementReading,
   AnnouncementDetail,
   AnnouncementInboxQuery,
-} from "@workspace/contracts/platform-announcements"
+} from "@tenaro/contracts/platform-announcements"
 export type AnnouncementInboxSearch = AnnouncementInboxQuery
 export type AnnouncementInboxItem = Pick<
   AnnouncementReading,

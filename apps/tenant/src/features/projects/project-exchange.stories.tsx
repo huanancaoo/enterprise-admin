@@ -5,13 +5,13 @@ import { expect, userEvent, within, waitFor } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   createProjectExchangeScenario,
   taskCenterOrganizationId,
   taskCenterUser,
-} from "@workspace/mocks"
-import { ProjectListQuerySchema } from "@workspace/contracts/project-query"
+} from "@tenaro/mocks"
+import { ProjectListQuerySchema } from "@tenaro/contracts/project-query"
 import { ProjectExchangeActions } from "./project-exchange"
 function selectFile(input: HTMLInputElement, file: File) {
   // 原生 FileList 同时更新 required 的浏览器有效性，不能只模拟 files 属性。

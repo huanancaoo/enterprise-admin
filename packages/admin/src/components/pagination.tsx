@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { useTranslation } from "react-i18next"
-import { useUiLocale } from "@workspace/i18n/react"
-import { createFormatter } from "@workspace/i18n"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { createFormatter } from "@tenaro/i18n"
+import { Field, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Pagination as PaginationPrimitive,
   PaginationContent,
@@ -13,7 +13,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@workspace/ui/components/pagination"
+} from "@tenaro/ui/components/pagination"
 import {
   Select,
   SelectTrigger,
@@ -21,7 +21,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 
 const PAGE_SIZES = [10, 20, 30, 50, 100] as const
 

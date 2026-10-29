@@ -26,27 +26,27 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 import {
   Popover,
   PopoverContent,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@workspace/ui/components/popover"
-import { Separator } from "@workspace/ui/components/separator"
-import { Toggle } from "@workspace/ui/components/toggle"
+} from "@tenaro/ui/components/popover"
+import { Separator } from "@tenaro/ui/components/separator"
+import { Toggle } from "@tenaro/ui/components/toggle"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@workspace/ui/components/toggle-group"
+} from "@tenaro/ui/components/toggle-group"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@workspace/ui/components/tooltip"
+} from "@tenaro/ui/components/tooltip"
 
 import { IMAGE_ACCEPT } from "./insert-image"
 

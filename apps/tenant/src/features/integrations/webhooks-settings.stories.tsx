@@ -4,13 +4,13 @@ import { expect, userEvent, within, waitFor } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   createWebhooksScenario,
   webhookSigningSecret,
   taskCenterOrganizationId,
   taskCenterUser,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { WebhooksSettings } from "./webhooks-settings"
 function WebhooksStory() {
   const [client] = useState(createWorkspaceAuthClient)

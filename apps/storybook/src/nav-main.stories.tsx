@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { NavMain, type NavMainProps } from "@workspace/admin"
+import { NavMain, type NavMainProps } from "@tenaro/admin"
 import {
   Sidebar,
   SidebarContent,
   SidebarProvider,
   SidebarTrigger,
-} from "@workspace/ui/components/sidebar"
+} from "@tenaro/ui/components/sidebar"
 
 const navigationIcon = (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">

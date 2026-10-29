@@ -12,8 +12,8 @@ import {
   CreateMemberExportSchema,
   type CreateAuditExport,
   type CreateMemberExport,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { OrganizationTaskSubmission } from './organization-task-submission';
 

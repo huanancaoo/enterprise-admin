@@ -3,7 +3,7 @@ import {
   PersonalAvatarSettings,
   PersonalSecuritySettings,
   AdminPage,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import { authClient } from "../lib/auth-client"
 
 export function PlatformPersonalSettingsPage() {

@@ -9,13 +9,13 @@ import {
   Settings2Icon,
   PinOffIcon,
 } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@tenaro/ui/components/dropdown-menu"
 import type { DataTableFeatures } from "../../hooks/use-data-table"
 import { useDataTablePresentation } from "./presentation"
 

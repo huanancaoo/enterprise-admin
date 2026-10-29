@@ -1,9 +1,6 @@
 import type { Readable } from 'node:stream';
 import { createHash } from 'node:crypto';
-import {
-  FilePathError,
-  normalizeFilePath,
-} from '@workspace/contracts/file-path';
+import { FilePathError, normalizeFilePath } from '@tenaro/contracts/file-path';
 
 export type StorageOwner = {
   kind: 'organization' | 'personal' | 'platform';

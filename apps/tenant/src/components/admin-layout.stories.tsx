@@ -7,8 +7,8 @@ import {
 } from "@tanstack/react-router"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
-import { useUiLocale } from "@workspace/i18n/react"
-import { AuthGate, type WorkspaceRouterContext } from "@workspace/admin/auth"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { AuthGate, type WorkspaceRouterContext } from "@tenaro/admin/auth"
 import {
   createWorkspaceSessionHandlers,
   createEmptyTenantAnnouncementInboxHandler,
@@ -17,7 +17,7 @@ import {
   createProjectDetailHandler,
   createProjectAttachmentsScenario,
   organizations,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { router as applicationRouter } from "../router"
 import { authClient } from "../lib/auth-client"
 

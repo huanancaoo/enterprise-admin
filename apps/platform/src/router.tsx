@@ -1,7 +1,7 @@
-import { FileListQuerySchema } from "@workspace/contracts/files"
+import { FileListQuerySchema } from "@tenaro/contracts/files"
 import { z } from "zod"
-import { PlatformScheduleRunsQuerySchema } from "@workspace/contracts/platform-schedules"
-import { AnnouncementInboxQuerySchema } from "@workspace/contracts/platform-announcements"
+import { PlatformScheduleRunsQuerySchema } from "@tenaro/contracts/platform-schedules"
+import { AnnouncementInboxQuerySchema } from "@tenaro/contracts/platform-announcements"
 import {
   createRootRouteWithContext,
   createRoute,
@@ -13,14 +13,14 @@ import {
   RouterNotFoundComponent,
   NotFoundState,
   RouterErrorComponent,
-} from "@workspace/admin"
-import { ForgotPasswordPage } from "@workspace/admin/auth"
-import type { WorkspaceRouterContext } from "@workspace/admin/auth"
-import { apiClient } from "@workspace/api-client"
+} from "@tenaro/admin"
+import { ForgotPasswordPage } from "@tenaro/admin/auth"
+import type { WorkspaceRouterContext } from "@tenaro/admin/auth"
+import { apiClient } from "@tenaro/api-client"
 import {
   PlatformAccessSchema,
   type PlatformAccess,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import {
   App,
   PlatformAuthTitlePage,
@@ -40,7 +40,7 @@ import {
 import {
   PlatformRoleEmployeesQuerySchema,
   PlatformDictionaryItemsQuerySchema,
-} from "@workspace/contracts/platform-system"
+} from "@tenaro/contracts/platform-system"
 
 import { rejectPlatformAccess } from "./lib/platform-access-failure"
 import {

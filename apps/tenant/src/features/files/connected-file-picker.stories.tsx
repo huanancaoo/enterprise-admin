@@ -7,8 +7,8 @@ import {
   filePickerRoot,
   filePickerFolder,
   filePickerImage,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 import {
   ConnectedFilePickerDialog,
   ConnectedFolderPickerDialog,

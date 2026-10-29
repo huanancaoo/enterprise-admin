@@ -8,13 +8,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@tenaro/ui/components/dropdown-menu"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@workspace/ui/components/sidebar"
+} from "@tenaro/ui/components/sidebar"
 import { ChevronsUpDownIcon, UserRoundIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { LocaleSwitcher, ThemeSwitcher } from "./workspace"

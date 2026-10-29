@@ -1,8 +1,8 @@
 import { canonicalJsonHash, hashJson as hash } from "./json-digest.ts"
 import { z } from "zod"
-import type { TenantTx } from "@workspace/database/tenant"
-import type { PermissionRequest } from "@workspace/permissions"
-import { supportedLocales } from "@workspace/i18n/locale"
+import type { TenantTx } from "@tenaro/database/tenant"
+import type { PermissionRequest } from "@tenaro/permissions"
+import { supportedLocales } from "@tenaro/i18n/locale"
 
 export class TaskPermanentError extends Error {
   constructor(public readonly code: string) {

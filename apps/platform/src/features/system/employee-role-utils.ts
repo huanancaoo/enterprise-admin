@@ -1,7 +1,7 @@
 import { useCallback } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import type { z } from "zod"
 
 export function localizedDirectoryValidation<T>(

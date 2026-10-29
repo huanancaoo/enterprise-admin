@@ -1,7 +1,7 @@
 dist:
-  module: enterprise-admin.local/otelcol
+  module: tenaro.local/otelcol
   name: otelcol-contrib
-  description: Enterprise Admin configured telemetry pipeline
+  description: Tenaro configured telemetry pipeline
   version: 0.162.0
   output_path: /out/collector
   build_tags: grpcnotrace

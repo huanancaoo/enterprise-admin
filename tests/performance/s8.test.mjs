@@ -30,7 +30,7 @@ describe("S8 published HTTP performance with production authorization and auditi
       "-U",
       "bootstrap_admin",
       "-d",
-      "enterprise_admin",
+      "tenaro",
       "-Atc",
       sql,
     ])

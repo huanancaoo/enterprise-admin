@@ -4,9 +4,9 @@ import {
   FileErrorCodeSchema,
   FileErrorDetailsSchema,
   type FileErrorCode,
-} from '@workspace/contracts';
-import { FilePathError } from '@workspace/contracts/file-path';
-import { FileRepositoryError } from '@workspace/database/repositories/files';
+} from '@tenaro/contracts';
+import { FilePathError } from '@tenaro/contracts/file-path';
+import { FileRepositoryError } from '@tenaro/database/repositories/files';
 import { ApiException } from '../http/api-exception';
 import { StorageError } from './storage/storage';
 

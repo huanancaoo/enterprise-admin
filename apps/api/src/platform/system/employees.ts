@@ -1,4 +1,4 @@
-import * as contracts from '@workspace/contracts';
+import * as contracts from '@tenaro/contracts';
 import { hashPassword } from 'better-auth/crypto';
 import type { PoolClient } from 'pg';
 import {

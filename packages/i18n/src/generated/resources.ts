@@ -186,6 +186,7 @@ export default interface Resources {
   "common": {
     "addColumn": "添加列",
     "addRow": "添加行",
+    "appTitle": "Tenaro · {{title}}",
     "applyLink": "应用链接",
     "blockquote": "引用",
     "bold": "粗体",

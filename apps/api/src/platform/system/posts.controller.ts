@@ -10,7 +10,7 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import * as contracts from '@workspace/contracts';
+import * as contracts from '@tenaro/contracts';
 import type { Response } from 'express';
 import type { PlatformPrincipal } from '../platform-access.service';
 import { CurrentPlatform, RequirePlatform } from '../platform.guard';

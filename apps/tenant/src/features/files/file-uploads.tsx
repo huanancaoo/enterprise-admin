@@ -2,16 +2,16 @@ import type { ReactNode } from "react"
 import {
   FileUploads as SharedFileUploads,
   type FileUploadAdapter,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   getFileEntry,
   getFileOperation,
   overwriteOrganizationFile,
   uploadOrganizationFile,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import type { FileVersionReference } from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/api-client"
+import type { FileVersionReference } from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { UploadActionsContext } from "./upload-context"
 import { fileKeys } from "./file-queries"
 type FileUploadsProps = {

@@ -3,7 +3,7 @@
 import { Subscribe, type Header, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
 import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import type { DataTableFeatures } from "../../hooks/use-data-table"
 import { useDataTablePresentation } from "./presentation"
 

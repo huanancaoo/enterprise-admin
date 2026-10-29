@@ -7,21 +7,21 @@ import {
 import { authClient } from "@/lib/auth-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage, PersonalAvatar } from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { AdminPage, PersonalAvatar } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   createDataTableColumnHelper,
   DataTable,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
+} from "@tenaro/admin/data-table"
 import {
   getOrganizationAccessOptions,
   organizationKeys,
-} from "@workspace/api-client"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/api-client"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { TenantExportButton } from "../tasks/tenant-export-button"

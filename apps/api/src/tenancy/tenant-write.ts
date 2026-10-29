@@ -8,12 +8,12 @@ import {
 import {
   requireCurrentTenantActor,
   TenantActorError,
-} from '@workspace/database/tenant-actor';
+} from '@tenaro/database/tenant-actor';
 import {
   createTenantRunner,
   type TenantContext,
   type TenantTx,
-} from '@workspace/database/tenant';
+} from '@tenaro/database/tenant';
 import { ApiException } from '../http/api-exception';
 
 const logger = new Logger('TenantWrite');

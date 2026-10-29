@@ -1,7 +1,7 @@
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import { type FileScope } from "./queries"
-import type { FolderView as FolderResponse } from "@workspace/admin/files"
-import type { FileEntryView as FileEntryResponse } from "@workspace/admin/files"
+import type { FolderView as FolderResponse } from "@tenaro/admin/files"
+import type { FileEntryView as FileEntryResponse } from "@tenaro/admin/files"
 import type { ReactNode } from "react"
 import {
   getPlatformFileEntry,
@@ -13,7 +13,7 @@ import {
   restorePlatformFileEntry,
   purgePlatformFileEntry,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import type {
   RenameFileEntry,
   MoveFileEntry,
@@ -21,8 +21,8 @@ import type {
   RestoreFileEntry,
   PurgeFileEntry,
   FileOperationResponse,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { FileReferenceLocations } from "./file-reference-locations"
 import { type FilePermissions } from "./file-permissions"
 import { PathActionsContext } from "./path-context"
@@ -31,7 +31,7 @@ import {
   type FilePathAdapter,
   canPerformFileAction,
   canShowFileAction,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 
 export function FilePathOperations({
   userId,

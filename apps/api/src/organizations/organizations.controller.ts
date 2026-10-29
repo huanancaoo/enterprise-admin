@@ -28,12 +28,12 @@ import {
   type AuditEvent,
   type AuditEventsPage,
   type AuditEventsQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { getRequestLanguage } from '../http/request-language';
 import { IdentityService } from '../identity/identity.service';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { OrganizationMembershipAccess } from '../tenancy/organization-membership-access';
-import type { TenantContext } from '@workspace/database/tenant';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { OrganizationAuditEvents } from './audit-events';
 
 @ApiTags('organizations')

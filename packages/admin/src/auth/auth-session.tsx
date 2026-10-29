@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next"
-import type { TFunction } from "@workspace/i18n"
+import type { TFunction } from "@tenaro/i18n"
 import { useState, type ReactNode } from "react"
 import { useForm } from "@tanstack/react-form"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { Eye, EyeOff, LoaderCircle } from "lucide-react"
 import { cn } from "cn"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldDescription,
@@ -15,8 +15,8 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import * as z from "zod"
 import {
   AuthenticatedSessionContext,

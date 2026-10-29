@@ -2,7 +2,7 @@ import {
   FileWorkspaceBrowser as SharedFileWorkspaceBrowser,
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   keepPreviousData,
   useQuery,
@@ -15,23 +15,23 @@ import {
   LoadingState,
   PermissionDeniedState,
   WorkspacePage,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   createFileFolder,
   getFileOperation,
   getOrganizationAccessOptions,
   requestLanguageHeader,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import type {
   FileListQuery,
   FileResponse,
   FolderResponse,
   FileWorkspace,
   FileVersionReference,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
-import { buttonVariants } from "@workspace/ui/components/button"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { buttonVariants } from "@tenaro/ui/components/button"
 import { FilePreviewPanel } from "./file-preview-panel"
 import { FileDirectoryTree } from "./file-directory-tree"
 import { FileUploads } from "./file-uploads"

@@ -9,8 +9,8 @@ import { Toolbar } from "./toolbar"
 import { FileContentContext, type FileContentPorts } from "./file-context"
 import { useImageUploads } from "./use-image-uploads"
 import { insertFileImage, type UploadImage } from "./insert-image"
-import type { FileVersionReference } from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+import type { FileVersionReference } from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import { useTranslation } from "react-i18next"
 
 type RichTextEditorBaseProps = FileContentPorts & {

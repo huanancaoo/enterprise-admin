@@ -206,7 +206,7 @@ describe("平台公告完整发布与受众隔离", { concurrent: false }, () =>
     )
       .withEnvironment({
         POSTGRES_USER: "bootstrap_admin",
-        POSTGRES_DB: "enterprise_admin",
+        POSTGRES_DB: "tenaro",
         POSTGRES_PASSWORD: passwords[0],
         APP_MIGRATOR_PASSWORD: passwords[1],
         APP_RUNTIME_PASSWORD: passwords[2],
@@ -225,7 +225,7 @@ describe("平台公告完整发布与受众隔离", { concurrent: false }, () =>
       )
       .start()
     const url = (user: string, password: string) =>
-      `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/enterprise_admin`
+      `postgresql://${user}:${password}@${container!.getHost()}:${container!.getMappedPort(5432)}/tenaro`
     owner = new Pool({ connectionString: url("bootstrap_admin", passwords[0]) })
     runtime = new Pool({ connectionString: url("app_runtime", passwords[2]) })
     fixture = await mkdtemp(join(tmpdir(), "platform-announcements-db-"))

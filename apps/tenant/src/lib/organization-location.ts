@@ -1,4 +1,4 @@
-import type { ProjectListQuery } from "@workspace/contracts"
+import type { ProjectListQuery } from "@tenaro/contracts"
 
 type OrganizationPageDefinition = {
   to: string

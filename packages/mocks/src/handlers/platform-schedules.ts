@@ -6,7 +6,7 @@ import {
   PlatformScheduleRunsQuerySchema,
   type PlatformSchedule,
   type PlatformScheduleRun,
-} from "@workspace/contracts/platform-schedules"
+} from "@tenaro/contracts/platform-schedules"
 
 export type ScheduleScenario =
   | "success"

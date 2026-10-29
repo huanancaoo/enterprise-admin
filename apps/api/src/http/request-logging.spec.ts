@@ -12,7 +12,7 @@ const observation = vi.hoisted(() => ({
   log: vi.fn(),
 }));
 
-vi.mock('@workspace/observability', () => ({
+vi.mock('@tenaro/observability', () => ({
   beginHttpRequest: observation.begin.mockReturnValue(observation),
   operationalLogger: { info: observation.log },
 }));

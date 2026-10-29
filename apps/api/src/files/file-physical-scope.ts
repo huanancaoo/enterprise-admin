@@ -8,7 +8,7 @@ export class FilePhysicalScope {
     // 等待物理锁的连接不能占满身份/事务连接池，否则持锁者无法提交执行事实。
     this.pool = new Pool({
       connectionString: databaseURL,
-      application_name: 'enterprise-admin:files-physical-scope',
+      application_name: 'tenaro:files-physical-scope',
     });
   }
 
@@ -79,7 +79,7 @@ export class FilePhysicalScope {
       }
       // 租约只能协调数据库事实；整个物理阶段持同一连接锁，防止到期接管与旧 I/O 并行。
       await client.query('SELECT pg_advisory_lock(hashtextextended($1, 0))', [
-        `enterprise-admin:files:${owner.kind}:${owner.id}`,
+        `tenaro:files:${owner.kind}:${owner.id}`,
       ]);
       locked = true;
       controller.signal.throwIfAborted();
@@ -94,7 +94,7 @@ export class FilePhysicalScope {
         if (locked && !controller.signal.aborted)
           await client.query(
             'SELECT pg_advisory_unlock(hashtextextended($1, 0))',
-            [`enterprise-admin:files:${owner.kind}:${owner.id}`],
+            [`tenaro:files:${owner.kind}:${owner.id}`],
           );
       } finally {
         await cancellation;

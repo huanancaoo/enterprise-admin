@@ -1,11 +1,8 @@
 import {
   getFileVersionContent,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import type {
-  FileVersionReference,
-  SupportedLocale,
-} from "@workspace/contracts"
+} from "@tenaro/api-client"
+import type { FileVersionReference, SupportedLocale } from "@tenaro/contracts"
 import { parse as parseContentDisposition } from "content-disposition"
 
 export async function downloadProtectedFile(

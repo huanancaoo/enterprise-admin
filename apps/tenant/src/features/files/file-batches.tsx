@@ -2,16 +2,16 @@ import type { ReactNode } from "react"
 import {
   FileBatches as SharedFileBatches,
   type FileBatchAdapter,
-} from "@workspace/admin/files"
-import type { FileEntryResponse, FolderResponse } from "@workspace/contracts"
+} from "@tenaro/admin/files"
+import type { FileEntryResponse, FolderResponse } from "@tenaro/contracts"
 import { fileKeys } from "./file-queries"
 import { createFileBatchPorts } from "./use-file-batch"
 import {
   getFileEntry,
   getFileEntryImpact,
   requestLanguageHeader,
-} from "@workspace/api-client"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/api-client"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { BatchActionsContext } from "./batch-context"
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import { canPerformFileAction, type FilePermissions } from "./file-permissions"

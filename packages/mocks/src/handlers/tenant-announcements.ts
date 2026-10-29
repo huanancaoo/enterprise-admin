@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw"
-import { AnnouncementInboxPageSchema } from "@workspace/contracts/platform-announcements"
+import { AnnouncementInboxPageSchema } from "@tenaro/contracts/platform-announcements"
 
 export function createEmptyTenantAnnouncementInboxHandler() {
   return http.get(

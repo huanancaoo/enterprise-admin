@@ -8,7 +8,7 @@ import {
   getRequestLanguage,
 } from './request-language';
 import type { Response } from 'express';
-import type { SupportedLocale } from '@workspace/i18n';
+import type { SupportedLocale } from '@tenaro/i18n';
 import { ApiErrorFilter } from './api-error.filter';
 
 import { requestLogging } from './request-logging';

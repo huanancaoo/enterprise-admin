@@ -4,8 +4,8 @@ import {
   type PlatformSettings as Settings,
   type UpdatePlatformSettings,
   type PlatformSettingsUpdateResult,
-} from '@workspace/contracts';
-import { supportedLocales } from '@workspace/i18n';
+} from '@tenaro/contracts';
+import { supportedLocales } from '@tenaro/i18n';
 import { PLATFORM_DEPLOYMENT_SUMMARY } from '../config/deployment-summary';
 import type { DeploymentSummary } from '../config/deployment-summary';
 import { AuthRuntime } from '../identity/auth-runtime';

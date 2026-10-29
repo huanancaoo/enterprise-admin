@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 import type { EventEmitter } from "node:events"
-import type { BusinessTask } from "@workspace/contracts/framework-capabilities"
-import type { TenantTx } from "@workspace/database/tenant"
+import type { BusinessTask } from "@tenaro/contracts/framework-capabilities"
+import type { TenantTx } from "@tenaro/database/tenant"
 import { defineBusinessTask } from "../src/business-task.ts"
 import { readWorkerConfig } from "../src/config.ts"
 import {
@@ -49,14 +49,14 @@ const transport = vi.hoisted(() => ({
   scan: vi.fn(async () => []),
   record: vi.fn<(...args: unknown[]) => Promise<void>>(async () => {}),
 }))
-vi.mock("@workspace/database/task-tenant", () => ({
+vi.mock("@tenaro/database/task-tenant", () => ({
   createTaskTenantRunner: () => transport.runInTenant,
 }))
-vi.mock("@workspace/database/business-task-control", () => ({
+vi.mock("@tenaro/database/business-task-control", () => ({
   pendingBusinessTaskScopes: transport.scan,
   recordBusinessTaskAttempt: transport.record,
 }))
-vi.mock("@workspace/database/repositories/business-tasks", () => ({
+vi.mock("@tenaro/database/repositories/business-tasks", () => ({
   businessTaskRepository: {
     async lock(tx: Transaction, id: string) {
       tx.locked = true
@@ -126,7 +126,7 @@ vi.mock("ioredis", () => ({
   },
 }))
 vi.mock("bullmq-otel", () => ({ BullMQOtel: class BullMQOtel {} }))
-vi.mock("@workspace/observability", () => ({
+vi.mock("@tenaro/observability", () => ({
   observeQueue: () => () => {},
   recordTaskEvent: () => {},
 }))

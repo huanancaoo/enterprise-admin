@@ -5,7 +5,7 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router"
-import { organizations } from "@workspace/mocks"
+import { organizations } from "@tenaro/mocks"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { InvitationDirectory } from "./invitation-directory"

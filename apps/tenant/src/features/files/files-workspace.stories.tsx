@@ -15,10 +15,10 @@ import {
 import {
   FileListQuerySchema,
   type FileListQuery,
-} from "@workspace/contracts/files"
-import { AppShell } from "@workspace/admin"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
-import { fileWorkspaceScenario, personalAvatarUser } from "@workspace/mocks"
+} from "@tenaro/contracts/files"
+import { AppShell } from "@tenaro/admin"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { fileWorkspaceScenario, personalAvatarUser } from "@tenaro/mocks"
 import { FolderKanbanIcon, FolderIcon, BuildingIcon } from "lucide-react"
 import { authClient } from "@/lib/auth-client"
 import { FilesWorkspace } from "./files-workspace"

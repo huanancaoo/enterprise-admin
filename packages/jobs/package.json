@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/jobs",
+  "name": "@tenaro/jobs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,23 +10,23 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@workspace/contracts": "workspace:*",
-    "@workspace/database": "workspace:*",
-    "@workspace/i18n": "workspace:*",
-    "@workspace/permissions": "workspace:*",
+    "@tenaro/contracts": "workspace:*",
+    "@tenaro/database": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
+    "@tenaro/permissions": "workspace:*",
     "bullmq": "5.81.5",
     "csv-parse": "7.0.3",
     "csv-stringify": "6.9.0",
     "exceljs": "4.4.0",
     "ioredis": "5.11.1",
     "zod": "4.6.5",
-    "@workspace/observability": "workspace:*",
+    "@tenaro/observability": "workspace:*",
     "bullmq-otel": "1.3.1"
   },
   "devDependencies": {
     "@types/node": "26.5.1",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "eslint": "10.10.0",
     "typescript": "6.0.3",
     "vitest": "4.1.11"

@@ -1,6 +1,6 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
-import type { WorkerConfig } from '@workspace/jobs';
+import type { WorkerConfig } from '@tenaro/jobs';
 import { AccessCredentialsModule } from './access-credentials/access-credentials.module';
 import { AnnouncementsModule } from './announcements/announcements.module';
 import { AuthorizationModule } from './authorization/authorization.module';

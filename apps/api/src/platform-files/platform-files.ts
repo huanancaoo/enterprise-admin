@@ -26,7 +26,7 @@ import {
   type UpdatePlatformFilePolicy,
   type CreateFolder,
   type FileListQuery,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { FilesRuntime } from '../files/files-runtime';
 import {

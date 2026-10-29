@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
-import type { AuditEventsQuery, AuditResult } from '@workspace/contracts';
-import type { AuditEventFilter } from '@workspace/database/repositories/audit';
+import type { AuditEventsQuery, AuditResult } from '@tenaro/contracts';
+import type { AuditEventFilter } from '@tenaro/database/repositories/audit';
 
 const DAY_MICROSECONDS = 24 * 60 * 60 * 1_000_000;
 const MAX_RANGE_DAYS = 90;

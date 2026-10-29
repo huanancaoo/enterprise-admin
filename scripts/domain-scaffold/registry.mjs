@@ -96,7 +96,7 @@ export function register(path, text, input) {
   } else if (path === "packages/i18n/scripts/check-catalogs.mjs") {
     add(variable("namespaces"), JSON.stringify(d) + ",")
   } else if (path === "apps/tenant/src/router.tsx") {
-    prefix(`import { ${E}ListQuerySchema } from "@workspace/contracts"\n`)
+    prefix(`import { ${E}ListQuerySchema } from "@tenaro/contracts"\n`)
     const router = one(
       descendants(
         ast,

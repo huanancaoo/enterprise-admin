@@ -40,7 +40,7 @@ export async function assertSchemaCurrent(root, run = command) {
     )
     const result = await run(root, [
       "--filter",
-      "@workspace/database",
+      "@tenaro/database",
       "exec",
       "drizzle-kit",
       "generate",
@@ -99,7 +99,7 @@ export async function generateMigrations(root, config, run = command) {
       )
     await run(root, [
       "--filter",
-      "@workspace/database",
+      "@tenaro/database",
       "exec",
       "drizzle-kit",
       "generate",
@@ -180,7 +180,7 @@ async function main() {
     }
   )
   console.log(
-    `已生成 ${plan.config.domain}。数据库尚未执行迁移。接下来运行：\npnpm --filter @workspace/i18n exec i18next-cli types\npnpm api:openapi\npnpm api:generate\npnpm db:check\npnpm lint:boundaries\npnpm typecheck\n按 docs/guides/create-domain-module.md 验证并应用迁移。`
+    `已生成 ${plan.config.domain}。数据库尚未执行迁移。接下来运行：\npnpm --filter @tenaro/i18n exec i18next-cli types\npnpm api:openapi\npnpm api:generate\npnpm db:check\npnpm lint:boundaries\npnpm typecheck\n按 docs/guides/create-domain-module.md 验证并应用迁移。`
   )
 }
 if (

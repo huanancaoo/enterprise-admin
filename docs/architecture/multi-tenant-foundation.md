@@ -599,7 +599,7 @@ Node/NestJS 并发请求不使用全局 `changeLanguage()` 改变服务器语言
 完整形态：
 
 ```text
-enterprise-admin/
+tenaro/
 ├── apps/
 │   ├── admin/
 │   ├── platform/

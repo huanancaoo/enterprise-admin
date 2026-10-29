@@ -1,30 +1,30 @@
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { listMyLoginEvents } from "@workspace/api-client"
+import { listMyLoginEvents } from "@tenaro/api-client"
 import {
   LoginLogsPageSchema,
   PersonalLoginLogsQuerySchema,
   type LoginLog,
   type PersonalLoginLogsQuery,
-} from "@workspace/contracts/identity-management"
+} from "@tenaro/contracts/identity-management"
 import {
   useAuthenticatedSession,
   useLoginEventColumns,
   utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
   LoginEventTimeFilterField,
-} from "@workspace/admin/auth"
+} from "@tenaro/admin/auth"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { FieldGroup } from "@workspace/ui/components/field"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { FieldGroup } from "@tenaro/ui/components/field"
 
 const loginColumns = createDataTableColumnHelper<LoginLog>()
 const EMPTY_LOGS: LoginLog[] = []

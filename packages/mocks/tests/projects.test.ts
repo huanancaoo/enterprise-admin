@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 import { setupServer } from "msw/node"
-import { ApiErrorSchema, ProjectPageSchema } from "@workspace/contracts"
+import { ApiErrorSchema, ProjectPageSchema } from "@tenaro/contracts"
 import {
   createProjectEditHandlers,
   organizations,

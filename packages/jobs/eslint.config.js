@@ -1,2 +1,2 @@
-import { createBaseConfig } from "@workspace/eslint-config/base"
+import { createBaseConfig } from "@tenaro/eslint-config/base"
 export default createBaseConfig(import.meta.dirname)

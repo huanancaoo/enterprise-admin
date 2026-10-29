@@ -24,8 +24,8 @@
 - `pnpm test:api`：2 个文件、10 项通过。测试模块专用 Controller 使用正式 Guard、Service、Better Auth、PostgreSQL 和 TenantRunner，不注册到生产应用。
 - HTTP 覆盖无会话、非法 UUID、非成员、组织停用、动态角色缺少动作权限、成员撤销和旧会话登出拒绝；两个组织并发请求验证响应上下文与 transaction-local 数据库组织值一致，伪造 requestId/身份参数不生效。
 - 普通 runtime 修改 enabled 被数据库拒绝，平台数据库通道可停用/启用组织；停用 A 不影响 B。
-- `pnpm --filter @workspace/database test:database`：2 个文件、13 项通过，包含迁移、角色权限与租户隔离测试。
-- `pnpm --filter @workspace/database schema:check`、`pnpm --filter api build` 通过。
+- `pnpm --filter @tenaro/database test:database`：2 个文件、13 项通过，包含迁移、角色权限与租户隔离测试。
+- `pnpm --filter @tenaro/database schema:check`、`pnpm --filter api build` 通过。
 
 ## 边界
 

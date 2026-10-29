@@ -1,4 +1,4 @@
-# @workspace/permissions
+# @tenaro/permissions
 
 S4 的固定项目权限目录：`project:read/create/update/delete/export/translate`。
 

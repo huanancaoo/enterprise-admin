@@ -6,8 +6,8 @@
 
 ## 实现范围
 
-- `@workspace/jobs` 提供严格 JSON 任务契约、规范化业务意图、稳定队列身份、生产者确认、永久错误与有界重试，以及独立消费者和结构化日志。
-- `@workspace/database/task-tenant` 在同一组织锁与事务中核对当前成员和角色，重建 TenantContext，复用 HTTP 与后台共享的 TenantTx 初始化。不存在组织、移除成员、撤权或停用均永久拒绝。
+- `@tenaro/jobs` 提供严格 JSON 任务契约、规范化业务意图、稳定队列身份、生产者确认、永久错误与有界重试，以及独立消费者和结构化日志。
+- `@tenaro/database/task-tenant` 在同一组织锁与事务中核对当前成员和角色，重建 TenantContext，复用 HTTP 与后台共享的 TenantTx 初始化。不存在组织、移除成员、撤权或停用均永久拒绝。
 - Worker 是默认核心运行时，根开发入口、Compose 和每次发布都包含它；生产镜像独立构建、使用 app_runtime 和非 root 用户。发布顺序固定为 migrator → API → Worker → SPA → smoke。
 - 未新增生产业务任务、通用任务 HTTP/UI、任务目录或事务投递 outbox。邮件和 Files 的既有执行与系统清理语义保持各自职责。
 

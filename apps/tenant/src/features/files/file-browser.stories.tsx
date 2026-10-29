@@ -10,13 +10,13 @@ import {
   type FileListQuery,
   type FileResponse,
   type FolderResponse,
-} from "@workspace/contracts/files"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts/files"
+import { Button } from "@tenaro/ui/components/button"
 import {
   FileBrowser,
   FilePickerDialog,
   FolderPickerDialog,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 
 const id = (value: number) =>
   `c7dd0a27-4f8a-4aef-8d4c-${String(value).padStart(12, "0")}`

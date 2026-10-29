@@ -5,21 +5,21 @@ import {
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage } from "@workspace/admin"
+import { AdminPage } from "@tenaro/admin"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import { ApiClientError } from "@workspace/api-client"
+} from "@tenaro/admin/data-table"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   AuditEventsQuerySchema,
   type AuditEvent,
   type AuditEventsQuery,
-} from "@workspace/contracts"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/contracts"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -27,14 +27,14 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import { XIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"

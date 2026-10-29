@@ -1,4 +1,4 @@
-import { fileRequestErrorMessage } from "@workspace/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/admin/files"
 import { getProjectPermissionsOptions } from "@/features/projects/project-access"
 import { useForm, useSelector } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -7,49 +7,49 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import type { JSONContent } from "@workspace/admin/rich-text-editor"
+} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import type { JSONContent } from "@tenaro/admin/rich-text-editor"
 import {
   ApiClientError,
   getOrganizationAccessOptions,
   projectKeys,
-} from "@workspace/api-client"
-import { type FolderResponse } from "@workspace/contracts/files"
+} from "@tenaro/api-client"
+import { type FolderResponse } from "@tenaro/contracts/files"
 import {
   SupportedLocaleSchema,
   type SupportedLocale,
-} from "@workspace/contracts/locale"
+} from "@tenaro/contracts/locale"
 import {
   ProjectContentResponseSchema,
   type ProjectContentResponse,
-} from "@workspace/contracts/projects"
-import { localeMeta, supportedLocales } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
+} from "@tenaro/contracts/projects"
+import { localeMeta, supportedLocales } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
 import {
   ProjectEditorDocumentSchema,
   SaveProjectEditorContentSchema,
-} from "@workspace/rich-text"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/rich-text"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@workspace/ui/components/card"
+} from "@tenaro/ui/components/card"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"

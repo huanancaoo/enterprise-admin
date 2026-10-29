@@ -1,17 +1,17 @@
 import { useQueryClient, type QueryKey } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { getPlatformUser, listPlatformUsers } from "@workspace/api-client"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { getPlatformUser, listPlatformUsers } from "@tenaro/api-client"
 import {
   PlatformUserDetailSchema,
   PlatformUsersPageSchema,
   type PlatformUserDetail,
   type PlatformUsersQuery,
   type PlatformUsersPage,
-} from "@workspace/contracts/platform"
+} from "@tenaro/contracts/platform"
 import type {
   PasswordLoginUnlockResult,
   PlatformUserMutationResult,
-} from "@workspace/contracts/identity-management"
+} from "@tenaro/contracts/identity-management"
 import { authClient } from "../../lib/auth-client"
 
 function userReadScope(actorId: string) {

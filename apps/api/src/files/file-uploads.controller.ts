@@ -25,8 +25,8 @@ import {
   UploadFileBodySchema,
   OverwriteFileBodySchema,
   FileEntryIdSchema,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 import { FileUploads } from './file-uploads';
 import { FileOverwrites } from './file-overwrites';

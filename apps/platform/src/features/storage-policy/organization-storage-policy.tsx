@@ -4,33 +4,29 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useRouteContext } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { ApiClientError, apiClient } from "@workspace/api-client"
+import { ApiClientError, apiClient } from "@tenaro/api-client"
 import {
   PlatformStoragePolicySchema,
   PlatformStoragePolicyUpdateResultSchema,
   UpdatePlatformStoragePolicySchema,
   type PlatformStoragePolicy,
   type PlatformStoragePolicyUpdateResult,
-} from "@workspace/contracts/platform-storage"
-import {
-  ErrorState,
-  LoadingState,
-  PermissionDeniedState,
-} from "@workspace/admin"
-import { nextIdempotencyAttempt } from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Card, CardContent } from "@workspace/ui/components/card"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Textarea } from "@workspace/ui/components/textarea"
+} from "@tenaro/contracts/platform-storage"
+import { ErrorState, LoadingState, PermissionDeniedState } from "@tenaro/admin"
+import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Card, CardContent } from "@tenaro/ui/components/card"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 const gib = 2 ** 30
@@ -250,7 +246,7 @@ function StoragePolicyForm({
       attempt.current = nextIdempotencyAttempt(
         attempt.current,
         attempt.current?.body === body,
-        (key) => ({ body, key }),
+        (key) => ({ body, key })
       )
       try {
         const result = PlatformStoragePolicyUpdateResultSchema.parse(

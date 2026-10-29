@@ -2,30 +2,25 @@ import { useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { RefreshCwIcon } from "lucide-react"
-import { getPlatformMonitor } from "@workspace/api-client"
+import { getPlatformMonitor } from "@tenaro/api-client"
 import {
   PlatformMonitorSchema,
   type PlatformMonitor,
-} from "@workspace/contracts/platform-monitor"
-import {
-  ErrorState,
-  LoadingState,
-  AdminPage,
-  EmptyState,
-} from "@workspace/admin"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+} from "@tenaro/contracts/platform-monitor"
+import { ErrorState, LoadingState, AdminPage, EmptyState } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import {
   DataTable,
   createDataTableColumnHelper,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@workspace/ui/components/card"
+} from "@tenaro/ui/components/card"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 const column = createDataTableColumnHelper<PlatformMonitor["queues"][number]>()

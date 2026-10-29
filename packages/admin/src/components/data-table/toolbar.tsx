@@ -4,13 +4,13 @@ import * as React from "react"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 import { useTranslation } from "react-i18next"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { Subscribe, type Column, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
 import { CirclePlusIcon, SearchIcon } from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Command,
   CommandEmpty,
@@ -18,18 +18,18 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@workspace/ui/components/command"
+} from "@tenaro/ui/components/command"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/input-group"
+import { Field, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@workspace/ui/components/popover"
+} from "@tenaro/ui/components/popover"
 import {
   useDataTableContext,
   type DataTableFeatures,

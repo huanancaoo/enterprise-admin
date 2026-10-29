@@ -6,7 +6,7 @@ import {
   OrganizationMemberOptionsQuerySchema,
   type CreateAuditExport,
   type OrganizationMemberOptionsQuery,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { organizations } from "../fixtures/projects"
 import { organizationAuditFixture } from "./organization-audit"
 

@@ -15,10 +15,10 @@ import {
   type FileVersions,
   type FileWorkspace,
   type FileReferenceLocations,
-} from '@workspace/contracts';
-import { type TenantContext, type TenantTx } from '@workspace/database/tenant';
-import { fileRepository } from '@workspace/database/repositories/files';
-import { projectRepository } from '@workspace/database/repositories/projects';
+} from '@tenaro/contracts';
+import { type TenantContext, type TenantTx } from '@tenaro/database/tenant';
+import { fileRepository } from '@tenaro/database/repositories/files';
+import { projectRepository } from '@tenaro/database/repositories/projects';
 import {
   AuthorizationService,
   type PermissionRequest,

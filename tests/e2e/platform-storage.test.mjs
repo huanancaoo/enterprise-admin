@@ -170,7 +170,7 @@ describe("organization storage policy browser workflow", () => {
       page.getByLabel("Storage quota (GiB)", { exact: true })
     ).toHaveValue("0.5")
     await page.screenshot({
-      path: join(tmpdir(), "enterprise-admin-issue25-storage-policy-en-US.png"),
+      path: join(tmpdir(), "tenaro-issue25-storage-policy-en-US.png"),
       fullPage: true,
     })
   })
@@ -217,10 +217,7 @@ describe("organization storage policy browser workflow", () => {
       await expectUI(page.getByLabel(reason, { exact: true })).toHaveValue("")
       await axe()
       await page.screenshot({
-        path: join(
-          tmpdir(),
-          `enterprise-admin-issue25-storage-policy-${locale}.png`
-        ),
+        path: join(tmpdir(), `tenaro-issue25-storage-policy-${locale}.png`),
         fullPage: true,
       })
     })

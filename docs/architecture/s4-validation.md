@@ -29,15 +29,15 @@ S4-01 至 S4-07 已完成。前序实现详见 [S4-01](s4-01-validation.md)、[S
 
 ## 实际检查
 
-| 检查                                              | 结果                                                 |
-| ------------------------------------------------- | ---------------------------------------------------- |
-| `pnpm lint`（含 `lint:boundaries`）               | 通过                                                 |
-| `pnpm typecheck`                                  | 通过                                                 |
-| `pnpm test:unit`                                  | 工程边界 6 项、API 单元 4 项通过                     |
-| `pnpm test:api`                                   | 2 个文件、10 项通过                                  |
-| `pnpm --filter @workspace/database test:database` | 2 个文件、13 项通过                                  |
-| `pnpm --filter @workspace/database schema:check`  | 无漂移                                               |
-| `pnpm test:e2e`                                   | 真实浏览器认证回归 6 项通过；此前置步骤包含 API 构建 |
+| 检查                                           | 结果                                                 |
+| ---------------------------------------------- | ---------------------------------------------------- |
+| `pnpm lint`（含 `lint:boundaries`）            | 通过                                                 |
+| `pnpm typecheck`                               | 通过                                                 |
+| `pnpm test:unit`                               | 工程边界 6 项、API 单元 4 项通过                     |
+| `pnpm test:api`                                | 2 个文件、10 项通过                                  |
+| `pnpm --filter @tenaro/database test:database` | 2 个文件、13 项通过                                  |
+| `pnpm --filter @tenaro/database schema:check`  | 无漂移                                               |
+| `pnpm test:e2e`                                | 真实浏览器认证回归 6 项通过；此前置步骤包含 API 构建 |
 
 HTTP 场景还覆盖非法 UUID、无会话、非成员、跨组织资源 ID、伪造身份参数与 requestId、A/B 并发上下文隔离、动态角色权限变化、普通 runtime 无权修改 enabled，以及停用 A 不影响 B。
 

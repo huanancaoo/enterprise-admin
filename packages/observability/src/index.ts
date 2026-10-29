@@ -12,7 +12,7 @@ import { OperationalTraceExporter } from "./trace-exporter.ts"
 import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-http"
 import pino from "pino"
 
-export const operationalLogger = pino({ name: "enterprise-admin" })
+export const operationalLogger = pino({ name: "tenaro" })
 let sdk: NodeSDK | undefined
 
 export function initializeTelemetry(serviceName: string): void {
@@ -35,7 +35,7 @@ export function initializeTelemetry(serviceName: string): void {
   })
   sdk.start()
   metrics
-    .getMeter("enterprise-admin")
+    .getMeter("tenaro")
     .createObservableGauge("app.process.uptime", { unit: "s" })
     .addCallback((result) => result.observe(process.uptime()))
 }
@@ -46,12 +46,10 @@ export async function shutdownTelemetry(): Promise<void> {
 
 export function beginHttpRequest(requestId: string, method: string) {
   const started = performance.now()
-  const span = trace
-    .getTracer("enterprise-admin.http")
-    .startSpan(`HTTP ${method}`, {
-      kind: SpanKind.SERVER,
-      attributes: { "http.request.method": method, "request.id": requestId },
-    })
+  const span = trace.getTracer("tenaro.http").startSpan(`HTTP ${method}`, {
+    kind: SpanKind.SERVER,
+    attributes: { "http.request.method": method, "request.id": requestId },
+  })
   const active = trace.setSpan(context.active(), span)
   return {
     run<T>(work: () => T): T {
@@ -80,7 +78,7 @@ export function beginHttpRequest(requestId: string, method: string) {
       if (errorType !== undefined)
         span.setStatus({ code: SpanStatusCode.ERROR })
       metrics
-        .getMeter("enterprise-admin.http")
+        .getMeter("tenaro.http")
         .createHistogram("http.server.request.duration", {
           unit: "s",
           // 记录值是秒；SDK 默认的 5/10/... 桶会把毫秒请求的分位数估成数秒。
@@ -109,7 +107,7 @@ export function recordTaskEvent(
 ): void {
   if (record.event === "task_attempt_failed") {
     metrics
-      .getMeter("enterprise-admin.tasks")
+      .getMeter("tenaro.tasks")
       .createCounter("task.attempts.failed")
       .add(1, {
         "task.type": String(record.type ?? "invalid"),
@@ -143,7 +141,7 @@ export function observeQueue(
   queueName: string
 ): () => void {
   const depth = metrics
-    .getMeter("enterprise-admin.tasks")
+    .getMeter("tenaro.tasks")
     .createObservableGauge("task.queue.depth")
   const observe = async (result: ObservableResult) => {
     const counts = await readCounts()

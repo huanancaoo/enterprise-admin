@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { personalMediaMaximumBytes } from '@workspace/contracts';
+import { personalMediaMaximumBytes } from '@tenaro/contracts';
 import { createHash } from 'node:crypto';
 import type { Request } from 'express';
 import sharp from 'sharp';

@@ -1,4 +1,4 @@
-import { PlatformMonitorSchema } from '@workspace/contracts';
+import { PlatformMonitorSchema } from '@tenaro/contracts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FilesRuntime } from '../../files/files-runtime';
 import type { AuthRuntime } from '../../identity/auth-runtime';
@@ -15,7 +15,7 @@ const queue = vi.hoisted(() => ({
   counts: vi.fn(),
   close: vi.fn(),
 }));
-vi.mock('@workspace/jobs', async (original) => ({
+vi.mock('@tenaro/jobs', async (original) => ({
   ...(await original<object>()),
   createQueueMonitor: () => queue,
 }));

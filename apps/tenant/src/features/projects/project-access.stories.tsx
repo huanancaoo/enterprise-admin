@@ -7,15 +7,15 @@ import {
   createRoute,
   createRouter,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
-import { organizationKeys } from "@workspace/api-client"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { organizationKeys } from "@tenaro/api-client"
 import {
   createProjectAccessScenario,
   organizations,
   personalAvatarUser,
   projectFixtures,
-} from "@workspace/mocks"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/mocks"
+import { Button } from "@tenaro/ui/components/button"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { authClient } from "@/lib/auth-client"

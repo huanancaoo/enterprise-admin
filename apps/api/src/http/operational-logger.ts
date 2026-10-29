@@ -1,5 +1,5 @@
 import type { LoggerService } from '@nestjs/common';
-import { operationalLogger } from '@workspace/observability';
+import { operationalLogger } from '@tenaro/observability';
 
 function diagnostic(event: string, message: unknown, context?: string) {
   const result: Record<string, string | undefined> = { event, context };

@@ -234,7 +234,7 @@ Storybook 生产构建及原生 Chromium 检查通过，日志为 `/private/tmp/
 
 提交前审查发现删除陈旧角色的 mock 在重新复核后，仍对有 2 个成员和 1 个有效邀请引用的角色返回成功。新增阻塞断言实际捕获该 fixture 错误，1 项失败、46 项跳过，日志为 `/private/tmp/enterprise-admin-s8-roles-delete-stale-fixture-red.log`。mock 现在先核对预期授权版本，再读取目标角色的引用事实返回 `ROLE_IN_USE`；重新复核不会解除真实删除约束。修正只涉及新增 fixture 和 Story 断言，未改变服务端策略。
 
-最小 Story 检查实际捕获内置角色缺少权限展示和创建失败的未处理 Promise；日志为 `/private/tmp/enterprise-admin-s8-roles-minimal-red.log`，1 项失败、1 项通过、45 项跳过，并记录 1 个未处理异常。创建表单现在由 mutation 保存服务端错误，失败提交正常结束并保留草稿。内置角色权限声明移到 `@workspace/permissions`，认证配置与页面共用同一来源，保留原有授予；页面显示当前 owner/admin/member 的 24/23/3 项权限。新增三语各 11 个文案键，数量使用 `permissionCount` 插值。
+最小 Story 检查实际捕获内置角色缺少权限展示和创建失败的未处理 Promise；日志为 `/private/tmp/enterprise-admin-s8-roles-minimal-red.log`，1 项失败、1 项通过、45 项跳过，并记录 1 个未处理异常。创建表单现在由 mutation 保存服务端错误，失败提交正常结束并保留草稿。内置角色权限声明移到 `@tenaro/permissions`，认证配置与页面共用同一来源，保留原有授予；页面显示当前 owner/admin/member 的 24/23/3 项权限。新增三语各 11 个文案键，数量使用 `permissionCount` 插值。
 
 提交中的非原生 Checkbox 原先仅处于 disabled fieldset 内，实际浏览器 Space 仍会改变草稿。原生观测记录从 checked=true 变为 false，日志为 `/private/tmp/enterprise-admin-s8-roles-checkbox-native-observed.log`；虚拟 Story 键盘未复现这一变化，因此不作为该缺陷的证明。更新弹层现在将 mutation pending 显式传给 Checkbox，锁定持续到写入和目录读回完成。原先对 span 使用原生 `toBeDisabled()` 的 Story 断言改为检查其 ARIA 禁用状态，并保留交互断言。
 

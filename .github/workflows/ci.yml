@@ -23,4 +23,4 @@ jobs:
         run: |
           git diff --exit-code -- apps/api/openapi packages/api-client/src/generated
           test -z "$(git ls-files --others --exclude-standard -- apps/api/openapi packages/api-client/src/generated)"
-      - run: pnpm --filter @workspace/database test:compose
+      - run: pnpm --filter @tenaro/database test:compose

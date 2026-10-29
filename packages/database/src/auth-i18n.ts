@@ -1,8 +1,8 @@
 import { i18n, locales } from "@better-auth/i18n"
 import type { BetterAuthPlugin } from "better-auth"
-import type { SupportedLocale } from "@workspace/i18n/locale"
-import { authErrorTranslations } from "@workspace/i18n/catalog"
-import { resolveLocale } from "@workspace/i18n/locale"
+import type { SupportedLocale } from "@tenaro/i18n/locale"
+import { authErrorTranslations } from "@tenaro/i18n/catalog"
+import { resolveLocale } from "@tenaro/i18n/locale"
 
 const custom = authErrorTranslations()
 

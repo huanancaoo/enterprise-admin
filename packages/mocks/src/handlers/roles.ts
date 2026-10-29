@@ -1,5 +1,5 @@
 import { delay, http, HttpResponse } from "msw"
-import type { OrganizationRoleAccess } from "@workspace/contracts"
+import type { OrganizationRoleAccess } from "@tenaro/contracts"
 import { organizations } from "../fixtures/projects"
 
 export type RolesScenario =
@@ -57,7 +57,10 @@ export const longRoleKey = "collaboration-" + "a".repeat(34)
 export function createRolesScenario(
   scenario: RolesScenario,
   permissions: OrganizationRoleAccess["grantablePermissions"],
-  builtInOrganizationRolePermissions: Record<string, Record<string, readonly string[]>>
+  builtInOrganizationRolePermissions: Record<
+    string,
+    Record<string, readonly string[]>
+  >
 ) {
   const organizationId = organizations[0].id
   const base: Role[] = [

@@ -1,7 +1,7 @@
 import {
   FilePreviewSheet as SharedFilePreviewSheet,
   type FilePreviewSheetProps,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   FileDownloadButton,
   ProtectedFilePreview,

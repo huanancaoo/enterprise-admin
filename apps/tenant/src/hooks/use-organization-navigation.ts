@@ -4,8 +4,8 @@ import {
   useParams,
   useSearch,
 } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { useUiLocale } from "@workspace/i18n/react"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useUiLocale } from "@tenaro/i18n/react"
 import { getOrganizationLocation } from "@/lib/organization-location"
 import {
   cancelOrganizationSwitchLocale,

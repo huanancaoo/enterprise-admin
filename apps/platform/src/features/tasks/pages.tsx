@@ -3,34 +3,34 @@ import { useEffect, useRef, useState } from "react"
 import { useRouteContext } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
-import { LoadingState, ErrorState, AdminPage } from "@workspace/admin"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { LoadingState, ErrorState, AdminPage } from "@tenaro/admin"
 import {
   listPlatformTasks,
   getPlatformTask,
   getPlatformTaskResult,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   PlatformTaskSchema,
   PlatformTaskPageSchema,
   type PlatformTask,
-} from "@workspace/contracts/platform-tasks"
+} from "@tenaro/contracts/platform-tasks"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
+} from "@tenaro/admin/data-table"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@workspace/ui/components/dialog"
+} from "@tenaro/ui/components/dialog"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { platformTaskKeys, savePlatformDownload } from "./task-utils"
 

@@ -55,7 +55,7 @@ describe('HTTP 横切（e2e）', () => {
       .expect((res) => {
         const document = res.body as OpenAPIObject;
         expect(document.openapi).toMatch(/^3\./);
-        expect(document.info.title).toBe('Enterprise Foundation API');
+        expect(document.info.title).toBe('Tenaro API');
         expect(document.paths).not.toHaveProperty('/api/v1');
       });
   });

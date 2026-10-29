@@ -9,8 +9,8 @@ import {
 } from "react"
 import { useQueryClient, type QueryKey } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import type { FileVersionReference } from "@workspace/contracts"
-import { Button } from "@workspace/ui/components/button"
+import type { FileVersionReference } from "@tenaro/contracts"
+import { Button } from "@tenaro/ui/components/button"
 import { fileRequestErrorMessage } from "./file-errors"
 import { UploadQueue } from "./upload-queue"
 import {

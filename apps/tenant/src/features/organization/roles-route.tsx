@@ -2,36 +2,36 @@ import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@workspace/admin/data-table"
-import type { OrganizationRoleDirectoryItem } from "@workspace/contracts"
+} from "@tenaro/admin/data-table"
+import type { OrganizationRoleDirectoryItem } from "@tenaro/contracts"
 import { getRoleDirectoryOptions } from "@/features/organization/organization-directories"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useParams, useSearch, useNavigate } from "@tanstack/react-router"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import type { TFunction } from "@workspace/i18n"
+import type { TFunction } from "@tenaro/i18n"
 import * as z from "zod"
 import {
   ErrorState,
   FormDialog,
   AdminPage,
   PermissionDeniedState,
-} from "@workspace/admin"
-import { ApiClientError } from "@workspace/api-client"
-import { authErrorMessage } from "@workspace/admin/auth"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+} from "@tenaro/admin"
+import { ApiClientError } from "@tenaro/api-client"
+import { authErrorMessage } from "@tenaro/admin/auth"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
+import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { builtInOrganizationRoleKeys } from "@workspace/permissions"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import { builtInOrganizationRoleKeys } from "@tenaro/permissions"
 import { authClient } from "@/lib/auth-client"
 import { RoleActionDialog, type RoleAction } from "./role-action-dialog"
 import {

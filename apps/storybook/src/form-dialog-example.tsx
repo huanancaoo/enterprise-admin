@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
-import { FormDialog } from "@workspace/admin"
-import { Button } from "@workspace/ui/components/button"
+import { FormDialog } from "@tenaro/admin"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
 

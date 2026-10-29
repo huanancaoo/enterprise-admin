@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react"
-import type { FileEntryResponse } from "@workspace/contracts"
-import type { FilePathActions } from "@workspace/admin/files"
+import type { FileEntryResponse } from "@tenaro/contracts"
+import type { FilePathActions } from "@tenaro/admin/files"
 
 export const PathActionsContext =
   createContext<FilePathActions<FileEntryResponse> | null>(null)

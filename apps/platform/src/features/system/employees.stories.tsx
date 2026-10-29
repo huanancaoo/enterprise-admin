@@ -6,7 +6,7 @@ import {
   createWorkspaceSessionHandlers,
   platformEmployeeFixture,
   type PlatformEmployeesRolesScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { EmployeeRoleStory } from "./employees-roles.story-fixture"
 import { PlatformReadPageStory } from "../platform-read-page.story-fixture"
 import { UserCombobox } from "../../components/user-combobox"

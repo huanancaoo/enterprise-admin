@@ -1,4 +1,4 @@
-import { OrganizationRoleDirectoryQuerySchema } from "@workspace/contracts"
+import { OrganizationRoleDirectoryQuerySchema } from "@tenaro/contracts"
 import { useState } from "react"
 import {
   createMemoryHistory,
@@ -8,7 +8,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { organizations } from "@workspace/mocks"
+import { organizations } from "@tenaro/mocks"
 import { RolesRoute } from "./roles-route"
 
 export function RolesStory({ search = "" }: { search?: string }) {

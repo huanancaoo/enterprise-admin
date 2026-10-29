@@ -1,20 +1,20 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import type { TFunction } from "@workspace/i18n"
+import type { TFunction } from "@tenaro/i18n"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
 import * as z from "zod"
-import { organizationKeys } from "@workspace/api-client"
+import { organizationKeys } from "@tenaro/api-client"
 import { AuthPageShell } from "./auth-page-shell"
 import { useWorkspaceAuthClient } from "./auth-client-context"
 import { useAuthAction } from "./use-auth-action"

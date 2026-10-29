@@ -1,9 +1,9 @@
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   localeSettingsUser,
   organizations,
   type LocaleSettingsTarget,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
 import {
   OrganizationLocaleSettingsRoute,

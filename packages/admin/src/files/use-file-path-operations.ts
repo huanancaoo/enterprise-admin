@@ -2,7 +2,7 @@ import type { FileEntryView } from "./types"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { ApiClientError } from "@workspace/api-client"
+import { ApiClientError } from "@tenaro/api-client"
 import {
   FileOperationIdSchema,
   FileOperationPhaseSchema,
@@ -18,7 +18,7 @@ import {
   type TrashFileEntry,
   type RestoreFileEntry,
   type PurgeFileEntry,
-} from "@workspace/contracts/files"
+} from "@tenaro/contracts/files"
 import { fileRequestErrorMessage } from "./file-errors"
 import { useFileOperationObserver } from "./use-file-operation-observer"
 
@@ -73,7 +73,7 @@ type Options<E extends FileEntryView> = {
 }
 
 export function filePathRecordKey(userId: string, ownerKey: string) {
-  return `enterprise-admin:file-path-operations:${JSON.stringify([userId, ownerKey])}`
+  return `tenaro:file-path-operations:${JSON.stringify([userId, ownerKey])}`
 }
 function terminal(phase: FilePathJob["phase"]) {
   return phase === "completed" || phase === "failed"

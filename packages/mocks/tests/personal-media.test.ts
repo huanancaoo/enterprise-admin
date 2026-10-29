@@ -4,7 +4,7 @@ import {
   ApiErrorSchema,
   PersonalMediaUploadResultSchema,
   PersonalAvatarResultSchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 import { createPersonalAvatarScenario, personalAvatarImage } from "../src/index"
 
 const server = setupServer()

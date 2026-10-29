@@ -137,7 +137,7 @@ describe("页面组织结构：真实 API 导航与授权", () => {
     }
     await page.screenshot({
       animations: "disabled",
-      path: join(tmpdir(), "enterprise-navigation-organization-switch.png"),
+      path: join(tmpdir(), "tenaro-navigation-organization-switch.png"),
     })
 
     await management(page)
@@ -366,7 +366,7 @@ describe("页面组织结构：真实 API 导航与授权", () => {
         .click()
       await page.screenshot({
         animations: "disabled",
-        path: join(tmpdir(), `enterprise-navigation-${role}.png`),
+        path: join(tmpdir(), `tenaro-navigation-${role}.png`),
       })
       await main(page)
         .getByRole("button", { name: "系统配置", exact: true })

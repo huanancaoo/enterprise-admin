@@ -2,7 +2,7 @@ import { Injectable, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { SchedulerRegistry } from '@nestjs/schedule';
 import { CronJob, CronTime } from 'cron';
 import { randomUUID } from 'node:crypto';
-import { ApiErrorCodeSchema } from '@workspace/contracts';
+import { ApiErrorCodeSchema } from '@tenaro/contracts';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { FilesRuntime } from './files-runtime';
 import { FileLease } from './file-lease';

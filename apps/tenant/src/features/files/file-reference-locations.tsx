@@ -1,7 +1,7 @@
 import {
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import { Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
@@ -10,11 +10,11 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@workspace/admin"
-import type { FileReferenceLocations } from "@workspace/contracts"
-import { createFormatter } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin"
+import type { FileReferenceLocations } from "@tenaro/contracts"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import { getFileReferenceLocationsOptions } from "./file-queries"
 
 export function FileReferenceLocations({

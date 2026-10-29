@@ -11,7 +11,7 @@ import {
 import {
   maxFolderNameBytes,
   normalizeFileName,
-} from '@workspace/contracts/file-path';
+} from '@tenaro/contracts/file-path';
 import { Readable, addAbortSignal } from 'node:stream';
 import { finished } from 'node:stream/promises';
 import {

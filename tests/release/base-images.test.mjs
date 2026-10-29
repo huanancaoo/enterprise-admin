@@ -17,7 +17,7 @@ beforeAll(() => {
       "--target",
       "postgres",
       "-t",
-      "enterprise-admin-postgres:18.6-security-2",
+      "tenaro-postgres:18.6-security-2",
       ".",
     ])
   if (!process.env.RELEASE_REDIS_TEST_IMAGE)
@@ -29,15 +29,14 @@ beforeAll(() => {
       "--target",
       "redis",
       "-t",
-      "enterprise-admin-redis:7.4.5-security-3",
+      "tenaro-redis:7.4.5-security-3",
       ".",
     ])
 })
 
 test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原版 gosu", async () => {
   const image =
-    process.env.RELEASE_DATABASE_IMAGE ??
-    "enterprise-admin-postgres:18.6-security-2"
+    process.env.RELEASE_DATABASE_IMAGE ?? "tenaro-postgres:18.6-security-2"
   const name = `base-alpine-${randomBytes(6).toString("hex")}`,
     volume = name + "-data"
   let container
@@ -49,7 +48,7 @@ test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原�
       "-U",
       "postgres",
       "-d",
-      "enterprise_admin",
+      "tenaro",
       "-v",
       "ON_ERROR_STOP=1",
       "-Atc",
@@ -68,7 +67,7 @@ test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原�
       "-e",
       `POSTGRES_PASSWORD=${randomBytes(24).toString("hex")}`,
       "-e",
-      "POSTGRES_DB=enterprise_admin",
+      "POSTGRES_DB=tenaro",
       image,
     ])
     await expect
@@ -113,8 +112,7 @@ test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原�
 
 test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis 版本", async () => {
   const image =
-    process.env.RELEASE_REDIS_TEST_IMAGE ??
-    "enterprise-admin-redis:7.4.5-security-3"
+    process.env.RELEASE_REDIS_TEST_IMAGE ?? "tenaro-redis:7.4.5-security-3"
   const name = `base-redis-${randomBytes(6).toString("hex")}`,
     volume = name + "-data"
   let container
@@ -209,12 +207,12 @@ test("固定本地基础配方的连续缓存构建保留全部镜像身份", ()
     docker([
       "image",
       "inspect",
-      "enterprise-admin-postgres:18.6-security-2",
-      "enterprise-admin-redis:7.4.5-security-3",
-      "enterprise-admin-mailpit:1.30.4-security-1",
-      "enterprise-admin-otel-collector:0.162.0-security-1",
-      "enterprise-admin-prometheus:3.15.0-security-1",
-      "enterprise-admin-tracing:2.22.0-security-1",
+      "tenaro-postgres:18.6-security-2",
+      "tenaro-redis:7.4.5-security-3",
+      "tenaro-mailpit:1.30.4-security-1",
+      "tenaro-otel-collector:0.162.0-security-1",
+      "tenaro-prometheus:3.15.0-security-1",
+      "tenaro-tracing:2.22.0-security-1",
       "--format",
       "{{.Id}}",
     ])
@@ -230,12 +228,12 @@ test("固定本地基础配方的连续缓存构建保留全部镜像身份", ()
 
 test("Compose部署配置重复使用已准备镜像，不能改变基础镜像身份", () => {
   const references = [
-    "enterprise-admin-postgres:18.6-security-2",
-    "enterprise-admin-redis:7.4.5-security-3",
-    "enterprise-admin-mailpit:1.30.4-security-1",
-    "enterprise-admin-otel-collector:0.162.0-security-1",
-    "enterprise-admin-prometheus:3.15.0-security-1",
-    "enterprise-admin-tracing:2.22.0-security-1",
+    "tenaro-postgres:18.6-security-2",
+    "tenaro-redis:7.4.5-security-3",
+    "tenaro-mailpit:1.30.4-security-1",
+    "tenaro-otel-collector:0.162.0-security-1",
+    "tenaro-prometheus:3.15.0-security-1",
+    "tenaro-tracing:2.22.0-security-1",
   ]
   execFileSync(process.execPath, ["infra/release/build-base-images.mjs"], {
     stdio: ["ignore", "ignore", "pipe"],
@@ -267,7 +265,7 @@ test("Compose部署配置重复使用已准备镜像，不能改变基础镜像�
     env[name] = "identity-not-running"
   Object.assign(env, {
     MIGRATION_DATABASE_URL:
-      "postgresql://not-running:not-running@postgres/enterprise_admin",
+      "postgresql://not-running:not-running@postgres/tenaro",
     RELEASE_TENANT_ORIGIN: "http://127.0.0.1:1",
     RELEASE_PLATFORM_ORIGIN: "http://127.0.0.1:2",
     RELEASE_TENANT_PORT: "1",

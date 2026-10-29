@@ -5,7 +5,7 @@ import {
   TransitionOrganizationSchema,
   type PlatformOrganizationDetail,
   type OrganizationTransitionResult,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 
 export const platformOrganizationActor = {
   id: "d6da9c25-56a2-46f1-b5d8-2f17ff3e3204",

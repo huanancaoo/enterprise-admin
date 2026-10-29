@@ -1,5 +1,5 @@
 import { createContext } from "react"
-import type { FileVersionReference } from "@workspace/contracts"
+import type { FileVersionReference } from "@tenaro/contracts"
 
 export type FileContentPorts = {
   contentScopeKey: string

@@ -2,7 +2,7 @@ import { delay, http, HttpResponse } from "msw"
 import {
   NotificationPreferencesSchema,
   ApiErrorSchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 export function createNotificationPreferencesScenario(
   mode: "save" | "error" | "pending" = "save"
 ) {

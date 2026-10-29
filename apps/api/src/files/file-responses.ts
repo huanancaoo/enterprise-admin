@@ -9,12 +9,12 @@ import {
   type FileEntryResponse,
   type FileOperationResponse,
   type FileVersionResponse,
-} from '@workspace/contracts';
+} from '@tenaro/contracts';
 import type {
   FileEntry,
   FileOperation,
   FileVersion,
-} from '@workspace/database/repositories/files';
+} from '@tenaro/database/repositories/files';
 
 export function filePreviewKind(
   contentType: string,

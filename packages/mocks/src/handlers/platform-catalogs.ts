@@ -5,7 +5,7 @@ import {
   PlatformSystemTreeQuerySchema,
   type PlatformPost,
   type PlatformDepartment,
-} from "@workspace/contracts/platform-system"
+} from "@tenaro/contracts/platform-system"
 
 export type PlatformCatalogScenario =
   "success" | "empty" | "loading" | "error" | "saveError"

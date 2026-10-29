@@ -1,6 +1,6 @@
 import { parseExpression } from 'cron-parser';
 import type { PoolClient } from 'pg';
-import type { PlatformScheduleTypes } from '@workspace/contracts';
+import type { PlatformScheduleTypes } from '@tenaro/contracts';
 import { ApiException } from '../../http/api-exception';
 import type { PlatformMonitorService } from '../monitor/service';
 

@@ -8,24 +8,21 @@ import {
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { FormDialog } from "@workspace/admin"
-import {
-  dropOrganizationQueries,
-  organizationKeys,
-} from "@workspace/api-client"
+import { FormDialog } from "@tenaro/admin"
+import { dropOrganizationQueries, organizationKeys } from "@tenaro/api-client"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { useRef, useState, type RefObject } from "react"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"

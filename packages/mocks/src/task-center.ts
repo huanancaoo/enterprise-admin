@@ -5,7 +5,7 @@ import {
   OrganizationAccessSchema,
   FileBatchResponseSchema,
   ApiErrorSchema,
-} from "@workspace/contracts"
+} from "@tenaro/contracts"
 export const taskCenterOrganizationId = "a412b4c5-8111-4111-a111-111111111111"
 export const taskCenterUser = {
   id: "a412b4c5-8111-4111-a111-222222222222",

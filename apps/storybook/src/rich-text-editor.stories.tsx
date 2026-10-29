@@ -5,9 +5,9 @@ import {
   RichTextEditor,
   type JSONContent,
   type RichTextEditorProps,
-} from "@workspace/admin/rich-text-editor"
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/admin/rich-text-editor"
+import { DirectionProvider } from "@tenaro/ui/components/direction"
+import { Button } from "@tenaro/ui/components/button"
 
 const reference = {
   fileId: "11111111-1111-4111-8111-111111111111",

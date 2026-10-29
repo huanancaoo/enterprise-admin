@@ -4,7 +4,7 @@ import {
   FolderPickerDialog,
   type FilePickerProps,
   type FolderPickerProps,
-} from "@workspace/admin/files"
+} from "@tenaro/admin/files"
 import {
   type FileScope,
   filePickerAdapter,

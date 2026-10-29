@@ -7,9 +7,9 @@ import {
   createDataTableColumnHelper,
   createDataTableRowControlsColumn,
   createDataTableSelectColumn,
-} from "@workspace/admin/data-table"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+} from "@tenaro/admin/data-table"
+import { Button } from "@tenaro/ui/components/button"
+import { Input } from "@tenaro/ui/components/input"
 
 type RecordRow = { id: string; name: string; status: string }
 

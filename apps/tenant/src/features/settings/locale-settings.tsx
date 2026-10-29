@@ -3,12 +3,12 @@ import {
   AdminPage,
   PersonalAvatarSettings,
   PersonalSecuritySettings,
-} from "@workspace/admin"
+} from "@tenaro/admin"
 import { useEffect, useId, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@workspace/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/admin/auth"
 import { z } from "zod"
 import {
   ApiClientError,
@@ -20,11 +20,11 @@ import {
   localeSettingsKeys,
   updateMyPreferences,
   updateOrganizationSettings,
-} from "@workspace/api-client"
-import { SupportedLocaleSchema } from "@workspace/contracts/locale"
-import { localeMeta } from "@workspace/i18n"
-import { useUiLocale } from "@workspace/i18n/react"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/api-client"
+import { SupportedLocaleSchema } from "@tenaro/contracts/locale"
+import { localeMeta } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { Button } from "@tenaro/ui/components/button"
 import { ArrowRightIcon } from "lucide-react"
 import {
   Field,
@@ -32,14 +32,14 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@tenaro/ui/components/field"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
+} from "@tenaro/ui/components/select"
 import { authClient } from "@/lib/auth-client"
 import { getOrganizationSettingsPermissionsOptions } from "@/features/organization/organization-settings-permissions"
 

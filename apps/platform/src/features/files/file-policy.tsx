@@ -5,22 +5,22 @@ import { useTranslation } from "react-i18next"
 import {
   getPlatformFilePolicy,
   updatePlatformFilePolicy,
-} from "@workspace/api-client"
+} from "@tenaro/api-client"
 import {
   FileUsageResponseSchema,
   UpdatePlatformFilePolicySchema,
   type FileUsageResponse,
-} from "@workspace/contracts"
-import { ErrorState, LoadingState } from "@workspace/admin"
+} from "@tenaro/contracts"
+import { ErrorState, LoadingState } from "@tenaro/admin"
 import {
   Field,
   FieldLabel,
   FieldDescription,
   FieldError,
   FieldGroup,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { Button } from "@workspace/ui/components/button"
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import { Button } from "@tenaro/ui/components/button"
 import { useFileScope, fileRequestErrorMessage } from "./queries"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 const policySchema = UpdatePlatformFilePolicySchema.omit({

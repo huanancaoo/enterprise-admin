@@ -10,8 +10,8 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthGate, AuthenticatedSessionProvider } from "@workspace/admin/auth"
-import { PlatformOrganizationQuerySchema } from "@workspace/contracts/platform"
+import { AuthGate, AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { PlatformOrganizationQuerySchema } from "@tenaro/contracts/platform"
 import {
   createPlatformOrganizationScenario,
   createWorkspaceSessionHandlers,
@@ -19,11 +19,11 @@ import {
   createPlatformAccessFixture,
   platformOrganizationFixture,
   type PlatformOrganizationsScenario,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import { PlatformAccessDeniedPage, PlatformLoginPage } from "../../App"
 import { authClient } from "../../lib/auth-client"
 import { OrganizationCombobox } from "../../components/organization-combobox"
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@tenaro/ui/components/button"
 import {
   PlatformOrganizationsPage,
   PlatformOrganizationDetailPage,
@@ -215,7 +215,9 @@ export const SessionExpired: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByRole("heading", { name: "Sign in" })
-    await expect(canvas.getByText("Platform administration")).toBeVisible()
+    await expect(
+      canvas.getByText("Tenaro · Platform administration")
+    ).toBeVisible()
     await expect(canvas.getByRole("textbox", { name: "Email" })).toBeVisible()
     await expect(canvas.queryByRole("table")).toBeNull()
   },

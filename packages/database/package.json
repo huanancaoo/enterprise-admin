@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/database",
+  "name": "@tenaro/database",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -92,8 +92,8 @@
   "devDependencies": {
     "@types/node": "26.5.1",
     "@types/pg": "8.23.1",
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
+    "@tenaro/eslint-config": "workspace:*",
+    "@tenaro/typescript-config": "workspace:*",
     "auth": "1.7.5",
     "drizzle-kit": "0.31.10",
     "eslint": "10.10.0",
@@ -105,8 +105,8 @@
     "@better-auth/api-key": "1.7.5",
     "@better-auth/drizzle-adapter": "1.7.5",
     "@better-auth/i18n": "1.7.5",
-    "@workspace/i18n": "workspace:*",
-    "@workspace/permissions": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
+    "@tenaro/permissions": "workspace:*",
     "better-auth": "1.7.5",
     "drizzle-orm": "0.45.2",
     "pg": "8.23.0",

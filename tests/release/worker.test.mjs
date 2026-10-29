@@ -7,7 +7,7 @@ import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 import { startTestApplication } from "../setup/test-runtime.mjs"
 
-const name = "enterprise-worker-smoke-" + randomUUID()
+const name = "tenaro-worker-smoke-" + randomUUID()
 const image = name + ":local"
 let environment, directory, container
 async function docker(args, timeout = 900_000) {
@@ -219,7 +219,7 @@ describe.sequential("核心 Worker 生产镜像", () => {
         RELEASE_PLATFORM_IMAGE: images.platform,
         RELEASE_MIGRATOR_IMAGE: failure,
       }
-      env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/enterprise_admin`
+      env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/tenaro`
       env.RELEASE_TENANT_ORIGIN = `http://127.0.0.1:${env.RELEASE_TENANT_PORT}`
       env.RELEASE_PLATFORM_ORIGIN = `http://127.0.0.1:${env.RELEASE_PLATFORM_PORT}`
       const save = () =>

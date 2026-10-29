@@ -12,8 +12,8 @@ import {
   CreateProjectImportSchema,
   type CreateProjectExport,
   type CreateProjectImport,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { BusinessTasks } from '../business/business-tasks';
 import { CurrentTenant, RequireTenant } from '../tenancy/tenant.guard';
 

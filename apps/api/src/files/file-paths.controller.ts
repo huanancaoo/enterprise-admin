@@ -31,8 +31,8 @@ import {
   type RenameFileEntry,
   type RestoreFileEntry,
   type TrashFileEntry,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   CurrentTenant,
   RequireTenant,

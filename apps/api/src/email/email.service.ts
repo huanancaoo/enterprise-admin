@@ -1,7 +1,7 @@
 import type { EmailProvider } from './email-provider';
-import { createDatabase, readPlatformDefaultLocale } from '@workspace/database';
-import type { AuthEmailHooks } from '@workspace/database/auth';
-import { resolveEmailLocale } from '@workspace/i18n';
+import { createDatabase, readPlatformDefaultLocale } from '@tenaro/database';
+import type { AuthEmailHooks } from '@tenaro/database/auth';
+import { resolveEmailLocale } from '@tenaro/i18n';
 import type { EmailConfig } from './email-config';
 
 type RuntimePool = ReturnType<typeof createDatabase>['pool'];

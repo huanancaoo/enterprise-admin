@@ -16,8 +16,8 @@ import {
   CapabilityPageQuerySchema,
   TaskCenterPageSchema,
   type CapabilityPageQuery,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { Response } from 'express';
 import type { IncomingHttpHeaders } from 'node:http';

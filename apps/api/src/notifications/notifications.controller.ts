@@ -7,8 +7,8 @@ import {
   NotificationSchema,
   type CapabilityPageQuery,
   NotificationPreferencesSchema,
-} from '@workspace/contracts';
-import type { TenantContext } from '@workspace/database/tenant';
+} from '@tenaro/contracts';
+import type { TenantContext } from '@tenaro/database/tenant';
 import {
   CurrentTenant,
   RequireOrganizationMembership,

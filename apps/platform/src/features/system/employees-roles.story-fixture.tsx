@@ -7,17 +7,17 @@ import {
   RouterProvider,
   Outlet,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@workspace/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
 import {
   platformOrganizationActor,
   platformEmployeeFixture,
   platformRoleFixture,
-} from "@workspace/mocks"
+} from "@tenaro/mocks"
 import {
   PlatformEmployeesQuerySchema,
   PlatformSystemQuerySchema,
   PlatformRoleEmployeesQuerySchema,
-} from "@workspace/contracts/platform-system"
+} from "@tenaro/contracts/platform-system"
 import {
   PlatformEmployeesPage,
   PlatformEmployeeCreatePage,
