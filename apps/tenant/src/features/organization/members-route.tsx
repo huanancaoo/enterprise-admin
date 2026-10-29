@@ -1,7 +1,7 @@
 import {
   getMemberActionPermissionsOptions,
   getMemberDirectoryOptions,
-  MemberDirectoryError,
+  OrganizationDirectoryError,
   type MemberRow,
 } from "@/features/organization/organization-directory"
 import { authClient } from "@/lib/auth-client"
@@ -47,7 +47,7 @@ export function MembersRoute() {
     getMemberActionPermissionsOptions(organizationId)
   )
   const directoryForbidden =
-    members.error instanceof MemberDirectoryError &&
+    members.error instanceof OrganizationDirectoryError &&
     members.error.status === 403
   useEffect(() => {
     if (!directoryForbidden) return

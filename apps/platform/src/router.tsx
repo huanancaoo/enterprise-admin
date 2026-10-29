@@ -79,7 +79,7 @@ import {
   PlatformDictionaryItemsPage,
   PlatformParametersPage,
 } from "./features/system/catalog-pages"
-import { PlatformHomePage } from "./features/system/platform-navigation"
+import { PlatformHomePage } from "./features/system/platform-home-page"
 import {
   PlatformAnnouncementsRoute,
   PlatformAnnouncementCreateRoute,

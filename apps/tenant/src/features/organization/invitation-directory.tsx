@@ -2,7 +2,7 @@ import { getInvitationPageOptions } from "@/features/organization/organization-d
 import {
   getInvitationDirectoryOptions,
   invitationDirectoryKey,
-  MemberDirectoryError,
+  OrganizationDirectoryError,
   type InvitationRow,
 } from "@/features/organization/organization-directory"
 import { getOrganizationRolesOptions } from "@/features/organization/organization-roles"
@@ -198,7 +198,7 @@ export function InvitationDirectory({
   })
   useEffect(() => {
     if (
-      (invitations.error instanceof MemberDirectoryError ||
+      (invitations.error instanceof OrganizationDirectoryError ||
         invitations.error instanceof ApiClientError) &&
       invitations.error.status === 403
     ) {

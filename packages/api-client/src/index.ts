@@ -78,8 +78,8 @@ export {
   useProjectsList,
   getProjectsListOptions,
 } from "./query/use-projects-list"
-export { getProjectDetailOptions } from "./query/use-project-detail"
-export { getProjectTranslationOptions } from "./query/use-project-translation"
+export { getProjectDetailOptions } from "./query/project-detail"
+export { getProjectTranslationOptions } from "./query/project-translation"
 export {
   getProjectAttachmentsOptions,
   getProjectContentOptions,

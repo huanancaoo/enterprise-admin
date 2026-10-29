@@ -27,8 +27,9 @@ import { StorageError, type FileStorage } from './storage/storage';
 type FileWriteRequest = {
   id: string;
   action: FileOperation['action'];
-  request: Record<string, unknown>;
-  input: Record<string, unknown>;
+  // 幂等摘要只包含调用方请求；持久操作输入还包含本次分配的对象身份。
+  idempotencyPayload: Record<string, unknown>;
+  operationInput: Record<string, unknown>;
   permissions: PermissionRequest;
 };
 
@@ -87,7 +88,7 @@ export class FileWriteExecutor implements OnModuleDestroy {
     }
   }
 
-  private async currentActor(
+  private async authorizeAndReadTime(
     tx: TenantTx,
     client: PoolClient,
     headers: Headers,
@@ -136,17 +137,17 @@ export class FileWriteExecutor implements OnModuleDestroy {
             );
             return result;
           };
-          const currentActor = (tx: TenantTx) =>
-            this.currentActor(tx, client, headers, request.permissions);
+          const authorizeAndReadTime = (tx: TenantTx) =>
+            this.authorizeAndReadTime(tx, client, headers, request.permissions);
           const started = performance.now();
           const admission = await transaction(async (tx) => {
-            const now = await currentActor(tx);
+            const now = await authorizeAndReadTime(tx);
             const begun = await fileRepository.beginOperation(tx, {
               id: request.id,
               action: request.action,
-              input: request.input,
+              input: request.operationInput,
               requestHash: createHash('sha256')
-                .update(JSON.stringify(request.request))
+                .update(JSON.stringify(request.idempotencyPayload))
                 .digest('hex'),
               expiresAt: new Date(now.getTime() + 86_400_000),
             });
@@ -175,7 +176,7 @@ export class FileWriteExecutor implements OnModuleDestroy {
             async () => {
               const renewStarted = performance.now();
               const renewed = await transaction(async (tx) => {
-                const now = await currentActor(tx);
+                const now = await authorizeAndReadTime(tx);
                 const operation = await fileRepository.renewOperation(
                   tx,
                   request.id,
@@ -193,7 +194,7 @@ export class FileWriteExecutor implements OnModuleDestroy {
           ) =>
             transaction(async (tx) => {
               lease.signal.throwIfAborted();
-              const now = await currentActor(tx);
+              const now = await authorizeAndReadTime(tx);
               await fileRepository.renewOperation(tx, request.id, leaseId, now);
               lease.signal.throwIfAborted();
               return callback(tx, now);

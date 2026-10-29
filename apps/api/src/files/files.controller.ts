@@ -43,7 +43,7 @@ import {
 } from '../tenancy/tenant.guard';
 import { Files } from './files';
 import { FileOperationReads } from './file-operation-reads';
-import { FileWrites } from './file-writes';
+import { FolderCreation } from './folder-creation';
 
 @ApiTags('files')
 @Controller('organizations/:organizationId/files')
@@ -56,7 +56,7 @@ import { FileWrites } from './file-writes';
 export class FilesController {
   constructor(
     private readonly files: Files,
-    private readonly writes: FileWrites,
+    private readonly folderCreation: FolderCreation,
     private readonly receipts: FileOperationReads,
   ) {}
 
@@ -72,7 +72,11 @@ export class FilesController {
     @Headers() headers: IncomingHttpHeaders,
     @CurrentTenant() context: TenantContext,
   ): Promise<FileOperationResponse> {
-    return this.writes.createFolder(context, fromNodeHeaders(headers), input);
+    return this.folderCreation.createFolder(
+      context,
+      fromNodeHeaders(headers),
+      input,
+    );
   }
 
   @Get('workspace')

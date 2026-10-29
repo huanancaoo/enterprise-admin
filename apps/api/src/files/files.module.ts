@@ -8,7 +8,7 @@ import { Files } from './files';
 import { FileOperationReads } from './file-operation-reads';
 import { FilesController } from './files.controller';
 import { FileMaintenance } from './file-maintenance';
-import { FileWrites } from './file-writes';
+import { FolderCreation } from './folder-creation';
 import { FilePathWrites } from './file-path-writes';
 import { FilePathsController } from './file-paths.controller';
 import { FileBatches } from './file-batches';
@@ -38,7 +38,7 @@ export class FilesModule {
         FileOperationReads,
         FileContent,
         FileMaintenance,
-        FileWrites,
+        FolderCreation,
         FilePathWrites,
         FileBatches,
         FileWriteExecutor,

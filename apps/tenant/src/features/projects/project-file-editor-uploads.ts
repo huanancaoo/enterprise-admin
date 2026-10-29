@@ -7,7 +7,7 @@ import {
   type FolderResponse,
 } from "@tenaro/contracts/files"
 import { useUploadQueue } from "../files/use-upload-queue"
-import { uploadRecordKey } from "../files/upload-records"
+import { uploadRecordKey } from "@tenaro/admin/files/upload-records"
 import { fileKeys } from "../files/file-queries"
 import type { ProjectFilePorts } from "./project-content-ports"
 import { ProjectFileEditorError } from "./project-file-editor-errors"

@@ -41,8 +41,8 @@ import {
   ConnectedFilePickerDialog,
   ConnectedFolderPickerDialog,
 } from "../files/connected-file-picker"
-import { UploadQueue } from "../files/upload-queue"
-import { UploadSelectionDialog } from "../files/upload-selection-dialog"
+import { UploadQueue } from "@tenaro/admin/files/upload-queue"
+import { UploadSelectionDialog } from "@tenaro/admin/files/upload-selection-dialog"
 import { fileKeys } from "../files/file-queries"
 import { useProjectImageUploads } from "./project-file-editor-uploads"
 import {

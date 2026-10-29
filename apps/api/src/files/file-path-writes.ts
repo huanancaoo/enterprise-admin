@@ -23,8 +23,8 @@ import {
   type PermissionRequest,
 } from '../authorization/authorization.service';
 import { FileOrganizationSession } from './file-organization-session';
-import { FileWriteExecutor } from './file-write-executor';
-import { runPathOperation } from './file-operation-runs';
+import { FileWriteExecutor, type FileWriteScope } from './file-write-executor';
+import { createFileWriteObjectPlan } from './file-object-plan';
 
 type PathAction = 'rename' | 'move' | 'trash' | 'restore' | 'purge';
 type PathInput =
@@ -95,7 +95,7 @@ export class FilePathWrites {
   ): Promise<FileOperationResponse> {
     const entry = await this.entry(context, entryId);
     const { operationId, ...fields } = input;
-    const request = {
+    const idempotencyPayload = {
       entryId,
       ...fields,
       ...(batch
@@ -108,9 +108,9 @@ export class FilePathWrites {
       {
         id: operationId,
         action,
-        request,
-        input: {
-          ...request,
+        idempotencyPayload,
+        operationInput: {
+          ...idempotencyPayload,
           entryKind: entry.kind,
           ...(batch ? { selected: batch.selected } : {}),
         },
@@ -128,4 +128,45 @@ export class FilePathWrites {
         ),
     );
   }
+}
+
+async function runPathOperation(
+  scope: FileWriteScope,
+  context: TenantContext,
+  operationId: string,
+  entryId: string,
+  action: PathAction,
+  input: PathInput,
+  batch?: {
+    selected: { entryId: string; expectedRevision: number }[];
+  },
+): Promise<FileOperationResponse> {
+  const { objects } = await scope.write((tx, now) =>
+    fileRepository.preparePathOperation(tx, operationId, {
+      entryId,
+      expectedRevision: input.expectedRevision,
+      selected: batch?.selected,
+      parentId: 'parentId' in input ? input.parentId : undefined,
+      name: 'name' in input ? input.name : undefined,
+      now,
+    }),
+  );
+  await scope.storage.ensureOwner(
+    { kind: 'organization', id: context.organizationId },
+    scope.signal,
+  );
+  const objectPlan = createFileWriteObjectPlan(context, scope, objects);
+  if (action !== 'purge') {
+    await objectPlan.prepareTargets();
+    await scope.publish((tx, now) =>
+      fileRepository.commitPathOperation(tx, operationId, now),
+    );
+  }
+  await objectPlan.removeSources();
+  // purge 的物理删除不可撤销，只有删除事实、生命周期和同事务审计都成功后才发布完成。
+  return scope.complete(
+    action === 'purge'
+      ? (tx, now) => fileRepository.commitPathOperation(tx, operationId, now)
+      : undefined,
+  );
 }

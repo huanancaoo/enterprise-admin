@@ -17,7 +17,7 @@ import {
 } from "@tenaro/mocks"
 import { Button } from "@tenaro/ui/components/button"
 import { FileEntryDialog } from "./file-entry-dialog"
-import { FileDeleteDialog } from "./file-delete-dialog"
+import { FileDeleteDialog } from "@tenaro/admin/files/file-delete-dialog"
 import { FilePathQueue } from "@tenaro/admin/files/file-path-queue"
 import {
   filePathRecordKey,
@@ -766,7 +766,6 @@ function DeleteFixture({
       <FileDeleteDialog
         action={action}
         entry={entry}
-        authorizationVersion={1}
         contentScopeKey={`delete-${action}-${references}-${stale}`}
         open={open}
         canSubmit

@@ -46,7 +46,7 @@ export type InvitationRow = {
   } | null
 }
 
-export class MemberDirectoryError extends Error {
+export class OrganizationDirectoryError extends Error {
   constructor(error: { message?: string; status: number }) {
     super(error.message)
     this.status = error.status
@@ -91,7 +91,7 @@ export function getMemberDirectoryOptions(
         },
         fetchOptions: { signal },
       })
-      if (result.error) throw new MemberDirectoryError(result.error)
+      if (result.error) throw new OrganizationDirectoryError(result.error)
       return {
         members: result.data.members as MemberRow[],
         total: result.data.total,
@@ -111,7 +111,7 @@ export function getMemberActionPermissionsOptions(organizationId: string) {
           permissions: { member: [action] },
           fetchOptions: { signal },
         })
-        if (result.error) throw new MemberDirectoryError(result.error)
+        if (result.error) throw new OrganizationDirectoryError(result.error)
         return result.data.success
       }
       const [update, remove] = await Promise.all([
@@ -132,7 +132,7 @@ export function getInvitationDirectoryOptions(organizationId: string) {
         query: { organizationId },
         fetchOptions: { signal },
       })
-      if (result.error) throw new MemberDirectoryError(result.error)
+      if (result.error) throw new OrganizationDirectoryError(result.error)
       return result.data as unknown as InvitationRow[]
     },
     retry: false,

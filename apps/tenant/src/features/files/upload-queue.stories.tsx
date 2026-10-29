@@ -9,7 +9,7 @@ import {
   UploadQueue,
   type FileUploadJobView,
   type FileUploadStatus,
-} from "./upload-queue"
+} from "@tenaro/admin/files/upload-queue"
 
 const id = (value: number) =>
   `12b09a98-1cfa-4b40-8c1a-${String(value).padStart(12, "0")}`
