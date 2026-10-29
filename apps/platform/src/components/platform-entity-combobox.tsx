@@ -573,14 +573,16 @@ export function PlatformEntityCombobox({
               />
             </InputGroupAddon>
           </ComboboxInput>
-          <ComboboxEmpty className="py-5">
-            {shouldShowNoResults &&
-              t(
+          {/* 加载和失败时也可能没有候选，空态图标只随已确认的空结果显示。 */}
+          {shouldShowNoResults && (
+            <ComboboxEmpty className="py-5">
+              {t(
                 kind === "organization"
                   ? "platformEntityNoOrganizations"
                   : "platformEntityNoUsers"
               )}
-          </ComboboxEmpty>
+            </ComboboxEmpty>
+          )}
           <ComboboxList aria-label={searchPlaceholder} className="max-h-72">
             <ComboboxCollection>
               {(item: Entity) => (

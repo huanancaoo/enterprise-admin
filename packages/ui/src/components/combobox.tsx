@@ -4,12 +4,18 @@ import { cn } from "cn"
 
 import { Button } from "@workspace/ui/components/button"
 import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+} from "@workspace/ui/components/empty"
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
 } from "@workspace/ui/components/input-group"
-import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
+import { ChevronDownIcon, XIcon, CheckIcon, InboxIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -190,7 +196,11 @@ function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   )
 }
 
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
+function ComboboxEmpty({
+  className,
+  children,
+  ...props
+}: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
@@ -199,7 +209,18 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
         className
       )}
       {...props}
-    />
+    >
+      <Empty className="p-4">
+        <EmptyHeader className="w-full min-w-0">
+          <EmptyMedia variant="icon">
+            <InboxIcon aria-hidden="true" />
+          </EmptyMedia>
+          <EmptyDescription className="wrap-anywhere">
+            {children}
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </ComboboxPrimitive.Empty>
   )
 }
 

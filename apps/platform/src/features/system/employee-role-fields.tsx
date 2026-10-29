@@ -7,11 +7,22 @@ import { Input } from "@workspace/ui/components/input"
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { Badge } from "@workspace/ui/components/badge"
 import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+} from "@workspace/ui/components/empty"
+import {
   Popover,
   PopoverTrigger,
   PopoverContent,
 } from "@workspace/ui/components/popover"
-import { ChevronDownIcon, ChevronRightIcon, XIcon } from "lucide-react"
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  InboxIcon,
+  XIcon,
+} from "lucide-react"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 
 export type DirectoryOption = {
@@ -226,9 +237,16 @@ export function DirectoryPicker({
         {!query.isPending &&
           !query.isError &&
           query.data?.items.length === 0 && (
-            <p className="py-2 text-center text-xs text-muted-foreground">
-              {t("employees:noOptions")}
-            </p>
+            <Empty role="status" className="p-4">
+              <EmptyHeader className="w-full min-w-0">
+                <EmptyMedia variant="icon">
+                  <InboxIcon aria-hidden="true" />
+                </EmptyMedia>
+                <EmptyDescription className="wrap-anywhere">
+                  {t("employees:noOptions")}
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           )}
         {query.isPending && (
           <p

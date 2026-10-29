@@ -7,7 +7,12 @@ import {
   PlatformMonitorSchema,
   type PlatformMonitor,
 } from "@workspace/contracts/platform-monitor"
-import { ErrorState, LoadingState, AdminPage } from "@workspace/admin"
+import {
+  ErrorState,
+  LoadingState,
+  AdminPage,
+  EmptyState,
+} from "@workspace/admin"
 import { useAuthenticatedSession } from "@workspace/admin/auth"
 import {
   DataTable,
@@ -173,7 +178,14 @@ export function PlatformMonitorView({
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-xs text-muted-foreground">
-            <p>{t(`signal-${data.worker.status}`)}</p>
+            {data.worker.status === "no-data" ? (
+              <EmptyState
+                title={t("status-no-data")}
+                description={t("signal-no-data")}
+              />
+            ) : (
+              <p>{t(`signal-${data.worker.status}`)}</p>
+            )}
             {data.worker.lastSeenAt && (
               <p>
                 {t("lastSeen", { value: timestamp(data.worker.lastSeenAt) })}
@@ -238,6 +250,11 @@ export function PlatformMonitorView({
                 </div>
               ))}
             </dl>
+          ) : data.http.status === "no-data" ? (
+            <EmptyState
+              title={t("status-no-data")}
+              description={t("signal-no-data")}
+            />
           ) : (
             <p className="text-sm text-muted-foreground">
               {t(`signal-${data.http.status}`)}

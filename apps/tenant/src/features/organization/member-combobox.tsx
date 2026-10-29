@@ -8,6 +8,7 @@ import {
   ComboboxClear,
   ComboboxCollection,
   ComboboxContent,
+  ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
@@ -192,9 +193,9 @@ export function MemberCombobox({
             search === text.trim() &&
             !candidates.isError &&
             !items.length && (
-              <p role="status" className="p-3 text-sm text-muted-foreground">
+              <ComboboxEmpty role="status">
                 {t("organization:noMembers")}
-              </p>
+              </ComboboxEmpty>
             )}
           {candidates.isError && (
             <div className="p-3">

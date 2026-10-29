@@ -22,6 +22,7 @@ import {
   type DataTableFeatures,
 } from "../../hooks/use-data-table"
 import { useDataTablePresentation } from "./presentation"
+import { EmptyState } from "../empty-state"
 import { DataTableEmpty } from "./empty"
 import { DataTableFeedback } from "./feedback"
 import type { DataTableProps } from "./types"
@@ -177,19 +178,18 @@ function DataTableGrid<TData extends RowData>({
               </TableRow>
             ) : visibleColumns.length === 0 ? (
               <TableRow>
-                <TableCell className="p-8 text-center whitespace-normal">
-                  <p role="status" className="mb-3">
-                    {t("tableNoColumns")}
-                  </p>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      // 初始配置也可能全部隐藏，恢复时必须直接显示所有列。
-                      table.resetColumnVisibility(true)
-                    }}
-                  >
-                    {t("resetColumns")}
-                  </Button>
+                <TableCell className="whitespace-normal">
+                  <EmptyState title={t("tableNoColumns")}>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        // 初始配置也可能全部隐藏，恢复时必须直接显示所有列。
+                        table.resetColumnVisibility(true)
+                      }}
+                    >
+                      {t("resetColumns")}
+                    </Button>
+                  </EmptyState>
                 </TableCell>
               </TableRow>
             ) : isLoading ? (

@@ -12,10 +12,16 @@ import {
   DialogTitle,
 } from "@workspace/ui/components/dialog"
 import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+} from "@workspace/ui/components/empty"
+import {
   InputGroup,
   InputGroupAddon,
 } from "@workspace/ui/components/input-group"
-import { SearchIcon, CheckIcon } from "lucide-react"
+import { SearchIcon, CheckIcon, InboxIcon } from "lucide-react"
 
 function Command({
   className,
@@ -107,6 +113,7 @@ function CommandList({
 
 function CommandEmpty({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return (
@@ -114,7 +121,18 @@ function CommandEmpty({
       data-slot="command-empty"
       className={cn("py-6 text-center text-sm", className)}
       {...props}
-    />
+    >
+      <Empty className="p-4">
+        <EmptyHeader className="w-full min-w-0">
+          <EmptyMedia variant="icon">
+            <InboxIcon aria-hidden="true" />
+          </EmptyMedia>
+          <EmptyDescription className="wrap-anywhere">
+            {children}
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </CommandPrimitive.Empty>
   )
 }
 
