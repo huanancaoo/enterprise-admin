@@ -1,15 +1,17 @@
-FROM node:26.8.2-alpine AS base
+ARG NODE_IMAGE
+FROM ${NODE_IMAGE} AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN npm install --global pnpm@12.11.2
 WORKDIR /app
+COPY package.json ./
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 
 FROM base AS builder
 COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter docs build
 
-FROM node:26.8.2-alpine AS runner
+FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3300

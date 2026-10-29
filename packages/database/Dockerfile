@@ -1,7 +1,8 @@
-FROM node:26.8.2-bookworm-slim
-RUN npm install --global pnpm@12.11.2
+ARG NODE_IMAGE
+FROM ${NODE_IMAGE}
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 COPY packages/database/package.json packages/database/package.json
 COPY packages/eslint-config/package.json packages/eslint-config/package.json
 COPY packages/typescript-config/package.json packages/typescript-config/package.json

@@ -2,14 +2,14 @@ name: tenaro
 
 services:
   otel-collector:
-    image: tenaro-otel-collector:0.162.0-security-1
+    image: ${OTEL_COLLECTOR_IMAGE:?Set OTEL_COLLECTOR_IMAGE}
     command: ["--config=/etc/otelcol/config.yaml"]
     volumes:
       - ./infra/observability/collector.yaml:/etc/otelcol/config.yaml:ro
     ports:
       - "127.0.0.1:${RELEASE_OTLP_PORT:-4318}:4318"
   prometheus:
-    image: tenaro-prometheus:3.15.0-security-1
+    image: ${PROMETHEUS_IMAGE:?Set PROMETHEUS_IMAGE}
     command:
       [
         "--config.file=/etc/prometheus/prometheus.yaml",
@@ -22,14 +22,14 @@ services:
     ports:
       - "127.0.0.1:${RELEASE_PROMETHEUS_PORT:-9090}:9090"
   tracing:
-    image: tenaro-tracing:2.22.0-security-1
+    image: ${TRACING_IMAGE:?Set TRACING_IMAGE}
     command: ["--config=/etc/jaeger/config.yaml"]
     volumes:
       - ./infra/observability/jaeger.yaml:/etc/jaeger/config.yaml:ro
     ports:
       - "127.0.0.1:${RELEASE_TRACING_PORT:-16686}:16686"
   postgres:
-    image: tenaro-postgres:18.6-security-2
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE}
     environment:
       POSTGRES_USER: bootstrap_admin
       POSTGRES_DB: tenaro
@@ -47,7 +47,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: tenaro-redis:7.4.5-security-3
+    image: ${REDIS_IMAGE:?Set REDIS_IMAGE}
     command:
       [
         "redis-server",
@@ -66,7 +66,7 @@ services:
       timeout: 5s
       retries: 30
   mailpit:
-    image: tenaro-mailpit:1.30.4-security-1
+    image: ${MAILPIT_IMAGE:?Set MAILPIT_IMAGE}
     ports:
       - "127.0.0.1:${RELEASE_MAIL_PORT:?Set RELEASE_MAIL_PORT}:8025"
   migrator:

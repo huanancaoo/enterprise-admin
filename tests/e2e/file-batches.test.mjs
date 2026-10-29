@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
@@ -24,9 +25,7 @@ import { signUpVerified } from "../setup/complete-signup.mjs"
 const require = createRequire(resolve("apps/api/package.json"))
 const { S3Client, CreateBucketCommand } = require("@aws-sdk/client-s3")
 const { FilesRuntime } = require("../../apps/api/dist/files/files-runtime.js")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 const labels = Object.fromEntries(
   await Promise.all(
     ["zh-CN", "en-US", "ar"].map(async (locale) => [
@@ -48,7 +47,7 @@ async function startBackend(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex"),
       secretAccessKey = randomBytes(32).toString("hex")
-    const container = await new GenericContainer(versions.rustfs.image)
+    const container = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -105,7 +104,7 @@ async function startBackend(kind, resources) {
         files: { kind: "local", root: "/tmp/path-product-files" },
       }
       // Local 的正式存储能力要求 Linux 大小写敏感文件系统；数据保存在容器中而非 macOS 挂载卷。
-      container = await new GenericContainer(versions.nodeImage)
+      container = await new GenericContainer(images.NODE_IMAGE)
         .withNetwork(runtime.containerNetwork)
         .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
         .withWorkingDir("/app")

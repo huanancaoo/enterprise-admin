@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { spawn } from "node:child_process"
 import { createServer } from "node:net"
 import { createRequire } from "node:module"
@@ -32,10 +33,8 @@ describe("组织任务真实生产者与独立 Worker", () => {
   beforeAll(async () => {
     environment = await startTestApplication()
     resources.defer(() => environment.close())
-    const versions = JSON.parse(
-      await readFile("docs/architecture/versions.json", "utf8")
-    )
-    redis = await new GenericContainer(versions.releaseFoundation.redis.image)
+    const images = parseEnv(await readFile("infra/images.env", "utf8"))
+    redis = await new GenericContainer(images.REDIS_IMAGE)
       .withCommand([
         "redis-server",
         "--appendonly",

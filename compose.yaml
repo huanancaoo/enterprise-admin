@@ -2,7 +2,7 @@ name: tenaro
 
 services:
   postgres:
-    image: postgres:18.6-bookworm@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE}
     environment:
       POSTGRES_USER: bootstrap_admin
       POSTGRES_DB: tenaro
@@ -22,7 +22,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: redis:7.4.5-bookworm@sha256:90e7a336d044f1abc9e9dbc05d65566850896d11453bbd1dd0fb7e5059f0e8fb
+    image: ${REDIS_IMAGE:?Set REDIS_IMAGE}
     command:
       [
         "redis-server",
@@ -43,7 +43,7 @@ services:
       timeout: 5s
       retries: 30
   mailpit:
-    image: axllent/mailpit:v1.27.10
+    image: ${MAILPIT_IMAGE:?Set MAILPIT_IMAGE}
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
@@ -52,6 +52,9 @@ services:
       context: .
       dockerfile: infra/release/Dockerfile
       target: worker
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?Set NODE_IMAGE}
+        NGINX_IMAGE: ${NGINX_IMAGE:?Set NGINX_IMAGE}
     init: true
     stop_grace_period: 35s
     depends_on:

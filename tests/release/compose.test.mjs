@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { spawn, execFileSync } from "node:child_process"
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
@@ -9,6 +10,8 @@ import { chromium, expect as expectUI } from "playwright/test"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { firstHttpUrl, waitForMail } from "../setup/mailpit.mjs"
 import { platformTotp } from "../setup/platform-operator.mjs"
+
+const upstreamImages = parseEnv(await readFile("infra/images.env", "utf8"))
 
 const rollbackRef = process.env.RELEASE_ROLLBACK_REF
 const project = `tenaro-release-${randomBytes(6).toString("hex")}`
@@ -211,6 +214,8 @@ async function reservePort() {
 
 const composeArgs = () => [
   "compose",
+  "--env-file",
+  "infra/images.env",
   "-p",
   project,
   "--env-file",
@@ -267,6 +272,10 @@ async function publishSuccessfully() {
 async function build(context, dockerfile, target, tag, revision) {
   const result = await command("docker", [
     "build",
+    "--build-arg",
+    `NODE_IMAGE=${upstreamImages.NODE_IMAGE}`,
+    "--build-arg",
+    `NGINX_IMAGE=${upstreamImages.NGINX_IMAGE}`,
     "-f",
     dockerfile,
     ...(target ? ["--target", target] : []),
@@ -462,10 +471,22 @@ describe.sequential("local Compose release and S8 rollback", () => {
     // 当前工作区先取得不含 ignored 凭据/依赖的源码快照，冷构建期间不会混入后续开发改动。
     const candidate = join(directory, "candidate")
     await mkdir(candidate)
-    const paths = execFileSync(
+    const listedPaths = execFileSync(
       "git",
       ["ls-files", "-z", "--cached", "--others", "--exclude-standard"],
       { cwd: root }
+    )
+    const deletedPaths = new Set(
+      execFileSync("git", ["ls-files", "-z", "--deleted"], { cwd: root })
+        .toString()
+        .split("\0")
+    )
+    const paths = Buffer.from(
+      listedPaths
+        .toString()
+        .split("\0")
+        .filter((path) => path && !deletedPaths.has(path))
+        .join("\0") + "\0"
     )
     execFileSync(
       "tar",
@@ -535,8 +556,16 @@ describe.sequential("local Compose release and S8 rollback", () => {
       "failure-fixture"
     )
     await selectImages(oldImages, failedImage)
-    // 冷启动基础组件构建属于准备阶段；业务用例的超时只衡量真实发布和恢复。
-    await checked(process.execPath, ["infra/release/build-base-images.mjs"])
+    // 镜像拉取属于准备阶段；业务用例的超时只衡量真实发布和恢复。
+    await compose(
+      "pull",
+      "postgres",
+      "redis",
+      "mailpit",
+      "otel-collector",
+      "prometheus",
+      "tracing"
+    )
     await writeFile(
       join(directory, "images.json"),
       JSON.stringify(
@@ -991,6 +1020,8 @@ describe.sequential("local Compose release and S8 rollback", () => {
         "docker",
         [
           "compose",
+          "--env-file",
+          "infra/images.env",
           "-p",
           restoredProject,
           "--env-file",
@@ -1050,12 +1081,9 @@ describe.sequential("local Compose release and S8 rollback", () => {
       )
     const run = (args, values = sourceEnv) =>
       checked("docker", args, { env: { ...process.env, ...values } })
-    const version = JSON.parse(
-      await readFile(
-        join(executionRoot, "docs/architecture/versions.json"),
-        "utf8"
-      )
-    ).rustfs.image
+    const version = parseEnv(
+      await readFile(join(executionRoot, "infra/images.env"), "utf8")
+    ).RUSTFS_IMAGE
     await writeEnvironment(storageFile, {
       RUSTFS_ACCESS_KEY: accessKey,
       RUSTFS_SECRET_KEY: secretKey,
@@ -1182,6 +1210,8 @@ describe.sequential("local Compose release and S8 rollback", () => {
           "docker",
           [
             "compose",
+            "--env-file",
+            "infra/images.env",
             "-p",
             name,
             "--env-file",
@@ -1222,8 +1252,8 @@ describe.sequential("local Compose release and S8 rollback", () => {
     const sourceCompose = (
       await readFile(join(executionRoot, "compose.release.yaml"), "utf8")
     )
-      .replace(/^    image: tenaro-postgres:.*$/m, `    image: ${postgres}`)
-      .replace(/^    image: tenaro-redis:.*$/m, `    image: ${redis}`)
+      .replace(/^    image: \${POSTGRES_IMAGE:.*$/m, `    image: ${postgres}`)
+      .replace(/^    image: \${REDIS_IMAGE:.*$/m, `    image: ${redis}`)
     await writeFile(join(legacyRoot, "compose.release.yaml"), sourceCompose)
     const sourceProject = project + "-bookworm",
       targetProject = project + "-alpine-migrated"
@@ -1378,6 +1408,8 @@ describe.sequential("local Compose release and S8 rollback", () => {
           "docker",
           [
             "compose",
+            "--env-file",
+            "infra/images.env",
             "-p",
             name,
             "--env-file",

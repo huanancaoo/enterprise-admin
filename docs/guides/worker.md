@@ -45,7 +45,8 @@ Projects 交换任务先在 PostgreSQL 持久化意图，再由正式生产者�
 ## 生产构建与发布
 
 ```sh
-docker build -f infra/release/Dockerfile --target worker -t tenaro-worker:local .
+. ./infra/images.env
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target worker -t tenaro-worker:local .
 node infra/release/publish.mjs <compose-project> <env-file>
 ```
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { execFile } from "node:child_process"
 import { createHmac, randomBytes, randomUUID } from "node:crypto"
-import { promisify } from "node:util"
+import { parseEnv, promisify } from "node:util"
 import { resolve } from "node:path"
 import { readFile } from "node:fs/promises"
 import { afterAll, beforeAll, describe, test, vi } from "vitest"
@@ -279,18 +279,13 @@ describe(
     }
 
     beforeAll(async () => {
-      const versions = JSON.parse(
-        await readFile(
-          resolve(workspace, "docs/architecture/versions.json"),
-          "utf8"
-        )
+      const images = parseEnv(
+        await readFile(resolve(workspace, "infra/images.env"), "utf8")
       )
       const secrets = Array.from({ length: 5 }, () =>
         randomBytes(24).toString("hex")
       )
-      container = await new GenericContainer(
-        versions.releaseFoundation.postgresql.image
-      )
+      container = await new GenericContainer(images.POSTGRES_IMAGE!)
         .withEnvironment({
           POSTGRES_USER: "bootstrap_admin",
           POSTGRES_DB: "tenaro",

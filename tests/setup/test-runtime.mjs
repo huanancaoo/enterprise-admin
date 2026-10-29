@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
 import { createServer as createNetServer } from "node:net"
 import { resolve } from "node:path"
-import { promisify } from "node:util"
+import { parseEnv, promisify } from "node:util"
 import { GenericContainer, Network, Wait } from "testcontainers"
 import { createDatabase } from "../../packages/database/dist/index.js"
 import { startAuthProbeDatabase } from "./auth-probe-database.mjs"
@@ -42,16 +42,12 @@ export async function startTestApplication({
   // 每取得一个资源立即登记释放；启动中途失败和正常结束使用同一条逆序清理链。
   const resources = new AsyncDisposableStack()
   try {
-    const versions = JSON.parse(
-      await readFile("docs/architecture/versions.json", "utf8")
-    )
+    const images = parseEnv(await readFile("infra/images.env", "utf8"))
     const containerNetwork = await new Network().start()
     resources.defer(() => containerNetwork.stop())
     const database = await startAuthProbeDatabase(containerNetwork)
     resources.defer(() => database.container.stop())
-    const redis = await new GenericContainer(
-      versions.releaseFoundation.redis.image
-    )
+    const redis = await new GenericContainer(images.REDIS_IMAGE)
       .withNetwork(containerNetwork)
       .withNetworkAliases("redis")
       .withExposedPorts(6379)
@@ -83,7 +79,7 @@ export async function startTestApplication({
     let mailpitOrigin
     let smtp = { host: "127.0.0.1", port: await reservePort(), secure: false }
     if (mail) {
-      const mailpit = await new GenericContainer(versions.mailpit.image)
+      const mailpit = await new GenericContainer(images.MAILPIT_IMAGE)
         .withExposedPorts(1025, 8025)
         .withWaitStrategy(Wait.forHttp("/", 8025))
         .start()

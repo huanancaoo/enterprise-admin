@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { randomBytes } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"
@@ -5,15 +6,11 @@ import { GenericContainer, Wait } from "testcontainers"
 
 // 每个探针独享容器；MFA 的上游 Schema 实验不能影响生产认证配置的事务验证。
 export async function startAuthProbeDatabase(network) {
-  const versions = JSON.parse(
-    await readFile("docs/architecture/versions.json", "utf8")
-  )
+  const images = parseEnv(await readFile("infra/images.env", "utf8"))
   const passwords = Array.from({ length: 5 }, () =>
     randomBytes(24).toString("hex")
   )
-  const database = new GenericContainer(
-    versions.releaseFoundation.postgresql.image
-  )
+  const database = new GenericContainer(images.POSTGRES_IMAGE)
     .withEnvironment({
       POSTGRES_USER: "bootstrap_admin",
       POSTGRES_DB: "tenaro",

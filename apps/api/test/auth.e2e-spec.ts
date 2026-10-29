@@ -4,7 +4,7 @@ import { execFile } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { promisify } from 'node:util';
+import { parseEnv, promisify } from 'node:util';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { createAuthClient } from 'better-auth/react';
 import { organizationClient } from 'better-auth/client/plugins';
@@ -155,14 +155,12 @@ describe(
     let client: ReturnType<typeof makeClient>;
 
     beforeAll(async () => {
-      const versions = JSON.parse(
-        await readFile('../../docs/architecture/versions.json', 'utf8'),
-      ) as { postgresql: { image: string }; redis: { image: string } };
+      const images = parseEnv(await readFile('../../infra/images.env', 'utf8'));
       const passwords = Array.from({ length: 5 }, () =>
         randomBytes(24).toString('hex'),
       );
       [container, redis] = await Promise.all([
-        new GenericContainer(versions.postgresql.image)
+        new GenericContainer(images.POSTGRES_IMAGE!)
           .withEnvironment({
             POSTGRES_USER: 'bootstrap_admin',
             POSTGRES_DB: 'tenaro',
@@ -186,7 +184,7 @@ describe(
             ),
           )
           .start(),
-        new GenericContainer(versions.redis.image)
+        new GenericContainer(images.REDIS_IMAGE!)
           .withExposedPorts(6379)
           .withWaitStrategy(Wait.forLogMessage('Ready to accept connections'))
           .start(),

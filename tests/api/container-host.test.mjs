@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createServer } from "node:http"
 import { randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
@@ -17,10 +18,8 @@ test("Linux 容器无需 Docker Desktop 宿主机别名即可访问测试进程�
     const url = await containerHostURL(
       `http://127.0.0.1:${server.address().port}/probe?token=${token}`
     )
-    const versions = JSON.parse(
-      await readFile("docs/architecture/versions.json", "utf8")
-    )
-    const container = await new GenericContainer(versions.nodeImage)
+    const images = parseEnv(await readFile("infra/images.env", "utf8"))
+    const container = await new GenericContainer(images.NODE_IMAGE)
       // 让桌面专用别名指向容器自己，确保验收不依赖开发机隐式提供的宿主机解析。
       .withExtraHosts([
         { host: "host.docker.internal", ipAddress: "127.0.0.1" },

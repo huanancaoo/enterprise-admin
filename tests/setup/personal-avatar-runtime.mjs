@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createRequire } from "node:module"
 import { randomBytes, randomUUID } from "node:crypto"
 import { createServer } from "node:net"
@@ -10,9 +11,7 @@ import { startTestApplication } from "./test-runtime.mjs"
 
 const require = createRequire(resolve("apps/api/package.json"))
 const { S3Client, CreateBucketCommand } = require("@aws-sdk/client-s3")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 async function reservePort() {
   const server = createServer()
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
@@ -32,7 +31,7 @@ export async function startPersonalAvatarBrowser(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex"),
       secretAccessKey = randomBytes(32).toString("hex")
-    const container = await new GenericContainer(versions.rustfs.image)
+    const container = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -76,7 +75,7 @@ export async function startPersonalAvatarBrowser(kind, resources) {
       files: { kind: "local", root: "/tmp/avatar-browser-private" },
     }
     // 浏览器仍访问同一生产 createApplication；Linux 是 Local adapter 明确支持的部署边界。
-    const container = await new GenericContainer(versions.nodeImage)
+    const container = await new GenericContainer(images.NODE_IMAGE)
       .withNetwork(environment.containerNetwork)
       .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
       .withWorkingDir("/app")

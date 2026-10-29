@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 import { createRequire } from "node:module"
 import { randomBytes, randomUUID } from "node:crypto"
@@ -21,14 +22,12 @@ const {
   GetObjectCommand,
   ListObjectsV2Command,
 } = require("@aws-sdk/client-s3")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 
 describe("Local：生产存储模块连接 Linux 私有文件系统", () => {
   let container
   beforeAll(async () => {
-    container = await new GenericContainer(versions.nodeImage)
+    container = await new GenericContainer(images.NODE_IMAGE)
       .withCopyDirectoriesToContainer([
         {
           source: resolve("apps/api/dist/files/storage"),
@@ -84,7 +83,7 @@ describe("S3：生产存储模块连接固定版本真实 RustFS", () => {
     try {
       const accessKeyId = randomBytes(12).toString("hex")
       const secretAccessKey = randomBytes(32).toString("hex")
-      container = await new GenericContainer(versions.rustfs.image)
+      container = await new GenericContainer(images.RUSTFS_IMAGE)
         .withEnvironment({
           RUSTFS_ACCESS_KEY: accessKeyId,
           RUSTFS_SECRET_KEY: secretAccessKey,

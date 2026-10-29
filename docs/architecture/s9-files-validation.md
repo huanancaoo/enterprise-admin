@@ -148,7 +148,7 @@ Local 产品测试在固定 Linux Node 镜像内启动生产 API，物理根目�
 
 ## 复现与门禁
 
-从仓库根执行，Node/pnpm 及镜像版本以 `package.json` 和 [versions.json](versions.json) 为准。数据库执行约束见 [数据库说明](../../packages/database/README.md)。
+从仓库根执行。当前 Node/pnpm 版本以 `package.json` 为准，镜像引用统一维护在 [infra/images.env](../../infra/images.env)。数据库执行约束见 [数据库说明](../../packages/database/README.md)。
 
 ```sh
 pnpm verify

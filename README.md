@@ -97,8 +97,10 @@ cp infra/postgres/.env.example infra/postgres/.env
 
 填写五个互不相同的密码。它们只在首次初始化空数据卷时生效。
 
+当前配置统一使用 Alpine 标准镜像。已有 Bookworm 数据须先停写、逻辑迁移到新卷并重建索引，保留原卷；自托管步骤见[基础迁移指南](docs/guides/backup-restore.md#bookworm-到-alpine-的基础发行迁移)。
+
 ```sh
-docker compose --env-file infra/postgres/.env up -d postgres redis mailpit
+docker compose --env-file infra/images.env --env-file infra/postgres/.env up -d postgres redis mailpit
 ```
 
 PostgreSQL 绑定 `127.0.0.1:5432`，Redis 绑定 `127.0.0.1:6379`，Mailpit SMTP 为 `127.0.0.1:1025`，收件箱为 <http://127.0.0.1:8025>。
@@ -147,7 +149,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 头像和组织文件上传需要显式启用文件存储。使用本机 RustFS 时，复制 `infra/storage/.env.example` 为 `infra/storage/.env`，填写随机的 access key 和 secret key，再启动：
 
 ```sh
-docker compose --env-file infra/postgres/.env -f compose.yaml -f compose.storage.yaml up -d rustfs
+docker compose --env-file infra/images.env --env-file infra/postgres/.env -f compose.yaml -f compose.storage.yaml up -d rustfs
 ```
 
 RustFS 只监听 `127.0.0.1:9000`，数据保存在 `rustfs_data` 持久卷。将 `apps/api/.env` 中的文件配置设为：
@@ -268,7 +270,7 @@ pnpm --filter tenant dev
 
 浏览器测试前安装 Chromium；涉及 Testcontainers 的测试需要 Docker。
 
-正式业务和数据库验收采用固定 Alpine 发行基础镜像，由 `pnpm release:prepare` 准备；根测试入口自动执行它。已有开发 Compose 数据卷继续保持原配置，发行基线迁移见[备份与基础迁移指南](docs/guides/backup-restore.md)。
+开发、测试和发行统一使用 `infra/images.env` 中锁定摘要的上游标准镜像，测试按需拉取，不再构建基础镜像。既有 Bookworm 数据须停写并逻辑迁移到 Alpine 新卷，原卷保留；步骤见[备份与基础迁移指南](docs/guides/backup-restore.md)。
 
 ```sh
 pnpm --filter storybook exec playwright install chromium

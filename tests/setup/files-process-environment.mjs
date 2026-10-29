@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { containerHostURL } from "./container-host.mjs"
 import { createRequire } from "node:module"
 import { randomBytes, randomUUID } from "node:crypto"
@@ -13,9 +14,7 @@ const require = createRequire(resolve("apps/api/package.json"))
 const { FilesRuntime } = require("../../apps/api/dist/files/files-runtime.js")
 const { storageKey } = require("../../apps/api/dist/files/storage/storage.js")
 const { S3Client, CreateBucketCommand } = require("@aws-sdk/client-s3")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 
 async function until(read, accepted, description) {
   const deadline = Date.now() + 30_000
@@ -32,7 +31,7 @@ export async function startFilesProcessEnvironment(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex")
     const secretAccessKey = randomBytes(32).toString("hex")
-    const rustfs = await new GenericContainer(versions.rustfs.image)
+    const rustfs = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -114,7 +113,7 @@ export async function startFilesProcessEnvironment(kind, resources) {
     files: applicationFiles,
   }
   // holder 保留 Linux 文件系统；唯一被杀的是下方启动、记录 PID 的正式 API 子进程。
-  const holder = await new GenericContainer(versions.nodeImage)
+  const holder = await new GenericContainer(images.NODE_IMAGE)
     .withNetwork(environment.containerNetwork)
     .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
     .withWorkingDir("/app")

@@ -12,7 +12,8 @@ status: published
 The docs image uses Next.js `output: "standalone"`. Build from the repository root:
 
 ```bash
-docker build -f apps/docs/Dockerfile -t tenaro-docs .
+. ./infra/images.env
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" -f apps/docs/Dockerfile -t tenaro-docs .
 docker run --rm -p 3300:3300 \
   --env NEXT_PUBLIC_ALGOLIA_APP_ID \
   --env NEXT_PUBLIC_ALGOLIA_SEARCH_KEY \

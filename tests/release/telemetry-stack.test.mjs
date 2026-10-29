@@ -4,14 +4,9 @@ import { mkdtemp, writeFile, rm } from "node:fs/promises"
 import { createServer } from "node:net"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { beforeAll, expect, test } from "vitest"
+import { expect, test } from "vitest"
 import { shutdownTelemetry } from "../../packages/observability/dist/index.js"
 import { startTestApplication } from "../setup/test-runtime.mjs"
-beforeAll(() =>
-  execFileSync(process.execPath, ["infra/release/build-base-images.mjs"], {
-    stdio: ["ignore", "ignore", "pipe"],
-  })
-)
 
 async function port() {
   const server = createServer()
@@ -63,6 +58,8 @@ test("正式HTTP经本地Collector到达Prometheus指标与Jaeger关联trace", a
       "docker",
       [
         "compose",
+        "--env-file",
+        "infra/images.env",
         "-p",
         project,
         "--env-file",

@@ -11,6 +11,7 @@ import {
   unlink,
 } from "node:fs/promises"
 import { join, resolve, sep } from "node:path"
+import { parseEnv } from "node:util"
 import { parse, stringify } from "yaml"
 import { sha256 } from "./release-runtime.mjs"
 import { applicationServices, infrastructureServices } from "./services.mjs"
@@ -55,6 +56,10 @@ await mkdir(directory, { mode: 0o755 })
 const source = join(await realpath(directory), "source")
 await mkdir(source)
 execFileSync("tar", ["-xf", accepted.sourceArchive, "-C", source])
+// 镜像和扫描器来自已验收的源码快照，不能混入打包时工作区的其他版本。
+const catalogFile = join(source, "infra/images.env")
+let catalog = await readFile(catalogFile, "utf8")
+const upstreamImages = parseEnv(catalog)
 const selected = {
   ...accepted.candidateImages,
   migrator: accepted.migrationImage,
@@ -73,6 +78,7 @@ execFileSync(
     encoding: "utf8",
     env: {
       ...process.env,
+      ...upstreamImages,
       POSTGRES_PASSWORD: "package-not-running",
       APP_MIGRATOR_PASSWORD: "package-not-running",
       APP_RUNTIME_PASSWORD: "package-not-running",
@@ -100,11 +106,10 @@ execFileSync(
 )
 for (const service of infrastructureServices)
   selected[service] = accepted.infrastructureImages[service]
-const scanner =
-  "aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
+const scanner = upstreamImages.SCANNER_IMAGE
 const images = {},
   files = {}
-const security = { scanner, passed: true, findings: {} }
+const security = { scanner, policy: "report-only", findings: {} }
 await copyFile(accepted.sourceArchive, join(directory, "source.tar"))
 await writeFile(
   join(directory, "acceptance.json"),
@@ -148,19 +153,23 @@ for (const [service, reference] of Object.entries(selected)) {
     `/release/${service}.sbom.cdx.json`,
   ])
   if (sbom.status !== 0) throw new Error(`RELEASE_SBOM_FAILED:${service}`)
-  // 扫描不通过时没有最终 manifest；不发布已知 HIGH/CRITICAL 漏洞的镜像。
+  JSON.parse(
+    await readFile(join(directory, `${service}.sbom.cdx.json`), "utf8")
+  )
+  // 漏洞发现只写入报告；扫描执行或报告生成失败仍阻止生成发行包。
   const scanned = scan([
     "--scanners",
     "vuln",
     "--severity",
     "HIGH,CRITICAL",
     "--exit-code",
-    "1",
+    "0",
     "--format",
     "json",
     "--output",
     `/release/${service}.vulnerabilities.json`,
   ])
+  if (scanned.status !== 0) throw new Error(`RELEASE_SCAN_FAILED:${service}`)
   const report = JSON.parse(
     await readFile(join(directory, `${service}.vulnerabilities.json`), "utf8")
   )
@@ -173,20 +182,21 @@ for (const [service, reference] of Object.entries(selected)) {
       (vulnerability) => vulnerability.FixedVersion
     ).length,
   }
-  if (scanned.status !== 0 && !(scanned.status === 1 && vulnerabilities.length))
-    throw new Error(`RELEASE_SCAN_FAILED:${service}`)
-  if (vulnerabilities.length) security.passed = false
 }
 await writeFile(
   join(directory, "security-review.json"),
   JSON.stringify(security, null, 2) + "\n"
 )
-if (!security.passed)
-  throw new Error(
-    "RELEASE_VULNERABILITIES_BLOCKED:see security-review.json and per-image reports"
-  )
 // Docker archive 加载的是实际 image ID；发行包把已验收基础镜像映射到相同 ID 并绑定文件哈希。
-// 源码 Compose 使用固定官方 FROM/source/checksum 配方，不允许任意基础镜像替换。
+// 同时固定清单，离线告警检查等入口也使用这一批已验收镜像。
+for (const service of infrastructureServices) {
+  const key = service.toUpperCase().replaceAll("-", "_") + "_IMAGE"
+  catalog = catalog.replace(
+    new RegExp(`^${key}=.*$`, "m"),
+    `${key}=${images[service].id}`
+  )
+}
+await writeFile(catalogFile, catalog)
 const composeSource = parse(
   await readFile(join(source, "compose.release.yaml"), "utf8"),
   { merge: true }

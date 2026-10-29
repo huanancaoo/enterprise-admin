@@ -10,7 +10,11 @@ export function releaseRuntime(project, envFile) {
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(project))
     throw new Error("INVALID_COMPOSE_PROJECT")
   const file = resolve(envFile)
-  const env = { ...process.env, ...parseEnv(readFileSync(file, "utf8")) }
+  const env = {
+    ...process.env,
+    ...parseEnv(readFileSync("infra/images.env", "utf8")),
+    ...parseEnv(readFileSync(file, "utf8")),
+  }
   const args = [
     "compose",
     "-p",

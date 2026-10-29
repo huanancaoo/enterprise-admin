@@ -4,7 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto"
 import { cp, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
-import { promisify } from "node:util"
+import { parseEnv, promisify } from "node:util"
 import { afterAll, beforeAll, describe, test, vi } from "vitest"
 import {
   GenericContainer,
@@ -71,15 +71,11 @@ describe("全局身份管理固定函数", { concurrent: false }, () => {
     )
 
   beforeAll(async () => {
-    const versions = JSON.parse(
-      await readFile("../../docs/architecture/versions.json", "utf8")
-    )
+    const images = parseEnv(await readFile("../../infra/images.env", "utf8"))
     const passwords = Array.from({ length: 5 }, () =>
       randomBytes(24).toString("hex")
     )
-    container = await new GenericContainer(
-      versions.releaseFoundation.postgresql.image
-    )
+    container = await new GenericContainer(images.POSTGRES_IMAGE!)
       .withEnvironment({
         POSTGRES_USER: "bootstrap_admin",
         POSTGRES_DB: "tenaro",

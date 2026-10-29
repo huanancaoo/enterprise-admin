@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createRequire } from "node:module"
 import { randomBytes, randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
@@ -14,9 +15,7 @@ const {
   PlatformFiles,
 } = require("../../apps/api/dist/platform-files/platform-files.js")
 const { S3Client, CreateBucketCommand } = require("@aws-sdk/client-s3")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 
 const localAction = `
 const {mkdir} = require('node:fs/promises');
@@ -55,7 +54,7 @@ export async function startFilesEnvironment(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex")
     const secretAccessKey = randomBytes(32).toString("hex")
-    const rustfs = await new GenericContainer(versions.rustfs.image)
+    const rustfs = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -94,7 +93,7 @@ export async function startFilesEnvironment(kind, resources) {
       ...environment.containerConfig,
       files: { kind: "local", root: "/tmp/maintenance-files" },
     }
-    const container = await new GenericContainer(versions.nodeImage)
+    const container = await new GenericContainer(images.NODE_IMAGE)
       .withNetwork(environment.containerNetwork)
       .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
       .withWorkingDir("/app")

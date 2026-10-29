@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { randomBytes, randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
@@ -139,13 +140,9 @@ describe("平台任务固定函数与行收据", { concurrent: false }, () => {
   }
 
   beforeAll(async () => {
-    const versions = JSON.parse(
-      await readFile("../../docs/architecture/versions.json", "utf8")
-    )
+    const images = parseEnv(await readFile("../../infra/images.env", "utf8"))
     const password = randomBytes(24).toString("hex")
-    container = await new GenericContainer(
-      versions.releaseFoundation.postgresql.image
-    )
+    container = await new GenericContainer(images.POSTGRES_IMAGE!)
       .withEnvironment({
         POSTGRES_USER: "bootstrap_admin",
         POSTGRES_DB: "tasks_test",

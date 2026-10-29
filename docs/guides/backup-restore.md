@@ -34,7 +34,7 @@ node infra/release/restore.mjs <new-compose-project> <release.env> <backup-direc
 
 ## Bookworm 到 Alpine 的基础发行迁移
 
-本次用户已明确接受新的 Alpine 自托管基线及目标排序迁移。PostgreSQL 保持 18.6，Redis 保持 7.4.5；源码固定官方摘要、原版 gosu 和同发行安全库。旧 Bookworm 数据卷保留为迁移来源，不直接挂载给 Alpine。
+本次用户已明确接受新的 Alpine 自托管基线及目标排序迁移。PostgreSQL 保持 18.6，Redis 保持 7.4.5；标准上游镜像及摘要统一锁定在 `infra/images.env`，不额外重编译二进制或覆盖系统库。旧 Bookworm 数据卷保留为迁移来源，不直接挂载给 Alpine。
 
 从旧发行的 `source` 目录，用本版脚本按旧项目、旧环境配置取得停写 v2 快照。脚本从当前目录定位旧 Compose：
 

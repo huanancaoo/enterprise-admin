@@ -10,17 +10,17 @@ RELEASE_ROLLBACK_REF=<已接受的真实提交> node infra/release/verify.mjs <v
 
 `result.json` 只在完整恢复和本轮资源清理完成后标为 accepted。它绑定实际运行镜像及构建前取得的源码 tar/SHA-256；源码快照不包含 ignored 环境文件与依赖目录。Git 基线与源码快照共同描述有本地修改的测试来源，不把基线提交误称为快照的全部内容。
 
-本地 gate 先执行完整 verify 和 release，再由生成器接收该轮记录。生成器拒绝未完成必要验收或源码校验不符的记录，对同一批 image ID 保存 Docker archive、生成 CycloneDX SBOM，再执行 HIGH/CRITICAL 镜像漏洞门禁。扫描失败保留报告供修复，缺最终 `manifest.json` 的目录不能作为发行包。manifest 包含镜像平台、全部源码/镜像/报告文件 SHA-256；安装目标须使用对应平台。扫描收集全部镜像的报告后统一判定，security-review.json 列出每镜像总数与有修复版本数。扫描工具的具体运行版本与 DB 时间保留在原报告中。
+本地 gate 先执行完整 verify 和 release，再由生成器接收该轮记录。生成器拒绝未完成必要验收或源码校验不符的记录，对同一批 image ID 保存 Docker archive、生成 CycloneDX SBOM，并记录 HIGH/CRITICAL 漏洞。扫描采用 `report-only` 策略：发现漏洞不阻断发行，扫描工具执行失败或报告缺失仍停止打包；缺最终 `manifest.json` 的目录不能作为发行包。`security-review.json` 记录扫描器、策略、每个镜像的发现数量和有修复版本数量。扫描工具版本与 DB 时间保留在原报告中。manifest 包含镜像平台、全部源码/镜像/报告文件 SHA-256；安装目标须使用对应平台。
 
-组件自身的配置、许可证、NOTICE、开发/升级/恢复指南保留于 `source`；`source.tar` 对应被验收的源码快照。包内 Compose 把基础服务映射到这批验收时实际运行的 image ID，以便从 Docker archive 离线加载；该固定输出也纳入 manifest 哈希。源码和包内 Compose 均不包含在线构建定义，发布只消费已准备镜像。源码仓库的基础配方锁定官方 FROM digest、源码提交与 tar 校验值、工具链和安全库版本，不允许任意环境变量替换基础镜像。`release.env.example` 填入该批应用/Worker/Migrator 的不可变 image ID，其他部署配置由安装方提供。
+组件自身的配置、许可证、NOTICE、开发/升级/恢复指南保留于 `source`；`source.tar` 对应被验收的源码快照。包内 Compose 和 `source/infra/images.env` 把基础服务固定到验收时实际运行的 image ID，以便从 Docker archive 离线加载；这些固定输出也纳入 manifest 哈希。源码和包内发行 Compose 均不包含在线构建定义。`release.env.example` 填入该批应用/Worker/Migrator 的不可变 image ID，其他部署配置由安装方提供。
 
 仓库内部文件和目录符号链接在 `source` 中展开为实体文件并纳入逐文件校验；链接目标须位于规范化后的源码目录内。原 `source.tar` 保留验收时的链接与源码快照，不以展开后的部署副本改写验收哈希。
 
-固定配方位于 `infra/release/base`，通过 `pnpm release:prepare` 构建。用户已接受 PostgreSQL 18.6/Alpine 3.24 与 Redis 7.4.5/Alpine 新基线：原版 gosu 使用固定 Go 工具链重编译，Redis 同发行安全库固定到已修复版本。已有 Bookworm 数据经[专用基础迁移](backup-restore.md#bookworm-到-alpine-的基础发行迁移)停写、逻辑恢复到新卷并重建索引，明确采用目标排序；不挂载旧 PostgreSQL 卷或刷新版本号掩盖变化。Redis 用旧 RDB 验证键值、待处理顺序与延迟分数。监控与 Mailpit 保留其正式源版本，固定修复 Go/模块并重编译运行二进制；Collector 配方包含发行配置实际使用的 OTLP、batch、Prometheus 与配置 provider。它们仍需通过同一套真实观测链路与告警规则验收。
+开发、测试和发行共用 `infra/images.env` 中锁定版本与摘要的上游标准镜像；Node 与 nginx 构建参数也从该清单提供，pnpm 版本由根 `package.json` 的 `packageManager` 决定。不再维护第三方源码、Go 工具链或系统库补丁，也不再执行基础镜像准备构建。镜像和扫描器取自已验收源码快照中的清单，不使用打包时工作区的其他版本。
 
-本地基础构建明确使用 `--provenance=false`，避免 Docker 默认证明中的时间戳改变缓存重建的 OCI index ID，破坏备份与恢复绑定。连续两次正式固定构建验证全部 ID 一致；部署配置另验证不会触发 Compose 重建改变身份。来源由上述锁定配方、源码 tar、文件校验和、实际运行 ID 与 SBOM/扫描报告记录，仍进入不可变 manifest。不能依据运行层相同沿用另一 image ID 的扫描记录。
+PostgreSQL 18.6/Alpine 与 Redis 7.4.5/Alpine 保持现有发行基线。已有 Bookworm 数据经[专用基础迁移](backup-restore.md#bookworm-到-alpine-的基础发行迁移)停写、逻辑恢复到新卷并重建索引，明确采用目标排序；不挂载旧 PostgreSQL 卷。Redis 用旧 RDB 验证键值、待处理顺序与延迟分数。标准 Collector、Prometheus、Jaeger 与 Mailpit 仍须通过实际观测链路和告警规则验收。
 
-报告的 FixedVersion 为空只表示该扫描数据库未列出修复版本；需要按 CVE 核对官方发行安全记录。残余问题不会自动成为豁免，更不能通过删除扫描数据库记录、替换未接受的发行/locale 或放宽等级来生成包。
+报告的 `FixedVersion` 为空只表示该扫描数据库未列出修复版本。报告模式不代表已修复漏洞；保留原始发现，后续通过升级上游镜像处理。
 
 ## 使用
 

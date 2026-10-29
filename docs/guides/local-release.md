@@ -4,26 +4,31 @@
 
 ## 构建与发布
 
-从源码根目录执行。使用锁定 Node/pnpm、冻结依赖和不可变基础镜像；生产 API/Worker 使用隔离的生产依赖包，以 node 用户运行，SPA 以 nginx 用户运行。环境文件不进入构建上下文。
+从源码根目录执行。使用锁定 Node/pnpm、冻结依赖和不可变基础镜像；生产 API/Worker 使用隔离的生产依赖包，以 node 用户运行，SPA 以 nginx 用户运行。部署凭据文件不进入构建上下文。
 
 ```sh
-node infra/release/build-base-images.mjs
-docker build -f infra/release/Dockerfile --target api --build-arg RELEASE_REVISION='<来源>' -t tenaro-api:candidate .
-docker build -f infra/release/Dockerfile --target worker --build-arg RELEASE_REVISION='<来源>' -t tenaro-worker:candidate .
-docker build -f infra/release/Dockerfile --target tenant --build-arg RELEASE_REVISION='<来源>' -t tenaro-tenant:candidate .
-docker build -f infra/release/Dockerfile --target platform --build-arg RELEASE_REVISION='<来源>' -t tenaro-platform:candidate .
-docker build -f infra/release/Dockerfile --target migrator --build-arg RELEASE_REVISION='<来源>' -t tenaro-migrator:candidate .
+. ./infra/images.env
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target api --build-arg RELEASE_REVISION='<来源>' -t tenaro-api:candidate .
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target worker --build-arg RELEASE_REVISION='<来源>' -t tenaro-worker:candidate .
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target tenant --build-arg RELEASE_REVISION='<来源>' -t tenaro-tenant:candidate .
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target platform --build-arg RELEASE_REVISION='<来源>' -t tenaro-platform:candidate .
+docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target migrator --build-arg RELEASE_REVISION='<来源>' -t tenaro-migrator:candidate .
 ```
 
 复制 `infra/release/.env.example` 到私有环境文件，填写随机数据库密码、认证密钥、邮件加密密钥与五个实际 image ID。迁移 URL 密码须对应 migrator 角色，URL 特殊字符需编码。GitHub OAuth、外部邮件和 S3 连接由部署方提供；Mailpit 用于本地邮件验收。
 
 同一安装的升级和回退继续使用同一份数据库、认证及加密配置。空卷 bootstrap 创建角色，已有数据库不重设密码。CLI、Migrator、API 与 Worker 分别得到其运行所需凭据。
 
+基础服务直接使用 `infra/images.env` 中锁定摘要的上游标准镜像，无需源码重编译。源码部署在首次发布前拉取它们；离线发行包则通过正式加载入口取得已验收的镜像：
+
+```sh
+docker compose --env-file infra/images.env --env-file /private/path/release.env \
+  -f compose.release.yaml pull postgres redis mailpit otel-collector prometheus tracing
+```
+
 ```sh
 node infra/release/publish.mjs tenaro-local-release /private/path/release.env
 ```
-
-基础镜像仅由上述固定配方准备入口构建；Compose 配置与发布入口不提供第二条构建路径。重复 Compose 构建会增加部署标签并改变镜像身份，导致升级前重建基础服务；发布因此只消费已经准备或离线加载的镜像。
 
 发布持有该主机对应 Compose project 的排他锁。先校验全部镜像已存在并检查旧/目标 Worker 的任务目录，再启动基础设施，执行正式迁移链与 Files 卷初始化，依次等待 API、当前启动 Worker 的 `worker_ready`、双 SPA，最后核对两入口的登录页、Session 和 API 错误代理。镜像缺失时尚未进行数据操作；迁移失败不会替换已有应用容器；Worker 不就绪不会发布 SPA。
 

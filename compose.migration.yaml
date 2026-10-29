@@ -5,6 +5,8 @@ services:
     build:
       context: .
       dockerfile: packages/database/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?Set NODE_IMAGE}
     environment:
       MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?Set MIGRATION_DATABASE_URL}
     depends_on:

@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 import { createReadStream } from "node:fs"
 import { mkdtemp, open, readFile, rm, stat } from "node:fs/promises"
@@ -42,9 +43,7 @@ const {
   RequestLanguage,
 } = require("../../apps/api/dist/http/request-language.js")
 const { storageKey } = require("../../apps/api/dist/files/storage/storage.js")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 const sha = (body) => createHash("sha256").update(body).digest("hex")
 
 async function signIn(page, account, tenantOrigin, organizationName) {
@@ -82,7 +81,7 @@ async function startReadBackend(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex")
     const secretAccessKey = randomBytes(32).toString("hex")
-    const container = await new GenericContainer(versions.rustfs.image)
+    const container = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -137,7 +136,7 @@ async function startReadBackend(kind, resources) {
         ...runtime.containerConfig,
         files: { kind: "local", root: "/tmp/product-file-reads" },
       }
-      container = await new GenericContainer(versions.nodeImage)
+      container = await new GenericContainer(images.NODE_IMAGE)
         .withNetwork(runtime.containerNetwork)
         .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
         .withWorkingDir("/app")
@@ -1513,7 +1512,7 @@ async function startUploadBackend(kind, resources) {
   if (kind === "RustFS") {
     const accessKeyId = randomBytes(12).toString("hex")
     const secretAccessKey = randomBytes(32).toString("hex")
-    const container = await new GenericContainer(versions.rustfs.image)
+    const container = await new GenericContainer(images.RUSTFS_IMAGE)
       .withEnvironment({
         RUSTFS_ACCESS_KEY: accessKeyId,
         RUSTFS_SECRET_KEY: secretAccessKey,
@@ -1564,7 +1563,7 @@ async function startUploadBackend(kind, resources) {
         files: { kind: "local", root: "/tmp/product-uploads" },
       }
       // 与正式 Local HTTP fixture 相同的生产 createApplication 和 Linux 策略；不定义任何测试业务路由。
-      container = await new GenericContainer(versions.nodeImage)
+      container = await new GenericContainer(images.NODE_IMAGE)
         .withNetwork(runtime.containerNetwork)
         .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
         .withWorkingDir("/app")

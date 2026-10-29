@@ -14,6 +14,8 @@ if (!project || !envFile || process.argv.length !== 4) {
 loadEnvFile(envFile)
 const args = [
   "compose",
+  "--env-file",
+  "infra/images.env",
   "-p",
   project,
   "--env-file",
@@ -30,7 +32,7 @@ await withProjectLock(project, async () => {
       encoding: "utf8",
     })
   )
-  // 发布只消费已准备镜像；Compose 重建会改变镜像身份并在迁移前中断在线数据库。
+  // 发布消费已拉取或离线加载的镜像，缺失时在迁移和容器替换前停止。
   execFileSync(
     "docker",
     [

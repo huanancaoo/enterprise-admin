@@ -1,11 +1,20 @@
+import { parseEnv } from "node:util"
 import { spawn } from "node:child_process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { createServer } from "node:net"
-import { mkdtemp, writeFile, rm } from "node:fs/promises"
+import { mkdtemp, writeFile, rm, readFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 import { startTestApplication } from "../setup/test-runtime.mjs"
+
+const upstreamImages = parseEnv(await readFile("infra/images.env", "utf8"))
+const buildArgs = [
+  "--build-arg",
+  `NODE_IMAGE=${upstreamImages.NODE_IMAGE}`,
+  "--build-arg",
+  `NGINX_IMAGE=${upstreamImages.NGINX_IMAGE}`,
+]
 
 const name = "tenaro-worker-smoke-" + randomUUID()
 const image = name + ":local"
@@ -63,12 +72,9 @@ async function envFile(connection, suffix) {
 describe.sequential("核心 Worker 生产镜像", () => {
   beforeAll(async () => {
     directory = await mkdtemp(join(tmpdir(), "worker-image-smoke-"))
-    const bases = await command(process.execPath, [
-      "infra/release/build-base-images.mjs",
-    ])
-    expect(bases.code, bases.output.slice(-4000)).toBe(0)
     const build = await docker([
       "build",
+      ...buildArgs,
       "--target",
       "worker",
       "-f",
@@ -154,6 +160,8 @@ describe.sequential("核心 Worker 生产镜像", () => {
     const compose = (...args) =>
       docker([
         "compose",
+        "--env-file",
+        "infra/images.env",
         "-p",
         project,
         "--env-file",
@@ -168,6 +176,7 @@ describe.sequential("核心 Worker 生产镜像", () => {
         tags.push(tag)
         await checked([
           "build",
+          ...buildArgs,
           "--target",
           target,
           "-f",
@@ -234,6 +243,16 @@ describe.sequential("核心 Worker 生产镜像", () => {
         command(process.execPath, ["infra/release/publish.mjs", project, file])
       await save()
       configured = true
+      const pulled = await compose(
+        "pull",
+        "postgres",
+        "redis",
+        "mailpit",
+        "otel-collector",
+        "prometheus",
+        "tracing"
+      )
+      expect(pulled.code, pulled.output).toBe(0)
       const rejected = await publish()
       expect(rejected.code).not.toBe(0)
       expect(rejected.output).toContain("worker migration gate 42883")

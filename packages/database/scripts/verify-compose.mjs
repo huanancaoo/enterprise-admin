@@ -26,6 +26,8 @@ const env = {
 env.MIGRATION_DATABASE_URL = `postgresql://app_migrator:${env.APP_MIGRATOR_PASSWORD}@postgres:5432/tenaro`
 const args = [
   "compose",
+  "--env-file",
+  "infra/images.env",
   "-p",
   project,
   "-f",

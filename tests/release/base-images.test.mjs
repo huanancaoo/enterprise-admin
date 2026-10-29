@@ -1,42 +1,44 @@
 import { execFileSync } from "node:child_process"
 import { randomBytes } from "node:crypto"
-import { beforeAll, expect, test } from "vitest"
+import { expect, test } from "vitest"
+import { readFileSync } from "node:fs"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { parseEnv } from "node:util"
+import { infrastructureServices } from "../../infra/release/services.mjs"
+
+const images = parseEnv(readFileSync("infra/images.env", "utf8"))
 
 const docker = (args) =>
   execFileSync("docker", args, {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim()
-beforeAll(() => {
-  if (!process.env.RELEASE_DATABASE_IMAGE)
-    docker([
-      "build",
-      "--provenance=false",
-      "-f",
-      "infra/release/base/Dockerfile.database",
-      "--target",
-      "postgres",
-      "-t",
-      "tenaro-postgres:18.6-security-2",
-      ".",
-    ])
-  if (!process.env.RELEASE_REDIS_TEST_IMAGE)
-    docker([
-      "build",
-      "--provenance=false",
-      "-f",
-      "infra/release/base/Dockerfile.database",
-      "--target",
-      "redis",
-      "-t",
-      "tenaro-redis:7.4.5-security-3",
-      ".",
-    ])
+
+test("标准基础镜像按实际 ID 归档和离线加载后保持镜像身份", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "standard-image-archive-"))
+  try {
+    for (const service of infrastructureServices) {
+      const reference =
+        images[service.toUpperCase().replaceAll("-", "_") + "_IMAGE"]
+      docker(["pull", reference])
+      const id = docker(["image", "inspect", "--format", "{{.Id}}", reference])
+      const archive = join(directory, service + ".image.tar")
+      docker(["save", "--output", archive, id])
+      expect(docker(["load", "--input", archive])).toContain(
+        `Loaded image ID: ${id}`
+      )
+      expect(docker(["image", "inspect", "--format", "{{.Id}}", id])).toBe(id)
+      await rm(archive)
+    }
+  } finally {
+    await rm(directory, { recursive: true })
+  }
 })
 
-test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原版 gosu", async () => {
-  const image =
-    process.env.RELEASE_DATABASE_IMAGE ?? "tenaro-postgres:18.6-security-2"
+test("标准 Alpine PostgreSQL 18.6 使用明确目标排序", async () => {
+  const image = images.POSTGRES_IMAGE
   const name = `base-alpine-${randomBytes(6).toString("hex")}`,
     volume = name + "-data"
   let container
@@ -101,18 +103,14 @@ test("正式 Alpine PostgreSQL 18.6 使用明确目标排序与修复后的原�
     expect(docker(["exec", container, "cat", "/etc/alpine-release"])).toMatch(
       /^3\.24\./
     )
-    expect(docker(["exec", container, "gosu", "--version"])).toContain(
-      "1.19 (go1.27.2"
-    )
   } finally {
     if (container) docker(["rm", "-f", container])
     docker(["volume", "rm", volume])
   }
 })
 
-test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis 版本", async () => {
-  const image =
-    process.env.RELEASE_REDIS_TEST_IMAGE ?? "tenaro-redis:7.4.5-security-3"
+test("标准 Redis/Alpine 读回 Bookworm 旧 RDB 并保留键值和队列顺序", async () => {
+  const image = images.REDIS_IMAGE
   const name = `base-redis-${randomBytes(6).toString("hex")}`,
     volume = name + "-data"
   let container
@@ -173,24 +171,8 @@ test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis �
       )
       .toBe("PONG")
     expect(snapshot()).toEqual(before)
-    const packages = docker([
-      "exec",
-      container,
-      "apk",
-      "list",
-      "--installed",
-      "musl",
-      "musl-utils",
-      "libssl3",
-      "zlib",
-    ])
-    expect(packages).toContain("musl-1.2.5-r12")
-    expect(packages).toContain("musl-utils-1.2.5-r12")
-    expect(
-      docker(["exec", container, "apk", "list", "--installed", "libssl3"])
-    ).toContain("libssl3-3.3.7-r2")
-    expect(docker(["exec", container, "gosu", "--version"])).toContain(
-      "go1.27.2"
+    expect(docker(["exec", container, "cat", "/etc/os-release"])).toContain(
+      "ID=alpine"
     )
   } finally {
     if (container) {
@@ -202,49 +184,7 @@ test("正式 Redis/Alpine 安全基线读回 Bookworm 旧 RDB 并保留 Redis �
   }
 })
 
-test("固定本地基础配方的连续缓存构建保留全部镜像身份", () => {
-  const imageIds = () =>
-    docker([
-      "image",
-      "inspect",
-      "tenaro-postgres:18.6-security-2",
-      "tenaro-redis:7.4.5-security-3",
-      "tenaro-mailpit:1.30.4-security-1",
-      "tenaro-otel-collector:0.162.0-security-1",
-      "tenaro-prometheus:3.15.0-security-1",
-      "tenaro-tracing:2.22.0-security-1",
-      "--format",
-      "{{.Id}}",
-    ])
-  const build = () =>
-    execFileSync(process.execPath, ["infra/release/build-base-images.mjs"], {
-      stdio: ["ignore", "ignore", "pipe"],
-    })
-  build()
-  const accepted = imageIds()
-  build()
-  expect(imageIds()).toBe(accepted)
-})
-
-test("Compose部署配置重复使用已准备镜像，不能改变基础镜像身份", () => {
-  const references = [
-    "tenaro-postgres:18.6-security-2",
-    "tenaro-redis:7.4.5-security-3",
-    "tenaro-mailpit:1.30.4-security-1",
-    "tenaro-otel-collector:0.162.0-security-1",
-    "tenaro-prometheus:3.15.0-security-1",
-    "tenaro-tracing:2.22.0-security-1",
-  ]
-  execFileSync(process.execPath, ["infra/release/build-base-images.mjs"], {
-    stdio: ["ignore", "ignore", "pipe"],
-  })
-  const accepted = docker([
-    "image",
-    "inspect",
-    ...references,
-    "--format",
-    "{{.Id}}",
-  ])
+test("开发、发行和观测 Compose 共用标准镜像清单，基础服务无需构建", () => {
   const env = { ...process.env }
   for (const name of [
     "POSTGRES_PASSWORD",
@@ -272,25 +212,47 @@ test("Compose部署配置重复使用已准备镜像，不能改变基础镜像�
     RELEASE_PLATFORM_PORT: "2",
     RELEASE_MAIL_PORT: "3",
   })
-  execFileSync(
-    "docker",
-    [
-      "compose",
-      "-p",
-      "framework-base-identity-test",
-      "-f",
-      "compose.release.yaml",
-      "build",
-      "postgres",
-      "redis",
-      "mailpit",
-      "otel-collector",
-      "prometheus",
-      "tracing",
-    ],
-    { env, stdio: ["ignore", "ignore", "pipe"] }
-  )
-  expect(
-    docker(["image", "inspect", ...references, "--format", "{{.Id}}"])
-  ).toBe(accepted)
+  const config = (...files) =>
+    JSON.parse(
+      execFileSync(
+        "docker",
+        [
+          "compose",
+          "--env-file",
+          "infra/images.env",
+          ...files.flatMap((file) => ["-f", file]),
+          "config",
+          "--format",
+          "json",
+        ],
+        { env, encoding: "utf8" }
+      )
+    )
+  const development = config("compose.yaml", "compose.migration.yaml")
+  const release = config("compose.release.yaml")
+  const observability = config("compose.observability.yaml")
+  for (const [service, key] of Object.entries({
+    postgres: "POSTGRES_IMAGE",
+    redis: "REDIS_IMAGE",
+    mailpit: "MAILPIT_IMAGE",
+    "otel-collector": "OTEL_COLLECTOR_IMAGE",
+    prometheus: "PROMETHEUS_IMAGE",
+    tracing: "TRACING_IMAGE",
+  })) {
+    expect(release.services[service].image).toBe(images[key])
+    expect(release.services[service].build).toBeUndefined()
+    const local =
+      development.services[service] ?? observability.services[service]
+    expect(local.image).toBe(images[key])
+    expect(local.build).toBeUndefined()
+  }
+  expect(development.services.worker.build.args).toEqual({
+    NODE_IMAGE: images.NODE_IMAGE,
+    NGINX_IMAGE: images.NGINX_IMAGE,
+  })
+  expect(development.services.migrator.build.args).toEqual({
+    NODE_IMAGE: images.NODE_IMAGE,
+  })
+  for (const reference of Object.values(images))
+    expect(reference).toMatch(/@sha256:[a-f0-9]{64}$/)
 })

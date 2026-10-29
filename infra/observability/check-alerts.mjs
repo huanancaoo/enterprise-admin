@@ -1,24 +1,12 @@
 import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { parseEnv } from "node:util"
 
-// 发行包的同一 Compose 已绑定实际镜像 ID；规则验证不重建或依赖本机其他版本的 promtool。
-// 使用 Compose 自身解析且不展开部署变量，离线发行目录无需安装 Node 依赖。
-const compose = JSON.parse(
-  execFileSync(
-    "docker",
-    [
-      "compose",
-      "-f",
-      resolve("compose.release.yaml"),
-      "config",
-      "--no-interpolate",
-      "--format",
-      "json",
-    ],
-    { encoding: "utf8" }
-  )
-)
-const image = compose.services.prometheus.image
+// 发行包清单已绑定实际镜像 ID，离线规则验证也使用已验收的同一版本。
+const image = parseEnv(
+  readFileSync("infra/images.env", "utf8")
+).PROMETHEUS_IMAGE
 const output = execFileSync(
   "docker",
   [

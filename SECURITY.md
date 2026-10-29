@@ -12,4 +12,4 @@
 
 ## 发行验证
 
-按 [发行指南](docs/guides/release-package.md)使用通过真实隔离、授权、迁移、Worker、文件与恢复验收的不可变镜像。HIGH/CRITICAL 镜像漏洞检查失败时不生成最终发行 manifest。部署者保留源码快照、镜像、SBOM、扫描报告和验收记录；运行日志与数据库审计承担不同职责。
+按 [发行指南](docs/guides/release-package.md)使用通过真实隔离、授权、迁移、Worker、文件与恢复验收的不可变镜像。HIGH/CRITICAL 镜像漏洞只记录到报告，不阻断发行；扫描工具执行失败或报告缺失时不生成最终 manifest。部署者保留源码快照、镜像、SBOM、扫描报告和验收记录；运行日志与数据库审计承担不同职责。

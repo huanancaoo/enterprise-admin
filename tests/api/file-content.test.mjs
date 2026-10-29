@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 import { createServer, request as httpRequest } from "node:http"
 import { createRequire } from "node:module"
@@ -26,9 +27,7 @@ const {
   CreateBucketCommand,
   PutObjectCommand,
 } = require("@aws-sdk/client-s3")
-const versions = JSON.parse(
-  await readFile("docs/architecture/versions.json", "utf8")
-)
+const images = parseEnv(await readFile("infra/images.env", "utf8"))
 const origin = "http://localhost:3200"
 const sha = (body) => createHash("sha256").update(body).digest("hex")
 const chunks = async function* (body) {
@@ -195,7 +194,7 @@ async function startBackend(kind, resources) {
       files: config,
     }
     let startupLogs = ""
-    const container = await new GenericContainer(versions.nodeImage)
+    const container = await new GenericContainer(images.NODE_IMAGE)
       .withNetwork(environment.containerNetwork)
       .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
       .withWorkingDir("/app")
@@ -261,7 +260,7 @@ async function startBackend(kind, resources) {
   }
   const accessKeyId = randomBytes(12).toString("hex")
   const secretAccessKey = randomBytes(32).toString("hex")
-  const rustfs = await new GenericContainer(versions.rustfs.image)
+  const rustfs = await new GenericContainer(images.RUSTFS_IMAGE)
     .withEnvironment({
       RUSTFS_ACCESS_KEY: accessKeyId,
       RUSTFS_SECRET_KEY: secretAccessKey,

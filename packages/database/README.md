@@ -8,12 +8,12 @@
 2. 启动数据库：
 
    ```sh
-   docker compose --env-file infra/postgres/.env up -d postgres
+   docker compose --env-file infra/images.env --env-file infra/postgres/.env up -d postgres
    ```
 
-数据库固定为 PostgreSQL 18.6，镜像摘要与 `docs/architecture/versions.json` 一致。端口只绑定本机，默认 5432；冲突时调整 `POSTGRES_PORT`。命名卷挂载 PostgreSQL 18 的 `/var/lib/postgresql`，普通 `docker compose down` 保留数据。
+开发、测试和发行使用同一 PostgreSQL 18.6/Alpine 标准镜像，引用与摘要集中在 `infra/images.env`。端口只绑定本机，默认 5432；冲突时调整 `POSTGRES_PORT`。命名卷挂载 PostgreSQL 18 的 `/var/lib/postgresql`，普通 `docker compose down` 保留数据。
 
-上述开发 Compose 保留既有 Bookworm 配置与本地卷。自托管发行和业务/数据库验收使用 `versions.json` 的 `releaseFoundation` 固定 Alpine 镜像，先执行 `pnpm release:prepare`；独立根测试入口已包含该准备步骤。既有自托管 Bookworm 数据须按[基础发行迁移](../../docs/guides/backup-restore.md#bookworm-到-alpine-的基础发行迁移)停写、逻辑恢复新卷并重建索引，不直接挂载给新发行。
+测试由 Testcontainers 按需拉取标准镜像，无需预先构建。既有 Bookworm 数据卷不能直接交给 Alpine 使用；须先停写并逻辑恢复到新卷、重建索引，保留原卷。自托管迁移步骤见[基础发行迁移](../../docs/guides/backup-restore.md#bookworm-到-alpine-的基础发行迁移)。
 
 ## 唯一迁移链
 
@@ -51,7 +51,7 @@ S7 首次升级至 S8 组织约束前，迁移入口检查无 owner 的组织、
 为 Compose 另建 `packages/database/.env.compose`，仅设置 `MIGRATION_DATABASE_URL`；主机名使用 `postgres`，端口使用容器内的 5432。镜像不会复制环境文件。
 
 ```sh
-docker compose --env-file infra/postgres/.env \
+docker compose --env-file infra/images.env --env-file infra/postgres/.env \
   --env-file packages/database/.env.compose \
   -f compose.yaml -f compose.migration.yaml \
   run --build --rm migrator

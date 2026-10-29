@@ -1,3 +1,4 @@
+import { parseEnv } from "node:util"
 import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"
 import { GenericContainer } from "testcontainers"
@@ -9,10 +10,8 @@ test("Linux API 容器在独立网络直连数据库运行角色与 Redis", asyn
   try {
     const environment = await startTestApplication()
     resources.defer(() => environment.close())
-    const versions = JSON.parse(
-      await readFile("docs/architecture/versions.json", "utf8")
-    )
-    const container = await new GenericContainer(versions.nodeImage)
+    const images = parseEnv(await readFile("infra/images.env", "utf8"))
+    const container = await new GenericContainer(images.NODE_IMAGE)
       .withNetwork(environment.containerNetwork)
       .withBindMounts([{ source: resolve("."), target: "/app", mode: "ro" }])
       .withWorkingDir("/app")

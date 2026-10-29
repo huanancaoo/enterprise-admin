@@ -12,7 +12,7 @@
 | 正式组件            | `pnpm test:storybook`        | Vitest 浏览器模式 + Storybook/MSW；交互、失败、键盘焦点、RTL 和 a11y           |
 | 浏览器业务流程      | `pnpm test:e2e`              | 两个后台的构建产物、真实认证和业务 HTTP；不以 MSW 代替业务验收                 |
 | 数据库与租户隔离    | `pnpm test:database`         | 正式迁移、角色分权、RLS、约束、事务与并发授权                                  |
-| 自托管发行          | `pnpm test:release`          | Compose 首装、升级、回退、备份恢复、本地观测、镜像门禁与不可变发行包           |
+| 自托管发行          | `pnpm test:release`          | Compose 首装、升级、回退、备份恢复、本地观测、镜像扫描与不可变发行包           |
 | API 单元覆盖率      | `pnpm --filter api test:cov` | Vitest V8 coverage；统计 API src，不包含 spec 文件                             |
 
 Node 的 `assert` 仍作为断言库使用，`node:test` 与 `node --test` 已移除。生成物检查继续使用普通 Node 命令，不引入另一套测试运行器。
@@ -28,6 +28,8 @@ pnpm verify
 ```
 
 Linux CI 使用 `playwright install --with-deps chromium` 安装浏览器系统依赖。
+
+开发、测试和发行统一读取 `infra/images.env` 中的标准上游镜像及摘要。Testcontainers 按需拉取，不再预先构建整套基础服务。发行保留 HIGH/CRITICAL 扫描报告，漏洞发现不阻断打包；工具执行失败或报告缺失仍中止。
 
 `verify` 按顺序执行 peer 检查、lint、typecheck、i18n、文档内容门禁、单元、API、HTTP 性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。CI 执行同一入口，并额外检查数据库 Compose 初始化；任一步失败都停止。`pnpm test:release` 独立运行，发行与扫描结果不能由普通构建通过推导。
 
