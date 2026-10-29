@@ -8,12 +8,12 @@ import {
 import { authClient } from "@/lib/auth-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, Outlet, useNavigate, useParams } from "@tanstack/react-router"
-import { AdminPage, AppShell, WorkspacePage } from "@tenaro/admin"
+import { AdminPage, AppShell, WorkspacePage } from "@tenaro/ui/layout"
 import {
   DeviceSessionActions,
   DeviceSessionMenu,
   useAuthenticatedSession,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import { ApiClientError, organizationKeys } from "@tenaro/api-client"
 import {
   Breadcrumb,

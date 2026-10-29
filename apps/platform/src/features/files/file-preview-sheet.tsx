@@ -1,7 +1,7 @@
 import {
   FilePreviewSheet as SharedFilePreviewSheet,
   type FilePreviewSheetProps,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { FileDownloadButton, ProtectedFilePreview } from "./file-content"
 
 export function FilePreviewSheet(props: FilePreviewSheetProps) {

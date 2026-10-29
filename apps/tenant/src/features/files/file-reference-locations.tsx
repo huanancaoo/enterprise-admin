@@ -1,7 +1,4 @@
-import {
-  fileRequestErrorMessage,
-  fileRequestIsDenied,
-} from "@tenaro/admin/files"
+import { fileRequestErrorMessage, fileRequestIsDenied } from "@tenaro/ui/files"
 import { Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
@@ -10,7 +7,7 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
 import type { FileReferenceLocations } from "@tenaro/contracts"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"

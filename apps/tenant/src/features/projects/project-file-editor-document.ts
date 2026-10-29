@@ -1,4 +1,4 @@
-import type { JSONContent } from "@tenaro/admin/rich-text-editor"
+import type { JSONContent } from "@tenaro/ui/rich-text-editor"
 import {
   FileVersionReferenceSchema,
   type FileVersionReference,

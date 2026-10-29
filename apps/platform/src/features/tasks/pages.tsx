@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react"
 import { useRouteContext } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { LoadingState, ErrorState, AdminPage } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { LoadingState, ErrorState } from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   listPlatformTasks,
   getPlatformTask,
@@ -19,7 +20,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { Button } from "@tenaro/ui/components/button"

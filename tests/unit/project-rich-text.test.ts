@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { createRequire } from "node:module"
-import { createRichTextExtensions } from "../../packages/admin/src/components/rich-text-editor/extensions.js"
+import { createRichTextExtensions } from "../../packages/ui/src/rich-text-editor/extensions"
 import {
   ProjectEditorDocumentSchema,
   SaveProjectEditorContentSchema,
@@ -8,7 +8,7 @@ import {
 import { SaveProjectContentSchema } from "../../packages/contracts/dist/index.js"
 
 const requireAdmin = createRequire(
-  new URL("../../packages/admin/package.json", import.meta.url)
+  new URL("../../packages/ui/package.json", import.meta.url)
 )
 const { getSchema } = requireAdmin("@tiptap/react")
 const fileId = "8a5a8b2b-0668-4f2a-baa3-e6f793de4f32"

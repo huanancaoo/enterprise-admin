@@ -33,14 +33,33 @@ flowchart LR
 
 ## 包
 
-- `packages/ui`：通用 UI primitives
-- `packages/admin`：业务无关后台组合层
+- `packages/ui`：基础 UI 与共享后台能力
+- `packages/announcements`：双端共享公告业务
 - `packages/contracts`：HTTP Schema
 - `packages/api-client`：生成的 TanStack Query 客户端
 - `packages/database`：Schema、迁移、`TenantTx`（仅服务端）
 - `packages/permissions`：固定权限声明
 - `packages/i18n`：翻译目录与运行时
 
-前端不能依赖 `database` 或 API server。`contracts` 不能依赖 Drizzle。
+前端不能依赖 `database` 或 API server。`contracts` 不能依赖 Drizzle。UI 基础 `src/components`、`src/hooks`、`src/lib` 不得依赖功能目录或其他业务 workspace 包；功能模块可使用 `api-client`、`contracts`、`permissions`、`i18n`、`rich-text`，UI 不得依赖 `announcements`。
+
+## 共享 UI 入口
+
+按能力子路径导入，不提供包根聚合入口。合并包不改变组件名称、Props 和交互。
+
+| 入口                          | 职责                                              |
+| ----------------------------- | ------------------------------------------------- |
+| `@tenaro/ui/components/*`     | 现有基础组件，包括主题 Provider、hook 和类型      |
+| `@tenaro/ui/layout`           | 应用外壳、页面、侧栏导航及整页错误和 404 边界     |
+| `@tenaro/ui/feedback`         | 区域加载、错误、空态、无权限及 404 内容           |
+| `@tenaro/ui/forms`            | FilterBar、FormDialog、ConfirmDangerAction        |
+| `@tenaro/ui/workspace`        | 语言、主题、租户、方向、PermissionGate 与页面标题 |
+| `@tenaro/ui/pagination`       | 完整受控分页，与基础分页组件分别保留              |
+| `@tenaro/ui/data-table`       | 表格组合、列定义及表格专用 hooks                  |
+| `@tenaro/ui/auth`             | 认证、个人头像、头像设置与安全设置                |
+| `@tenaro/ui/files`            | 文件交互及细分公开入口                            |
+| `@tenaro/ui/rich-text-editor` | 富文本编辑器及懒加载入口                          |
+
+通用 Blob 图片处理使用 `@tenaro/ui/hooks/use-blob-image-ref`，幂等辅助函数使用 `@tenaro/ui/lib/idempotency`。公告业务继续留在独立业务包中。包合并决定见 [ADR 0004](../adr/0004-unified-ui-package.mdx)。
 
 见 [多租户隔离](./multi-tenant.mdx) 与 [认证](./auth.mdx)。

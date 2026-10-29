@@ -3,15 +3,15 @@ import { useFileScope } from "../files/queries"
 import { filePermissions } from "../files/file-permissions"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useRouteContext } from "@tanstack/react-router"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
-  AdminPage,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { getDataTableQueryStatus } from "@tenaro/admin/data-table"
-import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
+} from "@tenaro/ui/feedback"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { getDataTableQueryStatus } from "@tenaro/ui/data-table"
+import type { FileContentPorts } from "@tenaro/ui/rich-text-editor"
 import {
   AnnouncementArticle,
   AnnouncementEntry,

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
-import { FormDialog } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
 import { Button } from "@tenaro/ui/components/button"
 import {
   Field,

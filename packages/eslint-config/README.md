@@ -19,6 +19,12 @@ export default createReactConfig(import.meta.dirname)
 ## 预设范围
 
 - `createBaseConfig`：针对 `.ts`、`.tsx` 启用 JavaScript 与 TypeScript recommended 规则，忽略 `dist`。
-- `createReactConfig`：叠加 React Hooks recommended、Vite Fast Refresh 规则和浏览器全局变量，供 Admin 与其 UI 包共用。
+- `createReactConfig`：叠加 React Hooks recommended、Vite Fast Refresh 规则和浏览器全局变量，供前端应用与 `@tenaro/ui` 共用。
 
 保留迁移前的规则级别，不使用 `only-warn`，也不启用额外的类型感知规则。插件依赖集中在此包维护，使用方无需重复声明。未使用的 Next.js 模板及其依赖已移除。
+
+## 依赖边界
+
+`pnpm lint:boundaries` 检查 workspace 依赖和源码导入。`@tenaro/ui` 的功能模块可依赖 `api-client`、`contracts`、`permissions`、`i18n` 与 `rich-text`，仍禁止取得数据库、服务端翻译与邮件等服务端能力。
+
+`packages/ui/src/components`、`hooks`、`lib` 是基础层：可以互相引用，不能反向导入 UI 功能目录或其他业务 workspace。该限制同时检查相对路径、包子路径与 TypeScript 路径别名，防止合包后基础组件间接加载认证、文件等功能实现。

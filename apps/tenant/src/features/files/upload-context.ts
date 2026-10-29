@@ -1,4 +1,4 @@
-import type { FileUploadActions } from "@tenaro/admin/files"
+import type { FileUploadActions } from "@tenaro/ui/files"
 import { createContext, useContext } from "react"
 import type { FileResponse, FolderResponse } from "@tenaro/contracts"
 

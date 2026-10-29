@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next"
 import {
   PersonalAvatarSettings,
   PersonalSecuritySettings,
-  AdminPage,
-} from "@tenaro/admin"
+} from "@tenaro/ui/auth"
+import { AdminPage } from "@tenaro/ui/layout"
 import { authClient } from "../lib/auth-client"
 
 export function PlatformPersonalSettingsPage() {

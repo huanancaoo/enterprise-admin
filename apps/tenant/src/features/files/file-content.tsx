@@ -13,7 +13,7 @@ import {
   type FileContentAccess,
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { downloadProtectedFile } from "./protected-file-download"
 export type FileContentTarget = {
   file: Pick<FileResponse, "id" | "organizationId" | "name">

@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next"
 import { z } from "zod"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { FormDialog, AdminPage } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   DataTable,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Badge } from "@tenaro/ui/components/badge"
 import {

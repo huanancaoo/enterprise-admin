@@ -4,15 +4,14 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   LoadingState,
   ErrorState,
   EmptyState,
   PermissionDeniedState,
-  FormDialog,
-  ConfirmDangerAction,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
+import { FormDialog, ConfirmDangerAction } from "@tenaro/ui/forms"
 import {
   ApiClientError,
   createWebhook,

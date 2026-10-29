@@ -1,4 +1,4 @@
-import { fileRequestErrorMessage } from "@tenaro/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/ui/files"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
@@ -7,7 +7,7 @@ import {
   RichTextEditor,
   type JSONContent,
   type RichTextEditorProps,
-} from "@tenaro/admin/rich-text-editor"
+} from "@tenaro/ui/rich-text-editor"
 import {
   FileVersionsSchema,
   FileVersionReferenceSchema,
@@ -41,8 +41,8 @@ import {
   ConnectedFilePickerDialog,
   ConnectedFolderPickerDialog,
 } from "../files/connected-file-picker"
-import { UploadQueue } from "@tenaro/admin/files/upload-queue"
-import { UploadSelectionDialog } from "@tenaro/admin/files/upload-selection-dialog"
+import { UploadQueue } from "@tenaro/ui/files/upload-queue"
+import { UploadSelectionDialog } from "@tenaro/ui/files/upload-selection-dialog"
 import { fileKeys } from "../files/file-queries"
 import { useProjectImageUploads } from "./project-file-editor-uploads"
 import {

@@ -1,4 +1,4 @@
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import { authClient } from "@/lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"

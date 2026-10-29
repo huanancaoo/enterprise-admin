@@ -24,11 +24,11 @@ import {
   type UploadFileFields,
 } from "@tenaro/contracts/files"
 import { Button } from "@tenaro/ui/components/button"
-import { UploadQueue } from "@tenaro/admin/files/upload-queue"
+import { UploadQueue } from "@tenaro/ui/files/upload-queue"
 import {
   saveUploadRecords,
   uploadRecordKey,
-} from "@tenaro/admin/files/upload-records"
+} from "@tenaro/ui/files/upload-records"
 import { useUploadQueue, type FileUploadTarget } from "./use-upload-queue"
 
 const id = (index: number) =>

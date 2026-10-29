@@ -24,15 +24,16 @@ import {
   type PlatformRole,
   type PlatformEmployee,
 } from "@tenaro/contracts/platform-system"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { ErrorState, LoadingState, AdminPage } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   DataTable,
   getDataTableQueryStatus,
   getPaginationSearch,
   createDataTableColumnHelper,
   createDataTableSelectColumn,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Input } from "@tenaro/ui/components/input"
 import { Badge } from "@tenaro/ui/components/badge"

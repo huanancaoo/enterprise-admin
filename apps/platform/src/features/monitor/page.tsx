@@ -7,12 +7,10 @@ import {
   PlatformMonitorSchema,
   type PlatformMonitor,
 } from "@tenaro/contracts/platform-monitor"
-import { ErrorState, LoadingState, AdminPage, EmptyState } from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import {
-  DataTable,
-  createDataTableColumnHelper,
-} from "@tenaro/admin/data-table"
+import { ErrorState, LoadingState, EmptyState } from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { DataTable, createDataTableColumnHelper } from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Badge } from "@tenaro/ui/components/badge"
 import {

@@ -12,7 +12,7 @@ import {
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import { AuditEventsQuerySchema } from "@tenaro/contracts/audit"
 import {
   createOrganizationAuditControlsScenario,

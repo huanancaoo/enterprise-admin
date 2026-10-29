@@ -2,7 +2,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import type { OrganizationRoleDirectoryItem } from "@tenaro/contracts"
 import { getRoleDirectoryOptions } from "@/features/organization/organization-directories"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -12,14 +12,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import type { TFunction } from "@tenaro/i18n"
 import * as z from "zod"
-import {
-  ErrorState,
-  FormDialog,
-  AdminPage,
-  PermissionDeniedState,
-} from "@tenaro/admin"
+import { ErrorState, PermissionDeniedState } from "@tenaro/ui/feedback"
+import { FormDialog } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
 import { ApiClientError } from "@tenaro/api-client"
-import { authErrorMessage } from "@tenaro/admin/auth"
+import { authErrorMessage } from "@tenaro/ui/auth"
 import { Badge } from "@tenaro/ui/components/badge"
 import { Button } from "@tenaro/ui/components/button"
 import { Checkbox } from "@tenaro/ui/components/checkbox"

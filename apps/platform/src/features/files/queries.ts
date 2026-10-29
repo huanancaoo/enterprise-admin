@@ -1,11 +1,11 @@
 import { useMemo } from "react"
 import { queryOptions, type UseQueryOptions } from "@tanstack/react-query"
 import { useRouteContext } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   type FileContentAccess,
   fileRequestErrorMessage,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import {
   getPlatformFileWorkspace,
   listPlatformFileEntries,
@@ -193,10 +193,7 @@ export function useFileContentAccess(): FileContentAccess {
     [reject]
   )
 }
-export {
-  fileRequestErrorMessage,
-  fileRequestIsDenied,
-} from "@tenaro/admin/files"
+export { fileRequestErrorMessage, fileRequestIsDenied } from "@tenaro/ui/files"
 export { createFileBatchPorts } from "./batch-ports"
 export const trashBreadcrumbOptions = (
   scope: FileScope,

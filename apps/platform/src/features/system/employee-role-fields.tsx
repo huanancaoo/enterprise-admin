@@ -1,7 +1,7 @@
 import { useId, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { Button } from "@tenaro/ui/components/button"
 import { Input } from "@tenaro/ui/components/input"
 import { Checkbox } from "@tenaro/ui/components/checkbox"

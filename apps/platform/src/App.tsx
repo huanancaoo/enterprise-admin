@@ -11,7 +11,7 @@ import {
   useSearch,
   useLocation,
 } from "@tanstack/react-router"
-import { AppShell } from "@tenaro/admin"
+import { AppShell } from "@tenaro/ui/layout"
 import { usePlatformNavigation } from "./features/system/use-platform-navigation"
 import {
   AuthenticatedSessionProvider,
@@ -25,7 +25,7 @@ import {
   TotpChallengePage,
   DeviceAccountSwitcher,
   useAuthAction,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   Breadcrumb,
   BreadcrumbItem,

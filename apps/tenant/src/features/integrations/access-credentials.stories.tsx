@@ -1,6 +1,6 @@
 import { focusManager } from "@tanstack/react-query"
 import { useState } from "react"
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import { authClient } from "../../lib/auth-client"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, spyOn, userEvent, within, waitFor } from "storybook/test"

@@ -1,4 +1,4 @@
-import { FileDirectoryTree as Tree } from "@tenaro/admin/files"
+import { FileDirectoryTree as Tree } from "@tenaro/ui/files"
 import type { FolderResponse } from "@tenaro/contracts"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { getFileFolderChildrenOptions } from "./file-queries"

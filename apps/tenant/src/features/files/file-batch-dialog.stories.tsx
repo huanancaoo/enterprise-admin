@@ -15,10 +15,10 @@ import {
   type FileEntryResponse,
 } from "@tenaro/contracts/files"
 import { Button } from "@tenaro/ui/components/button"
-import { FileBatchDialog } from "@tenaro/admin/files/file-batch-dialog"
-import { FileBatchResults } from "@tenaro/admin/files/file-batch-results"
+import { FileBatchDialog } from "@tenaro/ui/files/file-batch-dialog"
+import { FileBatchResults } from "@tenaro/ui/files/file-batch-results"
 import { useFileBatch, type FileBatchPorts } from "./use-file-batch"
-import { fileBatchRecordKey } from "@tenaro/admin/files/file-batch-records"
+import { fileBatchRecordKey } from "@tenaro/ui/files/file-batch-records"
 
 const id = (value: number) =>
   `d938c694-95d8-45b4-9ab8-${String(value).padStart(12, "0")}`

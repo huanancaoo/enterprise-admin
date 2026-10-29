@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { getPaginationSearch } from "../../packages/admin/src/lib/data-table-pagination"
+import { getPaginationSearch } from "../../packages/ui/src/data-table/data-table-pagination"
 
 describe("服务端表格分页与 URL 页码", () => {
   it.each([

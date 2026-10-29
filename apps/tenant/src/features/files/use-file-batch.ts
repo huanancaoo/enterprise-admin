@@ -4,8 +4,8 @@ import {
   requestLanguageHeader,
 } from "@tenaro/api-client"
 import type { SupportedLocale } from "@tenaro/contracts/locale"
-import type { FileBatchPorts } from "@tenaro/admin/files/use-file-batch"
-export * from "@tenaro/admin/files/use-file-batch"
+import type { FileBatchPorts } from "@tenaro/ui/files/use-file-batch"
+export * from "@tenaro/ui/files/use-file-batch"
 export function createFileBatchPorts(
   organizationId: string,
   locale: SupportedLocale

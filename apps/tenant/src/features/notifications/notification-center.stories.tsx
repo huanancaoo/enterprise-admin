@@ -1,7 +1,7 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within, fn, userEvent } from "storybook/test"
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import {
   createAuthenticatedSessionHandler,
   createNotificationCenterScenario,

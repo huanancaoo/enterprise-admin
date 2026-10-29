@@ -2,8 +2,8 @@ import { savePlatformDownload, platformTaskKeys } from "./task-utils"
 import { useRef } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
 import {
   createPlatformExportTask,
   createPlatformEmployeeImportTask,

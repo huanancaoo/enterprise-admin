@@ -7,7 +7,8 @@ import {
   requestLanguageHeader,
 } from "@tenaro/api-client"
 import { WebhookDeliveryPageSchema } from "@tenaro/contracts/framework-capabilities"
-import { LoadingState, EmptyState, ErrorState, Pagination } from "@tenaro/admin"
+import { LoadingState, EmptyState, ErrorState } from "@tenaro/ui/feedback"
+import { Pagination } from "@tenaro/ui/pagination"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { createFormatter } from "@tenaro/i18n"
 import { Button } from "@tenaro/ui/components/button"

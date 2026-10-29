@@ -5,12 +5,12 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   type FileView,
   FileVersionDetails as VersionDetails,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { Button } from "@tenaro/ui/components/button"
 import { createFormatter } from "@tenaro/i18n"
 import {

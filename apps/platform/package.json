@@ -15,7 +15,6 @@
     "@tenaro/ui": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "@tenaro/admin": "workspace:*",
     "@tanstack/react-router": "1.170.36",
     "@tenaro/i18n": "workspace:*",
     "@tenaro/contracts": "workspace:*",

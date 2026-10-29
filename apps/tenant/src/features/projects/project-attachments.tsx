@@ -1,8 +1,8 @@
-import { fileRequestErrorMessage } from "@tenaro/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/ui/files"
 import { useRef, useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { EmptyState, ErrorState, LoadingState } from "@tenaro/admin"
+import { EmptyState, ErrorState, LoadingState } from "@tenaro/ui/feedback"
 import {
   getFileEntry,
   listFileVersions,

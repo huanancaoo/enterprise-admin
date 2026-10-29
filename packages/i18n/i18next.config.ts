@@ -6,7 +6,8 @@ export default defineConfig({
     input: [
       "../../apps/tenant/src/**/*.{ts,tsx}",
       "../../apps/platform/src/**/*.{ts,tsx}",
-      "../admin/src/**/*.{ts,tsx}",
+      // 基础组件的可访问性默认文案沿用上游；只提取应用组合能力的产品词条。
+      "../ui/src/{auth,data-table,feedback,files,forms,layout,pagination,rich-text-editor,workspace}/**/*.{ts,tsx}",
       "../announcements/src/**/*.{ts,tsx}",
       "../../apps/storybook/src/form-dialog-example.tsx",
     ],

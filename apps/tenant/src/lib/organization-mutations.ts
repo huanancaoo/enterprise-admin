@@ -1,4 +1,4 @@
-import { authErrorMessage } from "@tenaro/admin/auth"
+import { authErrorMessage } from "@tenaro/ui/auth"
 
 export function organizationWriteOptions(authorizationVersion: number) {
   return {

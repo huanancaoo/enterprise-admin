@@ -1,8 +1,6 @@
-import {
-  FormDialog,
-  PermissionGate,
-  PermissionDeniedState,
-} from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
+import { PermissionGate } from "@tenaro/ui/workspace"
+import { PermissionDeniedState } from "@tenaro/ui/feedback"
 import { useState } from "react"
 import { Button } from "@tenaro/ui/components/button"
 import type { Meta, StoryObj } from "@storybook/react-vite"

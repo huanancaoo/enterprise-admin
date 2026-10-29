@@ -73,6 +73,91 @@ function withWorkspace(patterns, run) {
   }
 }
 
+test("UI 功能模块可依赖前端共享能力，但不能取得服务端能力", () => {
+  withWorkspace(["packages/*"], ({ root, write, pkg }) => {
+    const dependencies = [
+      "api-client",
+      "contracts",
+      "permissions",
+      "i18n",
+      "rich-text",
+    ]
+    for (const name of dependencies) pkg(`packages/${name}`, `@tenaro/${name}`)
+    pkg("packages/ui", "@tenaro/ui", {
+      dependencies: Object.fromEntries(
+        dependencies.map((name) => [`@tenaro/${name}`, "workspace:*"])
+      ),
+    })
+    const file = "packages/ui/src/auth/client.ts"
+    write(
+      file,
+      dependencies.map((name) => `import "@tenaro/${name}"`).join("\n")
+    )
+    assert.deepEqual(checkBoundaries(root), [])
+    for (const dependency of [
+      "drizzle-orm",
+      "@tenaro/i18n/server",
+      "@tenaro/i18n/email",
+    ]) {
+      write(file, `import "${dependency}"`)
+      assert.equal(checkBoundaries(root).length, 1, dependency)
+    }
+  })
+})
+
+test("UI 基础层可互相复用，不能反向导入功能模块或业务 workspace", () => {
+  withWorkspace(["packages/*"], ({ root, write, pkg }) => {
+    pkg("packages/ui", "@tenaro/ui", {
+      dependencies: { "@tenaro/api-client": "workspace:*" },
+    })
+    pkg("packages/api-client", "@tenaro/api-client")
+    write("packages/ui/src/components/button.ts", "export {}")
+    write("packages/ui/src/hooks/use-mobile.ts", "export {}")
+    write("packages/ui/src/lib/utils.ts", "export {}")
+    write("packages/ui/src/auth/index.ts", "export {}")
+    write(
+      "packages/ui/tsconfig.json",
+      JSON.stringify({
+        compilerOptions: {
+          paths: {
+            "@tenaro/ui/*": ["./src/*"],
+            "@auth": ["./src/auth/index.ts"],
+            "@client": ["../api-client/src/index.ts"],
+          },
+        },
+      })
+    )
+    for (const directory of ["components", "hooks", "lib"]) {
+      const file = `packages/ui/src/${directory}/consumer.ts`
+      write(
+        file,
+        'import "../components/button"; import "@tenaro/ui/hooks/use-mobile"; import "../lib/utils"; import "react"'
+      )
+      assert.deepEqual(checkBoundaries(root), [])
+      const forbiddenImports = [
+        'import "../auth"',
+        'import "@tenaro/ui/auth"',
+        'export * from "@tenaro/ui/layout"',
+        'import("@tenaro/ui/files")',
+        'type Session = import("@auth")',
+        'import "@tenaro/api-client"',
+        'import "../../../api-client/src/index"',
+        'import "@client"',
+      ]
+      write(file, forbiddenImports.join("\n"))
+      const errors = checkBoundaries(root)
+      assert.equal(errors.length, forbiddenImports.length, directory)
+      for (const error of errors) {
+        assert.match(
+          error,
+          /violates packages\/ui foundation dependency boundary/
+        )
+      }
+      write(file, "export {}")
+    }
+  })
+})
+
 test("富文本能力可以依赖协议，协议不能反向依赖编辑器", () => {
   withWorkspace(["packages/*"], ({ root, write, pkg }) => {
     pkg("packages/contracts", "@tenaro/contracts")

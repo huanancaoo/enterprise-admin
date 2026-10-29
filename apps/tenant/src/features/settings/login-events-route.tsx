@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
@@ -17,12 +17,12 @@ import {
   utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
   LoginEventTimeFilterField,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { FieldGroup } from "@tenaro/ui/components/field"
 

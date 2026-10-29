@@ -11,22 +11,18 @@ import {
   revokeAccessCredential,
   getOrganizationRoleAccess,
 } from "@tenaro/api-client"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
 import type { AccessCredential } from "@tenaro/contracts"
 import { permissionStatements } from "@tenaro/permissions"
+import { FormDialog, ConfirmDangerAction } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
-  FormDialog,
-  ConfirmDangerAction,
-  AdminPage,
   LoadingState,
   PermissionDeniedState,
   ErrorState,
-} from "@tenaro/admin"
-import {
-  DataTable,
-  createDataTableColumnHelper,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/feedback"
+import { DataTable, createDataTableColumnHelper } from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Input } from "@tenaro/ui/components/input"
 import { Checkbox } from "@tenaro/ui/components/checkbox"

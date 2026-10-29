@@ -8,7 +8,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { AuthGate, type WorkspaceRouterContext } from "@tenaro/admin/auth"
+import { AuthGate, type WorkspaceRouterContext } from "@tenaro/ui/auth"
 import {
   createWorkspaceSessionHandlers,
   createEmptyTenantAnnouncementInboxHandler,

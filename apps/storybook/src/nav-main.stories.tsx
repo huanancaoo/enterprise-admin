@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { NavMain, type NavMainProps } from "@tenaro/admin"
+import { NavMain, type NavMainProps } from "@tenaro/ui/layout"
 import {
   Sidebar,
   SidebarContent,

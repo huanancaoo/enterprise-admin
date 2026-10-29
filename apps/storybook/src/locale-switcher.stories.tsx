@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { LocaleSwitcher } from "@tenaro/admin"
+import { LocaleSwitcher } from "@tenaro/ui/workspace"
 
 const meta = {
   title: "Admin/Locale switcher",

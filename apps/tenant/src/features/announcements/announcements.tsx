@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { AdminPage, ErrorState, LoadingState } from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { AdminPage } from "@tenaro/ui/layout"
+import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   AnnouncementArticle,
   AnnouncementEntry,

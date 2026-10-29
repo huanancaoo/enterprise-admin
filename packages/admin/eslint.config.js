@@ -1,3 +1,0 @@
-import { createReactConfig } from "@tenaro/eslint-config/react-internal"
-
-export default createReactConfig(import.meta.dirname)

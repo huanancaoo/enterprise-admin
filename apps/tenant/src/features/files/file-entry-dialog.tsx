@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react"
-import { FileEntryDialog as Shared } from "@tenaro/admin/files/file-entry-dialog"
+import { FileEntryDialog as Shared } from "@tenaro/ui/files/file-entry-dialog"
 import type { FileEntryResponse, FolderResponse } from "@tenaro/contracts/files"
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 type Props = Omit<

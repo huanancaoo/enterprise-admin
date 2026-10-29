@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import { RouterProvider } from "@tanstack/react-router"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { AuthGate, type WorkspaceRouterContext } from "@tenaro/admin/auth"
+import { AuthGate, type WorkspaceRouterContext } from "@tenaro/ui/auth"
 import { router } from "./router"
 import { authClient } from "./lib/auth-client"
 

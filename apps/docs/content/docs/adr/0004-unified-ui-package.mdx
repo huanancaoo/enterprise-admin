@@ -1,0 +1,37 @@
+---
+title: 0004 Unified UI package
+description: Consolidate shared UI into one package with capability entry points and primitive dependency constraints.
+category: adr
+tags:
+  - adr
+  - ui
+locale: en-US
+status: published
+---
+
+- Status: Accepted
+- Date: 2026-10-29
+
+## Context
+
+UI primitives and shared admin capabilities previously lived in `@tenaro/ui` and `@tenaro/admin`. The decision is to consolidate them into one package while organizing directories and imports by capability. The consolidation does not change component names, props, authentication semantics, permission checks, or interactions.
+
+## Decision
+
+Use `@tenaro/ui` and remove the admin package and its old entry points without compatibility re-exports. Primitives retain `components/*`. Shared capabilities use `layout`, `feedback`, `forms`, `workspace`, `pagination`, `data-table`, `auth`, `files`, and `rich-text-editor`. There is no package-root barrel.
+
+UI may depend on the client, contracts, permissions, i18n, and rich-text contract packages. Primitive `src/components`, `src/hooks`, and `src/lib` cannot depend on capability directories or other business workspace packages. Boundary checks cover both relative paths and package aliases. Announcement business behavior remains in `@tenaro/announcements`; UI cannot depend on that package.
+
+Table components, hooks, and helpers live together in data-table. Personal avatar and account settings belong to auth. Document titles belong to workspace alongside locale behavior. Regional feedback belongs to feedback, while page-level error boundaries belong to layout; layout may depend on feedback, but feedback cannot depend on layout. Internal imports reference implementation files to avoid cycles through barrels.
+
+## Alternatives
+
+- Keep both packages: does not satisfy the decision to unify package ownership. Rejected.
+- Only move directories and replace package names: retains mixed responsibilities and aggregate entry points. Rejected.
+- Flatten primitives and all capabilities: obscures primitive dependency constraints and the distinction between the two pagination components. Rejected.
+
+## Consequences
+
+Consumers, scaffolding, source tests, style scanning, and translation extraction use the new locations. Shared dependencies keep their current versions. Heavy capabilities retain separate entry points; primitives do not import authentication, file, or editor modules.
+
+This decision supersedes the parts of [ADR 0001](./0001-tenant-app-directory.mdx) that retained the admin package and prohibited all workspace dependencies in UI. The `apps/tenant` name and `/app` route decision remain accepted. Historical research and validation records retain their original context.

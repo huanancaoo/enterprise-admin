@@ -7,7 +7,7 @@ import {
   createDataTableColumnHelper,
   createDataTableRowControlsColumn,
   createDataTableSelectColumn,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Input } from "@tenaro/ui/components/input"
 

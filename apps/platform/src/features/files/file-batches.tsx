@@ -3,11 +3,11 @@ import {
   FileBatches as SharedFileBatches,
   type FileBatchAdapter,
   canPerformFileAction,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type {
   FileEntryView as FileEntryResponse,
   FolderView as FolderResponse,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { createFileBatchPorts, type FileScope } from "./queries"
 import {
   getPlatformFileEntry,

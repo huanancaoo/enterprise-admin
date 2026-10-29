@@ -1,4 +1,4 @@
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import { authClient } from "@/lib/auth-client"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"

@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 import { useQueryClient, type QueryKey } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   assignPlatformRoleEmployees,
   batchRemovePlatformEmployees,

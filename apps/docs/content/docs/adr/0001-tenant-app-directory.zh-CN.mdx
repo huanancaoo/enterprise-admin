@@ -1,6 +1,6 @@
 ---
 title: 0001 租户后台目录
-description: 租户后台目录用 tenant，后台领域组件仍叫 admin。
+description: 保留 tenant 应用命名，原共享组件分包决定由 ADR 0004 替代。
 category: adr
 tags:
   - adr
@@ -11,6 +11,9 @@ status: published
 
 - 状态：Accepted
 - 日期：2026-09-18
+- 更新：2026-10-29
+
+`apps/tenant` 命名与 `/app` 路由决定继续有效。后台组合层保留独立 admin 包及 UI 禁止 workspace 依赖的决定已由 [ADR 0004](./0004-unified-ui-package.mdx) 替代；下文保留当时的背景与取舍。
 
 ## Context
 
@@ -29,4 +32,4 @@ status: published
 
 ## Consequences
 
-租户后台的新工作落在 `apps/tenant`。共用后台 UI 留在 `packages/admin`。
+租户后台的新工作落在 `apps/tenant`。共用 UI 按 [ADR 0004](./0004-unified-ui-package.mdx) 统一归入 `packages/ui`，通过能力子路径导入。

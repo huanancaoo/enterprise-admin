@@ -17,8 +17,8 @@ import {
 } from "@tenaro/mocks"
 import { Button } from "@tenaro/ui/components/button"
 import { FileEntryDialog } from "./file-entry-dialog"
-import { FileDeleteDialog } from "@tenaro/admin/files/file-delete-dialog"
-import { FilePathQueue } from "@tenaro/admin/files/file-path-queue"
+import { FileDeleteDialog } from "@tenaro/ui/files/file-delete-dialog"
+import { FilePathQueue } from "@tenaro/ui/files/file-path-queue"
 import {
   filePathRecordKey,
   useFilePathOperations,

@@ -7,13 +7,14 @@ import {
 import { authClient } from "@/lib/auth-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage, PersonalAvatar } from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { AdminPage } from "@tenaro/ui/layout"
+import { PersonalAvatar } from "@tenaro/ui/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   createDataTableColumnHelper,
   DataTable,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import {
   getOrganizationAccessOptions,
   organizationKeys,

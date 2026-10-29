@@ -8,14 +8,15 @@ import {
 } from "@tanstack/react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { AdminPage, ConfirmDangerAction } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { AdminPage } from "@tenaro/ui/layout"
+import { ConfirmDangerAction } from "@tenaro/ui/forms"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import {
   createPlatformSchedule,
   deletePlatformSchedule,

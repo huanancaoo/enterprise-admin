@@ -8,7 +8,6 @@ import ts from "typescript"
 const allowed = {
   "apps/tenant": [
     "packages/ui",
-    "packages/admin",
     "packages/announcements",
     "packages/contracts",
     "packages/api-client",
@@ -19,7 +18,6 @@ const allowed = {
   ],
   "apps/platform": [
     "packages/ui",
-    "packages/admin",
     "packages/announcements",
     "packages/contracts",
     "packages/api-client",
@@ -29,7 +27,6 @@ const allowed = {
   ],
   "apps/storybook": [
     "packages/ui",
-    "packages/admin",
     "packages/announcements",
     "packages/contracts",
     "packages/api-client",
@@ -59,18 +56,15 @@ const allowed = {
     "packages/permissions",
     "packages/i18n",
   ],
-  "packages/ui": [],
-  "packages/observability": [],
-  "packages/admin": [
-    "packages/ui",
+  "packages/ui": [
     "packages/api-client",
     "packages/contracts",
     "packages/permissions",
     "packages/i18n",
     "packages/rich-text",
   ],
+  "packages/observability": [],
   "packages/announcements": [
-    "packages/admin",
     "packages/ui",
     "packages/contracts",
     "packages/i18n",
@@ -154,6 +148,33 @@ export function checkBoundaries(root) {
           manifest.optionalDependencies?.[name]
         return version === undefined || /^(workspace|file|link):/.test(version)
       })?.[1]
+      const uiFoundation =
+        owner === "packages/ui" &&
+        /^packages\/ui\/src\/(components|hooks|lib)\//.test(
+          relative(root, file)
+        )
+      // 合包只改变发布单元，基础组件不能借包内导入取得认证、文件等功能依赖。
+      const uiInternalPath = resolvedPath?.startsWith("packages/ui/src/")
+        ? resolvedPath.slice("packages/ui/src/".length)
+        : specifier === "@tenaro/ui"
+          ? ""
+          : specifier.startsWith("@tenaro/ui/")
+            ? specifier.slice("@tenaro/ui/".length)
+            : undefined
+      if (
+        uiFoundation &&
+        ((target &&
+          target !== owner &&
+          target !== "." &&
+          !configs.includes(target)) ||
+          (uiInternalPath !== undefined &&
+            !/^(components|hooks|lib)\//.test(uiInternalPath)))
+      ) {
+        errors.push(
+          `${relative(root, file)}: ${specifier} violates packages/ui foundation dependency boundary`
+        )
+        return
+      }
       if (target === owner || target === "." || configs.includes(target)) return
       const serverDependency =
         /^(drizzle-orm|drizzle-kit|pg|bullmq|ioredis|@nestjs\/[^/]+)(\/|$)/.test(

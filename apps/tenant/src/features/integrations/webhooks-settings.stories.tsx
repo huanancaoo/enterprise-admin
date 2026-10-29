@@ -4,7 +4,7 @@ import { expect, userEvent, within, waitFor } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   createAuthenticatedSessionHandler,
   createWebhooksScenario,

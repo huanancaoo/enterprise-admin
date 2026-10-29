@@ -1,6 +1,7 @@
 import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
-import { FormDialog, nextIdempotencyAttempt } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
 import {
   createOrganizationInvitationImport,
   getOrganizationInvitationImportTemplate,

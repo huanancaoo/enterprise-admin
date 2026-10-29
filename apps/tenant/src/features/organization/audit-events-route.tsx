@@ -5,12 +5,12 @@ import {
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { ApiClientError } from "@tenaro/api-client"
 import {
   AuditEventsQuerySchema,

@@ -3,8 +3,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import type { SupportedLocale } from "@tenaro/i18n"
 import { createUiI18n } from "@tenaro/i18n/ui"
 import { UiI18nProvider } from "@tenaro/i18n/react"
-import { bindWorkspaceRequestLocale } from "@tenaro/admin/auth"
-import { AdminDirectionProvider, ThemeProvider } from "@tenaro/admin"
+import { bindWorkspaceRequestLocale } from "@tenaro/ui/auth"
+import { AdminDirectionProvider } from "@tenaro/ui/workspace"
+import { ThemeProvider } from "@tenaro/ui/components/theme-provider"
 
 export function StoryProviders({
   locale,

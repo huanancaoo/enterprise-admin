@@ -5,14 +5,14 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router"
+import { LoadingState } from "@tenaro/ui/feedback"
 import {
-  LoadingState,
   RouterNotFoundComponent,
   NotFoundState,
   RouterErrorComponent,
-} from "@tenaro/admin"
-import type { WorkspaceRouterContext } from "@tenaro/admin/auth"
-import { ForgotPasswordPage } from "@tenaro/admin/auth"
+} from "@tenaro/ui/layout"
+import type { WorkspaceRouterContext } from "@tenaro/ui/auth"
+import { ForgotPasswordPage } from "@tenaro/ui/auth"
 import { getWorkspaceOrganizationsOptions } from "@tenaro/api-client"
 import { OrganizationRoleDirectoryQuerySchema } from "@tenaro/contracts"
 import { AuditEventsQuerySchema } from "@tenaro/contracts/audit"

@@ -48,8 +48,7 @@ apps/api             NestJS API Host 与 tenaro CLI
 apps/docs            开发者文档站（Fumadocs）
 apps/storybook       公共组件工作台
 apps/worker          核心后台任务运行时（独立 Node/BullMQ）
-packages/ui          通用 UI primitives
-packages/admin       业务无关后台组合层
+packages/ui          基础 UI 与按能力分组的共享后台组件
 packages/announcements 双端共享公告业务
 packages/contracts   HTTP Schema
 packages/api-client  生成客户端
@@ -263,7 +262,8 @@ pnpm --filter tenant dev
 - 新增或修改 React 表单时遵循 [表单规范](docs/agents/forms.md)：TanStack Form、Zod 与 shadcn/ui `Field`。
 - 向 UI 包添加 shadcn 组件时，从 `apps/tenant` 的配置入口操作，公共组件归入 `packages/ui`。
 - 修改 API 契约后运行 `pnpm api:openapi`，再运行 `pnpm api:generate`，审查 OpenAPI 快照与生成客户端差异。
-- 修改跨包依赖后运行 `pnpm lint:boundaries`。前端不能依赖 `database` / API server；`contracts` 不能依赖 Drizzle；公共 UI 不绑定具体业务模块。
+- 共享 UI 统一从 `@tenaro/ui` 的能力子路径导入，例如 `@tenaro/ui/layout`、`@tenaro/ui/data-table`、`@tenaro/ui/auth`；基础组件继续使用 `@tenaro/ui/components/*`，不提供包根聚合入口。完整入口见 [UI 说明](packages/ui/README.md)。
+- 修改跨包依赖后运行 `pnpm lint:boundaries`。前端不能依赖 `database` / API server；`contracts` 不能依赖 Drizzle；UI 基础 `components/hooks/lib` 不得反向依赖功能目录或其他业务 workspace 包。公告业务仍独立于 UI 包。
 - 格式化只针对本次修改的文件：`pnpm exec prettier --write <文件路径>`。
 
 ## 验证

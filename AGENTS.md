@@ -19,7 +19,7 @@
 理解整体设计、追溯选型理由或设计跨模块能力时，阅读 [多租户基础架构原文](docs/architecture/multi-tenant-foundation.md) 的相关章节。邮件能力另见 [Email 基础设施原文](docs/architecture/email-infrastructure.md)。这些文档是归档研究；实施决策以用户确认和已接受 ADR 为准，精确版本以当前配置为准，原文建议不自动成为任务范围。
 
 - `apps/tenant` / `apps/platform`：租户后台与平台后台；`apps/api`：HTTP 服务；`apps/docs`：开发者文档站；`apps/storybook`：公共组件工作台。
-- `packages/ui` 放通用 UI，`packages/admin` 放业务无关后台组件；具体业务留在应用内；双端共用的公告业务集中在 `packages/announcements`，不并入通用后台组件。
+- `packages/ui` 统一承载基础 UI 与共享后台能力，按 `layout`、`feedback`、`forms`、`workspace`、`pagination`、`data-table`、`auth`、`files`、`rich-text-editor` 子路径导入，不提供包根聚合入口。基础 `src/components`、`src/hooks`、`src/lib` 不得依赖功能目录或其他业务 workspace 包；具体业务留在应用内，双端公告业务仍独立放在 `packages/announcements`。
 - `packages/contracts` 定义 HTTP Schema，`packages/api-client` 承载客户端；数据库能力位于仅供服务端使用的 `packages/database`。
 - 修改跨包依赖时运行 `pnpm lint:boundaries`。边界规则以 `packages/eslint-config/boundaries/check.mjs` 为准。
 

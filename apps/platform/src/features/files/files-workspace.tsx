@@ -10,18 +10,18 @@ import {
   useRouterState,
 } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
+import { WorkspacePage } from "@tenaro/ui/layout"
 import {
-  WorkspacePage,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
 import {
   FileWorkspaceBrowser as SharedFileWorkspaceBrowser,
   FileDirectoryTree,
   type FileView as FileResponse,
   type FolderView as FolderResponse,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import {
   createPlatformFileFolder,
   getPlatformFileOperation,

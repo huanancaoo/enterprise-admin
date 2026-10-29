@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { http, HttpResponse } from "msw"
-import { NavUser } from "@tenaro/admin"
+import { NavUser } from "@tenaro/ui/layout"
 import {
   AuthGate,
   createWorkspaceAuthClient,
   DeviceSessionMenu,
   DeviceSessionActions,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import { SidebarProvider } from "@tenaro/ui/components/sidebar"
 
 const meta = {

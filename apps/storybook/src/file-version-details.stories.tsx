@@ -17,7 +17,7 @@ import {
   fileRequestErrorMessage,
   type FileContentAccess,
   type FileContentTarget,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type { FileVersionResponse } from "@tenaro/contracts"
 import { createFormatter } from "@tenaro/i18n"
 import { filePickerImage } from "@tenaro/mocks"

@@ -6,7 +6,7 @@ import {
   CreatePlatformScheduleSchema,
   type CreatePlatformSchedule,
 } from "@tenaro/contracts/platform-schedules"
-import { FormDialog } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
 import { Input } from "@tenaro/ui/components/input"
 import {
   Field,

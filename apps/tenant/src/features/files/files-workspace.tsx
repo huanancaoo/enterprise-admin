@@ -2,7 +2,7 @@ import {
   FileWorkspaceBrowser as SharedFileWorkspaceBrowser,
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import {
   keepPreviousData,
   useQuery,
@@ -14,9 +14,9 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  WorkspacePage,
-} from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+} from "@tenaro/ui/feedback"
+import { WorkspacePage } from "@tenaro/ui/layout"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   createFileFolder,
   getFileOperation,

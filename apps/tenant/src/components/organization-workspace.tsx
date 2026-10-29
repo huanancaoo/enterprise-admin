@@ -8,8 +8,9 @@ import {
   DeviceAccountSwitcher,
   useAuthAction,
   useAuthenticatedSession,
-} from "@tenaro/admin/auth"
-import { FormDialog, LocaleSwitcher, useDocumentTitle } from "@tenaro/admin"
+} from "@tenaro/ui/auth"
+import { FormDialog } from "@tenaro/ui/forms"
+import { LocaleSwitcher, useDocumentTitle } from "@tenaro/ui/workspace"
 import { useForm } from "@tanstack/react-form"
 import { Link, Navigate } from "@tanstack/react-router"
 import { GalleryVerticalEnd } from "lucide-react"

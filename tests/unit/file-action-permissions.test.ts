@@ -3,7 +3,7 @@ import type { FileResponse, FolderResponse } from "@tenaro/contracts/files"
 import {
   canPerformFileAction,
   canShowFileAction,
-} from "../../packages/admin/src/files/file-permissions"
+} from "../../packages/ui/src/files/file-permissions"
 
 const fields = {
   id: "entry",

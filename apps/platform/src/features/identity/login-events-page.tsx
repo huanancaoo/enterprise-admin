@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { PlatformExportButton } from "../tasks/task-actions"
 import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
@@ -18,13 +18,13 @@ import {
   utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
   LoginEventTimeFilterField,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { UserCombobox } from "../../components/user-combobox"
 import { PlatformPasswordLoginLock } from "../users/password-login-lock"

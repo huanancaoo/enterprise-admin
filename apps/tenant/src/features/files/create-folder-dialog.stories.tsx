@@ -10,7 +10,7 @@ import {
   type FileOperationResponse,
 } from "@tenaro/contracts/files"
 import { Button } from "@tenaro/ui/components/button"
-import { CreateFolderDialog } from "@tenaro/admin/files/create-folder-dialog"
+import { CreateFolderDialog } from "@tenaro/ui/files/create-folder-dialog"
 
 const id = (value: number) =>
   `28b09a98-1cfa-4b40-8c1a-${String(value).padStart(12, "0")}`

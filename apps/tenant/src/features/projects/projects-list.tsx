@@ -12,13 +12,13 @@ import {
 import { type BusinessTask } from "@tenaro/contracts/framework-capabilities"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { Badge } from "@tenaro/ui/components/badge"
 
 import { ProjectCreate } from "./project-create"

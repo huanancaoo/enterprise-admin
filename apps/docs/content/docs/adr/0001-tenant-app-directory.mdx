@@ -1,6 +1,6 @@
 ---
 title: 0001 Tenant app directory
-description: Name the tenant console tenant; keep packages/admin as the shared composition layer.
+description: Keep the tenant console name; ADR 0004 supersedes the original shared-package split.
 category: adr
 tags:
   - adr
@@ -11,6 +11,9 @@ status: published
 
 - Status: Accepted
 - Date: 2026-09-18
+- Updated: 2026-10-29
+
+The `apps/tenant` name and `/app` route decision remain accepted. [ADR 0004](./0004-unified-ui-package.mdx) supersedes the decision to keep the admin composition package separate and prohibit all workspace dependencies in UI. The context and alternatives below describe the original decision.
 
 ## Context
 
@@ -29,4 +32,4 @@ Use `apps/tenant` for the tenant console. Keep `packages/admin`. The package nam
 
 ## Consequences
 
-New tenant-console work lands in `apps/tenant`. Shared admin UI stays in `packages/admin`.
+New tenant-console work lands in `apps/tenant`. Shared UI now lives in `packages/ui` under the capability entry points defined in [ADR 0004](./0004-unified-ui-package.mdx).

@@ -325,9 +325,10 @@ function listTemplate({ d, e, E, D, minimum, maximum }) {
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { FormDialog, ResourceList } from "@tenaro/admin"
-import { DataTable, DataTableColumnHeader } from "@tenaro/admin/data-table"
-import type { DataTableProps, DataTableStatus } from "@tenaro/admin/data-table"
+import { FormDialog } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
+import { DataTable, DataTableColumnHeader } from "@tenaro/ui/data-table"
+import type { DataTableProps, DataTableStatus } from "@tenaro/ui/data-table"
 import { ApiClientError, create${E}, delete${E}, getOrganizationAccessOptions, organizationKeys } from "@tenaro/api-client"
 import { Create${E}Schema, create${E}NameSchema, type ${E}ListQuery, type ${E}Response } from "@tenaro/contracts"
 import { useUiLocale } from "@tenaro/i18n/react"
@@ -396,7 +397,7 @@ export function ${D}List({ organizationId, search, onSearchChange }: { organizat
   const denied = permissions.isSuccess && !canRead || query.error instanceof ApiClientError && query.error.body.code === "FORBIDDEN"
   const status: DataTableStatus = denied ? "forbidden" : permissions.isError || access.isError || query.isError ? "error" : !canRead || query.isPending ? "loading" : query.isFetching ? "refreshing" : "ready"
   const sorting = [{ id: search.sortBy, desc: search.sortOrder === "desc" }]
-  return <ResourceList title={t("${d}:title")} status="ready" actions={allowed && permissions.data.create ? <Button onClick={() => { setFailed(false); setOpen(true) }}>{t("${d}:create")}</Button> : undefined}>
+  return <AdminPage title={t("${d}:title")} actions={allowed && permissions.data.create ? <Button onClick={() => { setFailed(false); setOpen(true) }}>{t("${d}:create")}</Button> : undefined}>
     <DataTable columns={columns} data={canRead && !denied ? query.data?.data.items ?? empty : empty} getRowId={(item) => item.id} rowCount={canRead && !denied ? query.data?.data.total ?? 0 : 0} status={status}
       onRetry={() => { void access.refetch(); void permissions.refetch(); void query.refetch() }}
       manualPagination manualFiltering manualSorting enableMultiSort={false}
@@ -411,7 +412,7 @@ export function ${D}List({ organizationId, search, onSearchChange }: { organizat
       <form.Field name="name">{(field) => { const invalid = field.state.meta.isTouched && !field.state.meta.isValid; return <Field data-invalid={invalid}><FieldLabel htmlFor={id}>{t("${d}:name")}</FieldLabel><Input id={id} name={field.name} required minLength={${minimum}} maxLength={${maximum * 2}} value={field.state.value} onChange={(event) => field.handleChange(event.target.value)} onBlur={field.handleBlur} aria-invalid={invalid} />{invalid && <FieldError errors={field.state.meta.errors} />}</Field> }}</form.Field>
     </FormDialog>}</form.Subscribe>}
     <AlertDialog open={!!removing && allowed && permissions.data.remove} onOpenChange={(value) => { if (!value && !remove.isPending) setRemoving(null) }}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>{t("${d}:remove")}</AlertDialogTitle><AlertDialogDescription>{t("${d}:removeDescription")}</AlertDialogDescription></AlertDialogHeader>{removeFailed && <p role="alert">{t("common:operationFailed")}</p>}<AlertDialogFooter><AlertDialogCancel disabled={remove.isPending}>{t("common:cancel")}</AlertDialogCancel><AlertDialogAction disabled={remove.isPending} onClick={(event) => { event.preventDefault(); if (removing) remove.mutate(removing) }}>{t("${d}:remove")}</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
-  </ResourceList>
+  </AdminPage>
 }
 `
 }

@@ -1,11 +1,11 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { PersonalAvatarSettings } from "@tenaro/admin"
+import { PersonalAvatarSettings } from "@tenaro/ui/auth"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   createPersonalAvatarScenario,
   personalAvatarImage,

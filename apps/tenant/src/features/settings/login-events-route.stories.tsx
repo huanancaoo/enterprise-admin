@@ -12,7 +12,7 @@ import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import { PersonalLoginLogsQuerySchema } from "@tenaro/contracts/identity-management"
 import {
   createAuthenticatedSessionHandler,

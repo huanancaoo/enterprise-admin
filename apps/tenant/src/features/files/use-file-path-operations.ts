@@ -1,12 +1,12 @@
-import { useFilePathOperations as useShared } from "@tenaro/admin/files/use-file-path-operations"
+import { useFilePathOperations as useShared } from "@tenaro/ui/files/use-file-path-operations"
 import type { FileEntryResponse } from "@tenaro/contracts/files"
-import type { FilePathCommand as SharedCommand } from "@tenaro/admin/files/use-file-path-operations"
+import type { FilePathCommand as SharedCommand } from "@tenaro/ui/files/use-file-path-operations"
 export type {
   FilePathAction,
   FilePathBody,
   FilePathJob,
-} from "@tenaro/admin/files/use-file-path-operations"
-export { filePathRecordKey } from "@tenaro/admin/files/use-file-path-operations"
+} from "@tenaro/ui/files/use-file-path-operations"
+export { filePathRecordKey } from "@tenaro/ui/files/use-file-path-operations"
 export type FilePathCommand = SharedCommand<FileEntryResponse>
 export function useFilePathOperations({
   organizationId,

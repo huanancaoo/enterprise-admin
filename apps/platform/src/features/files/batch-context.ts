@@ -1,4 +1,4 @@
-import type { FileEntryView as FileEntryResponse } from "@tenaro/admin/files"
+import type { FileEntryView as FileEntryResponse } from "@tenaro/ui/files"
 import { createContext, useContext } from "react"
 import type { ExecuteFileBatch } from "@tenaro/contracts"
 

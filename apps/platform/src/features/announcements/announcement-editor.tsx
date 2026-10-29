@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { useEffect, useId, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useTranslation } from "react-i18next"
@@ -8,7 +8,7 @@ import {
   type JSONContent,
   type RichTextEditorProps,
   type FileContentPorts,
-} from "@tenaro/admin/rich-text-editor"
+} from "@tenaro/ui/rich-text-editor"
 import {
   AnnouncementAttachmentSchema,
   AnnouncementRichTextDocumentSchema,

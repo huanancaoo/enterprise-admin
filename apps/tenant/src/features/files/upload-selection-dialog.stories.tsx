@@ -10,7 +10,7 @@ import { Button } from "@tenaro/ui/components/button"
 import {
   UploadSelectionDialog,
   type FileUploadSelection,
-} from "@tenaro/admin/files/upload-selection-dialog"
+} from "@tenaro/ui/files/upload-selection-dialog"
 
 const id = (value: number) =>
   `18b09a98-1cfa-4b40-8c1a-${String(value).padStart(12, "0")}`

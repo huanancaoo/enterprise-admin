@@ -5,7 +5,7 @@ import {
   type FilePickerProps,
   type FolderPickerProps,
   fileRequestErrorMessage,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type { FileResponse, FolderResponse } from "@tenaro/contracts"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { getFilePickerAdapter } from "./file-queries"

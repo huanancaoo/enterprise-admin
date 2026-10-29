@@ -2,8 +2,8 @@ import type { TaskCenterItem } from "./task-center-search"
 import { useEffect, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { ErrorState, LoadingState } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
 import {
   getBusinessTask,
   getBusinessTaskResult,

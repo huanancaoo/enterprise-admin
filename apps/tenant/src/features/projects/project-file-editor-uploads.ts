@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import type { RichTextEditorProps } from "@tenaro/admin/rich-text-editor"
+import type { RichTextEditorProps } from "@tenaro/ui/rich-text-editor"
 import {
   FileVersionReferenceSchema,
   type FolderResponse,
 } from "@tenaro/contracts/files"
 import { useUploadQueue } from "../files/use-upload-queue"
-import { uploadRecordKey } from "@tenaro/admin/files/upload-records"
+import { uploadRecordKey } from "@tenaro/ui/files/upload-records"
 import { fileKeys } from "../files/file-queries"
 import type { ProjectFilePorts } from "./project-content-ports"
 import { ProjectFileEditorError } from "./project-file-editor-errors"

@@ -24,7 +24,9 @@ import {
 } from "@tenaro/contracts/locale"
 import { localeMeta } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { FormDialog, LoadingState, LocaleSwitcher } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
+import { LoadingState } from "@tenaro/ui/feedback"
+import { LocaleSwitcher } from "@tenaro/ui/workspace"
 import { Button } from "@tenaro/ui/components/button"
 import {
   Field,

@@ -23,9 +23,9 @@ import {
   LoadingState,
   NotFoundContent,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { ArrowLeftIcon } from "lucide-react"
@@ -44,7 +44,7 @@ import {
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import {
   Dialog,
   DialogContent,

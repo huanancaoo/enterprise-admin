@@ -11,7 +11,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tenaro/admin": "workspace:*",
     "@tenaro/ui": "workspace:*",
     "@tenaro/contracts": "workspace:*",
     "@tenaro/i18n": "workspace:*",

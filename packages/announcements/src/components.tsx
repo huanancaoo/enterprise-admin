@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { useUiLocale } from "@tenaro/i18n/react"
@@ -14,11 +14,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@tenaro/ui/components/select"
-import { DataTable } from "@tenaro/admin/data-table"
-import { createDataTableColumnHelper } from "@tenaro/admin/data-table"
-import type { DataTableStatus } from "@tenaro/admin/data-table"
-import { RichTextEditor } from "@tenaro/admin/rich-text-editor"
-import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
+import { DataTable } from "@tenaro/ui/data-table"
+import { createDataTableColumnHelper } from "@tenaro/ui/data-table"
+import type { DataTableStatus } from "@tenaro/ui/data-table"
+import { RichTextEditor } from "@tenaro/ui/rich-text-editor"
+import type { FileContentPorts } from "@tenaro/ui/rich-text-editor"
 
 export type { AnnouncementReading } from "@tenaro/contracts/platform-announcements"
 import type {

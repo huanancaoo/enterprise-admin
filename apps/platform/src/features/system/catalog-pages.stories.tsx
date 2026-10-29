@@ -9,7 +9,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import {
   createPlatformCatalogScenario,
   createWorkspaceSessionHandlers,

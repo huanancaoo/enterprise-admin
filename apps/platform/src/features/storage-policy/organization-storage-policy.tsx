@@ -12,9 +12,13 @@ import {
   type PlatformStoragePolicy,
   type PlatformStoragePolicyUpdateResult,
 } from "@tenaro/contracts/platform-storage"
-import { ErrorState, LoadingState, PermissionDeniedState } from "@tenaro/admin"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import {
+  ErrorState,
+  LoadingState,
+  PermissionDeniedState,
+} from "@tenaro/ui/feedback"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { Card, CardContent } from "@tenaro/ui/components/card"

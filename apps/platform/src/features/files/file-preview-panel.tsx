@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
-import { FilePreviewPanel as SharedFilePreviewPanel } from "@tenaro/admin/files"
+import { FilePreviewPanel as SharedFilePreviewPanel } from "@tenaro/ui/files"
 import { FileDownloadButton, ProtectedFilePreview } from "./file-content"
 import { FileEntryActions } from "./file-entry-actions"
 import { entryOptions, type FileScope } from "./queries"

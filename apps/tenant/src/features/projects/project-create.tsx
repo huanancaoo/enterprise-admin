@@ -4,7 +4,7 @@ import { useForm } from "@tanstack/react-form"
 import { useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { FormDialog } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
 import { createProjectMutations } from "@tenaro/api-client"
 import {
   ProjectAttachmentSchema,

@@ -11,7 +11,7 @@ import {
   UpdatePlatformFilePolicySchema,
   type FileUsageResponse,
 } from "@tenaro/contracts"
-import { ErrorState, LoadingState } from "@tenaro/admin"
+import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
 import {
   Field,
   FieldLabel,

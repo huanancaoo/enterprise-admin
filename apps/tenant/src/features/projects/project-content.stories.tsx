@@ -31,7 +31,7 @@ import {
 } from "@tenaro/mocks"
 import { Button } from "@tenaro/ui/components/button"
 import { ProjectContentPanel } from "./project-content"
-import { uploadRecordKey } from "@tenaro/admin/files/upload-records"
+import { uploadRecordKey } from "@tenaro/ui/files/upload-records"
 import type {
   ProjectContentPorts,
   ProjectFilePorts,

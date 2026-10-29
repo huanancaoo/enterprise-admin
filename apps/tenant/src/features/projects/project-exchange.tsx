@@ -3,9 +3,9 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { z } from "zod"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { FormDialog } from "@tenaro/admin"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { FormDialog } from "@tenaro/ui/forms"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
 import {
   ApiClientError,
   createProjectImport,

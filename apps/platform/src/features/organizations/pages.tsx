@@ -11,16 +11,16 @@ import {
 } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
+import { ConfirmDangerAction } from "@tenaro/ui/forms"
 import {
-  ConfirmDangerAction,
   EmptyState,
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   ApiClientError,
   resumePlatformOrganization,
@@ -52,7 +52,7 @@ import {
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 

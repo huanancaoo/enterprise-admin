@@ -7,7 +7,7 @@ import {
   FileUploads,
   type FileUploadActions,
   type FilePathActions,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { FileOperationResponseSchema } from "@tenaro/contracts"
 import { filePickerRoot, filePickerFolder } from "@tenaro/mocks"
 import { Button } from "@tenaro/ui/components/button"

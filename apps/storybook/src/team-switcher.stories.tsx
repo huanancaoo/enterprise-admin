@@ -1,7 +1,7 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { TeamSwitcher } from "@tenaro/admin"
+import { TeamSwitcher } from "@tenaro/ui/layout"
 import { SidebarProvider } from "@tenaro/ui/components/sidebar"
 
 const teams = [

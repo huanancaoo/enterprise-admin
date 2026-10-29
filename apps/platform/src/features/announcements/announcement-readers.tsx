@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import type { z } from "zod"
@@ -7,7 +7,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
   type DataTableStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { Button } from "@tenaro/ui/components/button"

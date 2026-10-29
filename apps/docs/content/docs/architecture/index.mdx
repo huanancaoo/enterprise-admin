@@ -33,14 +33,33 @@ Opening the other console's route is not proof of authorization. `activeOrganiza
 
 ## Packages
 
-- `packages/ui`: generic UI primitives
-- `packages/admin`: business-agnostic admin composition
+- `packages/ui`: UI primitives and shared admin capabilities
+- `packages/announcements`: shared announcement business behavior
 - `packages/contracts`: HTTP schema
 - `packages/api-client`: generated TanStack Query client
 - `packages/database`: schema, migrations, `TenantTx` (server-only)
 - `packages/permissions`: static permission declarations
 - `packages/i18n`: translation catalogs and runtime
 
-Frontend packages cannot depend on `database` or the API server. `contracts` cannot depend on Drizzle.
+Frontend packages cannot depend on `database` or the API server. `contracts` cannot depend on Drizzle. UI primitives in `src/components`, `src/hooks`, and `src/lib` cannot depend on UI capability directories or other business workspace packages. Capability modules can use `api-client`, `contracts`, `permissions`, `i18n`, and `rich-text`; UI cannot depend on `announcements`.
+
+## Shared UI entry points
+
+Use capability subpaths instead of a package-root barrel. Component names, props, and behavior remain unchanged by the package consolidation.
+
+| Entry point                   | Responsibility                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `@tenaro/ui/components/*`     | Existing primitives, including theme provider, hook, and types                    |
+| `@tenaro/ui/layout`           | Application shell, pages, sidebar navigation, and page-level error/404 boundaries |
+| `@tenaro/ui/feedback`         | Regional loading, error, empty, permission-denied, and 404 content                |
+| `@tenaro/ui/forms`            | FilterBar, FormDialog, and ConfirmDangerAction                                    |
+| `@tenaro/ui/workspace`        | Locale, theme, tenant, direction, PermissionGate, and document title              |
+| `@tenaro/ui/pagination`       | Complete controlled pagination, separate from the pagination primitive            |
+| `@tenaro/ui/data-table`       | Table composition, column helpers, and table-specific hooks                       |
+| `@tenaro/ui/auth`             | Authentication, personal avatar, avatar settings, and security settings           |
+| `@tenaro/ui/files`            | File interactions and their granular public entry points                          |
+| `@tenaro/ui/rich-text-editor` | Rich-text editor and its lazy entry point                                         |
+
+Generic blob-image handling uses `@tenaro/ui/hooks/use-blob-image-ref`; idempotency helpers use `@tenaro/ui/lib/idempotency`. Announcements remain in their own business package. See [ADR 0004](../adr/0004-unified-ui-package.mdx) for the package decision.
 
 See [multi-tenant isolation](./multi-tenant.mdx) and [authentication](./auth.mdx).

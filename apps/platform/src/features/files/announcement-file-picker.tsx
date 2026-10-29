@@ -1,12 +1,16 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { ErrorState, LoadingState, PermissionDeniedState } from "@tenaro/admin"
+import {
+  ErrorState,
+  LoadingState,
+  PermissionDeniedState,
+} from "@tenaro/ui/feedback"
 import {
   FilePickerBrowser,
   formatFileSize,
   type FileView,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type { AnnouncementDetail } from "@tenaro/contracts"
 import { Button } from "@tenaro/ui/components/button"
 import {

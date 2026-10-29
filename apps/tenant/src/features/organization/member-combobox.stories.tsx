@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   AuthenticatedSessionProvider,
   createWorkspaceAuthClient,
-} from "@tenaro/admin/auth"
+} from "@tenaro/ui/auth"
 import {
   createOrganizationAuditControlsScenario,
   organizationAuditMembers,

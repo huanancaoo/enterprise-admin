@@ -1,4 +1,4 @@
-import { AdminPage } from "@tenaro/admin"
+import { AdminPage } from "@tenaro/ui/layout"
 import { PlatformExportButton } from "../tasks/task-actions"
 import { useEffect, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
@@ -12,14 +12,14 @@ import {
   SessionRevokeResultSchema,
   type PlatformSession,
 } from "@tenaro/contracts/identity-management"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
   getPaginationSearch,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { UserCombobox } from "../../components/user-combobox"
 import { createFormatter } from "@tenaro/i18n"

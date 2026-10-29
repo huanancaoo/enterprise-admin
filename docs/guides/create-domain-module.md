@@ -113,7 +113,7 @@ pnpm api:check
 
 ## 页面与单一状态来源
 
-领域代码留在 `apps/tenant`，业务无关组合与公共 UI 分别留在 `packages/admin` 和 `packages/ui`。在 `lib/organization-location.ts` 的页面登记中定义标题、组织切换的初始筛选及创建组织落点；布局侧栏从同一登记取得链接，不再追加 pathname 判断或切换分支。注册 Router 与侧栏时保留现有 AuthGate 及 QueryClient；页面使用应用已有的 `authClient` 查询领域动作，不重新创建认证客户端。
+领域代码留在 `apps/tenant`，基础 UI 与业务无关组合统一放在 `packages/ui`，按能力入口导入：页面使用 `@tenaro/ui/layout`，表格使用 `@tenaro/ui/data-table`，区域状态使用 `@tenaro/ui/feedback`，表单外壳使用 `@tenaro/ui/forms`。包根不聚合导出；基础 `components/hooks/lib` 不得依赖功能目录或其他业务 workspace 包。在 `lib/organization-location.ts` 的页面登记中定义标题、组织切换的初始筛选及创建组织落点；布局侧栏从同一登记取得链接，不再追加 pathname 判断或切换分支。注册 Router 与侧栏时保留现有 AuthGate 及 QueryClient；页面使用应用已有的 `authClient` 查询领域动作，不重新创建认证客户端。
 
 已应用筛选、分页和排序由 Router Search Params 持有；没有这些能力的最小列表无需添加无意义的 Search Params。服务端事实只放 TanStack Query；Query Key 以 `organizationKeys.scope` 为前缀，包含影响结果的语言。组织切换沿用现有组织缓存清理；当前读取授权失效后清掉不可再读的领域数据。
 

@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import {
   FileBatches as SharedFileBatches,
   type FileBatchAdapter,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type { FileEntryResponse, FolderResponse } from "@tenaro/contracts"
 import { fileKeys } from "./file-queries"
 import { createFileBatchPorts } from "./use-file-batch"

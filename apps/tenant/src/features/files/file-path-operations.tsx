@@ -34,7 +34,7 @@ import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import {
   FilePathOperations as SharedFilePathOperations,
   type FilePathAdapter,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 export function FilePathOperations({
   userId,
   organizationId,

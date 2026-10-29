@@ -3,7 +3,7 @@ import {
   getPlatformFileBatch,
   requestLanguageHeader,
 } from "@tenaro/api-client"
-import type { FileBatchPorts } from "@tenaro/admin/files"
+import type { FileBatchPorts } from "@tenaro/ui/files"
 import type { SupportedLocale } from "@tenaro/contracts"
 export function createFileBatchPorts(locale: SupportedLocale): FileBatchPorts {
   const options = (signal: AbortSignal) => ({

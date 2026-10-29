@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { authErrorMessage } from "../../packages/admin/src/auth/auth-error"
+import { authErrorMessage } from "../../packages/ui/src/auth/auth-error"
 import { createAuthI18n } from "../../packages/database/src/auth-i18n"
 
 describe("Auth i18n error handling", () => {

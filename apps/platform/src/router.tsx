@@ -8,14 +8,14 @@ import {
   createRouter,
   redirect,
 } from "@tanstack/react-router"
+import { LoadingState } from "@tenaro/ui/feedback"
 import {
-  LoadingState,
   RouterNotFoundComponent,
   NotFoundState,
   RouterErrorComponent,
-} from "@tenaro/admin"
-import { ForgotPasswordPage } from "@tenaro/admin/auth"
-import type { WorkspaceRouterContext } from "@tenaro/admin/auth"
+} from "@tenaro/ui/layout"
+import { ForgotPasswordPage } from "@tenaro/ui/auth"
+import type { WorkspaceRouterContext } from "@tenaro/ui/auth"
 import { apiClient } from "@tenaro/api-client"
 import {
   PlatformAccessSchema,

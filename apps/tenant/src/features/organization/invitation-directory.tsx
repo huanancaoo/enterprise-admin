@@ -9,13 +9,13 @@ import { getOrganizationRolesOptions } from "@/features/organization/organizatio
 import { authClient } from "@/lib/auth-client"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ConfirmDangerAction, FormDialog } from "@tenaro/admin"
-import { authErrorMessage } from "@tenaro/admin/auth"
+import { ConfirmDangerAction, FormDialog } from "@tenaro/ui/forms"
+import { authErrorMessage } from "@tenaro/ui/auth"
 import {
   createDataTableColumnHelper,
   DataTable,
   getDataTableQueryStatus,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/data-table"
 import { ApiClientError } from "@tenaro/api-client"
 import { OrganizationInvitationDirectoryQuerySchema } from "@tenaro/contracts"
 import { createFormatter } from "@tenaro/i18n"

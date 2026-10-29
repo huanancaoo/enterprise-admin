@@ -1,8 +1,8 @@
-import { useUploadQueue as useQueue } from "@tenaro/admin/files/use-upload-queue"
+import { useUploadQueue as useQueue } from "@tenaro/ui/files/use-upload-queue"
 export type {
   FileUploadTarget,
   FileUploadDraft,
-} from "@tenaro/admin/files/use-upload-queue"
+} from "@tenaro/ui/files/use-upload-queue"
 type Options = Omit<Parameters<typeof useQueue>[0], "ownerKey"> & {
   organizationId: string
 }

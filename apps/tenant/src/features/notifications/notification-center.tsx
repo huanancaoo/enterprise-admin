@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   ApiClientError,
   listNotifications,
@@ -15,12 +15,9 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
-import {
-  DataTable,
-  createDataTableColumnHelper,
-} from "@tenaro/admin/data-table"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
+import { DataTable, createDataTableColumnHelper } from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Badge } from "@tenaro/ui/components/badge"
 import { NotificationPreferencesSettings } from "./notification-preferences"

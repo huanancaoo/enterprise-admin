@@ -12,7 +12,7 @@ import {
   CreateMemberExportSchema,
 } from "@tenaro/contracts"
 import { Button } from "@tenaro/ui/components/button"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
 import { authClient } from "@/lib/auth-client"
 
 export function TenantExportButton({

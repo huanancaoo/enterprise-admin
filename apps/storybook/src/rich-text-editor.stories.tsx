@@ -5,7 +5,7 @@ import {
   RichTextEditor,
   type JSONContent,
   type RichTextEditorProps,
-} from "@tenaro/admin/rich-text-editor"
+} from "@tenaro/ui/rich-text-editor"
 import { DirectionProvider } from "@tenaro/ui/components/direction"
 import { Button } from "@tenaro/ui/components/button"
 

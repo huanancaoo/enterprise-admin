@@ -8,7 +8,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { AuthGate, AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthGate, AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import {
   PlatformAuditQuerySchema,
   PlatformUsersQuerySchema,

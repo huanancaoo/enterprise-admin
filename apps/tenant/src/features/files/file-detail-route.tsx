@@ -2,7 +2,7 @@ import {
   FileVersionDetails as VersionDetails,
   fileRequestErrorMessage,
   fileRequestIsDenied,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import type { ReactNode } from "react"
 import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
@@ -11,8 +11,8 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
   ApiClientError,
   getOrganizationAccessOptions,
@@ -22,7 +22,7 @@ import {
   type FolderResponse,
   type FileEntryResponse,
 } from "@tenaro/contracts"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { FileDownloadButton, ProtectedFilePreview } from "./file-content"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"

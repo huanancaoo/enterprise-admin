@@ -27,7 +27,23 @@
     "recharts": "3.10.1",
     "tw-animate-css": "1.4.0",
     "zod": "4.6.5",
-    "next-themes": "0.4.6"
+    "next-themes": "0.4.6",
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@tanstack/react-table": "9.2.4",
+    "@tiptap/extension-file-handler": "3.31.3",
+    "@tiptap/pm": "3.31.3",
+    "@tiptap/react": "3.31.3",
+    "better-auth": "1.7.5",
+    "@tanstack/react-form": "1.33.5",
+    "@tanstack/react-query": "5.102.8",
+    "@tanstack/react-router": "1.170.36",
+    "@tenaro/api-client": "workspace:*",
+    "@tenaro/permissions": "workspace:*",
+    "@tenaro/i18n": "workspace:*",
+    "react-i18next": "17.0.14",
+    "@tenaro/contracts": "workspace:*",
+    "@tenaro/rich-text": "workspace:*"
   },
   "devDependencies": {
     "shadcn": "4.21.0",
@@ -46,6 +62,34 @@
     "./globals.css": "./src/styles/globals.css",
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx",
-    "./hooks/*": "./src/hooks/*.ts"
+    "./hooks/*": "./src/hooks/*.ts",
+    "./layout": "./src/layout/index.ts",
+    "./feedback": "./src/feedback/index.ts",
+    "./forms": "./src/forms/index.ts",
+    "./workspace": "./src/workspace/index.ts",
+    "./pagination": "./src/pagination/index.ts",
+    "./data-table": "./src/data-table/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./files": "./src/files/index.ts",
+    "./rich-text-editor": "./src/rich-text-editor/index.ts",
+    "./files/upload-records": "./src/files/upload-records.ts",
+    "./files/use-file-operation-observer": "./src/files/use-file-operation-observer.ts",
+    "./files/use-upload-queue": "./src/files/use-upload-queue.ts",
+    "./files/upload-queue": "./src/files/upload-queue.tsx",
+    "./files/upload-selection-dialog": "./src/files/upload-selection-dialog.tsx",
+    "./files/create-folder-dialog": "./src/files/create-folder-dialog.tsx",
+    "./files/file-batch-records": "./src/files/file-batch-records.ts",
+    "./files/use-file-batch": "./src/files/use-file-batch.ts",
+    "./files/file-batch-dialog": "./src/files/file-batch-dialog.tsx",
+    "./files/file-batch-results": "./src/files/file-batch-results.tsx",
+    "./files/file-path-queue": "./src/files/file-path-queue.tsx",
+    "./files/use-file-path-operations": "./src/files/use-file-path-operations.ts",
+    "./files/file-delete-dialog": "./src/files/file-delete-dialog.tsx",
+    "./files/file-entry-dialog": "./src/files/file-entry-dialog.tsx"
+  },
+  "intent": {
+    "skills": [
+      "@tanstack/react-table"
+    ]
   }
 }

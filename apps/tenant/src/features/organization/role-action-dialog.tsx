@@ -3,7 +3,7 @@ import { useForm } from "@tanstack/react-form"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
-import { FormDialog } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
 import { organizationKeys } from "@tenaro/api-client"
 import { Checkbox } from "@tenaro/ui/components/checkbox"
 import {

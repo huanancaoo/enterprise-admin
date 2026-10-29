@@ -9,9 +9,9 @@ import {
   type AnnouncementInboxQuery,
   type AnnouncementReading,
 } from "@tenaro/contracts/platform-announcements"
-import { getDataTableQueryStatus } from "@tenaro/admin/data-table"
-import type { FileContentPorts } from "@tenaro/admin/rich-text-editor"
-import type { DataTableStatus } from "@tenaro/admin/data-table"
+import { getDataTableQueryStatus } from "@tenaro/ui/data-table"
+import type { FileContentPorts } from "@tenaro/ui/rich-text-editor"
+import type { DataTableStatus } from "@tenaro/ui/data-table"
 
 type InboxPage = z.infer<typeof AnnouncementInboxPageSchema>
 

@@ -1,7 +1,7 @@
 import { useContext, useEffect } from "react"
 import { I18nContext } from "react-i18next"
 import { useQuery } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   getMyPreferencesOptions,
   getOrganizationAccessOptions,

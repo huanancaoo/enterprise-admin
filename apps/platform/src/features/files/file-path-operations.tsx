@@ -1,7 +1,7 @@
 import { ConnectedFolderPickerDialog } from "./connected-file-picker"
 import { type FileScope } from "./queries"
-import type { FolderView as FolderResponse } from "@tenaro/admin/files"
-import type { FileEntryView as FileEntryResponse } from "@tenaro/admin/files"
+import type { FolderView as FolderResponse } from "@tenaro/ui/files"
+import type { FileEntryView as FileEntryResponse } from "@tenaro/ui/files"
 import type { ReactNode } from "react"
 import {
   getPlatformFileEntry,
@@ -31,7 +31,7 @@ import {
   type FilePathAdapter,
   canPerformFileAction,
   canShowFileAction,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 
 export function FilePathOperations({
   userId,

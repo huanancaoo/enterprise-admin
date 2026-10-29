@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import {
   FileUploads as SharedFileUploads,
   type FileUploadAdapter,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import {
   getFileEntry,
   getFileOperation,

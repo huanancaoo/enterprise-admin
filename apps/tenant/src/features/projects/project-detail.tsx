@@ -8,9 +8,9 @@ import { useUiLocale } from "@tenaro/i18n/react"
 import {
   ErrorState,
   LoadingState,
-  AdminPage,
   PermissionDeniedState,
-} from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
 import { Badge } from "@tenaro/ui/components/badge"
 import { buttonVariants } from "@tenaro/ui/components/button"
 import { Card, CardContent } from "@tenaro/ui/components/card"

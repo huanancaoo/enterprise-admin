@@ -1,14 +1,14 @@
 import { Link, useParams } from "@tanstack/react-router"
+import { AdminPage } from "@tenaro/ui/layout"
 import {
-  AdminPage,
   PersonalAvatarSettings,
   PersonalSecuritySettings,
-} from "@tenaro/admin"
+} from "@tenaro/ui/auth"
 import { useEffect, useId, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { z } from "zod"
 import {
   ApiClientError,

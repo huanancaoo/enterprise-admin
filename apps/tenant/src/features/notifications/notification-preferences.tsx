@@ -8,8 +8,8 @@ import {
   organizationKeys,
 } from "@tenaro/api-client"
 import { NotificationPreferencesSchema } from "@tenaro/contracts/framework-capabilities"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { ErrorState, LoadingState } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { Button } from "@tenaro/ui/components/button"
 import { Checkbox } from "@tenaro/ui/components/checkbox"

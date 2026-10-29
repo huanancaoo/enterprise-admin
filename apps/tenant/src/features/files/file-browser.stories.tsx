@@ -16,7 +16,7 @@ import {
   FileBrowser,
   FilePickerDialog,
   FolderPickerDialog,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 
 const id = (value: number) =>
   `c7dd0a27-4f8a-4aef-8d4c-${String(value).padStart(12, "0")}`

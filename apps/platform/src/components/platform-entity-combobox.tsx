@@ -6,8 +6,8 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { PermissionDeniedState } from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { PermissionDeniedState } from "@tenaro/ui/feedback"
 import { ApiClientError } from "@tenaro/api-client"
 import {
   OrganizationIdSchema,

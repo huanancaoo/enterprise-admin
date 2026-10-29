@@ -2,14 +2,10 @@ import { taskCenterKeys, taskIsActive } from "./task-queries"
 import { useEffect, useMemo } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import {
-  AdminPage,
-  LoadingState,
-  ErrorState,
-  EmptyState,
-  Pagination,
-} from "@tenaro/admin"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { AdminPage } from "@tenaro/ui/layout"
+import { LoadingState, ErrorState, EmptyState } from "@tenaro/ui/feedback"
+import { Pagination } from "@tenaro/ui/pagination"
 import { listTaskCenter, requestLanguageHeader } from "@tenaro/api-client"
 import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
 import { TaskCenterPageSchema } from "@tenaro/contracts/framework-capabilities"

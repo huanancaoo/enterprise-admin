@@ -21,10 +21,10 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-  AdminPage,
-} from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import { nextIdempotencyAttempt } from "@tenaro/admin"
+} from "@tenaro/ui/feedback"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
 import { localeMeta } from "@tenaro/i18n"
 import { Card, CardContent } from "@tenaro/ui/components/card"
 import { Button } from "@tenaro/ui/components/button"

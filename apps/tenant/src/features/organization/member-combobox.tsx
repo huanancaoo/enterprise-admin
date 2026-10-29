@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { listOrganizationMemberOptions } from "@tenaro/api-client"
 import { OrganizationMemberOptionsPageSchema } from "@tenaro/contracts"
 import { Button } from "@tenaro/ui/components/button"

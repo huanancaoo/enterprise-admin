@@ -1,4 +1,4 @@
-import { fileRequestErrorMessage } from "@tenaro/admin/files"
+import { fileRequestErrorMessage } from "@tenaro/ui/files"
 import { getProjectPermissionsOptions } from "@/features/projects/project-access"
 import { useForm, useSelector } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -7,9 +7,9 @@ import {
   ErrorState,
   LoadingState,
   PermissionDeniedState,
-} from "@tenaro/admin"
-import { useAuthenticatedSession } from "@tenaro/admin/auth"
-import type { JSONContent } from "@tenaro/admin/rich-text-editor"
+} from "@tenaro/ui/feedback"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import type { JSONContent } from "@tenaro/ui/rich-text-editor"
 import {
   ApiClientError,
   getOrganizationAccessOptions,

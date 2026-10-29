@@ -1,4 +1,4 @@
-import { AuthenticatedSessionProvider } from "@tenaro/admin/auth"
+import { AuthenticatedSessionProvider } from "@tenaro/ui/auth"
 import {
   localeSettingsUser,
   organizations,

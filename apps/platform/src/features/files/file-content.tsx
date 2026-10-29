@@ -2,7 +2,7 @@ import {
   FileDownloadButton as Download,
   ProtectedFilePreview as Preview,
   type FileContentTarget,
-} from "@tenaro/admin/files"
+} from "@tenaro/ui/files"
 import { useFileContentAccess } from "./queries"
 export type { FileContentTarget }
 export function FileDownloadButton({ target }: { target: FileContentTarget }) {

@@ -4,7 +4,7 @@ import {
   getWorkspaceOrganizationsOptions,
 } from "@tenaro/api-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useAuthAction, useAuthenticatedSession } from "@tenaro/admin/auth"
+import { useAuthAction, useAuthenticatedSession } from "@tenaro/ui/auth"
 import { useContext, useEffect, useRef } from "react"
 import { I18nContext } from "react-i18next"
 import { getOrganizationLocale } from "@/lib/organization-locale"

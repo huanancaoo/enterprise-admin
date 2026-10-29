@@ -2,7 +2,7 @@ import { createElement, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
-import { NavMain, type NavMainItem } from "@tenaro/admin"
+import { NavMain, type NavMainItem } from "@tenaro/ui/layout"
 import {
   Sidebar,
   SidebarContent,

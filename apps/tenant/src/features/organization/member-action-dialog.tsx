@@ -8,7 +8,7 @@ import {
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { FormDialog } from "@tenaro/admin"
+import { FormDialog } from "@tenaro/ui/forms"
 import { dropOrganizationQueries, organizationKeys } from "@tenaro/api-client"
 import {
   Field,
