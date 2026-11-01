@@ -16,9 +16,9 @@ configureApiClient({ baseUrl: window.location.origin })
 const query = useQuery(getProjectsListOptions(organizationId, params, locale))
 ```
 
-`getProjectsListOptions` 组合 Orval 生成的查询选项，供标准 `useQuery`、Query Client 与 Router loader 使用，并要求明确的 `zh-CN`、`en-US` 或 `ar`，并将同一个 locale 快照传入 Query Key 和 Accept-Language。生成 hook 的 Query Key 经 Orval 配置调用 `projectKeys`，不按用户增加首版不存在的数据范围。
+`getProjectsListOptions` 组合 Orval 生成的查询选项，供标准 `useQuery`、Query Client 与 Router loader 使用。调用方须传入 `zh-CN`、`en-US` 或 `ar`，同一个 locale 快照同时用于 Query Key 和 Accept-Language。生成 hook 的 Query Key 经 Orval 配置调用 `projectKeys`；账号隔离由认证入口持有的 QueryClient 负责。
 
-列表 key 包含组织、规范化查询条件和请求语言，详情 key 包含组织、资源 ID 和请求语言。`projectKeys.all(organizationId)` 用于组织内 Projects 的失效前缀。详情 API 与页面操作在 S7 交付。
+列表 key 包含组织、规范化查询条件和请求语言，详情 key 包含组织、资源 ID 和请求语言。`projectKeys.all(organizationId)` 用于组织内 Projects 的失效前缀。详情、译文、附件与正文使用各自的查询键，定义见 [src/query/projects.ts](src/query/projects.ts)；页面操作位于租户应用的 `features/projects`。
 
 直接 HTTP 调用使用生成的 `listProjects(organizationId, params, headers)`，可省略语言 Header 让服务器协商。HTTP 响应为 `{ data, status, headers }`；失败抛出 `ApiClientError`，使用 `error.body.code` 判断业务错误，不匹配 `message`。网络与协议解析错误保持原始异常。
 

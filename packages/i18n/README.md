@@ -1,6 +1,6 @@
 # @tenaro/i18n
 
-支持 `zh-CN`、`en-US`、`ar`，默认 `zh-CN`。资源位于 `src/locales/<locale>`：`common`、`auth`、`organization`、`projects`、`validation`，以及服务端错误码使用的 `errors`。
+支持 `zh-CN`、`en-US`、`ar`，默认 `zh-CN`。资源位于 `src/locales/<locale>`，业务 namespace 在 [src/resources.ts](src/resources.ts) 注册；服务端错误码使用 `errors`。
 
 ## 运行时
 
@@ -28,10 +28,10 @@ pnpm i18n:check
 
 `i18n:check` 已进入 `pnpm verify`，CI 通过原有 verify 步骤执行：
 
-1. `lint`：共享后台与两个 SPA 的 JSX 文案、提示和可访问名称不得硬编码；翻译插值或字符串拼接错误也失败。Story 示例数据与 shadcn 基础源码不属于应用文案提取范围，使用方负责传入本地化业务标签。
+1. `lint`：共享后台与两个 SPA 的 JSX 文案、提示和可访问名称不得硬编码；翻译插值或字符串拼接错误也失败。应用 Feature 内的 Story 文件也会被扫描，专用测试控件可用 `i18next-instrument-ignore` 标记并说明固定标签的用途；产品组件仍使用本地化文案。shadcn 基础源码不属于应用文案提取范围，使用方负责传入本地化业务标签。
 2. `extract --ci --dry-run`：代码与目录存在漂移就失败，不改写 CI 工作区。
 3. `types --ci`：生成类型不一致就失败。
 4. `status`：源码中使用的键缺失就失败。
-5. `check-catalogs.mjs`：六个 namespace、三语言 key 集合不一致、任意空值（含主语言）或插值参数不一致就失败；补充覆盖通过错误码动态查找的文案。
+5. [check-catalogs.mjs](scripts/check-catalogs.mjs)：namespace 集合、三语言消息键、任意空值（含主语言）或插值参数不一致就失败；复数按消息语义比较键，并校验各语言的 CLDR 复数形式。此检查也覆盖通过错误码动态查找的文案。
 
-`errors:*` 和三种 Projects 状态是配置明确保留的有限动态键。不会自动引入其他语言或填入翻译兜底文案。
+错误码、Projects 状态及系统目录等有限动态键由 [i18next.config.ts](i18next.config.ts) 的 `preservePatterns` 明确保留。不会自动引入其他语言或填入翻译兜底文案。

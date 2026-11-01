@@ -1,4 +1,4 @@
-# Database（S2–S3）
+# @tenaro/database
 
 `@tenaro/database` 仅供服务端使用。认证配置采用 [Better Auth Drizzle 生成链](https://better-auth.com/docs/adapters/drizzle)，认证 Schema 不手改。部署只执行本包的 `migrations`。
 
@@ -57,7 +57,7 @@ docker compose --env-file infra/images.env --env-file infra/postgres/.env \
   run --build --rm migrator
 ```
 
-此命令等待数据库 healthy 后执行迁移，并返回迁移进程退出码。部署脚本必须用 `migrator 命令 && 后续服务发布命令` 建立成功门禁，或启用 shell `set -e`；非零时停止发布。S2 只交付数据库与 migrator 配置，完整 API/SPA 发布编排在 S10。
+此命令等待数据库 healthy 后执行迁移，并返回迁移进程退出码。部署脚本必须用 `migrator 命令 && 后续服务发布命令` 建立成功门禁，或启用 shell `set -e`；非零时停止发布。完整 API、Worker 与双 SPA 的发布顺序见[本地发布指南](../../docs/guides/local-release.md)。
 
 API / Worker 启动脚本不运行迁移。运行账号、平台账号、迁移账号与 bootstrap 密码分别配置；禁止向 API/Worker 注入 bootstrap 或 migrator 环境文件。
 
@@ -198,13 +198,13 @@ pnpm test:database
 
 独立镜像与 Compose 持久化复现：`pnpm --filter @tenaro/database test:compose`。它构建镜像，使用随机项目名与端口，验证容器删除重建后的数据保留及 migrator 非零退出，最终删除本次测试创建的容器、卷和镜像。
 
-## 租户事务与 Repository（S3）
+## 租户事务与 Repository
 
 组合入口从 `@tenaro/database/tenant` 导入 `createTenantRunner(pool)`，得到 `runInTenant(context, work)`。context 必须包含 organizationId、userId、membershipId、requestId、locale。S4-04 的 `TenantGuard` / `TenantContextService` 按目标组织验证身份、成员、组织状态和权限后生成上下文，业务处理器通过 `CurrentTenant` 获取；请求体不能直接构造可信上下文。S3 数据库测试仍使用内部测试上下文。
 
 `runInTenant` 冻结上下文副本，在同一 Drizzle 事务内执行 transaction-local `set_config`，再将 TenantTx 交给 work；成功提交，抛错回滚。回调必须等待所有查询完成，不能保存事务供回调结束后使用。它不负责登录、成员资格或组织权限验证。
 
-`@tenaro/database/repositories/projects` 提供 S3 的最小创建、读取、译文读取和删除操作。所有读取和删除显式限定组织，插入的 organizationId 取自事务上下文；创建时同时写基础译文，失败一起回滚。完整业务筛选、分页、授权、审计与 HTTP 接口按 S4–S7 实施。
+`@tenaro/database/repositories/projects` 提供项目分页、详情、译文、更新、删除及附件修订号更新等数据库操作。所有读取和删除显式限定组织，插入的 organizationId 取自事务上下文；创建时同时写基础译文，失败一起回滚。API 负责请求授权与领域编排，业务命令在同一 TenantTx 内提交资源变更、审计和领域事件；接入步骤见[业务模块开发指南](../../docs/guides/create-domain-module.md)。
 
 TenantTx 品牌阻止普通 db/Pool 作为 Repository 参数；`pnpm lint:boundaries` 约束 `src/repositories/` 只依赖 Schema、Drizzle 查询表达式和 TenantTx 类型，不能导入全局连接或事务工厂。新增租户 Repository 放在这个目录内。
 

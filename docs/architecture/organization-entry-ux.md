@@ -2,6 +2,13 @@
 
 调研日期：2026-09-17。本文是对第一方文档与本仓库已有约束的记录，不是规格，不选定实现。产品行为以各来源原文为准；未登录各产品实测界面。文档未写明的 0/1/N 分流，不补写为产品行为。
 
+2026-11-01 归档说明：下文的“当前工作区”、冲突和待确认问题均指调研当日，原始源码路径以代码形式保留，不能据此判断今天的实现。当前组织进入门已位于 `AppShell` 之外；源码导航如下：
+
+- [租户路由](../../apps/tenant/src/router.tsx)与[组织进入门](../../apps/tenant/src/features/organization/workspace.tsx)：登录后分流及选择、创建界面。
+- [组织读写 hook](../../apps/tenant/src/features/organization/runtime/use-organization-workspace.ts)：组织创建、活跃组织写入与目录刷新。
+- [TeamSwitcher](../../packages/ui/src/layout/team-switcher.tsx)：已进入工作区后的侧栏切换入口。
+- [AuthGate](../../packages/ui/src/auth/auth-gate.tsx)与[会话 Provider](../../packages/ui/src/auth/authenticated-session-provider.tsx)：会话恢复、账号缓存隔离和已认证身份上下文。
+
 ## 问题
 
 登录之后、进入租户工作区之前，用户必须完成下列之一：
@@ -37,14 +44,14 @@ S4-02 记录：Admin `/login` 之后进入 `/app/select-organization`，支持�
 
 当前文件（含未提交改动）与 S4-02 记录不一致：
 
-- 登录成功后的认证落地路径是 `/app`，不是 `/app/select-organization`。[apps/tenant/src/App.tsx](../../apps/tenant/src/App.tsx)
-- `/app` 使用 `AdminLayout`，内部是 `AppShell`、面包屑、侧栏 TeamSwitcher 与「项目」导航。[apps/tenant/src/router.tsx](../../apps/tenant/src/router.tsx)、[apps/tenant/src/components/admin-layout.tsx](../../apps/tenant/src/components/admin-layout.tsx)
-- `/app/select-organization` 是 `/app` 的子路由，因此也套在 `AdminLayout` / `AppShell` 里。[apps/tenant/src/router.tsx](../../apps/tenant/src/router.tsx)
-- `/app` 索引 `WorkspaceEntry`：成员数为 1 时直接进入 `/app/projects/$organizationId`；否则（0 或大于 1）跳到 `/app/select-organization`。注释写明组织管理页本身不自动跳走，否则无法创建下一个组织。[apps/tenant/src/components/organization-workspace.tsx](../../apps/tenant/src/components/organization-workspace.tsx)
-- `/app/select-organization` 在同一页列出已有组织并提供创建表单；列表项用链接进入项目页，创建调用 `organization.create({ keepCurrentActiveOrganization: false })`。[apps/tenant/src/components/organization-workspace.tsx](../../apps/tenant/src/components/organization-workspace.tsx)、[apps/tenant/src/hooks/use-organization-workspace.ts](../../apps/tenant/src/hooks/use-organization-workspace.ts)
-- 侧栏 TeamSwitcher 在已进入 `AdminLayout` 后切换组织并 `setActive`。[apps/tenant/src/components/admin-layout.tsx](../../apps/tenant/src/components/admin-layout.tsx)、[packages/admin/src/components/team-switcher.tsx](../../packages/admin/src/components/team-switcher.tsx)
-- 未登录只渲染 `/login`，登录页不使用 `AppShell`。[packages/admin/src/auth/auth-session.tsx](../../packages/admin/src/auth/auth-session.tsx)
-- `AuthSession` 只区分有无 Session，不检查组织成员数。[packages/admin/src/auth/auth-session.tsx](../../packages/admin/src/auth/auth-session.tsx)
+- 登录成功后的认证落地路径是 `/app`，不是 `/app/select-organization`。`apps/tenant/src/App.tsx`
+- `/app` 使用 `AdminLayout`，内部是 `AppShell`、面包屑、侧栏 TeamSwitcher 与「项目」导航。`apps/tenant/src/router.tsx`、`apps/tenant/src/components/admin-layout.tsx`
+- `/app/select-organization` 是 `/app` 的子路由，因此也套在 `AdminLayout` / `AppShell` 里。`apps/tenant/src/router.tsx`
+- `/app` 索引 `WorkspaceEntry`：成员数为 1 时直接进入 `/app/projects/$organizationId`；否则（0 或大于 1）跳到 `/app/select-organization`。注释写明组织管理页本身不自动跳走，否则无法创建下一个组织。`apps/tenant/src/components/organization-workspace.tsx`
+- `/app/select-organization` 在同一页列出已有组织并提供创建表单；列表项用链接进入项目页，创建调用 `organization.create({ keepCurrentActiveOrganization: false })`。`apps/tenant/src/components/organization-workspace.tsx`、`apps/tenant/src/hooks/use-organization-workspace.ts`
+- 侧栏 TeamSwitcher 在已进入 `AdminLayout` 后切换组织并 `setActive`。`apps/tenant/src/components/admin-layout.tsx`、`packages/admin/src/components/team-switcher.tsx`
+- 未登录只渲染 `/login`，登录页不使用 `AppShell`。`packages/admin/src/auth/auth-session.tsx`
+- `AuthSession` 只区分有无 Session，不检查组织成员数。`packages/admin/src/auth/auth-session.tsx`
 
 当前工作区未检索到在 `session.create` 时把上一会话的 `activeOrganizationId` 写入新会话的 hook。这与 Better Auth 文档默认值一致：新登录后 active organization 为 `null`。[Better Auth Organization](https://better-auth.com/docs/plugins/organization)
 
@@ -185,11 +192,11 @@ Slack 把创建和加入放在 `slack.com` 上的独立站点，不在某个已�
 
 - **本仓库更接近「必须有组织才能做租户业务」，而不是 GitHub/Vercel 的「账号即默认空间」。** 业务请求以 URL `organizationId` 为租户范围，没有个人工作区模型。[s4-04-validation.md](s4-04-validation.md)。与此同类的第一方做法是 Clerk 的 session task（受保护路由之前 create or join）和 Slack 的 get-started/signin 独立页。
 
-- **当前实现把选择/创建放在 `AdminLayout` / `AppShell` 内，与「不要放进工作区壳层」直接冲突。** `/app/select-organization` 是 `/app` 子路由；0 个组织时 `WorkspaceEntry` 仍先进入带 TeamSwitcher 和「项目」导航的壳，再跳到选择页。[apps/tenant/src/router.tsx](../../apps/tenant/src/router.tsx)、[apps/tenant/src/components/admin-layout.tsx](../../apps/tenant/src/components/admin-layout.tsx)、[apps/tenant/src/components/organization-workspace.tsx](../../apps/tenant/src/components/organization-workspace.tsx)
+- **当前实现把选择/创建放在 `AdminLayout` / `AppShell` 内，与「不要放进工作区壳层」直接冲突。** `/app/select-organization` 是 `/app` 子路由；0 个组织时 `WorkspaceEntry` 仍先进入带 TeamSwitcher 和「项目」导航的壳，再跳到选择页。`apps/tenant/src/router.tsx`、`apps/tenant/src/components/admin-layout.tsx`、`apps/tenant/src/components/organization-workspace.tsx`
 
-- **S4-02 记录与当前落地路径冲突。** 当时登录后进入 `/app/select-organization`；当前 `authenticatedPath` 是 `/app`。[s4-02-validation.md](s4-02-validation.md)、[apps/tenant/src/App.tsx](../../apps/tenant/src/App.tsx)
+- **S4-02 记录与当前落地路径冲突。** 当时登录后进入 `/app/select-organization`；当前 `authenticatedPath` 是 `/app`。[s4-02-validation.md](s4-02-validation.md)、`apps/tenant/src/App.tsx`
 
-- **当前「1 个组织自动进入」是仓库代码行为，不是行业文档共识。** [organization-workspace.tsx](../../apps/tenant/src/components/organization-workspace.tsx) 在成员数等于 1 时 `Navigate` 到项目页。Clerk force-selection 未承诺这一跳过。
+- **当前「1 个组织自动进入」是仓库代码行为，不是行业文档共识。** `apps/tenant/src/components/organization-workspace.tsx` 在成员数等于 1 时 `Navigate` 到项目页。Clerk force-selection 未承诺这一跳过。
 
 - **当前同一页同时承担「0 个时创建」和「N 个时选择 + 再创建」。** Linear / Vercel / Notion 的第一方文档把「再创建一个」放在已进入工作区之后的 switcher。用户已否定用壳层承担进入门，但「已在组织内再创建」是否仍算进入门，仓库还没有产品结论。
 

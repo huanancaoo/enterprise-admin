@@ -1,6 +1,6 @@
 # 测试框架与 Vitest 统一验收
 
-测试说明更新：2026-10-11。测试运行器为 **Vitest 4.1.11**。保留 Supertest、Testcontainers、Storybook、MSW 和 Playwright 各自的职责。本文下方保留 2026-09-15 的运行器迁移验收，历史数量不代表当前覆盖范围。
+测试说明更新：2026-11-01。测试运行器为 **Vitest 4.1.11**。保留 Supertest、Testcontainers、Storybook、MSW 和 Playwright 各自的职责。本文下方保留 2026-09-15 的运行器迁移验收，历史数量不代表当前覆盖范围。
 
 ## 当前测试分层
 
@@ -31,7 +31,19 @@ Linux CI 使用 `playwright install --with-deps chromium` 安装浏览器系统�
 
 开发、测试和发行统一读取 `infra/images.env` 中的标准上游镜像及摘要。Testcontainers 按需拉取，不再预先构建整套基础服务。发行保留 HIGH/CRITICAL 扫描报告，漏洞发现不阻断打包；工具执行失败或报告缺失仍中止。
 
-`verify` 按顺序执行 peer 检查、lint、typecheck、i18n、文档内容门禁、单元、API、HTTP 性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。CI 执行同一入口，并额外检查数据库 Compose 初始化；任一步失败都停止。`pnpm test:release` 独立运行，发行与扫描结果不能由普通构建通过推导。
+`verify` 按顺序执行 peer 检查、lint、typecheck、i18n、文档内容门禁、单元、API、HTTP 性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查；任一步失败都停止。
+
+[GitHub Actions CI](../../.github/workflows/ci.yml) 在冻结安装和 Chromium 安装后执行 `pnpm verify`，再检查已提交的 API 产物与数据库 Compose 初始化。本地复现这两个附加门禁：
+
+```sh
+git diff --exit-code -- apps/api/openapi packages/api-client/src/generated
+test -z "$(git ls-files --others --exclude-standard -- apps/api/openapi packages/api-client/src/generated)"
+pnpm --filter @tenaro/database test:compose
+```
+
+Docker CLI 使用非默认 context 时，Testcontainers 还需要能直接访问该 context 的 socket；必要时将 `docker context inspect --format '{{.Endpoints.docker.Host}}'` 的结果作为测试进程的 `DOCKER_HOST`。测试需要本机监听端口和容器访问权限；沙箱权限拒绝不能记为业务断言失败或通过。
+
+仓库当前 CI 不执行部署或发行。`pnpm test:release` 独立运行，发行与扫描结果不能由普通构建通过推导；实际发布按[本地发布指南](../guides/local-release.md)执行。本地 macOS 验证也不能替代远端 `ubuntu-latest` 的 Actions 结果。
 
 HTTP 性能使用现有 `vitest.config.mjs` 的 `performance` project，位于 `tests/performance`；在 API 回归后独立串行运行，避免其他测试文件负载干扰基准。S8 基准严格使用 100 组织、10000 用户、初始 100000 审计，每个端点预热 20 次后采集 200 个真实 HTTP 样本，20 个并发客户端各使用固定 IP，保留生产限流。普通目录 P95 必须小于 500ms，90 天审计小于 1000ms。测量包含响应体读取，授权、MFA、RLS、审计保持启用；外部 SMTP 不计入。环境、结果与边界见 [S8 发布验收记录](s8-release-validation.md)。
 
@@ -89,6 +101,7 @@ S2 新增 1 个 Vitest 文件、5 个真实数据库测试，见 [S2 验收记�
 ## 共享测试运行时与项目规则
 
 - `tests/setup/test-runtime.mjs` 负责生产迁移、临时 PostgreSQL、HTTP、可选 Mailpit，以及浏览器测试的 Vite 产物预览/Chromium 生命周期。资源创建后立即登记逆序释放；启动失败也释放已创建资源。每个测试文件仍拥有独立数据库。
+- Storybook 的 Vitest 浏览器配置固定最多两个测试文件并行，控制富文本与文件预览分块加载时的资源争用；整套 Story、交互断言和无障碍门禁仍全部执行。
 - `startTestApplication` 用于生产 HTTP 集成，`startBrowserApplication` 用于两个后台的真实浏览器流程。`pnpm test:e2e` 先构建 API、租户后台与平台后台，再通过 Vite preview 验收 SPA 构建产物；业务测试不依赖开发服务器的依赖预编译。浏览器代理目标归各预览实例，不改进程环境变量；浏览器测试仍串行以限制资源消耗。
 - 每个正式 HTTP fixture 独占 Docker 网络。宿主机应用使用数据库与 Redis 的映射端口；Linux API 容器使用 `containerConfig` 与 `containerNetwork` 直连同一服务，避免数据库往返经过 SSH 转发而累积延迟。OAuth 探针与故障代理仍通过 `tests/setup/container-host.mjs` 在容器启动前用 `TestContainers.exposeHostPorts` 暴露回环端口，URL 使用 `host.testcontainers.internal`，避免依赖桌面 Docker 别名。`tests/api/container-host.test.mjs` 验证宿主机回环边界，`tests/api/container-services.test.mjs` 验证独立网络中的运行角色与 Redis 连接。
 - MFA 的上游 Schema 实验继续使用 `startAuthProbeDatabase`，不混入生产迁移链。

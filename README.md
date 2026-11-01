@@ -51,6 +51,7 @@ apps/worker          核心后台任务运行时（独立 Node/BullMQ）
 packages/ui          基础 UI 与按能力分组的共享后台组件
 packages/announcements 双端共享公告业务
 packages/contracts   HTTP Schema
+packages/rich-text   富文本文档结构、校验与规范化
 packages/api-client  生成客户端
 packages/database    仅供服务端的 Schema、迁移、TenantTx
 packages/jobs        仅供服务端的任务契约、生产者与消费者
@@ -277,7 +278,7 @@ pnpm --filter storybook exec playwright install chromium
 pnpm verify
 ```
 
-`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，并额外运行 `pnpm --filter @tenaro/database test:compose`。
+`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，再检查已提交的 API 生成物与 Git 无漂移，并运行 `pnpm --filter @tenaro/database test:compose`。完整复现步骤及非默认 Docker context 的配置见[测试说明](docs/architecture/testing.md)。当前 Actions 只验证代码，不执行部署或发行。
 
 | 范围                 | 入口                                        |
 | -------------------- | ------------------------------------------- |

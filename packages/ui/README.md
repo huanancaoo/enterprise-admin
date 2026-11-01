@@ -77,6 +77,6 @@
 
 DataTable 自带文案使用翻译目录。列标题、业务状态与选项由调用方翻译；名称等租户内容直接来自 API。没有名称搜索能力的页面使用 `showSearch={false}`；使用内置搜索时，调用方将受控状态连接到 URL 与请求，不能额外添加平行的筛选栏。请求使用 `manualFiltering/manualSorting/manualPagination` 和受控分页。列宽拖拽及键盘调整遵循当前文字方向。
 
-Projects 列表示例在 `apps/tenant/src/features/projects/projects-list.stories.tsx`，由公共 Storybook 加载；它以 Router 包装生产 `ProjectsList` 并通过生成客户端调用共享 MSW。ResourceCreate/Edit/Show 随 S7 的真实操作补齐，本阶段没有通用 Resource Engine。
+Projects 列表示例在 `apps/tenant/src/features/projects/projects-list.stories.tsx`，由公共 Storybook 加载；它以 Router 包装生产 `ProjectsList` 并通过生成客户端调用共享 MSW。项目创建、详情、编辑、译文、正文、附件和删除各自在该 Feature 内维护；共享 UI 提供页面、表格和表单等组合能力，不提供通用 Resource Engine。
 
 `toolbarActions` 承载工具栏末端的导入、导出等集合操作，与列视图组成操作组；`toolbarFilters` 承载搜索和列筛选之后的常驻条件。页面级新建入口放在 `AdminPage.actions`。提供任一插槽时，即使集合为空，DataTable 也保留工具栏；无权限状态仍不展示工具栏。
