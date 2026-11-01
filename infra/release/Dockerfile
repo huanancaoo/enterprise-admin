@@ -3,7 +3,8 @@ ARG NGINX_IMAGE
 FROM ${NODE_IMAGE} AS build
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
+# 原生 CLI 安装不完整时 npm 仍可能成功退出，验证可执行后才缓存安装层。
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')" && pnpm --version
 COPY apps/api apps/api
 COPY apps/tenant apps/tenant
 COPY apps/platform apps/platform
@@ -55,7 +56,7 @@ COPY --from=build /workspace/apps/platform/dist /usr/share/nginx/html
 FROM ${NODE_IMAGE} AS worker-build
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')" && pnpm --version
 COPY apps/worker apps/worker
 COPY packages packages
 RUN --mount=type=cache,id=tenaro-pnpm,target=/pnpm/store,sharing=locked pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter worker...
