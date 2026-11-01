@@ -80,6 +80,8 @@ export default defineConfig({
     moduleResponses,
   ],
   test: {
+    // 富文本和文件预览会加载较重的分块，固定文件并发以控制浏览器资源争用。
+    maxWorkers: 2,
     browser: {
       enabled: true,
       headless: true,

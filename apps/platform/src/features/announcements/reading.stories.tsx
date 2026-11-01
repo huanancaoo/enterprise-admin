@@ -128,6 +128,8 @@ function ReadingView({
     getFileErrorMessage: String,
     onMarkError: (error) => scenario.onMarkError(position, error),
   })
+  // 场景控件和状态使用固定测试标签，不属于产品翻译目录。
+  // i18next-instrument-ignore
   return (
     <>
       <button onClick={() => void reading.query.refetch()}>
@@ -167,6 +169,7 @@ function ReadingScenario({ scenario }: { scenario: Scenario }) {
   const [visible, setVisible] = useState(true)
   const [, renderAgain] = useState(0)
   const position = scenario.positions[index]!
+  // i18next-instrument-ignore
   return (
     <>
       <div>
