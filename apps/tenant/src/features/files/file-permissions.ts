@@ -6,7 +6,7 @@ import {
 } from "@tenaro/ui/files"
 import type { FileEntryResponse } from "@tenaro/contracts"
 import { authClient } from "@/lib/auth-client"
-import type { FilePathAction } from "./use-file-path-operations"
+import type { FilePathAction } from "@tenaro/ui/files/use-file-path-operations"
 
 export type FilePermissions = {
   canReadFiles: boolean

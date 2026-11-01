@@ -1,10 +1,10 @@
 import { getOrganizationSettingsPermissionsOptions } from "@/features/organization/organization-settings-permissions"
-import { useOrganizationNavigation } from "@/hooks/use-organization-navigation"
-import { useOrganizationLocale } from "@/hooks/use-organization-locale"
+import { useOrganizationNavigation } from "@/features/organization/runtime/use-organization-navigation"
+import { useOrganizationLocale } from "@/features/organization/runtime/use-organization-locale"
 import {
   useDropStaleOrganizationQueries,
   useOrganizationWorkspace,
-} from "@/hooks/use-organization-workspace"
+} from "@/features/organization/runtime/use-organization-workspace"
 import { authClient } from "@/lib/auth-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, Outlet, useNavigate, useParams } from "@tanstack/react-router"
@@ -38,7 +38,7 @@ import { useTranslation } from "react-i18next"
 import {
   CreateOrganizationDialog,
   OrganizationUnavailable,
-} from "./organization-workspace"
+} from "../features/organization/workspace"
 import { WorkspaceActions } from "./workspace-actions"
 
 export function AdminLayout() {

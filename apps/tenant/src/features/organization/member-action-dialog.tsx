@@ -4,7 +4,7 @@ import { authClient } from "@/lib/auth-client"
 import {
   OrganizationMutationError,
   organizationWriteOptions,
-} from "@/lib/organization-mutations"
+} from "@/features/organization/organization-mutations"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"

@@ -24,8 +24,8 @@ import {
   useFilePathOperations,
   type FilePathAction,
   type FilePathBody,
-  type FilePathCommand,
-} from "./use-file-path-operations"
+  type FilePathCommand as SharedFilePathCommand,
+} from "@tenaro/ui/files/use-file-path-operations"
 
 const id = (index: number) =>
   `2ab09a98-1cfa-4b40-8c1a-${String(index).padStart(12, "0")}`
@@ -133,9 +133,9 @@ function Execution({
         }
       : sessionStorage
   )
-  const operations = useFilePathOperations({
+  const operations = useFilePathOperations<FileEntryResponse>({
     userId,
-    organizationId,
+    ownerKey: organizationId,
     storage,
     canPerform: () => true,
     submit: async (action, entryId, body, signal) => {
@@ -860,3 +860,5 @@ export const PermanentDeleteShowsActualImpact: Story = {
     )
   },
 }
+
+type FilePathCommand = SharedFilePathCommand<FileEntryResponse>

@@ -12,7 +12,7 @@ import {
   getOrganizationRoleAccess,
 } from "@tenaro/api-client"
 import { useAuthenticatedSession } from "@tenaro/ui/auth"
-import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
+import { useOrganizationAuthorization } from "@/features/organization/runtime/use-organization-authorization"
 import type { AccessCredential } from "@tenaro/contracts"
 import { permissionStatements } from "@tenaro/permissions"
 import { FormDialog, ConfirmDangerAction } from "@tenaro/ui/forms"

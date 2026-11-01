@@ -32,21 +32,18 @@ import {
   PlatformResetPasswordPage,
 } from "./App"
 import { authClient } from "./lib/auth-client"
-import { PlatformPermission } from "./features/system/permission"
+import { PlatformPermission } from "./features/system/navigation/permission"
 import {
   platformPages,
   platformNavigationModel,
-} from "./features/system/platform-pages"
+} from "./features/system/navigation/platform-pages"
 import {
   PlatformRoleEmployeesQuerySchema,
   PlatformDictionaryItemsQuerySchema,
 } from "@tenaro/contracts/platform-system"
-
 import { rejectPlatformAccess } from "./lib/platform-access-failure"
-import {
-  PlatformSchedulesPage,
-  PlatformScheduleRunsPage,
-} from "./features/schedules/pages"
+import { PlatformSchedulesPage } from "./features/schedules/schedules-page"
+import { PlatformScheduleRunsPage } from "./features/schedules/schedule-runs-page"
 import { PlatformMonitorPage } from "./features/monitor/page"
 import { PlatformSettingsPage } from "./features/settings-page"
 import { PlatformPersonalSettingsPage } from "./features/personal-settings-page"
@@ -55,10 +52,8 @@ import {
   PlatformOrganizationsPage,
   PlatformOrganizationDetailPage,
 } from "./features/organizations/pages"
-import {
-  PlatformUsersPage,
-  PlatformUserDetailPage,
-} from "./features/users/pages"
+import { PlatformUsersPage } from "./features/users/users-page"
+import { PlatformUserDetailPage } from "./features/users/user-detail-page"
 import { PlatformLoginEventsPage } from "./features/identity/login-events-page"
 import { PlatformSessionsPage } from "./features/identity/sessions-page"
 import {
@@ -66,19 +61,19 @@ import {
   PlatformEmployeeCreatePage,
   PlatformEmployeeGrantPage,
   PlatformEmployeeDetailPage,
-} from "./features/system/employees"
+} from "./features/system/employees/employees"
 import {
   PlatformRolesPage,
   PlatformRolePermissionsPage,
   PlatformRoleEmployeesPage,
-} from "./features/system/roles"
-import { PlatformDepartmentsPage } from "./features/system/tree-pages"
+} from "./features/system/roles/roles"
+import { PlatformDepartmentsPage } from "./features/system/departments/departments-page"
 import {
   PlatformPostsPage,
   PlatformDictionariesPage,
   PlatformDictionaryItemsPage,
   PlatformParametersPage,
-} from "./features/system/catalog-pages"
+} from "./features/system/catalogs/catalog-pages"
 import { PlatformHomePage } from "./features/system/platform-home-page"
 import {
   PlatformAnnouncementsRoute,

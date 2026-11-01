@@ -5,10 +5,8 @@ import {
   type LocaleSettingsTarget,
 } from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
-import {
-  OrganizationLocaleSettingsRoute,
-  PersonalLocaleSettingsRoute,
-} from "./locale-settings"
+import { PersonalLocaleSettingsRoute } from "@/features/settings/personal-settings"
+import { OrganizationLocaleSettingsRoute } from "@/features/organization/organization-locale-settings"
 
 export function LocaleSettingsStory({
   target,

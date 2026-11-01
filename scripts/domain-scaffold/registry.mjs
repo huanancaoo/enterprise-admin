@@ -157,7 +157,10 @@ export function register(path, text, input) {
       property(businessWork, "items", ast).initializer,
       `{ title: t("${d}:title"), icon: <FolderKanbanIcon />, isActive: location.page === "${d}", disabled: !currentOrganizationId || suspended, render: currentOrganizationId ? <Link {...location.link("${d}", currentOrganizationId)} /> : undefined },`
     )
-  } else if (path === "apps/tenant/src/lib/organization-location.ts") {
+  } else if (
+    path ===
+    "apps/tenant/src/features/organization/runtime/organization-location.ts"
+  ) {
     add(
       variable("organizationPages"),
       `${d}: { to: "/app/${d}/$organizationId", matches: /^\\/app\\/${d}\\//, titleKey: "${d}:title", sectionTitleKey: "organization:businessWork", preserveOnCreate: true, discardProjectSearch: true, search: { page: 1, pageSize: 20, sortBy: "createdAt", sortOrder: "desc" } },`
@@ -196,7 +199,7 @@ export const integrationPaths = [
   "packages/i18n/scripts/check-catalogs.mjs",
   "apps/tenant/src/router.tsx",
   "apps/tenant/src/components/admin-layout.tsx",
-  "apps/tenant/src/lib/organization-location.ts",
+  "apps/tenant/src/features/organization/runtime/organization-location.ts",
   "apps/tenant/src/features/organization/roles-route.tsx",
   "packages/database/test/database.test.ts",
   "packages/contracts/src/index.ts",

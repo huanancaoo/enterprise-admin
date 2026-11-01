@@ -1,26 +1,13 @@
-import { PlatformExportButton } from "../tasks/task-actions"
-import { useMemo, useRef, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import {
   Link,
+  functionalUpdate,
   useNavigate,
   useParams,
   useRouteContext,
   useSearch,
 } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
-import { z } from "zod"
-import { ConfirmDangerAction } from "@tenaro/ui/forms"
-import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  PermissionDeniedState,
-} from "@tenaro/ui/feedback"
-import { AdminPage } from "@tenaro/ui/layout"
-import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
-import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
   ApiClientError,
   resumePlatformOrganization,
@@ -34,18 +21,18 @@ import {
 } from "@tenaro/contracts/platform"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { ArrowLeftIcon } from "lucide-react"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { Badge } from "@tenaro/ui/components/badge"
-import { Card, CardContent, CardHeader } from "@tenaro/ui/components/card"
 import { Button, buttonVariants } from "@tenaro/ui/components/button"
-import { Input } from "@tenaro/ui/components/input"
-import { Textarea } from "@tenaro/ui/components/textarea"
+import { Card, CardContent, CardHeader } from "@tenaro/ui/components/card"
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
 } from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import { Textarea } from "@tenaro/ui/components/textarea"
 import {
   DataTable,
   DataTableColumnHeader,
@@ -53,9 +40,22 @@ import {
   getDataTableQueryStatus,
   getPaginationSearch,
 } from "@tenaro/ui/data-table"
-import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PermissionDeniedState,
+} from "@tenaro/ui/feedback"
+import { ConfirmDangerAction } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
+import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
+import { ArrowLeftIcon } from "lucide-react"
+import { useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { z } from "zod"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
-
+import { OrganizationStoragePolicy } from "../storage-policy/organization-storage-policy"
+import { PlatformExportButton } from "../tasks/task-actions"
 import {
   platformOrganizationQueries,
   usePlatformOrganizationChanges,
@@ -197,21 +197,18 @@ export function PlatformOrganizationsPage() {
           })
         }
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           void navigate({ search: { ...search, page: 1, q: q || undefined } })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const value = next.find((filter) => filter.id === "status")?.value
           const status =
             PlatformOrganizationQuerySchema.shape.status.parse(value)
           void navigate({ search: { ...search, page: 1, status } })
         }}
         onSortingChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(sorting) : updater
+          const next = functionalUpdate(updater, sorting)
           const sort = next[0]
           void navigate({
             search: {

@@ -7,14 +7,3 @@ export type WorkspaceRouterContext = {
   queryClient: QueryClient
   locale: SupportedLocale
 }
-
-export function createSessionQueryClient() {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        // 管理端以服务器为事实来源；翻页用 placeholderData 保留上一页，不靠拉长 staleTime。
-        staleTime: 0,
-      },
-    },
-  })
-}

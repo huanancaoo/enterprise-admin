@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { startTestApplication } from "../setup/test-runtime.mjs"
 import { signUpVerified } from "../setup/complete-signup.mjs"
-import { platformPages } from "../../apps/platform/src/features/system/platform-pages.ts"
+import { platformPages } from "../../apps/platform/src/features/system/navigation/platform-pages.ts"
 
 describe("fixed platform pages and removed menu endpoints", () => {
   const origin = "http://localhost:3201"

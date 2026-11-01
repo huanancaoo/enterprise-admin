@@ -1,9 +1,10 @@
-import { AdminPage } from "@tenaro/ui/layout"
-import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
+import {
+  functionalUpdate,
+  useNavigate,
+  useSearch,
+} from "@tanstack/react-router"
 import { listMyLoginEvents } from "@tenaro/api-client"
 import {
   LoginLogsPageSchema,
@@ -12,19 +13,22 @@ import {
   type PersonalLoginLogsQuery,
 } from "@tenaro/contracts/identity-management"
 import {
+  LoginEventTimeFilterField,
   useAuthenticatedSession,
   useLoginEventColumns,
-  utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
-  LoginEventTimeFilterField,
+  utcDateTimeFilterValues,
 } from "@tenaro/ui/auth"
+import { Button } from "@tenaro/ui/components/button"
+import { FieldGroup } from "@tenaro/ui/components/field"
 import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
 } from "@tenaro/ui/data-table"
-import { Button } from "@tenaro/ui/components/button"
-import { FieldGroup } from "@tenaro/ui/components/field"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useEffect, useMemo } from "react"
+import { useTranslation } from "react-i18next"
 
 const loginColumns = createDataTableColumnHelper<LoginLog>()
 const EMPTY_LOGS: LoginLog[] = []
@@ -171,8 +175,7 @@ export function PersonalLoginEventsRoute() {
           </filtersForm.Subscribe>
         }
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const method = next.find((filter) => filter.id === "method")?.value
           const result = next.find((filter) => filter.id === "result")?.value
           void navigate({
@@ -186,8 +189,7 @@ export function PersonalLoginEventsRoute() {
         }}
         onResetFilters={() => void navigate({ search: { page: 1, pageSize } })}
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+          const next = functionalUpdate(updater, pagination)
           void navigate({
             search: {
               ...search,

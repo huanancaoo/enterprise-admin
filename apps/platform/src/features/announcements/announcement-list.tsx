@@ -27,7 +27,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@tenaro/ui/components/select"
-
 import type {
   AnnouncementSummary,
   AnnouncementQuery,

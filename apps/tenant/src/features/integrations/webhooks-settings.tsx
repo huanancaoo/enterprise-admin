@@ -58,7 +58,7 @@ import {
   TableRow,
 } from "@tenaro/ui/components/table"
 import { authClient } from "@/lib/auth-client"
-import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
+import { useOrganizationAuthorization } from "@/features/organization/runtime/use-organization-authorization"
 
 type Endpoint = ReturnType<typeof WebhookSchema.parse>
 type WebhookEventType = ReturnType<typeof WebhookEventTypeSchema.parse>

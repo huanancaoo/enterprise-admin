@@ -1,22 +1,48 @@
-import { PlatformExportButton } from "../tasks/task-actions"
-import { useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { useNavigate, useRouteContext, useSearch } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
-import { z } from "zod"
+import {
+  functionalUpdate,
+  useNavigate,
+  useRouteContext,
+  useSearch,
+} from "@tanstack/react-router"
 import {
   ApiClientError,
   getPlatformAuditEvent,
   listPlatformAuditEvents,
 } from "@tenaro/api-client"
 import {
-  PlatformAuditQuerySchema,
-  PlatformAuditPageSchema,
   PlatformAuditEventSchema,
-  type PlatformAuditQuery,
+  PlatformAuditPageSchema,
+  PlatformAuditQuerySchema,
   type PlatformAuditEvent,
+  type PlatformAuditQuery,
 } from "@tenaro/contracts/platform"
+import { createFormatter } from "@tenaro/i18n"
+import { useUiLocale } from "@tenaro/i18n/react"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { Badge } from "@tenaro/ui/components/badge"
+import { Button } from "@tenaro/ui/components/button"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@tenaro/ui/components/dialog"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@tenaro/ui/components/field"
+import { Input } from "@tenaro/ui/components/input"
+import {
+  DataTable,
+  createDataTableColumnHelper,
+  getDataTableQueryStatus,
+} from "@tenaro/ui/data-table"
 import {
   ErrorState,
   LoadingState,
@@ -24,34 +50,13 @@ import {
   PermissionDeniedState,
 } from "@tenaro/ui/feedback"
 import { AdminPage } from "@tenaro/ui/layout"
-import { useAuthenticatedSession } from "@tenaro/ui/auth"
-import { createFormatter } from "@tenaro/i18n"
-import { useUiLocale } from "@tenaro/i18n/react"
-import { Badge } from "@tenaro/ui/components/badge"
-import { Button } from "@tenaro/ui/components/button"
-import { Input } from "@tenaro/ui/components/input"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@tenaro/ui/components/field"
-import {
-  DataTable,
-  createDataTableColumnHelper,
-  getDataTableQueryStatus,
-} from "@tenaro/ui/data-table"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "@tenaro/ui/components/dialog"
-import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
+import { useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { z } from "zod"
 import { OrganizationCombobox } from "../../components/organization-combobox"
 import { UserCombobox } from "../../components/user-combobox"
+import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
+import { PlatformExportButton } from "../tasks/task-actions"
 
 const optionalText = <T extends z.ZodType<string, string>>(schema: T) =>
   z
@@ -543,17 +548,13 @@ function AuditWorkspace({ search }: { search: PlatformAuditQuery }) {
           />
         }
         onGlobalFilterChange={(updater) => {
-          const value =
-            typeof updater === "function"
-              ? updater(search.eventCode ?? "")
-              : updater
+          const value = functionalUpdate(updater, search.eventCode ?? "")
           void navigate({
             search: { ...search, page: 1, eventCode: value || undefined },
           })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const result = PlatformAuditQuerySchema.shape.result.parse(
             next.find((filter) => filter.id === "result")?.value
           )
@@ -563,8 +564,7 @@ function AuditWorkspace({ search }: { search: PlatformAuditQuery }) {
           void navigate({ search: { page: 1, pageSize: search.pageSize } })
         }
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+          const next = functionalUpdate(updater, pagination)
           // 翻页沿用数据库解析的窗口及其精度。
           void navigate({
             search: {

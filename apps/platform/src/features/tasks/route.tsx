@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { PlatformTasksPage } from "./pages"
+import { PlatformTasksPage } from "./tasks-page"
 export function PlatformTasksRoute() {
   const search = useSearch({ from: "/platform/tasks" })
   const navigate = useNavigate({ from: "/platform/tasks" })

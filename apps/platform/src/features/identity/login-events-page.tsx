@@ -1,33 +1,25 @@
-import { AdminPage } from "@tenaro/ui/layout"
-import { PlatformExportButton } from "../tasks/task-actions"
-import { useEffect, useMemo } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { useNavigate, useRouteContext, useSearch } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
+import {
+  functionalUpdate,
+  useNavigate,
+  useRouteContext,
+  useSearch,
+} from "@tanstack/react-router"
 import { listPlatformLoginEvents } from "@tenaro/api-client"
 import {
-  PlatformLoginLogsPageSchema,
   LoginLogsQuerySchema,
-  type PlatformLoginLog,
+  PlatformLoginLogsPageSchema,
   type LoginLogsQuery,
+  type PlatformLoginLog,
 } from "@tenaro/contracts"
 import {
+  LoginEventTimeFilterField,
   useAuthenticatedSession,
   useLoginEventColumns,
-  utcDateTimeFilterValues,
   utcDateTimeFilterQuery,
-  LoginEventTimeFilterField,
+  utcDateTimeFilterValues,
 } from "@tenaro/ui/auth"
-import {
-  DataTable,
-  createDataTableColumnHelper,
-  getDataTableQueryStatus,
-  getPaginationSearch,
-} from "@tenaro/ui/data-table"
-import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
-import { UserCombobox } from "../../components/user-combobox"
-import { PlatformPasswordLoginLock } from "../users/password-login-lock"
 import { Button } from "@tenaro/ui/components/button"
 import {
   Field,
@@ -35,6 +27,19 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@tenaro/ui/components/field"
+import {
+  DataTable,
+  createDataTableColumnHelper,
+  getDataTableQueryStatus,
+  getPaginationSearch,
+} from "@tenaro/ui/data-table"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useEffect, useMemo } from "react"
+import { useTranslation } from "react-i18next"
+import { UserCombobox } from "../../components/user-combobox"
+import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
+import { PlatformExportButton } from "../tasks/task-actions"
+import { PlatformPasswordLoginLock } from "../users/password-login-lock"
 
 const loginColumns = createDataTableColumnHelper<PlatformLoginLog>()
 const EMPTY_LOGS: PlatformLoginLog[] = []
@@ -273,13 +278,11 @@ export function PlatformLoginEventsPage() {
           </filtersForm.Subscribe>
         }
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           void navigate({ search: { ...search, q: q || undefined, page: 1 } })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(filters) : updater
+          const next = functionalUpdate(updater, filters)
           const method = next.find((filter) => filter.id === "method")?.value
           const result = next.find((filter) => filter.id === "result")?.value
           void navigate({

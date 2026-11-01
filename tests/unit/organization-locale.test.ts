@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { SupportedLocale } from "@tenaro/i18n"
-import { getOrganizationLocale } from "../../apps/tenant/src/lib/organization-locale"
+import { getOrganizationLocale } from "../../apps/tenant/src/features/organization/runtime/organization-locale"
 
 function workspace(initial: SupportedLocale = "zh-CN") {
   const runtime = {

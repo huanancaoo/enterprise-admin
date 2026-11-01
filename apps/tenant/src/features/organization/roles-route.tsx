@@ -1,21 +1,21 @@
-import {
-  DataTable,
-  createDataTableColumnHelper,
-  getDataTableQueryStatus,
-} from "@tenaro/ui/data-table"
-import type { OrganizationRoleDirectoryItem } from "@tenaro/contracts"
 import { getRoleDirectoryOptions } from "@/features/organization/organization-directories"
-import { useEffect, useMemo, useRef, useState } from "react"
-import { useParams, useSearch, useNavigate } from "@tanstack/react-router"
+import {
+  getOrganizationRoleAccessOptions,
+  organizationRolesKey,
+} from "@/features/organization/organization-roles"
+import { authClient } from "@/lib/auth-client"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { useTranslation } from "react-i18next"
-import type { TFunction } from "@tenaro/i18n"
-import * as z from "zod"
-import { ErrorState, PermissionDeniedState } from "@tenaro/ui/feedback"
-import { FormDialog } from "@tenaro/ui/forms"
-import { AdminPage } from "@tenaro/ui/layout"
+import {
+  functionalUpdate,
+  useNavigate,
+  useParams,
+  useSearch,
+} from "@tanstack/react-router"
 import { ApiClientError } from "@tenaro/api-client"
+import type { OrganizationRoleDirectoryItem } from "@tenaro/contracts"
+import type { TFunction } from "@tenaro/i18n"
+import { builtInOrganizationRoleKeys } from "@tenaro/permissions"
 import { authErrorMessage } from "@tenaro/ui/auth"
 import { Badge } from "@tenaro/ui/components/badge"
 import { Button } from "@tenaro/ui/components/button"
@@ -28,13 +28,18 @@ import {
   FieldLabel,
 } from "@tenaro/ui/components/field"
 import { Input } from "@tenaro/ui/components/input"
-import { builtInOrganizationRoleKeys } from "@tenaro/permissions"
-import { authClient } from "@/lib/auth-client"
-import { RoleActionDialog, type RoleAction } from "./role-action-dialog"
 import {
-  getOrganizationRoleAccessOptions,
-  organizationRolesKey,
-} from "@/features/organization/organization-roles"
+  DataTable,
+  createDataTableColumnHelper,
+  getDataTableQueryStatus,
+} from "@tenaro/ui/data-table"
+import { ErrorState, PermissionDeniedState } from "@tenaro/ui/feedback"
+import { FormDialog } from "@tenaro/ui/forms"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
+import * as z from "zod"
+import { RoleActionDialog, type RoleAction } from "./role-action-dialog"
 
 const rolesPath = "/app/organizations/$organizationId/roles"
 type RoleTranslation = TFunction<["organization", "common", "auth"]>
@@ -410,13 +415,11 @@ export function RolesRoute() {
         searchPlaceholder={t("organization:searchRoles")}
         searchMaxLength={120}
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           void navigate({ search: { ...search, page: 1, q: q || undefined } })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const kind = next.find((filter) => filter.id === "builtIn")?.value
           void navigate({
             search: {
@@ -427,9 +430,7 @@ export function RolesRoute() {
           })
         }}
         onSortingChange={(updater) => {
-          const next = (
-            typeof updater === "function" ? updater(sorting) : updater
-          )[0]
+          const next = functionalUpdate(updater, sorting)[0]
           void navigate({
             search: {
               ...search,
@@ -440,8 +441,7 @@ export function RolesRoute() {
           })
         }}
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+          const next = functionalUpdate(updater, pagination)
           void navigate({
             search: {
               ...search,

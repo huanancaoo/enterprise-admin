@@ -12,7 +12,7 @@ import {
   useLocation,
 } from "@tanstack/react-router"
 import { AppShell } from "@tenaro/ui/layout"
-import { usePlatformNavigation } from "./features/system/use-platform-navigation"
+import { usePlatformNavigation } from "./features/system/navigation/use-platform-navigation"
 import {
   AuthenticatedSessionProvider,
   CredentialsPage,
@@ -36,7 +36,7 @@ import {
 } from "@tenaro/ui/components/breadcrumb"
 import { Button } from "@tenaro/ui/components/button"
 import { authClient } from "./lib/auth-client"
-import { PlatformAnnouncementEntry } from "./features/announcements/pages"
+import { PlatformAnnouncementEntry } from "./features/announcements/inbox-pages"
 
 export function App() {
   // 同账号资料变化不会重跑 root route；头像必须跟随原生 Session 的当前 User 投影。

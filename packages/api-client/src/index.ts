@@ -74,10 +74,7 @@ export {
   dropOrganizationQueries,
 } from "./query/organizations"
 export { getWorkspaceOrganizationsOptions } from "./query/workspace"
-export {
-  useProjectsList,
-  getProjectsListOptions,
-} from "./query/use-projects-list"
+export { getProjectsListOptions } from "./query/project-list"
 export { getProjectDetailOptions } from "./query/project-detail"
 export { getProjectTranslationOptions } from "./query/project-translation"
 export {

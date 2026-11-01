@@ -4,13 +4,12 @@ import {
 } from "@/features/organization/organization-audit"
 import { useForm } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage } from "@tenaro/ui/layout"
 import {
-  DataTable,
-  createDataTableColumnHelper,
-  getDataTableQueryStatus,
-} from "@tenaro/ui/data-table"
+  functionalUpdate,
+  useNavigate,
+  useParams,
+  useSearch,
+} from "@tanstack/react-router"
 import { ApiClientError } from "@tenaro/api-client"
 import {
   AuditEventsQuerySchema,
@@ -35,6 +34,12 @@ import {
   FieldLabel,
 } from "@tenaro/ui/components/field"
 import { Input } from "@tenaro/ui/components/input"
+import {
+  DataTable,
+  createDataTableColumnHelper,
+  getDataTableQueryStatus,
+} from "@tenaro/ui/data-table"
+import { AdminPage } from "@tenaro/ui/layout"
 import { XIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -490,17 +495,13 @@ function AuditWorkspace({
           />
         }
         onGlobalFilterChange={(updater) => {
-          const value =
-            typeof updater === "function"
-              ? updater(search.eventCode ?? "")
-              : updater
+          const value = functionalUpdate(updater, search.eventCode ?? "")
           void navigate({
             search: { ...search, page: 1, eventCode: value || undefined },
           })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const result = AuditEventsQuerySchema.shape.result.parse(
             next.find((filter) => filter.id === "result")?.value
           )
@@ -510,8 +511,7 @@ function AuditWorkspace({
           void navigate({ search: { page: 1, pageSize: search.pageSize } })
         }
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+          const next = functionalUpdate(updater, pagination)
           // 翻页沿用服务端确定的时间窗口，查询条件变化时则回到第一页。
           void navigate({
             search: {

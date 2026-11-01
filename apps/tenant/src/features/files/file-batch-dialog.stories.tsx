@@ -17,7 +17,10 @@ import {
 import { Button } from "@tenaro/ui/components/button"
 import { FileBatchDialog } from "@tenaro/ui/files/file-batch-dialog"
 import { FileBatchResults } from "@tenaro/ui/files/file-batch-results"
-import { useFileBatch, type FileBatchPorts } from "./use-file-batch"
+import {
+  useFileBatch,
+  type FileBatchPorts,
+} from "@tenaro/ui/files/use-file-batch"
 import { fileBatchRecordKey } from "@tenaro/ui/files/file-batch-records"
 
 const id = (value: number) =>

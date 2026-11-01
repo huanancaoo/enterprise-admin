@@ -7,15 +7,16 @@
 应用启动时配置公开 API origin；同源部署可使用 `window.location.origin`。浏览器请求统一携带会话凭据，Node 测试可通过 `getHeaders` 提供测试会话。
 
 ```ts
-import { configureApiClient, useProjectsList } from "@tenaro/api-client"
+import { useQuery } from "@tanstack/react-query"
+import { configureApiClient, getProjectsListOptions } from "@tenaro/api-client"
 
 configureApiClient({ baseUrl: window.location.origin })
 
 // organizationId 与列表参数来自 Router，locale 来自 UI i18next 状态。
-const query = useProjectsList(organizationId, params, locale)
+const query = useQuery(getProjectsListOptions(organizationId, params, locale))
 ```
 
-`useProjectsList` 调用 Orval 生成的 hook。`getProjectsListOptions` 供 Query Client/Router loader 使用；两者都要求明确的 `zh-CN`、`en-US` 或 `ar`，并将同一个 locale 快照传入 Query Key 和 Accept-Language。生成 hook 的 Query Key 经 Orval 配置调用 `projectKeys`，不按用户增加首版不存在的数据范围。
+`getProjectsListOptions` 组合 Orval 生成的查询选项，供标准 `useQuery`、Query Client 与 Router loader 使用，并要求明确的 `zh-CN`、`en-US` 或 `ar`，并将同一个 locale 快照传入 Query Key 和 Accept-Language。生成 hook 的 Query Key 经 Orval 配置调用 `projectKeys`，不按用户增加首版不存在的数据范围。
 
 列表 key 包含组织、规范化查询条件和请求语言，详情 key 包含组织、资源 ID 和请求语言。`projectKeys.all(organizationId)` 用于组织内 Projects 的失效前缀。详情 API 与页面操作在 S7 交付。
 

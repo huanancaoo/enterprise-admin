@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { GalleryVerticalEnd } from "lucide-react"
 import { useDocumentTitle } from "../workspace/use-document-title"
-import { LocaleSwitcher } from "../workspace/workspace"
+import { LocaleSwitcher } from "../workspace/locale-switcher"
 
 export function AuthPageShell({
   title,

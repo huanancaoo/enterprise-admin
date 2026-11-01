@@ -23,12 +23,12 @@ import {
   PlatformEmployeeCreatePage,
   PlatformEmployeeGrantPage,
   PlatformEmployeeDetailPage,
-} from "./employees"
+} from "./employees/employees"
 import {
   PlatformRolesPage,
   PlatformRolePermissionsPage,
   PlatformRoleEmployeesPage,
-} from "./roles"
+} from "./roles/roles"
 import { authClient } from "../../lib/auth-client"
 
 export type EmployeeRoleStoryPage =

@@ -1,10 +1,11 @@
-import { AdminPage } from "@tenaro/ui/layout"
-import { PlatformExportButton } from "../tasks/task-actions"
-import { useEffect, useMemo, useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { useNavigate, useRouteContext, useSearch } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
+import {
+  functionalUpdate,
+  useNavigate,
+  useRouteContext,
+  useSearch,
+} from "@tanstack/react-router"
 import { listPlatformSessions, revokePlatformSession } from "@tenaro/api-client"
 import {
   PlatformSessionsPageSchema,
@@ -12,20 +13,10 @@ import {
   SessionRevokeResultSchema,
   type PlatformSession,
 } from "@tenaro/contracts/identity-management"
-import { useAuthenticatedSession } from "@tenaro/ui/auth"
-import {
-  DataTable,
-  DataTableColumnHeader,
-  createDataTableColumnHelper,
-  getDataTableQueryStatus,
-  getPaginationSearch,
-} from "@tenaro/ui/data-table"
-import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
-import { UserCombobox } from "../../components/user-combobox"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
+import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { Button } from "@tenaro/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@tenaro/ui/components/field"
 import {
   Dialog,
   DialogClose,
@@ -35,6 +26,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@tenaro/ui/components/dialog"
+import { Field, FieldError, FieldLabel } from "@tenaro/ui/components/field"
+import {
+  DataTable,
+  DataTableColumnHeader,
+  createDataTableColumnHelper,
+  getDataTableQueryStatus,
+  getPaginationSearch,
+} from "@tenaro/ui/data-table"
+import { AdminPage } from "@tenaro/ui/layout"
+import { useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { UserCombobox } from "../../components/user-combobox"
+import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
+import { PlatformExportButton } from "../tasks/task-actions"
 
 const sessionColumns = createDataTableColumnHelper<PlatformSession>()
 const EMPTY_SESSIONS: PlatformSession[] = []
@@ -289,8 +294,7 @@ export function PlatformSessionsPage() {
           </filtersForm.Subscribe>
         }
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           void navigate({ search: { ...search, q: q || undefined, page: 1 } })
         }}
         onResetFilters={() =>

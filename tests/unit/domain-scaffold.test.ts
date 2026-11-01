@@ -128,7 +128,10 @@ describe("business domain scaffold", { timeout: 30_000 }, () => {
     ).toBeLessThan(layout.indexOf('label: t("organization:management")'))
     const { getOrganizationLocation } = await import(
       /* @vite-ignore */ pathToFileURL(
-        join(directory, "apps/tenant/src/lib/organization-location.ts")
+        join(
+          directory,
+          "apps/tenant/src/features/organization/runtime/organization-location.ts"
+        )
       ).href
     )
     const location = getOrganizationLocation({

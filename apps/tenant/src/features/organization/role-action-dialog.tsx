@@ -16,7 +16,7 @@ import { authClient } from "@/lib/auth-client"
 import {
   OrganizationMutationError,
   organizationWriteOptions,
-} from "@/lib/organization-mutations"
+} from "@/features/organization/organization-mutations"
 import type {
   OrganizationRole,
   RolePermission,

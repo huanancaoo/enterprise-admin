@@ -6,12 +6,9 @@ export {
   DeviceAccountSwitcher,
 } from "./device-session-menu"
 export { TotpChallengePage } from "./totp-challenge-page"
-export {
-  AuthGate,
-  CredentialsPage,
-  AuthenticatedSessionProvider,
-} from "./auth-session"
-export { createSessionQueryClient } from "./workspace-router"
+export { AuthGate } from "./auth-gate"
+export { CredentialsPage } from "./credentials-page"
+export { AuthenticatedSessionProvider } from "./authenticated-session-provider"
 export type { WorkspaceRouterContext } from "./workspace-router"
 export { useAuthenticatedSession } from "./authenticated-session"
 export type { AuthenticatedSession } from "./authenticated-session"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { getOrganizationLocation } from "../../apps/tenant/src/lib/organization-location"
+import { getOrganizationLocation } from "../../apps/tenant/src/features/organization/runtime/organization-location"
 
 const search = {
   page: 3,

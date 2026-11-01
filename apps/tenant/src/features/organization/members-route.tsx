@@ -6,23 +6,27 @@ import {
 } from "@/features/organization/organization-directory"
 import { authClient } from "@/lib/auth-client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
-import { AdminPage } from "@tenaro/ui/layout"
-import { PersonalAvatar } from "@tenaro/ui/auth"
-import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
-  createDataTableColumnHelper,
-  DataTable,
-  getDataTableQueryStatus,
-} from "@tenaro/ui/data-table"
+  functionalUpdate,
+  useNavigate,
+  useParams,
+  useSearch,
+} from "@tanstack/react-router"
 import {
   getOrganizationAccessOptions,
   organizationKeys,
 } from "@tenaro/api-client"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
+import { PersonalAvatar, useAuthenticatedSession } from "@tenaro/ui/auth"
 import { Badge } from "@tenaro/ui/components/badge"
 import { Button } from "@tenaro/ui/components/button"
+import {
+  createDataTableColumnHelper,
+  DataTable,
+  getDataTableQueryStatus,
+} from "@tenaro/ui/data-table"
+import { AdminPage } from "@tenaro/ui/layout"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { TenantExportButton } from "../tasks/tenant-export-button"
@@ -283,13 +287,11 @@ export function MembersRoute() {
           </>
         }
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           void navigate({ search: { ...search, page: 1, q: q || undefined } })
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const role = next.find((filter) => filter.id === "role")?.value
           void navigate({
             search: {
@@ -300,9 +302,7 @@ export function MembersRoute() {
           })
         }}
         onSortingChange={(updater) => {
-          const next = (
-            typeof updater === "function" ? updater(sorting) : updater
-          )[0]
+          const next = functionalUpdate(updater, sorting)[0]
           void navigate({
             search: {
               ...search,
@@ -313,8 +313,7 @@ export function MembersRoute() {
           })
         }}
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
+          const next = functionalUpdate(updater, pagination)
           void navigate({
             search: {
               ...search,

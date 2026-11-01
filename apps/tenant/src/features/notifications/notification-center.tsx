@@ -21,7 +21,7 @@ import { DataTable, createDataTableColumnHelper } from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
 import { Badge } from "@tenaro/ui/components/badge"
 import { NotificationPreferencesSettings } from "./notification-preferences"
-import { useOrganizationAuthorization } from "@/hooks/use-organization-authorization"
+import { useOrganizationAuthorization } from "@/features/organization/runtime/use-organization-authorization"
 
 type Props = {
   organizationId: string

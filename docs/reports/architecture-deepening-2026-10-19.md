@@ -19,7 +19,7 @@
 ## 四项结果
 
 1. **平台页面登记 module**：[platform-pages.ts](../../apps/platform/src/features/system/platform-pages.ts) 持有已注册页面的路径、查询 Schema、默认查询及读取权限；导航、首页、当前位置与路由共用登记。图标解析包含数据库已有的 `Clock`。持久菜单继续决定名称、层级、排序及隐藏状态，数据库固定函数仍是授权来源。隐藏页面及 iframe 可直达，隐藏祖先和空目录不占可见导航。
-2. **组织位置 module**：[organization-location.ts](../../apps/tenant/src/lib/organization-location.ts) 集中位置识别、标题、布局、链接和目标；[导航 hook](../../apps/tenant/src/hooks/use-organization-navigation.ts) 承担语言保护与原生组织写入时序。切换失败保留原位置；停用组织可进入不可用页面但不写入活跃组织。创建组织和切换组织保留各自原落点规则。脚手架改为登记该 module，删除原角色路径函数及对应实现型测试。
+2. **组织位置 module**：[organization-location.ts](../../apps/tenant/src/features/organization/runtime/organization-location.ts) 集中位置识别、标题、布局、链接和目标；[导航 hook](../../apps/tenant/src/features/organization/runtime/use-organization-navigation.ts) 承担语言保护与原生组织写入时序。切换失败保留原位置；停用组织可进入不可用页面但不写入活跃组织。创建组织和切换组织保留各自原落点规则。脚手架改为登记该 module，删除原角色路径函数及对应实现型测试。
 3. **邀请创建 module**：[invitation-command.ts](../../packages/database/src/invitation-command.ts) 保证邀请、配额、成功操作日志和投递意图共同提交。原生入口只安排提交后发送，批量入口不再重复写投递意图。SMTP 留在事务外，手动重发仍保留冷却、原到期时间和发送结果未知时不自动重试的规则。
 4. **平台用户读取 module**：[user-queries.ts](../../apps/platform/src/features/users/user-queries.ts) 持有列表、候选目录、普通详情读取及创建、改名/启停、解锁后的刷新责任。先取消旧读取，再更新共享详情并使相关读取失效，已选标签与账号页面共用普通详情。组织 Combobox 和敏感资料读取保持独立。
 

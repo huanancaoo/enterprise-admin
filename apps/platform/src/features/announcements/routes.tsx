@@ -1,12 +1,14 @@
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import {
   PlatformAnnouncementsPage,
-  PlatformAnnouncementEditPage,
+  PlatformAnnouncementReadersPage,
   PlatformAnnouncementPreviewPage,
+} from "./management-pages"
+import { PlatformAnnouncementEditPage } from "./editing-page"
+import {
   PlatformAnnouncementInboxPage,
   PlatformAnnouncementReadPage,
-  PlatformAnnouncementReadersPage,
-} from "./pages"
+} from "./inbox-pages"
 export function PlatformAnnouncementsRoute() {
   const search = useSearch({ from: "/platform/announcements" })
   const navigate = useNavigate()

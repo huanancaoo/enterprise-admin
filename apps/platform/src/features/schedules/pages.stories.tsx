@@ -23,8 +23,9 @@ import {
   type ScheduleScenario,
 } from "@tenaro/mocks"
 import { authClient } from "../../lib/auth-client"
-import { PlatformSchedulesPage, PlatformScheduleRunsPage } from "./pages"
-import { PlatformPermission } from "../system/permission"
+import { PlatformSchedulesPage } from "./schedules-page"
+import { PlatformScheduleRunsPage } from "./schedule-runs-page"
+import { PlatformPermission } from "../system/navigation/permission"
 
 function SchedulesStory({
   readOnly = false,

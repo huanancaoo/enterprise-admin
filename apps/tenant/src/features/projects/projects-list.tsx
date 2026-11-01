@@ -1,26 +1,25 @@
-import { ProjectExchangeActions } from "./project-exchange"
-import { useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { Link } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
+import { Link, functionalUpdate } from "@tanstack/react-router"
 import { ApiClientError, getProjectsListOptions } from "@tenaro/api-client"
+import { type BusinessTask } from "@tenaro/contracts/framework-capabilities"
 import {
   ProjectStatusSchema,
   type ProjectListQuery,
   type ProjectResponse,
 } from "@tenaro/contracts/projects"
-import { type BusinessTask } from "@tenaro/contracts/framework-capabilities"
 import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { AdminPage } from "@tenaro/ui/layout"
+import { Badge } from "@tenaro/ui/components/badge"
 import {
   DataTable,
   DataTableColumnHeader,
   createDataTableColumnHelper,
   type DataTableStatus,
 } from "@tenaro/ui/data-table"
-import { Badge } from "@tenaro/ui/components/badge"
-
+import { AdminPage } from "@tenaro/ui/layout"
+import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
+import { ProjectExchangeActions } from "./project-exchange"
 import { ProjectCreate } from "./project-create"
 
 const columnsHelper = createDataTableColumnHelper<ProjectResponse>()
@@ -176,8 +175,7 @@ export function ProjectsList({
           sorting,
         }}
         onGlobalFilterChange={(updater) => {
-          const value =
-            typeof updater === "function" ? updater(search.name ?? "") : updater
+          const value = functionalUpdate(updater, search.name ?? "")
           const name = typeof value === "string" ? value.trim() : ""
           onSearchChange((current) => ({
             ...current,
@@ -186,8 +184,7 @@ export function ProjectsList({
           }))
         }}
         onColumnFiltersChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(columnFilters) : updater
+          const next = functionalUpdate(updater, columnFilters)
           const value = next.find((filter) => filter.id === "status")?.value
           onSearchChange((current) => ({
             ...current,
@@ -203,8 +200,7 @@ export function ProjectsList({
             pageIndex: search.page - 1,
             pageSize: search.pageSize,
           }
-          const next =
-            typeof updater === "function" ? updater(previous) : updater
+          const next = functionalUpdate(updater, previous)
           onSearchChange((current) => ({
             ...current,
             page: next.pageSize === current.pageSize ? next.pageIndex + 1 : 1,
@@ -212,8 +208,7 @@ export function ProjectsList({
           }))
         }}
         onSortingChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(sorting) : updater
+          const next = functionalUpdate(updater, sorting)
           const sort = next[0]
           onSearchChange((current) => ({
             ...current,

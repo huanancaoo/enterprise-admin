@@ -19,7 +19,7 @@ import { ProjectEdit } from "./project-edit"
 import { ProjectDelete } from "./project-delete"
 
 const ProjectContent = lazy(() =>
-  import("./project-content").then((module) => ({
+  import("./content/project-content").then((module) => ({
     default: module.ProjectContent,
   }))
 )

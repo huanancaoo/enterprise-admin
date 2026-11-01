@@ -10,9 +10,9 @@ import {
 } from "@tenaro/mocks"
 import { Button } from "@tenaro/ui/components/button"
 import { useUiLocale } from "@tenaro/i18n/react"
-import { ProjectFileEditor } from "../projects/project-file-editor"
+import { ProjectFileEditor } from "../projects/content/project-file-editor"
 import { FileDownloadButton, type FileContentTarget } from "./file-content"
-import { createProjectFilePorts } from "../projects/project-content-ports"
+import { createProjectFilePorts } from "../projects/content/project-content-ports"
 
 const target: FileContentTarget = {
   file: { ...filePickerImage, name: "stale-page-name.bin" },

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   platformNavigationModel,
   platformPages,
-} from "../../apps/platform/src/features/system/platform-pages"
+} from "../../apps/platform/src/features/system/navigation/platform-pages"
 
 const allPermissions = Object.values(platformPages).map(
   (page) => page.permission

@@ -5,7 +5,7 @@ import {
 } from "@tenaro/ui/files"
 import type { FileEntryResponse, FolderResponse } from "@tenaro/contracts"
 import { fileKeys } from "./file-queries"
-import { createFileBatchPorts } from "./use-file-batch"
+import { createFileBatchPorts } from "./batch-ports"
 import {
   getFileEntry,
   getFileEntryImpact,

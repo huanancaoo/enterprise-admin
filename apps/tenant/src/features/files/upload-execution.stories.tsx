@@ -29,7 +29,10 @@ import {
   saveUploadRecords,
   uploadRecordKey,
 } from "@tenaro/ui/files/upload-records"
-import { useUploadQueue, type FileUploadTarget } from "./use-upload-queue"
+import {
+  useUploadQueue,
+  type FileUploadTarget,
+} from "@tenaro/ui/files/use-upload-queue"
 
 const id = (index: number) =>
   `15b09a98-1cfa-4b40-8c1a-${String(index).padStart(12, "0")}`
@@ -151,7 +154,7 @@ function Execution({
       : localStorage
   const queue = useUploadQueue({
     userId,
-    organizationId,
+    ownerKey: organizationId,
     storage,
     canUpload: true,
     canOverwrite: true,

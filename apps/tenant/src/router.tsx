@@ -44,11 +44,9 @@ import { AdminLayout } from "./components/admin-layout"
 import { MembersRoute } from "./features/organization/members-route"
 import { RolesRoute } from "./features/organization/roles-route"
 import { AuditEventsRoute } from "./features/organization/audit-events-route"
-import { OrganizationGate } from "./components/organization-workspace"
-import {
-  PersonalLocaleSettingsRoute,
-  OrganizationLocaleSettingsPage,
-} from "./features/settings/locale-settings"
+import { OrganizationGate } from "./features/organization/workspace"
+import { PersonalLocaleSettingsRoute } from "@/features/settings/personal-settings"
+import { OrganizationLocaleSettingsPage } from "@/features/organization/organization-locale-settings"
 import { PersonalLoginEventsRoute } from "./features/settings/login-events-route"
 import {
   TenantAnnouncementInboxRoute,

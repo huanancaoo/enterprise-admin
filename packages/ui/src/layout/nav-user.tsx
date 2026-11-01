@@ -17,7 +17,8 @@ import {
 } from "../components/sidebar"
 import { ChevronsUpDownIcon, UserRoundIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { LocaleSwitcher, ThemeSwitcher } from "../workspace/workspace"
+import { LocaleSwitcher } from "../workspace/locale-switcher"
+import { ThemeSwitcher } from "../workspace/theme-switcher"
 import { useAuthAction } from "../auth/use-auth-action"
 
 export interface SidebarUser {
