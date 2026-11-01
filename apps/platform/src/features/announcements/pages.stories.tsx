@@ -179,7 +179,6 @@ export const Article: Story = {
   render: () => (
     <AnnouncementArticle
       item={{ ...reading, ...initialValue }}
-      unread={false}
       ports={ports}
       onBack={fn()}
     />

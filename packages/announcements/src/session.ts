@@ -1,5 +1,10 @@
-import { useCallback, useMemo } from "react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useEffect, useEffectEvent, useMemo, useRef } from "react"
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query"
 import { z } from "zod"
 import {
   AnnouncementInboxPageSchema,
@@ -14,6 +19,20 @@ import type { FileContentPorts } from "@tenaro/ui/rich-text-editor"
 import type { DataTableStatus } from "@tenaro/ui/data-table"
 
 type InboxPage = z.infer<typeof AnnouncementInboxPageSchema>
+
+type ReadingIdentity = {
+  client: QueryClient
+  key: readonly unknown[]
+  publicationId: AnnouncementReading["publicationId"] | undefined
+}
+
+type ReadAttempt = {
+  identity: ReadingIdentity
+  publicationId: string
+  markRead: (publicationId: string) => Promise<unknown>
+  invalidate: () => Promise<void>
+  onMarkError?: (error: unknown) => void
+}
 
 export function useAnnouncementUnreadQuery(
   scope: readonly unknown[],
@@ -57,36 +76,76 @@ export function useAnnouncementReading(input: {
   onMarkError?: (error: unknown) => void
 }) {
   const client = useQueryClient()
-  const key = [...input.scope, "reading", input.announcementId] as const
+  const serializedKey = JSON.stringify([
+    ...input.scope,
+    "reading",
+    input.announcementId,
+  ])
+  const key = useMemo(
+    () => JSON.parse(serializedKey) as readonly unknown[],
+    [serializedKey]
+  )
   const query = useQuery({
     queryKey: key,
     queryFn: async ({ signal }) =>
       AnnouncementReadingSchema.parse(await input.load(signal)),
     retry: false,
   })
+  const publicationId = query.data?.publicationId
+  // 返回原位置是新的一次阅读，不能继承离开前的失败或自动尝试记录。
+  const identity = useMemo(
+    () => ({ client, key, publicationId }),
+    [client, key, publicationId]
+  )
   const mark = useMutation({
-    mutationFn: async (publicationId: string) =>
+    mutationFn: async (attempt: ReadAttempt) =>
       AnnouncementReadResultSchema.parse(
-        await input.markRead(
-          ReadAnnouncementSchema.parse({ publicationId }).publicationId
-        )
+        await attempt.markRead(attempt.publicationId)
       ),
-    onSuccess: async () => {
+    onSuccess: async (result, attempt) => {
+      const { client, key } = attempt.identity
+      // 先终止旧 GET，再确认提交所属的发布批次，避免迟到正文覆盖已读事实。
+      await client.cancelQueries({ queryKey: key, exact: true })
       client.setQueryData(key, (previous: AnnouncementReading | undefined) =>
-        previous ? { ...previous, unread: false } : previous
+        previous?.publicationId === attempt.publicationId &&
+        result.publicationId === attempt.publicationId
+          ? { ...previous, unread: false }
+          : previous
       )
-      await input.invalidate()
+      await attempt.invalidate()
     },
-    onError: (error) => {
-      input.onMarkError?.(error)
+    onError: (error, attempt) => {
+      attempt.onMarkError?.(error)
     },
   })
-  const publicationId = query.data?.publicationId
+  const onMarkRead = () => {
+    // 在途 mutation 的 options 会跟随重渲染更新，请求、刷新及错误处理归属必须随提交冻结。
+    mark.mutate({
+      identity,
+      publicationId: ReadAnnouncementSchema.parse({ publicationId })
+        .publicationId,
+      markRead: input.markRead,
+      invalidate: input.invalidate,
+      onMarkError: input.onMarkError,
+    })
+  }
+  const attempted = useRef<ReadingIdentity | null>(null)
+  const markCurrentReading = useEffectEvent(onMarkRead)
+  useEffect(() => {
+    // 普通重取不重新尝试；失败后的再次提交只由显式重试发起。
+    if (
+      !query.isSuccess ||
+      !query.data.unread ||
+      attempted.current === identity
+    )
+      return
+    attempted.current = identity
+    markCurrentReading()
+  }, [identity, query.isSuccess, query.data?.unread])
+  const currentAttempt = mark.variables?.identity === identity
+  const unreadAttempt = currentAttempt && query.data?.unread === true
+  const readFailed = unreadAttempt && mark.isError
   const scopeKey = JSON.stringify(input.contentScopeKey)
-  const mutate = mark.mutate
-  const onMarkRead = useCallback(() => {
-    mutate(z.uuid().parse(publicationId))
-  }, [mutate, publicationId])
   const ports = useMemo<FileContentPorts>(
     () => ({
       contentScopeKey: JSON.stringify([
@@ -109,8 +168,8 @@ export function useAnnouncementReading(input: {
     query,
     ports,
     onMarkRead,
-    markingRead: mark.isPending,
-    readFailed: mark.isError,
+    markingRead: unreadAttempt && mark.isPending,
+    readFailed,
   }
 }
 

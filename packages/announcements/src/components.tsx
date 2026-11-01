@@ -1,5 +1,5 @@
 import { AdminPage } from "@tenaro/ui/layout"
-import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { useMemo, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { createFormatter } from "@tenaro/i18n"
@@ -212,35 +212,23 @@ export function AnnouncementArticle({
   onBack,
   onMarkRead,
   markingRead,
-  unread,
   readError,
   actions,
 }: {
   item: Pick<
     AnnouncementDetail,
-    | "id"
-    | "title"
-    | "content"
-    | "attachments"
-    | "publicationId"
-    | "publishedAt"
-    | "updatedAt"
+    "title" | "content" | "attachments" | "publishedAt" | "updatedAt"
   >
   ports: FileContentPorts
   onBack: () => void
   onMarkRead?: () => void
   markingRead?: boolean
-  unread?: boolean
   readError?: string
   actions?: ReactNode
 }) {
   const { t } = useTranslation(["announcements", "common"])
   const locale = useUiLocale()
   const [attachmentError, setAttachmentError] = useState<string | null>(null)
-  useEffect(() => {
-    // 已读属于具体发布批次；读取正文成功后才记录，失败保留重试入口。
-    if (unread && onMarkRead) onMarkRead()
-  }, [item.publicationId, unread, onMarkRead])
   return (
     <AdminPage
       title={item.title}

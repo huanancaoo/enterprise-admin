@@ -142,7 +142,6 @@ export function PlatformAnnouncementReadPage({
   return (
     <AnnouncementArticle
       item={reading.query.data}
-      unread={reading.query.data.unread}
       ports={reading.ports}
       onBack={onBack}
       onMarkRead={reading.onMarkRead}
