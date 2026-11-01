@@ -18,7 +18,6 @@ import {
   listTenantAnnouncements,
   readTenantAnnouncement,
 } from "@tenaro/api-client"
-import { ReadAnnouncementSchema } from "@tenaro/contracts/platform-announcements"
 import { useTranslation } from "react-i18next"
 
 const keys = {
@@ -116,11 +115,9 @@ export function TenantAnnouncementRead({
         (reply) => reply.data
       ),
     markRead: (publicationId) =>
-      readTenantAnnouncement(
-        organizationId,
-        announcementId,
-        ReadAnnouncementSchema.parse({ publicationId })
-      ).then((reply) => reply.data),
+      readTenantAnnouncement(organizationId, announcementId, {
+        publicationId,
+      }).then((reply) => reply.data),
     invalidate: () =>
       // 已读按用户和发布批次共享，切换到另一目标组织时也应看到相同阅读状态。
       client.invalidateQueries({

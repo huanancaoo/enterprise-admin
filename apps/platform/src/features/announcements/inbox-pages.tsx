@@ -18,7 +18,6 @@ import {
   listPlatformAnnouncementInbox,
   readPlatformAnnouncement,
 } from "@tenaro/api-client"
-import { ReadAnnouncementSchema } from "@tenaro/contracts/platform-announcements"
 import { useTranslation } from "react-i18next"
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
 import { announcementMediaErrorMessage } from "./media"
@@ -96,10 +95,9 @@ export function PlatformAnnouncementReadPage({
         (reply) => reply.data
       ),
     markRead: (publicationId) =>
-      readPlatformAnnouncement(
-        announcementId,
-        ReadAnnouncementSchema.parse({ publicationId })
-      ).then((reply) => reply.data),
+      readPlatformAnnouncement(announcementId, { publicationId }).then(
+        (reply) => reply.data
+      ),
     invalidate: () =>
       client.invalidateQueries({
         queryKey: platformAnnouncementKeys.inbox(user.id),
