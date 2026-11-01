@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readAuthConfig } from './auth-runtime';
+import { readAuthConfig } from './auth-config';
 
 const required = {
   DATABASE_URL: 'postgresql://localhost/test',

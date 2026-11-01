@@ -1,28 +1,26 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { hashPassword } from 'better-auth/crypto';
-import type { PoolClient } from 'pg';
 import {
   type ApiErrorCode,
-  type PlatformExportFilters,
   type CreatePlatformUser,
-  type UpdatePlatformUser,
-  type SetPlatformUserStatus,
+  type LoginLogsQuery,
+  type PasswordLoginUnlockResult,
+  type PlatformExportFilters,
+  type PlatformLoginLogsPage,
+  type PlatformSessionsPage,
+  type PlatformSessionsQuery,
   type PlatformUserDetail,
   type PlatformUserMutationResult,
-  type LoginLogsQuery,
-  type PersonalLoginLogsQuery,
-  type LoginLogsPage,
-  type PlatformLoginLogsPage,
-  type PlatformSessionsQuery,
-  type PlatformSessionsPage,
   type SessionRevokeResult,
-  type PasswordLoginUnlockResult,
+  type SetPlatformUserStatus,
+  type UpdatePlatformUser,
 } from '@tenaro/contracts';
-import { AuthRuntime } from '../identity/auth-runtime';
-import type { Identity } from '../identity/identity.service';
-import { ApiException } from '../http/api-exception';
-import type { PlatformPrincipal } from './platform-access.service';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
+import { hashPassword } from 'better-auth/crypto';
+import type { PoolClient } from 'pg';
+import { ApiException } from '../../http/api-exception';
+import { rethrowDatabaseError } from '../../http/database-error';
+import { AuthRuntime } from '../../identity/auth-runtime';
+import type { Identity } from '../../identity/identity.service';
+import type { PlatformPrincipal } from '../platform-access.service';
 
 export const PLATFORM_PASSWORD_RESET_REDIRECT = Symbol(
   'platformPasswordResetRedirect',
@@ -220,27 +218,6 @@ export class PlatformIdentityManagement {
     ];
   }
 
-  personalLoginEvents(
-    actor: Identity,
-    query: PersonalLoginLogsQuery,
-    requestId: string,
-  ): Promise<LoginLogsPage> {
-    return this.call(
-      'SELECT public.list_personal_login_logs($1,$2,$3,$4,$5,$6,$7,$8,$9) AS result',
-      [
-        actor.userId,
-        actor.sessionId,
-        query.result ?? null,
-        query.method ?? null,
-        query.from ?? null,
-        query.to ?? null,
-        query.page,
-        query.pageSize,
-        requestId,
-      ],
-    );
-  }
-
   sessions(
     actor: PlatformPrincipal,
     query: PlatformSessionsQuery,
@@ -390,6 +367,6 @@ export class PlatformIdentityManagement {
       AUDIT_UNAVAILABLE: 503,
       AUTHORIZATION_UNAVAILABLE: 503,
     };
-    rethrowPlatformDatabaseError(error, statuses);
+    rethrowDatabaseError(error, statuses);
   }
 }

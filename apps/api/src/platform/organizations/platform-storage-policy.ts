@@ -5,10 +5,10 @@ import {
   type PlatformStoragePolicyUpdateResult,
   type UpdatePlatformStoragePolicy,
 } from '@tenaro/contracts';
-import { AuthRuntime } from '../identity/auth-runtime';
-import { ApiException } from '../http/api-exception';
-import type { PlatformPrincipal } from './platform-access.service';
-import { platformDatabaseFailure } from './platform-database-error';
+import { AuthRuntime } from '../../identity/auth-runtime';
+import { ApiException } from '../../http/api-exception';
+import type { PlatformPrincipal } from '../platform-access.service';
+import { databaseFailure } from '../../http/database-error';
 
 const statuses = {
   NOT_FOUND: 404,
@@ -83,7 +83,7 @@ export class PlatformStoragePolicyService {
       return response.rows[0].result;
     } catch (failure) {
       // 只投影本通道的业务错误；数据库异常文本不属于公开协议。
-      const projected = platformDatabaseFailure(failure, statuses);
+      const projected = databaseFailure(failure, statuses);
       const code = projected?.code ?? 'INTERNAL_ERROR';
       const status = projected?.status ?? 500;
       if (status !== 400) {

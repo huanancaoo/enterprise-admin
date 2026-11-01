@@ -35,8 +35,8 @@ import {
   type LoginLogsQuery,
   type PlatformSessionsQuery,
 } from '@tenaro/contracts';
-import { CurrentPlatform, RequirePlatform } from './platform.guard';
-import type { PlatformPrincipal } from './platform-access.service';
+import { CurrentPlatform, RequirePlatform } from '../platform.guard';
+import type { PlatformPrincipal } from '../platform-access.service';
 import { PlatformIdentityManagement } from './platform-identity-management';
 
 @ApiTags('platform-identity-management')

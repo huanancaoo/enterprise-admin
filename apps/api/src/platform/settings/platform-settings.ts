@@ -6,11 +6,11 @@ import {
   type PlatformSettingsUpdateResult,
 } from '@tenaro/contracts';
 import { supportedLocales } from '@tenaro/i18n';
-import { PLATFORM_DEPLOYMENT_SUMMARY } from '../config/deployment-summary';
-import type { DeploymentSummary } from '../config/deployment-summary';
-import { AuthRuntime } from '../identity/auth-runtime';
-import type { PlatformPrincipal } from './platform-access.service';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
+import { PLATFORM_DEPLOYMENT_SUMMARY } from '../../config/deployment-summary';
+import type { DeploymentSummary } from '../../config/deployment-summary';
+import { AuthRuntime } from '../../identity/auth-runtime';
+import type { PlatformPrincipal } from '../platform-access.service';
+import { rethrowDatabaseError } from '../../http/database-error';
 
 @Injectable()
 export class PlatformSettings {
@@ -68,7 +68,7 @@ export class PlatformSettings {
         AUDIT_UNAVAILABLE: 503,
         AUTHORIZATION_UNAVAILABLE: 503,
       };
-      rethrowPlatformDatabaseError(error, statuses);
+      rethrowDatabaseError(error, statuses);
     }
   }
 }

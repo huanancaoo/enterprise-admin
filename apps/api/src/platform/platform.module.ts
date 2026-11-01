@@ -4,25 +4,23 @@ import {
   type DeploymentSummary,
 } from '../config/deployment-summary';
 import { PlatformAccessModule } from './platform-access.module';
-import { PlatformOrganizations } from './platform-organizations';
-import { PlatformOrganizationsController } from './platform-organizations.controller';
-import { PlatformSettings } from './platform-settings';
-import { PlatformSettingsController } from './platform-settings.controller';
-import { PlatformStoragePolicyService } from './platform-storage-policy';
-import { PlatformStoragePolicyController } from './platform-storage-policy.controller';
-import { PlatformUsers } from './platform-users';
-import { PlatformUsersController } from './platform-users.controller';
+import { PlatformOrganizations } from './organizations/platform-organizations';
+import { PlatformOrganizationsController } from './organizations/platform-organizations.controller';
+import { PlatformSettings } from './settings/platform-settings';
+import { PlatformSettingsController } from './settings/platform-settings.controller';
+import { PlatformStoragePolicyService } from './organizations/platform-storage-policy';
+import { PlatformStoragePolicyController } from './organizations/platform-storage-policy.controller';
+import { PlatformUsers } from './users/platform-users';
+import { PlatformUsersController } from './users/platform-users.controller';
 import { PlatformController } from './platform.controller';
 import { PlatformSystemModule } from './system/platform-system.module';
-
-import { PersonalLoginEventsController } from './personal-login-events.controller';
-import { PlatformAudit } from './platform-audit';
-import { PlatformAuditController } from './platform-audit.controller';
+import { PlatformAudit } from './audit/platform-audit';
+import { PlatformAuditController } from './audit/platform-audit.controller';
 import {
   PLATFORM_PASSWORD_RESET_REDIRECT,
   PlatformIdentityManagement,
-} from './platform-identity-management';
-import { PlatformIdentityManagementController } from './platform-identity-management.controller';
+} from './users/platform-identity-management';
+import { PlatformIdentityManagementController } from './users/platform-identity-management.controller';
 
 @Module({
   imports: [PlatformAccessModule, PlatformSystemModule],
@@ -34,7 +32,6 @@ import { PlatformIdentityManagementController } from './platform-identity-manage
     PlatformSettingsController,
     PlatformStoragePolicyController,
     PlatformIdentityManagementController,
-    PersonalLoginEventsController,
   ],
   exports: [
     PlatformUsers,

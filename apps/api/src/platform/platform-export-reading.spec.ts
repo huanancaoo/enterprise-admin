@@ -3,10 +3,10 @@ import type { PoolClient } from 'pg';
 import { describe, expect, it, vi } from 'vitest';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import type { PlatformPrincipal } from './platform-access.service';
-import { PlatformAudit } from './platform-audit';
-import { PlatformIdentityManagement } from './platform-identity-management';
-import { PlatformOrganizations } from './platform-organizations';
-import { PlatformUsers } from './platform-users';
+import { PlatformAudit } from './audit/platform-audit';
+import { PlatformIdentityManagement } from './users/platform-identity-management';
+import { PlatformOrganizations } from './organizations/platform-organizations';
+import { PlatformUsers } from './users/platform-users';
 
 const actor: PlatformPrincipal = {
   userId: 'user-a',

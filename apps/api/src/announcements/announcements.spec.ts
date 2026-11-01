@@ -28,6 +28,7 @@ const projection = (resource: PlatformResource) => ({
 });
 
 import { Announcements } from './announcements';
+import { AnnouncementMedia } from './announcement-media';
 
 const actor = { userId: randomUUID(), sessionId: randomUUID() };
 const context: TenantContext = {
@@ -68,8 +69,10 @@ function setup(resource: PlatformResource = metadata, body = content) {
   const create = vi
     .fn<PlatformFiles['uploadAnnouncement']>()
     .mockResolvedValue(attachment(resource));
-  const service = new Announcements(
-    { pool: { query } } as unknown as AuthRuntime,
+  const announcements = new Announcements({
+    pool: { query },
+  } as unknown as AuthRuntime);
+  const service = new AnnouncementMedia(
     {
       uploadAnnouncement: create,
       openReference: async (authorize: () => Promise<unknown>) => {
@@ -77,6 +80,7 @@ function setup(resource: PlatformResource = metadata, body = content) {
         return openInternal();
       },
     } as unknown as PlatformFiles,
+    announcements,
   );
   const setHeader = vi.fn();
   const response = Object.assign(new EventEmitter(), {
@@ -86,6 +90,7 @@ function setup(resource: PlatformResource = metadata, body = content) {
   }) as unknown as Response;
   return {
     service,
+    announcements,
     query,
     openInternal,
     create,
@@ -175,9 +180,9 @@ describe('公告私有素材读取', () => {
   );
 
   it('租户素材读取必须先通过带组织上下文的公告可见性检查', async () => {
-    const { service, openInternal, response } = setup();
+    const { service, announcements, openInternal, response } = setup();
     const tenantInbox = vi
-      .spyOn(service, 'tenantInbox')
+      .spyOn(announcements, 'tenantInbox')
       .mockResolvedValueOnce(projection(metadata));
     const file = await service.tenantMedia(
       context,
@@ -195,8 +200,8 @@ describe('公告私有素材读取', () => {
   });
 
   it('租户离开组织或公告撤回后不再打开内容', async () => {
-    const { service, openInternal, response } = setup();
-    vi.spyOn(service, 'tenantInbox').mockRejectedValueOnce(
+    const { service, announcements, openInternal, response } = setup();
+    vi.spyOn(announcements, 'tenantInbox').mockRejectedValueOnce(
       new ApiException(404, 'NOT_FOUND'),
     );
     await expect(

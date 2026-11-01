@@ -2,6 +2,7 @@
   "extends": "@tenaro/typescript-config/nest.json",
   "compilerOptions": {
     "rootDir": ".",
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "target": "ES2024"
   }
 }

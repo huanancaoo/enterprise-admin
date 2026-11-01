@@ -1,18 +1,10 @@
 import { localeMeta, type EmailLocale } from '@tenaro/i18n';
 import { emailCatalog, type EmailTemplateKey } from '@tenaro/i18n/email';
+import escapeHtml from 'escape-html';
 
 export const EMAIL_TEMPLATE_VERSION = 1;
 
 export type { EmailTemplateKey };
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
 
 function letter(options: {
   locale: EmailLocale;

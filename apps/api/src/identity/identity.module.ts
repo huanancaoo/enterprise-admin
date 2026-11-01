@@ -2,6 +2,8 @@ import { DynamicModule, Module } from '@nestjs/common';
 import { AuthRuntime } from './auth-runtime';
 import { IdentityService } from './identity.service';
 import { CredentialPrincipal } from './credential-principal';
+import { PersonalLoginEvents } from './personal-login-events';
+import { PersonalLoginEventsController } from './personal-login-events.controller';
 
 @Module({})
 export class IdentityModule {
@@ -10,7 +12,9 @@ export class IdentityModule {
     return {
       module: IdentityModule,
       global: true,
+      controllers: [PersonalLoginEventsController],
       providers: [
+        PersonalLoginEvents,
         { provide: AuthRuntime, useValue: runtime },
         IdentityService,
         CredentialPrincipal,

@@ -165,10 +165,8 @@ export function measuredContent(
   async function* stream() {
     signal?.throwIfAborted();
     const iterator = source[Symbol.asyncIterator]();
-    let cancel!: (reason?: unknown) => void;
-    const cancelled = new Promise<never>((_resolve, reject) => {
-      cancel = reject;
-    });
+    const { promise: cancelled, reject: cancel } =
+      Promise.withResolvers<never>();
     const onAbort = () => cancel(signal!.reason);
     signal?.addEventListener('abort', onAbort, { once: true });
     let ended = false;

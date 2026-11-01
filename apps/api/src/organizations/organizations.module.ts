@@ -8,6 +8,7 @@ import { OrganizationDirectoriesController } from './organization-directories.co
 import { OrganizationExportsController } from './organization-exports.controller';
 import { OrganizationInvitationImportsController } from './organization-invitation-imports.controller';
 import { OrganizationTaskSubmission } from './organization-task-submission';
+import { OrganizationAuditEventsController } from './organization-audit-events.controller';
 import { OrganizationsController } from './organizations.controller';
 
 @Module({
@@ -16,6 +17,7 @@ import { OrganizationsController } from './organizations.controller';
     OrganizationExportsController,
     OrganizationInvitationImportsController,
     OrganizationsController,
+    OrganizationAuditEventsController,
     OrganizationMemberOptionsController,
     OrganizationDirectoriesController,
   ],

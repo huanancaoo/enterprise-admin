@@ -2,7 +2,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod';
 import type { AuthRuntime } from '../../identity/auth-runtime';
 import type { Identity } from '../../identity/identity.service';
-import { rethrowPlatformDatabaseError } from '../platform-database-error';
+import { rethrowDatabaseError } from '../../http/database-error';
 
 export class PlatformScheduleDatabase {
   constructor(private readonly pool: AuthRuntime['pool']) {}
@@ -58,7 +58,7 @@ export class PlatformScheduleDatabase {
     }
   }
   private rethrow(error: unknown): never {
-    rethrowPlatformDatabaseError(error, {
+    rethrowDatabaseError(error, {
       FORBIDDEN: 403,
       ACCOUNT_SUSPENDED: 403,
       NOT_FOUND: 404,

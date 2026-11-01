@@ -1,5 +1,5 @@
 import { createWriteStream } from "node:fs"
-import { mkdtemp, readFile, rm } from "node:fs/promises"
+import { mkdtempDisposable, readFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { finished } from "node:stream/promises"
@@ -22,13 +22,15 @@ export async function writeOrganizationExportArtifact(input: {
   rows: AsyncIterable<readonly unknown[]>
   rowLimit?: number
 }): Promise<{ count: number; contentBase64: string }> {
-  const directory = await mkdtemp(join(tmpdir(), "organization-export-"))
+  const directory = await mkdtempDisposable(
+    join(tmpdir(), "organization-export-")
+  )
   let output: ReturnType<typeof createWriteStream> | undefined
   let writer: ExcelJS.stream.xlsx.WorkbookWriter | undefined
   let settled: Promise<unknown> | undefined
   let finalizing = false
   try {
-    const file = join(directory, "result.xlsx")
+    const file = join(directory.path, "result.xlsx")
     output = createWriteStream(file, { flags: "wx", mode: 0o600 })
     // finished立即订阅error，避免文件打开失败发生在WorkbookWriter提交之前。
     settled = finished(output).then(
@@ -59,6 +61,6 @@ export async function writeOrganizationExportArtifact(input: {
     if (writer && !finalizing) await writer.commit().catch(() => undefined)
     output?.destroy()
     await settled
-    await rm(directory, { recursive: true, force: true })
+    await directory.remove()
   }
 }

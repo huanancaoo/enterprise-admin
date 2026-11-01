@@ -2,13 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import type { AuthRuntime } from '../identity/auth-runtime';
 import type { PlatformPrincipal } from './platform-access.service';
-import { PlatformAudit } from './platform-audit';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
-import { PlatformIdentityManagement } from './platform-identity-management';
-import { PlatformOrganizations } from './platform-organizations';
-import { PlatformSettings } from './platform-settings';
-import { PlatformStoragePolicyService } from './platform-storage-policy';
-import { PlatformUsers } from './platform-users';
+import { PlatformAudit } from './audit/platform-audit';
+import { rethrowDatabaseError } from '../http/database-error';
+import { PlatformIdentityManagement } from './users/platform-identity-management';
+import { PlatformOrganizations } from './organizations/platform-organizations';
+import { PlatformSettings } from './settings/platform-settings';
+import { PlatformStoragePolicyService } from './organizations/platform-storage-policy';
+import { PlatformUsers } from './users/platform-users';
 import { PlatformSystemDatabase } from './system/database';
 
 const actor: PlatformPrincipal = {
@@ -121,7 +121,7 @@ describe('平台数据库公开错误边界', () => {
   ])('保留非业务异常对象，不能仅凭文本公开错误', (failure) => {
     expect.assertions(1);
     try {
-      rethrowPlatformDatabaseError(failure, { FORBIDDEN: 403 });
+      rethrowDatabaseError(failure, { FORBIDDEN: 403 });
     } catch (caught) {
       expect(caught).toBe(failure);
     }

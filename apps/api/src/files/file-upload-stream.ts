@@ -62,18 +62,16 @@ function readFile<T extends FileContentFields, Result>(
   >;
   let file: Readable | undefined;
   let finished = false;
-  let accept!: (upload: FileUploadContent<T>) => void;
-  let reject!: (error: unknown) => void;
-  const ready = new Promise<FileUploadContent<T>>((resolve, fail) => {
-    accept = resolve;
-    reject = fail;
-  });
-  let complete!: () => void;
-  let rejectCompletion!: (error: unknown) => void;
-  const completed = new Promise<void>((resolve, fail) => {
-    complete = resolve;
-    rejectCompletion = fail;
-  });
+  const {
+    promise: ready,
+    resolve: accept,
+    reject,
+  } = Promise.withResolvers<FileUploadContent<T>>();
+  const {
+    promise: completed,
+    resolve: complete,
+    reject: rejectCompletion,
+  } = Promise.withResolvers<void>();
   // 字段受理后仍可能在业务查权或存储写入前失败，此时尚无人等待终止结果。
   void completed.catch(() => {});
   const fail = (error: unknown) => {

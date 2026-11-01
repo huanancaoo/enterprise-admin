@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AuthRuntime } from '../identity/auth-runtime';
-import type { PlatformFiles } from '../platform-files/platform-files';
 import { Announcements } from './announcements';
 
 const actor = {
@@ -51,10 +50,9 @@ function setup() {
         },
       ],
     });
-  const service = new Announcements(
-    { pool: { query } } as unknown as AuthRuntime,
-    {} as PlatformFiles,
-  );
+  const service = new Announcements({
+    pool: { query },
+  } as unknown as AuthRuntime);
   return { service, query };
 }
 

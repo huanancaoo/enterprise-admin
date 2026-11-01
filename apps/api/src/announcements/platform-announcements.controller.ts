@@ -15,7 +15,6 @@ import {
   ApiBody,
   ApiConsumes,
   ApiOperation,
-  ApiParam,
   ApiResponse,
   ApiTags,
   type ApiBodyOptions,
@@ -23,54 +22,36 @@ import {
 import { z } from 'zod';
 import type { Request, Response } from 'express';
 import {
+  AnnouncementAttachmentSchema,
   AnnouncementDeletedSchema,
   AnnouncementDetailSchema,
-  AnnouncementInboxPageSchema,
-  AnnouncementInboxQuerySchema,
   AnnouncementMediaQuerySchema,
   AnnouncementMediaUploadSchema,
-  AnnouncementAttachmentSchema,
   AnnouncementPageSchema,
   AnnouncementQuerySchema,
   AnnouncementReadersPageSchema,
-  AnnouncementReadingSchema,
-  AnnouncementReadResultSchema,
   AnnouncementVersionSchema,
   CreateAnnouncementSchema,
   PublishAnnouncementSchema,
-  ReadAnnouncementSchema,
   UpdateAnnouncementSchema,
-  type AnnouncementInboxQuery,
   type AnnouncementQuery,
   type CreateAnnouncement,
   type UpdateAnnouncement,
 } from '@tenaro/contracts';
-import type { TenantContext } from '@tenaro/database/tenant';
 import { CurrentPlatform, RequirePlatform } from '../platform/platform.guard';
 import type { PlatformPrincipal } from '../platform/platform-access.service';
-import {
-  CurrentTenant,
-  RequireOrganizationMembership,
-} from '../tenancy/tenant.guard';
+import { binary, requestId, uuid } from './announcement-http';
+import { AnnouncementMedia } from './announcement-media';
 import { Announcements } from './announcements';
-
-const uuid = z.uuid();
-const binary = {
-  content: {
-    'application/octet-stream': {
-      schema: { type: 'string', format: 'binary' },
-    },
-  },
-};
-function requestId(response: Response) {
-  return response.locals.requestId as string;
-}
 
 @ApiTags('platform-announcements')
 @Controller('platform/announcements')
 @RequirePlatform()
 export class PlatformAnnouncementsController {
-  constructor(private readonly announcements: Announcements) {}
+  constructor(
+    private readonly announcements: Announcements,
+    private readonly mediaService: AnnouncementMedia,
+  ) {}
 
   @Get()
   @ApiOperation({ operationId: 'listPlatformAnnouncements' })
@@ -109,7 +90,7 @@ export class PlatformAnnouncementsController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    return this.announcements.upload(actor, request, requestId(response));
+    return this.mediaService.upload(actor, request, requestId(response));
   }
 
   @Get('media/:mediaId')
@@ -122,7 +103,7 @@ export class PlatformAnnouncementsController {
     query: { versionId: string },
     @Res({ passthrough: true }) response: Response,
   ): Promise<StreamableFile> {
-    return this.announcements.media(
+    return this.mediaService.media(
       actor,
       null,
       id,
@@ -254,144 +235,5 @@ export class PlatformAnnouncementsController {
       query,
       requestId(response),
     );
-  }
-}
-
-@ApiTags('platform-announcement-inbox')
-@Controller('platform/announcement-inbox')
-@RequirePlatform()
-export class PlatformAnnouncementInboxController {
-  constructor(private readonly announcements: Announcements) {}
-
-  @Get()
-  @ApiOperation({ operationId: 'listPlatformAnnouncementInbox' })
-  @ApiResponse({ status: 200, standardSchema: AnnouncementInboxPageSchema })
-  list(
-    @CurrentPlatform() actor: PlatformPrincipal,
-    @Query({ schema: AnnouncementInboxQuerySchema })
-    query: AnnouncementInboxQuery,
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    return this.announcements.inbox(
-      actor,
-      null,
-      'list',
-      null,
-      query,
-      requestId(response),
-    );
-  }
-
-  @Get('media/:mediaId')
-  @ApiOperation({ operationId: 'getPlatformAnnouncementInboxMedia' })
-  @ApiResponse({ status: 200, ...binary })
-  media(
-    @CurrentPlatform() actor: PlatformPrincipal,
-    @Param('mediaId', { schema: uuid }) id: string,
-    @Query({ schema: AnnouncementMediaQuerySchema })
-    query: { versionId: string },
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    return this.announcements.media(actor, null, id, query.versionId, response);
-  }
-
-  @Get(':announcementId')
-  @ApiOperation({ operationId: 'getPlatformAnnouncementReading' })
-  @ApiResponse({ status: 200, standardSchema: AnnouncementReadingSchema })
-  get(
-    @CurrentPlatform() actor: PlatformPrincipal,
-    @Param('announcementId', { schema: uuid }) id: string,
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    return this.announcements.inbox(
-      actor,
-      null,
-      'get',
-      id,
-      {},
-      requestId(response),
-    );
-  }
-
-  @Post(':announcementId/read')
-  @ApiOperation({ operationId: 'readPlatformAnnouncement' })
-  @ApiResponse({ status: 201, standardSchema: AnnouncementReadResultSchema })
-  read(
-    @CurrentPlatform() actor: PlatformPrincipal,
-    @Param('announcementId', { schema: uuid }) id: string,
-    @Body({ schema: ReadAnnouncementSchema })
-    input: z.infer<typeof ReadAnnouncementSchema>,
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    return this.announcements.inbox(
-      actor,
-      null,
-      'read',
-      id,
-      input,
-      requestId(response),
-    );
-  }
-}
-
-@ApiTags('tenant-announcements')
-@Controller('organizations/:organizationId/announcements')
-@ApiParam({
-  name: 'organizationId',
-  schema: { type: 'string', format: 'uuid' },
-})
-@RequireOrganizationMembership()
-export class TenantAnnouncementsController {
-  constructor(private readonly announcements: Announcements) {}
-
-  @Get()
-  @ApiOperation({ operationId: 'listTenantAnnouncements' })
-  @ApiResponse({ status: 200, standardSchema: AnnouncementInboxPageSchema })
-  list(
-    @CurrentTenant() context: TenantContext,
-    @Query({ schema: AnnouncementInboxQuerySchema })
-    query: AnnouncementInboxQuery,
-  ) {
-    return this.announcements.tenantInbox(context, 'list', null, query);
-  }
-
-  @Get('media/:mediaId')
-  @ApiOperation({ operationId: 'getTenantAnnouncementMedia' })
-  @ApiResponse({ status: 200, ...binary })
-  media(
-    @CurrentTenant() context: TenantContext,
-    @Param('mediaId', { schema: uuid }) id: string,
-    @Query({ schema: AnnouncementMediaQuerySchema })
-    query: { versionId: string },
-    @Res({ passthrough: true }) response: Response,
-  ) {
-    return this.announcements.tenantMedia(
-      context,
-      id,
-      query.versionId,
-      response,
-    );
-  }
-
-  @Get(':announcementId')
-  @ApiOperation({ operationId: 'getTenantAnnouncement' })
-  @ApiResponse({ status: 200, standardSchema: AnnouncementReadingSchema })
-  get(
-    @CurrentTenant() context: TenantContext,
-    @Param('announcementId', { schema: uuid }) id: string,
-  ) {
-    return this.announcements.tenantInbox(context, 'get', id, {});
-  }
-
-  @Post(':announcementId/read')
-  @ApiOperation({ operationId: 'readTenantAnnouncement' })
-  @ApiResponse({ status: 201, standardSchema: AnnouncementReadResultSchema })
-  read(
-    @CurrentTenant() context: TenantContext,
-    @Param('announcementId', { schema: uuid }) id: string,
-    @Body({ schema: ReadAnnouncementSchema })
-    input: z.infer<typeof ReadAnnouncementSchema>,
-  ) {
-    return this.announcements.tenantInbox(context, 'read', id, input);
   }
 }

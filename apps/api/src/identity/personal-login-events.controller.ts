@@ -11,15 +11,15 @@ import {
   LoginResultSchema,
   type PersonalLoginLogsQuery,
 } from '@tenaro/contracts';
-import { IdentityService } from '../identity/identity.service';
-import { PlatformIdentityManagement } from './platform-identity-management';
+import { IdentityService } from './identity.service';
+import { PersonalLoginEvents } from './personal-login-events';
 
 @ApiTags('personal-login-events')
 @Controller('me/login-events')
 export class PersonalLoginEventsController {
   constructor(
     private readonly identities: IdentityService,
-    private readonly management: PlatformIdentityManagement,
+    private readonly events: PersonalLoginEvents,
   ) {}
 
   @Get()
@@ -58,10 +58,6 @@ export class PersonalLoginEventsController {
     const actor = await this.identities.requireIdentity(
       fromNodeHeaders(headers),
     );
-    return this.management.personalLoginEvents(
-      actor,
-      query,
-      response.locals.requestId as string,
-    );
+    return this.events.list(actor, query, response.locals.requestId as string);
   }
 }

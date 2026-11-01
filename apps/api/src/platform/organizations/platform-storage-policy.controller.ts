@@ -18,9 +18,9 @@ import {
   UpdatePlatformStoragePolicySchema,
   type UpdatePlatformStoragePolicy,
 } from '@tenaro/contracts';
-import { ApiException } from '../http/api-exception';
-import { CurrentPlatform, RequirePlatform } from './platform.guard';
-import type { PlatformPrincipal } from './platform-access.service';
+import { ApiException } from '../../http/api-exception';
+import { CurrentPlatform, RequirePlatform } from '../platform.guard';
+import type { PlatformPrincipal } from '../platform-access.service';
 import { PlatformStoragePolicyService } from './platform-storage-policy';
 
 @ApiTags('platform-storage')

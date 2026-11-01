@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdtemp, open, rm } from 'node:fs/promises';
+import { mkdtempDisposable, open } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
@@ -12,9 +12,11 @@ import { verifyImageContent } from '../media/verify-image-content';
 
 const maximumBytes = 100 * 1024 ** 2;
 export async function readAnnouncementUpload(request: Request) {
-  const directory = await mkdtemp(join(tmpdir(), 'tenaro-announcement-'));
-  const path = join(directory, 'content');
-  const dispose = () => rm(directory, { recursive: true, force: true });
+  const directory = await mkdtempDisposable(
+    join(tmpdir(), 'tenaro-announcement-'),
+  );
+  const path = join(directory.path, 'content');
+  const dispose = directory.remove.bind(directory);
   let name = '';
   let mimeType = '';
   let bytes = 0;

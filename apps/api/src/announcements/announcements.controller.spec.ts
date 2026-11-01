@@ -1,10 +1,10 @@
+import type { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 import { Readable } from 'node:stream';
-import type { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import request from 'supertest';
 import sharp from 'sharp';
+import request from 'supertest';
 import {
   afterAll,
   beforeAll,
@@ -14,20 +14,20 @@ import {
   it,
   vi,
 } from 'vitest';
-import { configureApp } from '../http/configure-app';
+import type { z } from 'zod';
 import { ApiException } from '../http/api-exception';
+import { configureApp } from '../http/configure-app';
 import { AuthRuntime } from '../identity/auth-runtime';
 import { IdentityService } from '../identity/identity.service';
+import {
+  PlatformFileMediaSchema,
+  PlatformFiles,
+} from '../platform-files/platform-files';
 import {
   PlatformAccessService,
   type PlatformPrincipal,
 } from '../platform/platform-access.service';
 import { PlatformGuard } from '../platform/platform.guard';
-import type { z } from 'zod';
-import {
-  PlatformFiles,
-  PlatformFileMediaSchema,
-} from '../platform-files/platform-files';
 type PlatformResource = z.infer<typeof PlatformFileMediaSchema>['resource'];
 type OpenPlatformResource = Awaited<ReturnType<PlatformFiles['openReference']>>;
 type PlatformResourceInput = Parameters<PlatformFiles['uploadAnnouncement']>[1];
@@ -45,11 +45,10 @@ const projection = (resource: PlatformResource) => ({
 });
 
 import { normalizeFileName } from '@tenaro/contracts/file-path';
+import { AnnouncementMedia } from './announcement-media';
 import { Announcements } from './announcements';
-import {
-  PlatformAnnouncementInboxController,
-  PlatformAnnouncementsController,
-} from './announcements.controller';
+import { PlatformAnnouncementInboxController } from './platform-announcement-inbox.controller';
+import { PlatformAnnouncementsController } from './platform-announcements.controller';
 
 const actor: PlatformPrincipal = {
   userId: randomUUID(),
@@ -89,6 +88,7 @@ describe('公告 HTTP 媒体契约', () => {
       ],
       providers: [
         Announcements,
+        AnnouncementMedia,
         PlatformGuard,
         {
           provide: AuthRuntime,

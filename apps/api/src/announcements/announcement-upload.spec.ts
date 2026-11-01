@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, stat } from 'node:fs/promises';
+import { mkdtempDisposable, stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import type { Request } from 'express';
 import sharp from 'sharp';
@@ -8,7 +8,7 @@ import { readAnnouncementUpload } from './announcement-upload';
 
 vi.mock('node:fs/promises', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:fs/promises')>();
-  return { ...actual, mkdtemp: vi.fn(actual.mkdtemp) };
+  return { ...actual, mkdtempDisposable: vi.fn(actual.mkdtempDisposable) };
 });
 
 type Part =
@@ -67,13 +67,13 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  // 记录真实 mkdtemp 调用，确保所有成功或失败分支均由产品逻辑清理临时目录。
-  for (const result of vi.mocked(mkdtemp).mock.results) {
+  // 记录真实 mkdtempDisposable 调用，确保所有成功或失败分支均由产品逻辑清理临时目录。
+  for (const result of vi.mocked(mkdtempDisposable).mock.results) {
     if (result.type !== 'return') continue;
-    const directory = await result.value;
+    const { path: directory } = await result.value;
     await expect(stat(directory)).rejects.toMatchObject({ code: 'ENOENT' });
   }
-  vi.mocked(mkdtemp).mockClear();
+  vi.mocked(mkdtempDisposable).mockClear();
 });
 
 describe('公告 multipart 上传输入', () => {

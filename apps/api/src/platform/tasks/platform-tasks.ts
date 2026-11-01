@@ -43,10 +43,10 @@ import { ApiException } from '../../http/api-exception';
 import { AuthRuntime } from '../../identity/auth-runtime';
 import type { Identity } from '../../identity/identity.service';
 import { PlatformResources } from '../../platform-resources/platform-resources';
-import { PlatformAudit } from '../platform-audit';
-import { PlatformIdentityManagement } from '../platform-identity-management';
-import { PlatformOrganizations } from '../platform-organizations';
-import { PlatformUsers } from '../platform-users';
+import { PlatformAudit } from '../audit/platform-audit';
+import { PlatformIdentityManagement } from '../users/platform-identity-management';
+import { PlatformOrganizations } from '../organizations/platform-organizations';
+import { PlatformUsers } from '../users/platform-users';
 import { PlatformSystem } from '../system/platform-system';
 import {
   decryptPlatformTaskCredential,

@@ -13,10 +13,10 @@ vi.mock("node:fs/promises", async (load) => {
   const actual = await load<typeof import("node:fs/promises")>()
   return {
     ...actual,
-    mkdtemp: async (prefix: string) => {
-      const path = await actual.mkdtemp(prefix)
-      temporary.paths.push(path)
-      return path
+    mkdtempDisposable: async (prefix: string) => {
+      const directory = await actual.mkdtempDisposable(prefix)
+      temporary.paths.push(directory.path)
+      return directory
     },
   }
 })

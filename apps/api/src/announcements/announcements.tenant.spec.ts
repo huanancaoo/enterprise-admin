@@ -1,7 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import type { Server } from 'node:http';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { announcementRepository } from '@tenaro/database/repositories/announcements';
+import {
+  createTenantRunner,
+  type TenantContext,
+} from '@tenaro/database/tenant';
+import { randomUUID } from 'node:crypto';
+import type { Server } from 'node:http';
 import request from 'supertest';
 import {
   afterAll,
@@ -12,18 +17,14 @@ import {
   it,
   vi,
 } from 'vitest';
-import {
-  createTenantRunner,
-  type TenantContext,
-} from '@tenaro/database/tenant';
-import { announcementRepository } from '@tenaro/database/repositories/announcements';
-import { AuthRuntime } from '../identity/auth-runtime';
 import { configureApp } from '../http/configure-app';
-import { TenantGuard } from '../tenancy/tenant.guard';
-import { TenantContextService } from '../tenancy/tenant-context.service';
+import { AuthRuntime } from '../identity/auth-runtime';
 import { PlatformFiles } from '../platform-files/platform-files';
+import { TenantContextService } from '../tenancy/tenant-context.service';
+import { TenantGuard } from '../tenancy/tenant.guard';
+import { AnnouncementMedia } from './announcement-media';
 import { Announcements, announcementError } from './announcements';
-import { TenantAnnouncementsController } from './announcements.controller';
+import { TenantAnnouncementsController } from './tenant-announcements.controller';
 
 const context: TenantContext = {
   organizationId: randomUUID(),
@@ -77,9 +78,9 @@ describe('租户公告 Drizzle 业务错误', () => {
   ])(
     '通过真实 Drizzle cause 将 %s 的 %s 转为 %s',
     async (operation, code, status) => {
-      const { runtime, resources, control, statements } = fixture();
+      const { runtime, control, statements } = fixture();
       control.failure = databaseError(code);
-      const service = new Announcements(runtime, resources);
+      const service = new Announcements(runtime);
       await expect(
         service.tenantInbox(
           context,
@@ -122,6 +123,7 @@ describe('租户公告 HTTP 业务错误', () => {
       controllers: [TenantAnnouncementsController],
       providers: [
         Announcements,
+        AnnouncementMedia,
         TenantGuard,
         { provide: AuthRuntime, useValue: runtime },
         { provide: PlatformFiles, useValue: resources },

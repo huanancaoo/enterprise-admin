@@ -1,64 +1,36 @@
 import {
   Body,
   Controller,
+  Delete,
+  Get,
   Headers,
-  Injectable,
-  CanActivate,
-  ExecutionContext,
-  UnauthorizedException,
-  ForbiddenException,
+  HttpCode,
   Param,
   Post,
-  Get,
   Query,
-  Delete,
-  HttpCode,
   UseGuards,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { fromNodeHeaders } from 'better-auth/node';
-import type { IncomingHttpHeaders } from 'node:http';
 import {
+  AccessCredentialIdSchema,
+  AccessCredentialListQuerySchema,
+  AccessCredentialListSchema,
   CreateAccessCredentialSchema,
   IssuedAccessCredentialSchema,
-  AccessCredentialListSchema,
-  AccessCredentialListQuerySchema,
-  type AccessCredentialListQuery,
   OrganizationIdSchema,
-  AccessCredentialIdSchema,
+  type AccessCredentialListQuery,
   type CreateAccessCredential,
 } from '@tenaro/contracts';
 import type { TenantContext } from '@tenaro/database/tenant';
+import { fromNodeHeaders } from 'better-auth/node';
+import type { IncomingHttpHeaders } from 'node:http';
 import {
   CurrentTenant,
   RequireTenant,
   RequireTenantAny,
 } from '../tenancy/tenant.guard';
-import { IdentityService } from '../identity/identity.service';
-import { AuthRuntime } from '../identity/auth-runtime';
 import { AccessCredentials } from './access-credentials';
-
-@Injectable()
-export class CookieCredentialManagementGuard implements CanActivate {
-  constructor(
-    private readonly identity: IdentityService,
-    private readonly runtime: AuthRuntime,
-  ) {}
-  async canActivate(context: ExecutionContext) {
-    const request = context
-      .switchToHttp()
-      .getRequest<{ headers: IncomingHttpHeaders; method: string }>();
-    if (request.headers['x-api-key']) throw new UnauthorizedException();
-    await this.identity.requireIdentity(fromNodeHeaders(request.headers));
-    if (
-      !['GET', 'HEAD', 'OPTIONS'].includes(request.method) &&
-      (!request.headers.origin ||
-        !this.runtime.trustedOrigins.includes(request.headers.origin))
-    )
-      throw new ForbiddenException();
-    return true;
-  }
-}
+import { CookieCredentialManagementGuard } from './cookie-credential-management.guard';
 
 @ApiTags('access-credentials')
 @Controller('organizations/:organizationId/access-credentials')

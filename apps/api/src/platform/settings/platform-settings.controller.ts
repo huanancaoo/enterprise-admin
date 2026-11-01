@@ -9,9 +9,9 @@ import {
   UpdatePlatformSettingsSchema,
   type UpdatePlatformSettings,
 } from '@tenaro/contracts';
-import { CurrentPlatform, RequirePlatform } from './platform.guard';
-import type { PlatformPrincipal } from './platform-access.service';
-import { ApiException } from '../http/api-exception';
+import { CurrentPlatform, RequirePlatform } from '../platform.guard';
+import type { PlatformPrincipal } from '../platform-access.service';
+import { ApiException } from '../../http/api-exception';
 import { PlatformSettings } from './platform-settings';
 
 @ApiTags('platform-settings')

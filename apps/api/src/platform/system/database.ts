@@ -7,7 +7,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod';
 import type { AuthRuntime } from '../../identity/auth-runtime';
 import type { Identity } from '../../identity/identity.service';
-import { rethrowPlatformDatabaseError } from '../platform-database-error';
+import { rethrowDatabaseError } from '../../http/database-error';
 
 export type PlatformSystemActor = Pick<Identity, 'userId' | 'sessionId'>;
 export type PlatformSystemExportQuery = PlatformExportFilters & {
@@ -122,7 +122,7 @@ export class PlatformSystemDatabase {
       ).rows[0].result;
       return schema.parse(result);
     } catch (error) {
-      rethrowPlatformDatabaseError(error, statuses);
+      rethrowDatabaseError(error, statuses);
     }
   }
 }

@@ -1,28 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import {
   type PlatformExportFilters,
-  type PlatformAuditEvent,
-  type PlatformAuditPage,
-  type PlatformAuditQuery,
+  type PlatformUsersQuery,
+  type PlatformUsersPage,
+  type PlatformUserDetail,
+  type PlatformSensitiveProfile,
 } from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
-import type { Identity } from '../identity/identity.service';
-import { AuthRuntime } from '../identity/auth-runtime';
-import type { PlatformPrincipal } from './platform-access.service';
-import { queryPlatformRead } from './platform-read';
+import type { Identity } from '../../identity/identity.service';
+import { AuthRuntime } from '../../identity/auth-runtime';
+import type { PlatformPrincipal } from '../platform-access.service';
+import { queryPlatformRead } from '../platform-read';
 
 @Injectable()
-export class PlatformAudit {
+export class PlatformUsers {
   constructor(private readonly runtime: AuthRuntime) {}
 
   list(
     actor: PlatformPrincipal,
-    query: PlatformAuditQuery,
+    query: PlatformUsersQuery,
     requestId: string,
-  ): Promise<PlatformAuditPage> {
+  ): Promise<PlatformUsersPage> {
     return queryPlatformRead(
       this.runtime.pool,
-      'SELECT public.list_platform_audit_events($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS result',
+      'SELECT public.list_platform_users($1,$2,$3,$4,$5,$6) AS result',
       this.listParameters(actor, query, requestId),
     );
   }
@@ -32,11 +33,11 @@ export class PlatformAudit {
     query: PlatformExportFilters & { page?: number; pageSize?: number },
     requestId: string,
     client: PoolClient,
-  ): Promise<PlatformAuditPage> {
+  ): Promise<PlatformUsersPage> {
     // 导出使用独立动作且沿用任务持锁连接；错误交回任务决定重试与结算。
     return (
-      await client.query<{ result: PlatformAuditPage }>(
-        'SELECT public.export_platform_audit_events_page($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS result',
+      await client.query<{ result: PlatformUsersPage }>(
+        'SELECT public.export_platform_users_page($1,$2,$3,$4,$5,$6) AS result',
         this.listParameters(
           actor,
           { ...query, page: query.page ?? 1, pageSize: query.pageSize ?? 100 },
@@ -54,13 +55,7 @@ export class PlatformAudit {
     return [
       actor.userId,
       actor.sessionId,
-      // 读取与导出共用数据库窗口的原始微秒精度，不能经 Date 截断。
-      query.from ?? null,
-      query.to ?? null,
-      query.organizationId ?? null,
-      query.actorId ?? null,
-      query.eventCode ?? null,
-      query.result ?? null,
+      query.q ?? null,
       query.page,
       query.pageSize,
       requestId,
@@ -69,13 +64,26 @@ export class PlatformAudit {
 
   get(
     actor: PlatformPrincipal,
-    eventId: string,
+    userId: string,
     requestId: string,
-  ): Promise<PlatformAuditEvent> {
+  ): Promise<PlatformUserDetail> {
     return queryPlatformRead(
       this.runtime.pool,
-      'SELECT public.get_platform_audit_event($1,$2,$3,$4) AS result',
-      [actor.userId, actor.sessionId, eventId, requestId],
+      'SELECT public.get_platform_user($1,$2,$3,$4) AS result',
+      [actor.userId, actor.sessionId, userId, requestId],
+    );
+  }
+
+  sensitive(
+    actor: PlatformPrincipal,
+    userId: string,
+    purpose: string,
+    requestId: string,
+  ): Promise<PlatformSensitiveProfile> {
+    return queryPlatformRead(
+      this.runtime.pool,
+      'SELECT public.get_platform_sensitive_profile($1,$2,$3,$4,$5) AS result',
+      [actor.userId, actor.sessionId, userId, purpose, requestId],
     );
   }
 }

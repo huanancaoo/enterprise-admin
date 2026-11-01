@@ -1,0 +1,72 @@
+import { isIP } from 'node:net';
+import { readInvitationLimits } from '@tenaro/database/invitation-command';
+import { z } from 'zod';
+import { parseEnvironment } from '../config/environment';
+
+export interface AuthConfig {
+  invitationLimits?: { organization: number; actor: number; ip: number };
+  databaseURL: string;
+  redisURL: string;
+  baseURL: string;
+  secret: string;
+  trustedOrigins: string[];
+  trustedProxies: string[];
+  github: {
+    clientId: string;
+    clientSecret: string;
+  };
+}
+
+function isTrustedProxyEntry(entry: string): boolean {
+  const slash = entry.lastIndexOf('/');
+  if (slash === -1) return isIP(entry) !== 0;
+  const ip = entry.slice(0, slash);
+  const prefixPart = entry.slice(slash + 1);
+  if (!/^\d+$/.test(prefixPart)) return false;
+  const version = isIP(ip);
+  if (version === 0) return false;
+  const prefix = Number(prefixPart);
+  return prefix <= (version === 4 ? 32 : 128);
+}
+
+// 可信代理沿用 Node 的 IP 语法（含 scoped IPv6）；Zod 的 CIDR 格式会缩窄现有接受范围。
+const trustedProxySchema = z.string().refine(isTrustedProxyEntry);
+
+const authEnvironmentSchema = z.object({
+  BETTER_AUTH_SECRET: z.string().min(32),
+  DATABASE_URL: z.string().min(1),
+  REDIS_URL: z.string().min(1),
+  BETTER_AUTH_URL: z.string().min(1),
+  BETTER_AUTH_TRUSTED_ORIGINS: z
+    .string()
+    .min(1)
+    .transform((value) => value.split(',').map((origin) => origin.trim())),
+  BETTER_AUTH_TRUSTED_PROXIES: z
+    .string()
+    .optional()
+    .transform((value) =>
+      value === undefined || value.trim() === ''
+        ? []
+        : value.split(',').map((entry) => entry.trim()),
+    )
+    .pipe(z.array(trustedProxySchema)),
+  GITHUB_CLIENT_ID: z.string().min(1),
+  GITHUB_CLIENT_SECRET: z.string().min(1),
+});
+
+export function readAuthConfig(env: NodeJS.ProcessEnv): AuthConfig {
+  const value = parseEnvironment(authEnvironmentSchema, env);
+  return {
+    invitationLimits: readInvitationLimits(env),
+    databaseURL: value.DATABASE_URL,
+    redisURL: value.REDIS_URL,
+    baseURL: value.BETTER_AUTH_URL,
+    secret: value.BETTER_AUTH_SECRET,
+    trustedOrigins: value.BETTER_AUTH_TRUSTED_ORIGINS,
+    trustedProxies: value.BETTER_AUTH_TRUSTED_PROXIES,
+    github: {
+      clientId: value.GITHUB_CLIENT_ID,
+      clientSecret: value.GITHUB_CLIENT_SECRET,
+    },
+  };
+}

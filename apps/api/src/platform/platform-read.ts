@@ -1,6 +1,6 @@
 import type { ApiErrorCode } from '@tenaro/contracts';
 import type { Pool } from 'pg';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
+import { rethrowDatabaseError } from '../http/database-error';
 
 const readErrorStatuses = {
   FORBIDDEN: 403,
@@ -19,6 +19,6 @@ export async function queryPlatformRead<T>(
   try {
     return (await pool.query<{ result: T }>(statement, values)).rows[0].result;
   } catch (error) {
-    rethrowPlatformDatabaseError(error, readErrorStatuses);
+    rethrowDatabaseError(error, readErrorStatuses);
   }
 }

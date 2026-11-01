@@ -9,8 +9,8 @@ import {
   PlatformAuditQuerySchema,
   type PlatformAuditQuery,
 } from '@tenaro/contracts';
-import { CurrentPlatform, RequirePlatform } from './platform.guard';
-import type { PlatformPrincipal } from './platform-access.service';
+import { CurrentPlatform, RequirePlatform } from '../platform.guard';
+import type { PlatformPrincipal } from '../platform-access.service';
 import { PlatformAudit } from './platform-audit';
 
 @ApiTags('platform-audit')

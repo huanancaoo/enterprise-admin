@@ -26,9 +26,9 @@ import {
   type PlatformOrganizationQuery,
   type PlatformOrganizationPage,
 } from '@tenaro/contracts';
-import { ApiException } from '../http/api-exception';
-import { CurrentPlatform, RequirePlatform } from './platform.guard';
-import type { PlatformPrincipal } from './platform-access.service';
+import { ApiException } from '../../http/api-exception';
+import { CurrentPlatform, RequirePlatform } from '../platform.guard';
+import type { PlatformPrincipal } from '../platform-access.service';
 import { PlatformOrganizations } from './platform-organizations';
 
 @ApiTags('platform-organizations')

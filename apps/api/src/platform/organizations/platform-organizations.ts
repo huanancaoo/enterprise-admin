@@ -9,11 +9,11 @@ import {
   type PlatformOrganizationPage,
 } from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
-import type { Identity } from '../identity/identity.service';
-import { AuthRuntime } from '../identity/auth-runtime';
-import { ApiException } from '../http/api-exception';
-import type { PlatformPrincipal } from './platform-access.service';
-import { rethrowPlatformDatabaseError } from './platform-database-error';
+import type { Identity } from '../../identity/identity.service';
+import { AuthRuntime } from '../../identity/auth-runtime';
+import { ApiException } from '../../http/api-exception';
+import type { PlatformPrincipal } from '../platform-access.service';
+import { rethrowDatabaseError } from '../../http/database-error';
 
 @Injectable()
 export class PlatformOrganizations {
@@ -165,7 +165,7 @@ export class PlatformOrganizations {
         AUTHORIZATION_UNAVAILABLE: 503,
         IDEMPOTENCY_KEY_REUSED: 409,
       };
-      rethrowPlatformDatabaseError(error, statuses);
+      rethrowDatabaseError(error, statuses);
     }
   }
 }
