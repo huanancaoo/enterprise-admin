@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@tenaro/ui/components/select"
-import { DataTable } from "@tenaro/ui/data-table"
+import { DataTable, getPaginationSearch } from "@tenaro/ui/data-table"
 import { createDataTableColumnHelper } from "@tenaro/ui/data-table"
 import type { DataTableStatus } from "@tenaro/ui/data-table"
 import { RichTextEditor } from "@tenaro/ui/rich-text-editor"
@@ -193,12 +193,9 @@ export function AnnouncementInbox({
           onSearchChange({ page: 1, pageSize: search.pageSize })
         }
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
           onSearchChange({
             ...search,
-            page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-            pageSize: next.pageSize,
+            ...getPaginationSearch(pagination, updater),
           })
         }}
       />

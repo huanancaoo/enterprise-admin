@@ -9,6 +9,7 @@ import { getOrganizationRolesOptions } from "@/features/organization/organizatio
 import { authClient } from "@/lib/auth-client"
 import { useForm } from "@tanstack/react-form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { functionalUpdate } from "@tanstack/react-router"
 import { ConfirmDangerAction, FormDialog } from "@tenaro/ui/forms"
 import { authErrorMessage } from "@tenaro/ui/auth"
 import {
@@ -530,16 +531,14 @@ export function InvitationDirectory({
               : [],
           }}
           onGlobalFilterChange={(updater) => {
-            const q =
-              typeof updater === "function" ? updater(search.q ?? "") : updater
+            const q = functionalUpdate(updater, search.q ?? "")
             setSearch((current) => ({ ...current, page: 1, q: q || undefined }))
           }}
           onColumnFiltersChange={(updater) => {
             const current = search.status
               ? [{ id: "businessStatus", value: search.status }]
               : []
-            const next =
-              typeof updater === "function" ? updater(current) : updater
+            const next = functionalUpdate(updater, current)
             setSearch((current) =>
               OrganizationInvitationDirectoryQuerySchema.parse({
                 ...current,
@@ -553,9 +552,7 @@ export function InvitationDirectory({
             const sorting = [
               { id: search.sortBy, desc: search.sortOrder === "desc" },
             ]
-            const next = (
-              typeof updater === "function" ? updater(sorting) : updater
-            )[0]
+            const next = functionalUpdate(updater, sorting)[0]
             setSearch((current) => ({
               ...current,
               page: 1,
@@ -568,8 +565,7 @@ export function InvitationDirectory({
               pageIndex: search.page - 1,
               pageSize: search.pageSize,
             }
-            const next =
-              typeof updater === "function" ? updater(pagination) : updater
+            const next = functionalUpdate(updater, pagination)
             setSearch((current) => ({
               ...current,
               page: next.pageIndex + 1,

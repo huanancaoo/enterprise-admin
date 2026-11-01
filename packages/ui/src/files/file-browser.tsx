@@ -15,6 +15,7 @@ import {
 } from "react"
 import { useTranslation } from "react-i18next"
 import type { RowSelectionState } from "@tanstack/react-table"
+import { functionalUpdate } from "@tanstack/react-router"
 import type { FileListQuery } from "@tenaro/contracts"
 import { PermissionDeniedState } from "../feedback/states"
 import { DataTable } from "../data-table/data-table"
@@ -422,28 +423,20 @@ function Browser(props: BaseFileBrowserProps) {
           onRowSelectionChange={(updater) =>
             setSelection((current) => ({
               scope: selectionScope,
-              rows:
-                typeof updater === "function"
-                  ? updater(
-                      current.scope === selectionScope ? current.rows : {}
-                    )
-                  : updater,
+              rows: functionalUpdate(
+                updater,
+                current.scope === selectionScope ? current.rows : {}
+              ),
             }))
           }
           onColumnVisibilityChange={(updater) =>
             setVisibility((current) => ({
               ...current,
-              columns:
-                typeof updater === "function"
-                  ? updater(current.columns)
-                  : updater,
+              columns: functionalUpdate(updater, current.columns),
             }))
           }
           onGlobalFilterChange={(updater) => {
-            const value =
-              typeof updater === "function"
-                ? updater(search.name ?? "")
-                : updater
+            const value = functionalUpdate(updater, search.name ?? "")
             const name = typeof value === "string" ? value.trim() : ""
             onSearchChange((current) => ({
               ...current,
@@ -456,8 +449,7 @@ function Browser(props: BaseFileBrowserProps) {
               pageIndex: search.page - 1,
               pageSize: search.pageSize,
             }
-            const next =
-              typeof updater === "function" ? updater(previous) : updater
+            const next = functionalUpdate(updater, previous)
             onSearchChange((current) => ({
               ...current,
               page: next.pageSize === current.pageSize ? next.pageIndex + 1 : 1,
@@ -465,8 +457,7 @@ function Browser(props: BaseFileBrowserProps) {
             }))
           }}
           onSortingChange={(updater) => {
-            const next =
-              typeof updater === "function" ? updater(sorting) : updater
+            const next = functionalUpdate(updater, sorting)
             const sort = next[0]
             onSearchChange((current) => ({
               ...current,

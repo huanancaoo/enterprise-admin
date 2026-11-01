@@ -18,6 +18,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
   getDataTableQueryStatus,
+  getPaginationSearch,
 } from "@tenaro/ui/data-table"
 
 import { createFormatter } from "@tenaro/i18n"
@@ -170,12 +171,7 @@ export function PlatformTasksPage({
         showSearch={false}
         state={{ pagination }}
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
-          onSearchChange({
-            page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-            pageSize: next.pageSize,
-          })
+          onSearchChange(getPaginationSearch(pagination, updater))
         }}
       />
       {search.taskId && (

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { functionalUpdate } from "@tanstack/react-router"
 import { ApiClientError } from "@tenaro/api-client"
 import {
   ExecuteFileBatchSchema,
@@ -112,7 +113,7 @@ export function useFileBatch({
             : load(contentScopeKey, recordScopeKey)
         return {
           ...scoped,
-          ...(typeof values === "function" ? values(scoped) : values),
+          ...functionalUpdate(values, scoped),
         }
       }),
     [contentScopeKey, recordScopeKey]

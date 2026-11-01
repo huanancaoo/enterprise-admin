@@ -6,6 +6,7 @@ import type { AnnouncementReadersPageSchema } from "@tenaro/contracts/platform-a
 import {
   DataTable,
   createDataTableColumnHelper,
+  getPaginationSearch,
   type DataTableStatus,
 } from "@tenaro/ui/data-table"
 import { createFormatter } from "@tenaro/i18n"
@@ -91,12 +92,8 @@ export function AnnouncementReaders({
         showSearch={false}
         state={{ pagination }}
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
-          onPageChange(
-            next.pageSize === pageSize ? next.pageIndex + 1 : 1,
-            next.pageSize
-          )
+          const next = getPaginationSearch(pagination, updater)
+          onPageChange(next.page, next.pageSize)
         }}
       />
     </AdminPage>

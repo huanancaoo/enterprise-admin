@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { useForm } from "@tanstack/react-form"
+import { functionalUpdate } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
 import { createFormatter } from "@tenaro/i18n"
@@ -9,6 +10,7 @@ import { AdminPage } from "@tenaro/ui/layout"
 import {
   DataTable,
   createDataTableColumnHelper,
+  getPaginationSearch,
   type DataTableStatus,
 } from "@tenaro/ui/data-table"
 import { Button } from "@tenaro/ui/components/button"
@@ -393,20 +395,16 @@ export function AnnouncementList({
           </div>
         }
         onGlobalFilterChange={(updater) => {
-          const q =
-            typeof updater === "function" ? updater(search.q ?? "") : updater
+          const q = functionalUpdate(updater, search.q ?? "")
           onSearchChange({ ...search, q: q || undefined, page: 1 })
         }}
         onResetFilters={() =>
           onSearchChange({ page: 1, pageSize: search.pageSize })
         }
         onPaginationChange={(updater) => {
-          const next =
-            typeof updater === "function" ? updater(pagination) : updater
           onSearchChange({
             ...search,
-            page: next.pageSize === search.pageSize ? next.pageIndex + 1 : 1,
-            pageSize: next.pageSize,
+            ...getPaginationSearch(pagination, updater),
           })
         }}
       />

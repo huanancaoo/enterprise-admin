@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { functionalUpdate } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import {
@@ -207,8 +208,7 @@ function ScopedInbox({
         rowCount={messages.data?.total ?? 0}
         state={{ pagination }}
         onPaginationChange={(update) => {
-          const next =
-            typeof update === "function" ? update(pagination) : update
+          const next = functionalUpdate(update, pagination)
           onSearchChange({ page: next.pageIndex + 1, pageSize: next.pageSize })
         }}
         enableSorting={false}
