@@ -4,6 +4,7 @@ import {
 } from "@tenaro/api-client"
 import type { FileVersionReference, SupportedLocale } from "@tenaro/contracts"
 import { parse as parseContentDisposition } from "content-disposition"
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
 
 export async function downloadProtectedFile(
   organizationId: string,
@@ -26,14 +27,5 @@ export async function downloadProtectedFile(
     response.headers.get("content-disposition") ?? ""
   ).parameters.filename
   if (!filename) throw new Error("Missing authorized download filename")
-  const url = URL.createObjectURL(response.data)
-  try {
-    const anchor = document.createElement("a")
-    anchor.href = url
-    anchor.download = filename
-    anchor.click()
-  } finally {
-    // 浏览器在此次触发后消费 URL；下一任务再释放，触发失败也不遗留临时内容。
-    setTimeout(() => URL.revokeObjectURL(url), 0)
-  }
+  downloadBlob(response.data, filename)
 }

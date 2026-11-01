@@ -1,4 +1,4 @@
-import { isPlatformTaskActive as active } from "./task-utils"
+import { isPlatformTaskActive as active, platformTaskKeys } from "./task-utils"
 import { usePlatformTaskMessages } from "./task-messages"
 
 import { useEffect, useRef, useState } from "react"
@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 
 import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
 
 import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
 
@@ -32,8 +33,6 @@ import {
 } from "@tenaro/ui/components/dialog"
 
 import { usePlatformAccessFailure } from "../../lib/use-platform-access-failure"
-
-import { platformTaskKeys, savePlatformDownload } from "./task-utils"
 
 export function PlatformTaskDetails({
   taskId,
@@ -174,7 +173,7 @@ export function PlatformTaskDetails({
                       })
                         .then((reply) => {
                           controller.signal.throwIfAborted()
-                          savePlatformDownload(
+                          downloadBlob(
                             reply.data,
                             `platform-task-${taskId}.xlsx`
                           )

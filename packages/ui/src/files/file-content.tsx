@@ -7,6 +7,7 @@ import { createFormatter } from "@tenaro/i18n"
 import { useUiLocale } from "@tenaro/i18n/react"
 import { Button } from "../components/button"
 import { EmptyState } from "../feedback/empty-state"
+import { useBlobImageRef } from "../hooks/use-blob-image-ref"
 
 export type FileContentTarget = {
   file: { id: string; name: string }
@@ -343,13 +344,7 @@ function PreviewImage({
   name: string
   onError: () => void
 }) {
-  const image = useRef<HTMLImageElement>(null)
-  // Blob URL 属于浏览器显示资源，不能放进 Query 数据或跨预览范围复用。
-  useEffect(() => {
-    const url = URL.createObjectURL(blob)
-    image.current!.src = url
-    return () => URL.revokeObjectURL(url)
-  }, [blob])
+  const image = useBlobImageRef(blob)
   return (
     <img
       ref={image}

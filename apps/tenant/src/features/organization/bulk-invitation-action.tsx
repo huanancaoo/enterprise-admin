@@ -2,6 +2,7 @@ import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
 import { FormDialog } from "@tenaro/ui/forms"
 import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
 import {
   createOrganizationInvitationImport,
   getOrganizationInvitationImportTemplate,
@@ -103,15 +104,7 @@ export function BulkInvitationAction({
           response.headers.get("content-disposition") ?? ""
         ).parameters.filename
         if (!filename) throw new Error("Missing authorized download filename")
-        const url = URL.createObjectURL(response.data)
-        try {
-          const anchor = document.createElement("a")
-          anchor.href = url
-          anchor.download = filename
-          anchor.click()
-        } finally {
-          setTimeout(() => URL.revokeObjectURL(url), 0)
-        }
+        downloadBlob(response.data, filename)
       }}
       onOpenTask={(taskId) =>
         void navigate({

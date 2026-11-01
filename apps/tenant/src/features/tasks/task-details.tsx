@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useAuthenticatedSession } from "@tenaro/ui/auth"
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
 import { ErrorState, LoadingState } from "@tenaro/ui/feedback"
 import {
   getBusinessTask,
@@ -123,15 +124,7 @@ export function TaskDetails(props: Props) {
         reply.headers.get("content-disposition") ?? ""
       ).parameters.filename
       if (!filename) throw new Error("Missing authorized download filename")
-      const url = URL.createObjectURL(reply.data)
-      try {
-        const anchor = document.createElement("a")
-        anchor.href = url
-        anchor.download = filename
-        anchor.click()
-      } finally {
-        setTimeout(() => URL.revokeObjectURL(url), 0)
-      }
+      downloadBlob(reply.data, filename)
     } catch (error) {
       if (!controller.signal.aborted)
         setDownloadError(

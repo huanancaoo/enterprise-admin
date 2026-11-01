@@ -1,3 +1,5 @@
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
+
 export function saveAnnouncementResource(reply: {
   data: Blob
   headers: Headers
@@ -7,13 +9,5 @@ export function saveAnnouncementResource(reply: {
   const quoted = /filename="([^"]+)"/i.exec(disposition)?.[1]
   const fileName = encoded ? decodeURIComponent(encoded) : quoted
   if (!fileName) throw new Error("Missing authorized download filename")
-  const url = URL.createObjectURL(reply.data)
-  try {
-    const anchor = document.createElement("a")
-    anchor.href = url
-    anchor.download = fileName
-    anchor.click()
-  } finally {
-    setTimeout(() => URL.revokeObjectURL(url), 0)
-  }
+  downloadBlob(reply.data, fileName)
 }

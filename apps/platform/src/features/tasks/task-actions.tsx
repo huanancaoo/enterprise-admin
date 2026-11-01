@@ -1,9 +1,10 @@
-import { savePlatformDownload, platformTaskKeys } from "./task-utils"
+import { platformTaskKeys } from "./task-utils"
 import { useRef } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext } from "@tanstack/react-router"
 import { useAuthenticatedSession } from "@tenaro/ui/auth"
 import { nextIdempotencyAttempt } from "@tenaro/ui/lib/idempotency"
+import { downloadBlob } from "@tenaro/ui/lib/download-blob"
 import {
   createPlatformExportTask,
   createPlatformEmployeeImportTask,
@@ -147,7 +148,7 @@ export function PlatformEmployeeImportButton() {
       onOpenTask={openTask}
       onDownloadTemplate={async () => {
         const reply = await getPlatformEmployeeImportTemplate()
-        savePlatformDownload(reply.data, "employees-import-template.xlsx")
+        downloadBlob(reply.data, "employees-import-template.xlsx")
       }}
       onSubmit={async (value: EmployeeImportValue) => {
         const body = CreatePlatformEmployeeImportTaskSchema.parse({
