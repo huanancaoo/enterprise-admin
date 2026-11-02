@@ -21,6 +21,7 @@ function NavigationStory({
   const [pathname, setPathname] = useState(initialPath)
   const { t } = useTranslation([
     "common",
+    "dashboard",
     "system",
     "organization",
     "identity",

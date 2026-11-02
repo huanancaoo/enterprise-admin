@@ -19,6 +19,7 @@ import type {
 
 import type {
   ApiError,
+  DailyCountSeries,
   GetPlatformSensitiveProfileParams,
   ListPlatformUsersParams,
   PlatformSensitiveProfile,
@@ -47,6 +48,196 @@ const withQueryKey = <T extends object, K>(
     })
   }
   return result
+}
+
+export type getPlatformUserTrendResponse200 = {
+  data: DailyCountSeries
+  status: 200
+}
+
+export type getPlatformUserTrendResponse400 = {
+  data: ApiError
+  status: 400
+}
+
+export type getPlatformUserTrendResponse401 = {
+  data: ApiError
+  status: 401
+}
+
+export type getPlatformUserTrendResponse403 = {
+  data: ApiError
+  status: 403
+}
+
+export type getPlatformUserTrendResponse503 = {
+  data: ApiError
+  status: 503
+}
+
+export type getPlatformUserTrendResponseSuccess =
+  getPlatformUserTrendResponse200 & {
+    headers: Headers
+  }
+export type getPlatformUserTrendResponseError = (
+  | getPlatformUserTrendResponse400
+  | getPlatformUserTrendResponse401
+  | getPlatformUserTrendResponse403
+  | getPlatformUserTrendResponse503
+) & {
+  headers: Headers
+}
+
+export const getGetPlatformUserTrendUrl = () => {
+  return `/api/v1/platform/users/trend`
+}
+
+export const getPlatformUserTrend = async (
+  options?: Parameters<typeof apiClient>[1]
+): Promise<getPlatformUserTrendResponseSuccess> => {
+  return apiClient<getPlatformUserTrendResponseSuccess>(
+    getGetPlatformUserTrendUrl(),
+    {
+      ...options,
+      method: "GET",
+    }
+  )
+}
+
+export const getGetPlatformUserTrendQueryKey = () => {
+  return [`/api/v1/platform/users/trend`] as const
+}
+
+export const getGetPlatformUserTrendQueryOptions = <
+  TData = Awaited<ReturnType<typeof getPlatformUserTrend>>,
+  TError = ErrorType<ApiError>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof getPlatformUserTrend>>,
+      TError,
+      TData
+    >
+  >
+  request?: SecondParameter<typeof apiClient>
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey = queryOptions?.queryKey ?? getGetPlatformUserTrendQueryKey()
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getPlatformUserTrend>>
+  > = ({ signal }) => getPlatformUserTrend({ signal, ...requestOptions })
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getPlatformUserTrend>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPlatformUserTrendQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getPlatformUserTrend>>
+>
+export type GetPlatformUserTrendQueryError = ErrorType<ApiError>
+
+export function useGetPlatformUserTrend<
+  TData = Awaited<ReturnType<typeof getPlatformUserTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformUserTrend>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlatformUserTrend>>,
+          TError,
+          Awaited<ReturnType<typeof getPlatformUserTrend>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetPlatformUserTrend<
+  TData = Awaited<ReturnType<typeof getPlatformUserTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformUserTrend>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlatformUserTrend>>,
+          TError,
+          Awaited<ReturnType<typeof getPlatformUserTrend>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetPlatformUserTrend<
+  TData = Awaited<ReturnType<typeof getPlatformUserTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformUserTrend>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+
+export function useGetPlatformUserTrend<
+  TData = Awaited<ReturnType<typeof getPlatformUserTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformUserTrend>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions = getGetPlatformUserTrendQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  return withQueryKey(query, queryOptions.queryKey)
 }
 
 export type listPlatformUsersResponse200 = {

@@ -209,10 +209,10 @@ describe("S8-09：浏览器中的个人与组织语言设置", () => {
       await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
       releaseDirectory.resolve()
       await expectUI(page).toHaveURL(
-        new RegExp(`/app/projects/${access.organizationId}`)
+        new RegExp(`/app/dashboard/${access.organizationId}`)
       )
       await expectUI(
-        page.getByRole("heading", { name: "Projects", exact: true })
+        page.getByRole("heading", { name: "Overview", exact: true, level: 1 })
       ).toBeVisible()
       await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
     } finally {

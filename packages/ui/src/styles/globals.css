@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/dm-sans";
 @import "@fontsource-variable/outfit";
+@import "./dashboard.css";
 
 @custom-variant dark (&:is(.dark *));
 /* 共享后台组件不在应用目录内，必须显式纳入各应用的样式生成。 */

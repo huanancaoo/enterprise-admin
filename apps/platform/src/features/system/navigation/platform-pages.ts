@@ -34,6 +34,7 @@ import {
   BriefcaseIcon,
   BookOpenIcon,
   SlidersHorizontalIcon,
+  LayoutDashboardIcon,
 } from "lucide-react"
 
 function page<
@@ -203,10 +204,15 @@ const navigation: NavigationEntry[] = [
   },
 ]
 
-type PageTarget = (typeof platformPages)[PageKey]["target"]
+const dashboardTarget = { to: "/platform" } as const
+type PageTarget =
+  (typeof platformPages)[PageKey]["target"] | typeof dashboardTarget
 interface NavigationItem {
   id: string
-  titleKey: (typeof pagePresentation)[PageKey]["titleKey"] | GroupTitleKey
+  titleKey:
+    | (typeof pagePresentation)[PageKey]["titleKey"]
+    | GroupTitleKey
+    | "dashboard:title"
   Icon: typeof FolderIcon
   target?: PageTarget
   isActive: boolean
@@ -232,27 +238,38 @@ export function platformNavigationModel(
       },
     ]
   }
-  const items: NavigationItem[] = navigation.flatMap((entry) => {
-    if (typeof entry === "string") return authorizedPage(entry)
-    const children = entry.pages.flatMap(authorizedPage)
-    return children.length
-      ? [
-          {
-            id: entry.id,
-            titleKey: entry.titleKey,
-            Icon: entry.Icon,
-            isActive: false,
-            children,
-          },
-        ]
-      : []
-  })
+  // 概览只要求已有的平台任职；各数据卡片仍按所属动作授权。
+  const items: NavigationItem[] = [
+    {
+      id: "dashboard",
+      titleKey: "dashboard:title",
+      Icon: LayoutDashboardIcon,
+      target: dashboardTarget,
+      isActive: pathname === "/platform" || pathname === "/platform/",
+      children: [],
+    },
+    ...navigation.flatMap((entry) => {
+      if (typeof entry === "string") return authorizedPage(entry)
+      const children = entry.pages.flatMap(authorizedPage)
+      return children.length
+        ? [
+            {
+              id: entry.id,
+              titleKey: entry.titleKey,
+              Icon: entry.Icon,
+              isActive: false,
+              children,
+            },
+          ]
+        : []
+    }),
+  ]
   const parent = items.find((item) =>
     item.children.some((child) => child.isActive)
   )
   return {
     items,
-    home: items[0]?.target ?? items[0]?.children[0]?.target,
+    home: dashboardTarget,
     section:
       parent?.children.find((child) => child.isActive) ??
       items.find((item) => item.isActive),

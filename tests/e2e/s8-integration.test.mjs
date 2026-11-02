@@ -257,8 +257,9 @@ describe("S8 cross-feature browser acceptance", () => {
         .getByRole("button", { name: "接受邀请", exact: true })
         .click()
       await expectUI(memberPage).toHaveURL(
-        new RegExp(`/app/projects/${org.id}`)
+        new RegExp(`/app/dashboard/${org.id}`)
       )
+      await memberPage.getByRole("link", { name: "项目", exact: true }).click()
       await expectUI(
         memberPage.getByRole("link", { name: "组合验收项目", exact: true })
       ).toBeVisible()

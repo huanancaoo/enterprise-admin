@@ -97,6 +97,7 @@ describe("页面组织结构：真实 API 导航与授权", () => {
       management(page).getByRole("link", { name: "角色权限", exact: true })
     ).toHaveAttribute("aria-current", "page")
     expect(await business(page).getByRole("link").allTextContents()).toEqual([
+      "概览",
       "项目",
       "文件",
       "任务中心",
@@ -334,11 +335,12 @@ describe("页面组织结构：真实 API 导航与授权", () => {
       )
       const page = await pageFor(actor, environment.platformOrigin)
       await page.goto(`${environment.platformOrigin}/platform`)
-      await expectUI(page).toHaveURL(/\/platform\/organizations(?:\?|$)/)
+      await expectUI(page).toHaveURL(/\/platform\/?$/)
       await expectUI(
-        page.getByRole("heading", { name: "组织", exact: true })
+        page.getByRole("heading", { name: "概览", exact: true, level: 1 })
       ).toBeVisible()
       expect(await main(page).getByRole("link").allTextContents()).toEqual([
+        "概览",
         "组织管理",
         "全局账号",
       ])

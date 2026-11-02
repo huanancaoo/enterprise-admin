@@ -7,6 +7,7 @@ import {
   type PlatformOrganizationDetail,
   type PlatformOrganizationQuery,
   type PlatformOrganizationPage,
+  type DailyCountSeries,
 } from '@tenaro/contracts';
 import type { PoolClient } from 'pg';
 import type { Identity } from '../../identity/identity.service';
@@ -18,6 +19,20 @@ import { rethrowDatabaseError } from '../../http/database-error';
 @Injectable()
 export class PlatformOrganizations {
   constructor(private readonly runtime: AuthRuntime) {}
+
+  trend(
+    actor: PlatformPrincipal,
+    requestId: string,
+  ): Promise<DailyCountSeries> {
+    return this.execute(
+      actor,
+      null,
+      'list',
+      requestId,
+      'SELECT public.get_platform_organization_trend($1,$2,$3) AS result',
+      [actor.userId, actor.sessionId, requestId],
+    );
+  }
 
   async list(
     actor: PlatformPrincipal,

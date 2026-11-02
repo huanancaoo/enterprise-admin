@@ -24,6 +24,7 @@ import type {
   ApiError,
   CreateProject,
   CreateProjectHeaders,
+  DailyCountSeries,
   GetProjectHeaders,
   ListProjectsHeaders,
   ListProjectsParams,
@@ -62,6 +63,208 @@ const withQueryKey = <T extends object, K>(
     })
   }
   return result
+}
+
+export type getProjectActivityResponse200 = {
+  data: DailyCountSeries
+  status: 200
+}
+
+export type getProjectActivityResponse401 = {
+  data: ApiError
+  status: 401
+}
+
+export type getProjectActivityResponse403 = {
+  data: ApiError
+  status: 403
+}
+
+export type getProjectActivityResponse500 = {
+  data: ApiError
+  status: 500
+}
+
+export type getProjectActivityResponseSuccess =
+  getProjectActivityResponse200 & {
+    headers: Headers
+  }
+export type getProjectActivityResponseError = (
+  | getProjectActivityResponse401
+  | getProjectActivityResponse403
+  | getProjectActivityResponse500
+) & {
+  headers: Headers
+}
+
+export const getGetProjectActivityUrl = (organizationId: string) => {
+  return `/api/v1/organizations/${organizationId}/projects/activity`
+}
+
+export const getProjectActivity = async (
+  organizationId: string,
+  options?: Parameters<typeof apiClient>[1]
+): Promise<getProjectActivityResponseSuccess> => {
+  return apiClient<getProjectActivityResponseSuccess>(
+    getGetProjectActivityUrl(organizationId),
+    {
+      ...options,
+      method: "GET",
+    }
+  )
+}
+
+export const getGetProjectActivityQueryKey = (organizationId: string) => {
+  return [`/api/v1/organizations/${organizationId}/projects/activity`] as const
+}
+
+export const getGetProjectActivityQueryOptions = <
+  TData = Awaited<ReturnType<typeof getProjectActivity>>,
+  TError = ErrorType<ApiError>,
+>(
+  organizationId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getProjectActivity>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  }
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetProjectActivityQueryKey(organizationId)
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getProjectActivity>>
+  > = ({ signal }) =>
+    getProjectActivity(organizationId, { signal, ...requestOptions })
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: organizationId !== null && organizationId !== undefined,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getProjectActivity>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetProjectActivityQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getProjectActivity>>
+>
+export type GetProjectActivityQueryError = ErrorType<ApiError>
+
+export function useGetProjectActivity<
+  TData = Awaited<ReturnType<typeof getProjectActivity>>,
+  TError = ErrorType<ApiError>,
+>(
+  organizationId: string,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getProjectActivity>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjectActivity>>,
+          TError,
+          Awaited<ReturnType<typeof getProjectActivity>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetProjectActivity<
+  TData = Awaited<ReturnType<typeof getProjectActivity>>,
+  TError = ErrorType<ApiError>,
+>(
+  organizationId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getProjectActivity>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjectActivity>>,
+          TError,
+          Awaited<ReturnType<typeof getProjectActivity>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetProjectActivity<
+  TData = Awaited<ReturnType<typeof getProjectActivity>>,
+  TError = ErrorType<ApiError>,
+>(
+  organizationId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getProjectActivity>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+
+export function useGetProjectActivity<
+  TData = Awaited<ReturnType<typeof getProjectActivity>>,
+  TError = ErrorType<ApiError>,
+>(
+  organizationId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getProjectActivity>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions = getGetProjectActivityQueryOptions(
+    organizationId,
+    options
+  )
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  return withQueryKey(query, queryOptions.queryKey)
 }
 
 export type createProjectResponse201 = {

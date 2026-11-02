@@ -2,7 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 import { getOrganizationAccess, organizationKeys } from "@tenaro/api-client"
 
 type Observation =
-  "task-center" | "notifications" | "access-credentials" | "webhooks"
+  | "task-center"
+  | "notifications"
+  | "access-credentials"
+  | "webhooks"
+  | "dashboard"
 
 export function useOrganizationAuthorization({
   organizationId,

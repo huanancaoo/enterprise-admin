@@ -13,6 +13,7 @@ import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import {
   ApiErrorSchema,
+  DailyCountSeriesSchema,
   OrganizationIdSchema,
   IdempotencyKeySchema,
   TransitionOrganizationSchema,
@@ -36,6 +37,20 @@ import { PlatformOrganizations } from './platform-organizations';
 @RequirePlatform()
 export class PlatformOrganizationsController {
   constructor(private readonly organizations: PlatformOrganizations) {}
+
+  @Get('trend')
+  @ApiOperation({ operationId: 'getPlatformOrganizationTrend' })
+  @ApiResponse({ status: 200, standardSchema: DailyCountSeriesSchema })
+  @ApiResponse({ status: 401, standardSchema: ApiErrorSchema })
+  @ApiResponse({ status: 403, standardSchema: ApiErrorSchema })
+  @ApiResponse({ status: 503, standardSchema: ApiErrorSchema })
+  trend(
+    @CurrentPlatform() actor: PlatformPrincipal,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    response.setHeader('Cache-Control', 'private, no-store');
+    return this.organizations.trend(actor, response.locals.requestId as string);
+  }
 
   @Get()
   @ApiOperation({ operationId: 'listPlatformOrganizations' })

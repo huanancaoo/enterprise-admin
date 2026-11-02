@@ -91,7 +91,7 @@ export function OrganizationUnavailable({
             {alternatives.map((organization) => (
               <li key={organization.id}>
                 <Link
-                  to="/app/projects/$organizationId"
+                  to="/app/dashboard/$organizationId"
                   params={{ organizationId: organization.id }}
                   className="block rounded-lg border bg-card px-4 py-3 text-sm font-medium wrap-anywhere transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
@@ -338,7 +338,7 @@ export function OrganizationGate() {
   if (only?.status === "ACTIVE") {
     return (
       <Navigate
-        to="/app/projects/$organizationId"
+        to="/app/dashboard/$organizationId"
         params={{ organizationId: only.id }}
         replace
       />
@@ -408,7 +408,7 @@ export function OrganizationGate() {
             {organizations.map((organization) => (
               <li key={organization.id}>
                 <Link
-                  to="/app/projects/$organizationId"
+                  to="/app/dashboard/$organizationId"
                   params={{ organizationId: organization.id }}
                   className="block rounded-lg border bg-card px-4 py-3 text-sm font-medium wrap-anywhere transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >

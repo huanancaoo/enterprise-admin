@@ -73,6 +73,7 @@ const moduleResponses: Plugin = {
 }
 
 export default defineConfig({
+  optimizeDeps: { include: ["recharts"] },
   plugins: [
     storybookTest({
       configDir: fileURLToPath(new URL(".storybook", import.meta.url)),

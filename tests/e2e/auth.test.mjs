@@ -614,7 +614,8 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
       await page.getByLabel("组织名称", { exact: true }).fill("项目列表组织")
       await page.getByLabel("组织标识", { exact: true }).fill("projects-list")
       await page.getByRole("button", { name: "创建组织", exact: true }).click()
-      await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+      await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
+      await page.getByRole("link", { name: "查看项目", exact: true }).click()
       const organizationId = new URL(page.url()).pathname.split("/").at(-1)
       expect(organizationId).toBeTruthy()
       const cookie = (await context.cookies())
@@ -709,7 +710,8 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("项目创建组织")
     await page.getByLabel("组织标识", { exact: true }).fill("project-create")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
+    await page.getByRole("link", { name: "查看项目", exact: true }).click()
     await page.getByRole("button", { name: "创建项目", exact: true }).click()
     const dialog = page.getByRole("dialog")
     await dialog.getByLabel("项目名称", { exact: true }).fill("浏览器创建项目")
@@ -772,7 +774,8 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("项目编辑组织")
     await page.getByLabel("组织标识", { exact: true }).fill("project-edit")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
+    await page.getByRole("link", { name: "查看项目", exact: true }).click()
     const organizationId = new URL(page.url()).pathname.split("/").at(-1)
     expect(organizationId).toBeTruthy()
     const cookie = (await context.cookies())
@@ -858,7 +861,8 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("项目删除组织")
     await page.getByLabel("组织标识", { exact: true }).fill("project-delete")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
+    await page.getByRole("link", { name: "查看项目", exact: true }).click()
     const organizationId = new URL(page.url()).pathname.split("/").at(-1)
     expect(organizationId).toBeTruthy()
     await page.getByRole("button", { name: "创建项目", exact: true }).click()
@@ -1054,7 +1058,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
       .getByLabel("组织标识", { exact: true })
       .fill(`audit-ui-${randomBytes(5).toString("hex")}`)
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     const organizationId = new URL(page.url()).pathname.split("/").at(-1)
     expect(organizationId).toBeTruthy()
 
@@ -1406,7 +1410,8 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("全流程验收组织")
     await page.getByLabel("组织标识", { exact: true }).fill("full-flow-org")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
+    await page.getByRole("link", { name: "查看项目", exact: true }).click()
     const organizationId = new URL(page.url()).pathname.split("/").at(-1)
     expect(organizationId).toBeTruthy()
 
@@ -1735,7 +1740,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("甲组织")
     await page.getByLabel("组织标识", { exact: true }).fill("organization-a")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(page.getByRole("button", { name: /甲组织/ })).toBeVisible()
     await createOrganizationFromSwitcher(page, "甲组织", {
       name: "乙组织",
@@ -1807,7 +1812,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("唯一组织")
     await page.getByLabel("组织标识", { exact: true }).fill("only-org")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(page.getByRole("button", { name: /唯一组织/ })).toBeVisible()
     const lastUsedCookie = (await context.cookies()).find(
       (item) => item.name === "better-auth.last_used_login_method"
@@ -1827,11 +1832,15 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
         .getByText("上次使用", { exact: true })
     ).toHaveCount(0)
     await signInAccount(page, account)
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(
-      page.getByRole("heading", { name: "项目", exact: true })
+      page.getByRole("heading", { name: "概览", exact: true, level: 1 })
     ).toBeVisible()
-    await expectUI(page.getByText("还没有项目", { exact: true })).toBeVisible()
+    await expectUI(
+      page
+        .getByRole("region", { name: "项目", exact: true })
+        .getByText("0", { exact: true })
+    ).toBeVisible()
     await expectUI(
       page.getByRole("heading", { name: "创建组织", exact: true })
     ).toHaveCount(0)
@@ -1911,7 +1920,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("北区组织")
     await page.getByLabel("组织标识", { exact: true }).fill("north-org")
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await createOrganizationFromSwitcher(page, "北区组织", {
       name: "南区组织",
       slug: "south-org",
@@ -1931,11 +1940,15 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
       page.getByRole("link", { name: "南区组织", exact: true })
     ).toBeVisible()
     await page.getByRole("link", { name: "北区组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(
-      page.getByRole("heading", { name: "项目", exact: true })
+      page.getByRole("heading", { name: "概览", exact: true, level: 1 })
     ).toBeVisible()
-    await expectUI(page.getByText("还没有项目", { exact: true })).toBeVisible()
+    await expectUI(
+      page
+        .getByRole("region", { name: "项目", exact: true })
+        .getByText("0", { exact: true })
+    ).toBeVisible()
     await expectUI(
       page.getByRole("heading", { name: "创建组织", exact: true })
     ).toHaveCount(0)
@@ -1972,13 +1985,13 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
     ).toHaveCount(0)
     await page.unroute("**/api/v1/me/organizations")
     await page.getByRole("button", { name: "重试", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(
-      page.getByRole("heading", { name: "项目", exact: true })
+      page.getByRole("heading", { name: "概览", exact: true, level: 1 })
     ).toBeVisible()
     await page.reload()
     await expectUI(
-      page.getByRole("heading", { name: "项目", exact: true })
+      page.getByRole("heading", { name: "概览", exact: true, level: 1 })
     ).toBeVisible()
   })
 
@@ -2058,7 +2071,7 @@ describe("S4-02：真实浏览器认证与组织流程", () => {
         await page
           .getByRole("button", { name: "创建组织", exact: true })
           .click()
-        await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+        await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
         await expectUI(
           page.getByRole("button", { name: /第一个账号的组织/ })
         ).toBeVisible()

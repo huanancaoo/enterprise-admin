@@ -1,0 +1,102 @@
+/* 可变延迟在元素上求值，保证数字和记录按各自顺序入场。 */
+@theme inline {
+  --ease-dashboard: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dashboard-enter: dashboard-rise 650ms var(--reveal-delay, 0ms)
+    var(--ease-dashboard) both;
+  --animate-dashboard-record: dashboard-rise 500ms
+    calc(var(--row-index, 0) * 45ms) var(--ease-dashboard) both;
+  --animate-dashboard-welcome: dashboard-welcome-in 680ms var(--ease-dashboard)
+    both;
+  --animate-dashboard-glow: dashboard-glow-in 1500ms var(--ease-dashboard) both;
+  --animate-dashboard-orbit: dashboard-orbit-in 950ms var(--ease-dashboard) both;
+  --animate-dashboard-core: dashboard-core-in 1000ms 120ms var(--ease-dashboard)
+    both;
+  --animate-dashboard-digit: dashboard-digit-in 680ms
+    calc(var(--glyph-index) * 28ms) var(--ease-dashboard) both;
+  --animate-dashboard-ring: dashboard-ring-draw 950ms
+    calc(150ms + var(--segment-index) * 100ms) var(--ease-dashboard) both;
+  --animate-dashboard-bar: dashboard-bar-in 900ms
+    calc(180ms + var(--segment-index) * 90ms) var(--ease-dashboard) both;
+}
+@keyframes dashboard-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dashboard-welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes dashboard-glow-in {
+  from {
+    opacity: 0;
+    transform: translate(20px, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes dashboard-orbit-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    rotate: -30deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes dashboard-core-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes dashboard-digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dashboard-ring-draw {
+  from {
+    stroke-dasharray: 0 100;
+    opacity: 0.3;
+  }
+  to {
+    stroke-dasharray: var(--arc);
+    opacity: 1;
+  }
+}
+@keyframes dashboard-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(var(--ratio));
+  }
+}

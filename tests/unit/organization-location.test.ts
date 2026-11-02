@@ -19,6 +19,12 @@ function location(
 describe("组织当前位置", () => {
   it.each([
     [
+      "/app/dashboard/north",
+      "dashboard",
+      "dashboard:title",
+      "organization:businessWork",
+    ],
+    [
       "/app/projects/north",
       "projects",
       "projects:title",
@@ -153,10 +159,12 @@ describe("组织当前位置", () => {
       "/app/organizations/north/settings",
       "/app/organizations/$organizationId/settings",
     ],
-    ["/app/tasks/north", "/app/projects/$organizationId"],
-    ["/app/notifications/north", "/app/projects/$organizationId"],
-    ["/app/announcements/north", "/app/projects/$organizationId"],
-    ["/app/integrations/north", "/app/projects/$organizationId"],
+    ["/app/dashboard/north", "/app/dashboard/$organizationId"],
+    ["/app/projects/north", "/app/dashboard/$organizationId"],
+    ["/app/tasks/north", "/app/dashboard/$organizationId"],
+    ["/app/notifications/north", "/app/dashboard/$organizationId"],
+    ["/app/announcements/north", "/app/dashboard/$organizationId"],
+    ["/app/integrations/north", "/app/dashboard/$organizationId"],
   ])("创建组织从 %s 进入既定初始位置，不等同切换已有组织", (path, to) => {
     expect(location(path).createdTarget("created")).toEqual({
       to,
@@ -164,14 +172,21 @@ describe("组织当前位置", () => {
     })
   })
 
-  it("角色路径不吞并相邻页面；无组织的个人页切组织进入项目列表", () => {
+  it("角色路径不吞并相邻页面；无组织的个人页切组织进入概览", () => {
     expect(location("/app/organizations/north/roles-extra").page).not.toBe(
       "roles"
     )
     const personal = location("/app/settings/preferences")
     expect(personal.personal).toBe(true)
     expect(personal.switchTarget("south").to).toBe(
-      "/app/projects/$organizationId"
+      "/app/dashboard/$organizationId"
     )
+  })
+
+  it("概览切组织只携带目标组织，不继承项目列表条件", () => {
+    expect(location("/app/dashboard/north").switchTarget("south")).toEqual({
+      to: "/app/dashboard/$organizationId",
+      params: { organizationId: "south" },
+    })
   })
 })

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 const root = new URL("../src/locales/", import.meta.url)
 const locales = ["zh-CN", "en-US", "ar"]
 const namespaces = [
+  "dashboard",
   "common",
   "files",
   "auth",

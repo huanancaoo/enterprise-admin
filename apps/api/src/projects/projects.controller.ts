@@ -16,6 +16,8 @@ import type { IncomingHttpHeaders } from 'node:http';
 import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   ApiErrorSchema,
+  DailyCountSeriesSchema,
+  type DailyCountSeries,
   CreateProjectSchema,
   UpdateProjectSchema,
   ProjectResponseSchema,
@@ -45,6 +47,21 @@ import { Projects } from './projects';
 @Controller('organizations/:organizationId/projects')
 export class ProjectsController {
   constructor(private readonly projects: Projects) {}
+
+  @Get('activity')
+  @RequireTenant({ project: ['read'] })
+  @ApiOperation({ operationId: 'getProjectActivity' })
+  @ApiResponse({ status: 200, standardSchema: DailyCountSeriesSchema })
+  @ApiResponse({ status: 401, standardSchema: ApiErrorSchema })
+  @ApiResponse({ status: 403, standardSchema: ApiErrorSchema })
+  @ApiResponse({ status: 500, standardSchema: ApiErrorSchema })
+  activity(
+    @Param('organizationId', { schema: OrganizationIdSchema })
+    _organizationId: string,
+    @CurrentTenant() context: TenantContext,
+  ): Promise<DailyCountSeries> {
+    return this.projects.activity(context);
+  }
 
   @Post()
   @RequireTenant({ project: ['create'] })

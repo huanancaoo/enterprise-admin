@@ -3,6 +3,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import {
   ApiErrorSchema,
+  DailyCountSeriesSchema,
   UserIdSchema,
   PlatformUsersQuerySchema,
   PlatformUsersPageSchema,
@@ -25,6 +26,17 @@ import { PlatformUsers } from './platform-users';
 @ApiResponse({ status: 503, standardSchema: ApiErrorSchema })
 export class PlatformUsersController {
   constructor(private readonly users: PlatformUsers) {}
+
+  @Get('trend')
+  @ApiOperation({ operationId: 'getPlatformUserTrend' })
+  @ApiResponse({ status: 200, standardSchema: DailyCountSeriesSchema })
+  trend(
+    @CurrentPlatform() actor: PlatformPrincipal,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    response.setHeader('Cache-Control', 'private, no-store');
+    return this.users.trend(actor, response.locals.requestId as string);
+  }
 
   @Get()
   @ApiOperation({ operationId: 'listPlatformUsers' })

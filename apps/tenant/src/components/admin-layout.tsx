@@ -25,6 +25,7 @@ import {
 } from "@tenaro/ui/components/breadcrumb"
 import {
   ListTodoIcon,
+  LayoutDashboardIcon,
   ClipboardListIcon,
   FolderKanbanIcon,
   FolderOpenIcon,
@@ -43,6 +44,7 @@ import { WorkspaceActions } from "./workspace-actions"
 
 export function AdminLayout() {
   const { t } = useTranslation([
+    "dashboard",
     "organization",
     "projects",
     "files",
@@ -105,6 +107,9 @@ export function AdminLayout() {
     void queryClient.cancelQueries(filters)
     queryClient.removeQueries(filters)
   }, [access.error, currentOrganizationId, queryClient])
+  const dashboardLink = currentOrganizationId ? (
+    <Link {...location.link("dashboard", currentOrganizationId)} />
+  ) : undefined
   const projectLink = currentOrganizationId ? (
     <Link {...location.link("projects", currentOrganizationId)} />
   ) : undefined
@@ -193,6 +198,13 @@ export function AdminLayout() {
           {
             label: t("organization:businessWork"),
             items: [
+              {
+                title: t("dashboard:title"),
+                icon: <LayoutDashboardIcon />,
+                isActive: location.page === "dashboard" && !location.personal,
+                disabled: !currentOrganizationId || suspended,
+                render: dashboardLink,
+              },
               {
                 title: t("projects:title"),
                 icon: <FolderKanbanIcon />,

@@ -1,6 +1,7 @@
 export * from "./locale.js"
 export * from "./identifiers.js"
 export * from "./projects.js"
+export * from "./statistics.js"
 export * from "./organizations.js"
 export * from "./locale-settings.js"
 export * from "./audit.js"

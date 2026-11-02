@@ -274,7 +274,7 @@ export const OrganizationNavigationWithoutSettingsPermission: Story = {
     const integrations = within(
       canvas.getByRole("navigation", { name: "Developer integrations" })
     )
-    await expect(business.getAllByRole("link")).toHaveLength(3)
+    await expect(business.getAllByRole("link")).toHaveLength(4)
     await expect(management.getAllByRole("link")).toHaveLength(3)
     await expect(integrations.getAllByRole("link")).toHaveLength(1)
     for (const section of [business, management, integrations]) {

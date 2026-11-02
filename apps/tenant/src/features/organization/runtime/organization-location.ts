@@ -13,6 +13,12 @@ type OrganizationPageDefinition = {
 
 // 新领域在此登记业务位置；标题、组织切换和创建组织落点共用同一事实。
 const organizationPages = {
+  dashboard: {
+    sectionTitleKey: "organization:businessWork",
+    to: "/app/dashboard/$organizationId",
+    matches: /^\/app\/dashboard\//,
+    titleKey: "dashboard:title",
+  },
   projects: {
     sectionTitleKey: "organization:businessWork",
     to: "/app/projects/$organizationId",
@@ -106,9 +112,9 @@ export function getOrganizationLocation({
     Object.keys(organizationPages) as OrganizationPage[]
   ).find((key) => organizationPages[key].matches.test(pathname))
   const personal = pathname.startsWith("/app/settings/")
-  const page = organizationPage ?? (personal ? "personalSettings" : "projects")
+  const page = organizationPage ?? (personal ? "personalSettings" : "dashboard")
   const definition: OrganizationPageDefinition =
-    organizationPages[organizationPage ?? "projects"]
+    organizationPages[organizationPage ?? "dashboard"]
   const projectDetail = Boolean(params.projectId)
   const fileDetail = Boolean(params.entryId)
   const projectSearch =
@@ -166,15 +172,15 @@ export function getOrganizationLocation({
         ? organizationPages.files.detailTitleKey
         : projectDetail
           ? organizationPages.projects.detailTitleKey
-          : organizationPages[organizationPage ?? "projects"].titleKey,
+          : organizationPages[organizationPage ?? "dashboard"].titleKey,
     link: (key: OrganizationPage, organizationId: string) =>
       target(key, organizationId, "link"),
     switchTarget: (organizationId: string) =>
-      target(organizationPage ?? "projects", organizationId, "switch"),
+      target(organizationPage ?? "dashboard", organizationId, "switch"),
     // 创建组织只保留原有可直接管理的落点；通知等组织内容不随创建动作继承。
     createdTarget: (organizationId: string) =>
       target(
-        definition.preserveOnCreate ? organizationPage! : "projects",
+        definition.preserveOnCreate ? organizationPage! : "dashboard",
         organizationId,
         "created"
       ),

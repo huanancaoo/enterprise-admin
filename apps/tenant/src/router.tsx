@@ -35,6 +35,7 @@ import { memberDirectorySearchSchema } from "./features/organization/organizatio
 import { taskCenterSearchSchema } from "./features/tasks/task-center-search"
 import { NotificationsRoute } from "./features/notifications/notifications-route"
 import { TasksRoute } from "./features/tasks/tasks-route"
+import { DashboardRoute } from "./features/dashboard/dashboard-page"
 import { ProjectsRoute } from "./features/projects/projects-route"
 import { IntegrationsRoute } from "./features/integrations/integrations-route"
 import { FilesRoute } from "./features/files/files-route"
@@ -151,7 +152,7 @@ const appIndexRoute = createRoute({
     const only = organizations.length === 1 ? organizations[0] : undefined
     if (only?.status === "ACTIVE") {
       throw redirect({
-        to: "/app/projects/$organizationId",
+        to: "/app/dashboard/$organizationId",
         params: { organizationId: only.id },
       })
     }
@@ -169,7 +170,18 @@ const organizationRoute = createRoute({
     }),
   component: OrganizationGate,
 })
-// 工作台挂在 /projects 下，进入门仍是 /app 的兄弟路由。不用 pathless id，以免改写 useParams 的 from。
+const dashboardLayoutRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/dashboard",
+  component: AdminLayout,
+  notFoundComponent: RouterNotFoundComponent,
+})
+const dashboardRoute = createRoute({
+  getParentRoute: () => dashboardLayoutRoute,
+  path: "/$organizationId",
+  component: DashboardRoute,
+})
+// 各组织工作区与进入门并列。不用 pathless id，以免改写 useParams 的 from。
 // 组织页面由各自的 useQuery 持有数据请求；路由 loader 不能同时等待同一查询，
 // 否则语言或组织切换时卸载观察者会取消 loader，进入路由错误页。
 const projectsLayoutRoute = createRoute({
@@ -326,6 +338,7 @@ export const router = createRouter({
     appRoute.addChildren([
       appIndexRoute,
       organizationRoute,
+      dashboardLayoutRoute.addChildren([dashboardRoute]),
       projectsLayoutRoute.addChildren([projectsRoute, projectDetailRoute]),
       filesLayoutRoute.addChildren([filesRoute, fileDetailRoute]),
       membersLayoutRoute.addChildren([membersRoute]),

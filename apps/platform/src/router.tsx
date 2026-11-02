@@ -33,10 +33,7 @@ import {
 } from "./App"
 import { authClient } from "./lib/auth-client"
 import { PlatformPermission } from "./features/system/navigation/permission"
-import {
-  platformPages,
-  platformNavigationModel,
-} from "./features/system/navigation/platform-pages"
+import { platformPages } from "./features/system/navigation/platform-pages"
 import {
   PlatformRoleEmployeesQuerySchema,
   PlatformDictionaryItemsQuerySchema,
@@ -74,7 +71,7 @@ import {
   PlatformDictionaryItemsPage,
   PlatformParametersPage,
 } from "./features/system/catalogs/catalog-pages"
-import { PlatformHomePage } from "./features/system/platform-home-page"
+import { PlatformDashboardPage } from "./features/dashboard/dashboard-page"
 import {
   PlatformAnnouncementsRoute,
   PlatformAnnouncementCreateRoute,
@@ -172,14 +169,7 @@ const platformRoute = createRoute({
 const platformIndexRoute = createRoute({
   getParentRoute: () => platformRoute,
   path: "/",
-  beforeLoad: ({ context }) => {
-    const { home } = platformNavigationModel(
-      context.platformAccess.permissions,
-      "/platform"
-    )
-    if (home) throw redirect({ ...home, replace: true })
-  },
-  component: PlatformHomePage,
+  component: PlatformDashboardPage,
 })
 const platformOrganizationsRoute = createRoute({
   getParentRoute: () => platformRoute,

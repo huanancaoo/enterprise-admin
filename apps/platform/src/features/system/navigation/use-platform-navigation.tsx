@@ -8,6 +8,7 @@ export function usePlatformNavigation() {
   const { platformAccess } = useRouteContext({ from: "/platform" })
   const { pathname } = useLocation()
   const { t } = useTranslation([
+    "dashboard",
     "system",
     "announcements",
     "monitor",

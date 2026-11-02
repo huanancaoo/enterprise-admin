@@ -1,3 +1,6 @@
+import dashboard0 from "./locales/zh-CN/dashboard.json" with { type: "json" }
+import dashboard1 from "./locales/en-US/dashboard.json" with { type: "json" }
+import dashboard2 from "./locales/ar/dashboard.json" with { type: "json" }
 import monitor0 from "./locales/zh-CN/monitor.json" with { type: "json" }
 import monitor1 from "./locales/en-US/monitor.json" with { type: "json" }
 import monitor2 from "./locales/ar/monitor.json" with { type: "json" }
@@ -61,6 +64,7 @@ import settings2 from "./locales/ar/settings.json" with { type: "json" }
 
 export const resources = {
   "zh-CN": {
+    dashboard: dashboard0,
     common: common0,
     files: files0,
     auth: auth0,
@@ -83,6 +87,7 @@ export const resources = {
     monitor: monitor0,
   },
   "en-US": {
+    dashboard: dashboard1,
     common: common1,
     files: files1,
     auth: auth1,
@@ -105,6 +110,7 @@ export const resources = {
     monitor: monitor1,
   },
   ar: {
+    dashboard: dashboard2,
     common: common2,
     files: files2,
     auth: auth2,

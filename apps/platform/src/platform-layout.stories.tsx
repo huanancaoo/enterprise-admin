@@ -10,7 +10,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import { AuthGate, type WorkspaceRouterContext } from "@tenaro/ui/auth"
 import { useUiLocale } from "@tenaro/i18n/react"
 import {
-  createPlatformOrganizationScenario,
+  createPlatformDashboardScenario,
   createWorkspaceSessionHandlers,
   createEmptyPlatformAnnouncementInboxHandler,
 } from "@tenaro/mocks"
@@ -53,7 +53,7 @@ const meta = {
       handlers: [
         createEmptyPlatformAnnouncementInboxHandler(),
         ...createWorkspaceSessionHandlers(),
-        ...createPlatformOrganizationScenario().handlers,
+        ...createPlatformDashboardScenario("success", "zh-CN").handlers,
       ],
     },
   },
@@ -61,24 +61,26 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const DefaultOrganizationLanding: Story = {
+export const DefaultDashboardLanding: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(
-      await canvas.findByRole(
-        "heading",
-        { name: "组织", level: 1 },
-        { timeout: 5000 }
-      )
-    ).toBeVisible()
+    await waitFor(async () =>
+      expect(
+        await canvas.findByRole(
+          "heading",
+          { name: "概览", level: 1 },
+          { timeout: 5000 }
+        )
+      ).toBeVisible()
+    )
     const navigation = within(
       canvas.getByRole("navigation", { name: "主导航" })
     )
     await expect(
       navigation.getAllByRole("link").map((link) => link.textContent)
-    ).toEqual(["组织管理", "全局账号"])
+    ).toEqual(["概览", "组织管理", "全局账号"])
     await expect(
-      navigation.getByRole("link", { name: "组织管理" })
+      navigation.getByRole("link", { name: "概览" })
     ).toHaveAttribute("aria-current", "page")
     await userEvent.click(
       within(

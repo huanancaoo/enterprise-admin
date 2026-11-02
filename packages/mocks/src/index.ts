@@ -1,4 +1,8 @@
 export { organizations, projectFixtures } from "./fixtures/projects"
+export {
+  createPlatformDashboardScenario,
+  createTenantDashboardScenario,
+} from "./handlers/dashboard"
 export { createWorkspaceSessionHandlers } from "./handlers/workspace-session"
 export { createPlatformIdentityScenario } from "./handlers/platform-identity"
 export type { PlatformIdentityScenario } from "./handlers/platform-identity"

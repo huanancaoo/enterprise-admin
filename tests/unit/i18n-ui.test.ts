@@ -58,6 +58,7 @@ describe("UI locale and formatting", () => {
         "catalogs",
         "common",
         "credentials",
+        "dashboard",
         "employees",
         "errors",
         "files",

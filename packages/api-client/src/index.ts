@@ -50,6 +50,7 @@ export {
 } from "./generated/endpoints/platform-storage/platform-storage"
 export {
   listProjects,
+  getProjectActivity,
   createProject,
   deleteProject,
   getProject,
@@ -117,6 +118,7 @@ export {
 } from "./generated/endpoints/notifications/notifications"
 export {
   listPlatformUsers,
+  getPlatformUserTrend,
   getPlatformUser,
   getListPlatformUsersQueryKey,
   getGetPlatformUserQueryKey,
@@ -124,6 +126,7 @@ export {
 } from "./generated/endpoints/platform-users/platform-users"
 export {
   listPlatformOrganizations,
+  getPlatformOrganizationTrend,
   getPlatformOrganization,
   getListPlatformOrganizationsQueryKey,
   getGetPlatformOrganizationQueryKey,

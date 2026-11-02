@@ -11,6 +11,7 @@ import type {
   ProjectListQuery,
   ProjectPage,
   SupportedLocale,
+  DailyCountSeries,
 } from '@tenaro/contracts';
 import {
   createTenantRunner,
@@ -32,6 +33,12 @@ export class Projects {
     private readonly runtime: AuthRuntime,
     private readonly files: ProjectFiles,
   ) {}
+
+  activity(context: TenantContext): Promise<DailyCountSeries> {
+    return createTenantRunner(this.runtime.pool)(context, (tx) =>
+      projectRepository.activity(tx),
+    );
+  }
 
   private async requireForMutation(tx: TenantTx, projectId: string) {
     // 资源范围在写事务内锁定；跨组织和不存在统一为 404，不增加负责人或状态限制。

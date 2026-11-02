@@ -22,6 +22,7 @@ import type {
 
 import type {
   ApiError,
+  DailyCountSeries,
   ListPlatformOrganizationsParams,
   OrganizationTransitionResult,
   PlatformOrganizationDetail,
@@ -52,6 +53,192 @@ const withQueryKey = <T extends object, K>(
     })
   }
   return result
+}
+
+export type getPlatformOrganizationTrendResponse200 = {
+  data: DailyCountSeries
+  status: 200
+}
+
+export type getPlatformOrganizationTrendResponse401 = {
+  data: ApiError
+  status: 401
+}
+
+export type getPlatformOrganizationTrendResponse403 = {
+  data: ApiError
+  status: 403
+}
+
+export type getPlatformOrganizationTrendResponse503 = {
+  data: ApiError
+  status: 503
+}
+
+export type getPlatformOrganizationTrendResponseSuccess =
+  getPlatformOrganizationTrendResponse200 & {
+    headers: Headers
+  }
+export type getPlatformOrganizationTrendResponseError = (
+  | getPlatformOrganizationTrendResponse401
+  | getPlatformOrganizationTrendResponse403
+  | getPlatformOrganizationTrendResponse503
+) & {
+  headers: Headers
+}
+
+export const getGetPlatformOrganizationTrendUrl = () => {
+  return `/api/v1/platform/organizations/trend`
+}
+
+export const getPlatformOrganizationTrend = async (
+  options?: Parameters<typeof apiClient>[1]
+): Promise<getPlatformOrganizationTrendResponseSuccess> => {
+  return apiClient<getPlatformOrganizationTrendResponseSuccess>(
+    getGetPlatformOrganizationTrendUrl(),
+    {
+      ...options,
+      method: "GET",
+    }
+  )
+}
+
+export const getGetPlatformOrganizationTrendQueryKey = () => {
+  return [`/api/v1/platform/organizations/trend`] as const
+}
+
+export const getGetPlatformOrganizationTrendQueryOptions = <
+  TData = Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+  TError = ErrorType<ApiError>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+      TError,
+      TData
+    >
+  >
+  request?: SecondParameter<typeof apiClient>
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetPlatformOrganizationTrendQueryKey()
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getPlatformOrganizationTrend>>
+  > = ({ signal }) =>
+    getPlatformOrganizationTrend({ signal, ...requestOptions })
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPlatformOrganizationTrendQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getPlatformOrganizationTrend>>
+>
+export type GetPlatformOrganizationTrendQueryError = ErrorType<ApiError>
+
+export function useGetPlatformOrganizationTrend<
+  TData = Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+          TError,
+          Awaited<ReturnType<typeof getPlatformOrganizationTrend>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetPlatformOrganizationTrend<
+  TData = Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+          TError,
+          Awaited<ReturnType<typeof getPlatformOrganizationTrend>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetPlatformOrganizationTrend<
+  TData = Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+
+export function useGetPlatformOrganizationTrend<
+  TData = Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+  TError = ErrorType<ApiError>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPlatformOrganizationTrend>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof apiClient>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions = getGetPlatformOrganizationTrendQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  return withQueryKey(query, queryOptions.queryKey)
 }
 
 export type listPlatformOrganizationsResponse200 = {

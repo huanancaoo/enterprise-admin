@@ -3,6 +3,7 @@ import type { TenantTx } from "../tenant.ts"
 import { organization } from "../schema/auth.ts"
 import { platformSettings } from "../schema/platform-settings.ts"
 import { projects, projectTranslations } from "../schema/projects.ts"
+import { auditEvents } from "../schema/audit.ts"
 
 type Locale = typeof projectTranslations.$inferInsert.locale
 
@@ -63,6 +64,37 @@ function toLocalizedProject(row: SerializedLocalizedProject): LocalizedProject {
 }
 
 export const projectRepository = {
+  async activity(tx: TenantTx) {
+    // 从已提交的成功变更事实聚合，删除的项目仍保留历史；不把最后更新时间误当成变更历史。
+    const result = await tx.execute<{ date: string; count: number }>(sql`
+      WITH bounds AS (
+        SELECT (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date AS today
+      ), counts AS (
+        SELECT (${auditEvents.occurredAt} AT TIME ZONE 'UTC')::date AS day,
+          count(*)::integer AS count
+        FROM ${auditEvents}, bounds w
+        WHERE ${auditEvents.organizationId} = ${tx.context.organizationId}
+          AND ${auditEvents.scope} = 'tenant'
+          AND ${auditEvents.tenantVisible} = true
+          AND ${auditEvents.resourceType} = 'project'
+          AND ${auditEvents.result} = 'succeeded'
+          AND ${auditEvents.occurredAt} >= (w.today - 27)::timestamp AT TIME ZONE 'UTC'
+          AND ${auditEvents.occurredAt} < (w.today + 1)::timestamp AT TIME ZONE 'UTC'
+        GROUP BY 1
+      )
+      SELECT to_char(w.today - 27 + day.day_offset, 'YYYY-MM-DD') AS date,
+        coalesce(c.count, 0)::integer AS count
+      FROM bounds w CROSS JOIN generate_series(0, 27) AS day(day_offset)
+      LEFT JOIN counts c ON c.day = w.today - 27 + day.day_offset
+      ORDER BY day.day_offset
+    `)
+    return {
+      from: result.rows[0]!.date,
+      to: result.rows[27]!.date,
+      timeZone: "UTC" as const,
+      points: result.rows,
+    }
+  },
   async defaultLocale(tx: TenantTx) {
     const [row] = await tx
       .select({ locale: organization.defaultLocale })
