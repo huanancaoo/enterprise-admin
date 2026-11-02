@@ -19,6 +19,18 @@ const link = (href: string) => ({
   ],
 })
 const document = (content: unknown[]) => ({ type: "doc", content })
+const tableDocument = (type: string, attrs?: Record<string, unknown>) =>
+  document([
+    {
+      type: "table",
+      content: [
+        {
+          type: "tableRow",
+          content: [{ type, attrs, content: [paragraph] }],
+        },
+      ],
+    },
+  ])
 const schemas = [
   {
     name: "project",
@@ -114,6 +126,41 @@ describe.each(schemas)("$name rich text", ({ contract, shared }) => {
     for (const schema of [contract, shared])
       expect(schema.parse(input)).toMatchObject(input)
   })
+
+  it.each(["tableCell", "tableHeader"])(
+    "rejects JSON column widths that would crash rendering in %s",
+    (type) => {
+      const input = tableDocument(type, {
+        colspan: 1,
+        rowspan: 1,
+        colwidth: [{ toString: null, valueOf: null }],
+      })
+      for (const schema of [contract, shared])
+        expect(schema.safeParse(input).success).toBe(false)
+    }
+  )
+
+  it.each(["tableCell", "tableHeader"])(
+    "rejects malformed spans, column widths and alignment in %s",
+    (type) => {
+      const invalidAttributes = [
+        ...["colspan", "rowspan"].flatMap((name) =>
+          [0, -1, 1.5, "2", null, true, {}].map((value) => ({ [name]: value }))
+        ),
+        ...[0, "100", {}, ["100"], [null], [-1], [1.5]].map((colwidth) => ({
+          colwidth,
+        })),
+        ...["justify", 0, {}].map((align) => ({ align })),
+      ]
+      for (const attrs of invalidAttributes) {
+        const input = tableDocument(type, attrs)
+        for (const schema of [contract, shared])
+          expect(schema.safeParse(input).success, JSON.stringify(attrs)).toBe(
+            false
+          )
+      }
+    }
+  )
 
   it("accepts the enabled blocks and marks and rejects disabled or unknown types", () => {
     const input = document([

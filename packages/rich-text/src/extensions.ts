@@ -1,5 +1,5 @@
-import { Node, type Extensions } from "@tiptap/core"
-import { TableKit } from "@tiptap/extension-table"
+import { Node, type Attributes, type Extensions } from "@tiptap/core"
+import { TableCell, TableHeader, TableKit } from "@tiptap/extension-table"
 import StarterKit from "@tiptap/starter-kit"
 import { z } from "zod"
 
@@ -54,6 +54,32 @@ export const FileAttachment = Node.create({
   },
 })
 
+const tableCellAttributes = {
+  colspan: z.number().int().positive(),
+  rowspan: z.number().int().positive(),
+  // 0 表示未指定列宽，由 TableKit 按最小宽度渲染。
+  colwidth: z.array(z.number().int().nonnegative()).nullable(),
+  align: z.enum(["left", "center", "right"]).nullable(),
+}
+
+const tableCells = [TableCell, TableHeader].map((extension) =>
+  extension.extend({
+    addAttributes() {
+      const attributes: Attributes = this.parent!()
+      // TableKit 未声明属性校验；check() 依赖 validate 才能拒绝不可渲染的 JSON。
+      for (const [name, schema] of Object.entries(tableCellAttributes)) {
+        attributes[name] = {
+          ...attributes[name],
+          validate: (value: unknown) => {
+            schema.parse(value)
+          },
+        }
+      }
+      return attributes
+    },
+  })
+)
+
 // 保存校验与编辑器共用扩展配置，避免 marks 排斥、节点组合等语法各自演进。
 export function createRichTextExtensions(): Extensions {
   return [
@@ -66,6 +92,11 @@ export function createRichTextExtensions(): Extensions {
     }),
     FileImage,
     FileAttachment,
-    TableKit.configure({ table: { resizable: false } }),
+    TableKit.configure({
+      table: { resizable: false },
+      tableCell: false,
+      tableHeader: false,
+    }),
+    ...tableCells,
   ]
 }

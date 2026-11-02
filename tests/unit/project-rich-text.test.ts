@@ -52,7 +52,29 @@ describe("Shared official rich text schema", () => {
           content: [
             {
               type: "tableRow",
-              content: [{ type: "tableCell", content: [paragraph] }],
+              content: [
+                {
+                  type: "tableHeader",
+                  attrs: {
+                    colspan: 2,
+                    rowspan: 2,
+                    colwidth: [0, 120],
+                    align: "right",
+                  },
+                  content: [paragraph],
+                },
+                { type: "tableCell", content: [paragraph] },
+              ],
+            },
+            {
+              type: "tableRow",
+              content: [
+                {
+                  type: "tableCell",
+                  attrs: { colwidth: [80], align: "center" },
+                  content: [paragraph],
+                },
+              ],
             },
           ],
         },
@@ -77,7 +99,62 @@ describe("Shared official rich text schema", () => {
     expect(
       ProjectRichTextDocumentSchema.parse(editorDocument.toJSON())
     ).toEqual(editorDocument.toJSON())
+    const header = editorDocument.child(1).firstChild.firstChild
+    expect(header.attrs).toEqual({
+      colspan: 2,
+      rowspan: 2,
+      colwidth: [0, 120],
+      align: "right",
+    })
+    expect(editorDocument.child(1).firstChild.lastChild.attrs).toEqual({
+      colspan: 1,
+      rowspan: 1,
+      colwidth: null,
+      align: null,
+    })
+    expect(editor.nodes.tableHeader.spec.toDOM(header)).toContainEqual(
+      expect.objectContaining({ style: "text-align: right" })
+    )
+    expect(() =>
+      editor.nodes.table.spec.toDOM(editorDocument.child(1))
+    ).not.toThrow()
+    expect(() =>
+      shared.nodes.table.spec.toDOM(sharedDocument.child(1))
+    ).not.toThrow()
   })
+
+  it.each(["tableCell", "tableHeader"])(
+    "rejects malformed %s attributes in the shared extensions and React NodeViews",
+    (type) => {
+      const schemas = [
+        getSchema(createRichTextExtensions()),
+        getSchema(createEditorExtensions({})),
+      ]
+      for (const attrs of [
+        { colwidth: [{ toString: null, valueOf: null }] },
+        { colspan: 0 },
+        { rowspan: "2" },
+        { align: {} },
+      ]) {
+        const input = {
+          type: "doc",
+          content: [
+            {
+              type: "table",
+              content: [
+                {
+                  type: "tableRow",
+                  content: [{ type, attrs, content: [paragraph] }],
+                },
+              ],
+            },
+          ],
+        }
+        for (const schema of schemas)
+          expect(() => schema.nodeFromJSON(input).check()).toThrow()
+      }
+    }
+  )
 
   it("rejects invalid node content and incompatible marks through the shared and HTTP schemas", () => {
     const schema = getSchema(createRichTextExtensions())
