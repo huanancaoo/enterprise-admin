@@ -199,7 +199,14 @@ export const RetryRestoresRecords: Story = {
     const canvas = within(canvasElement)
     await canvas.findByRole("alert")
     await userEvent.click(canvas.getByRole("button", { name: "Retry" }))
-    await canvas.findByRole("table")
+    await expect(
+      await canvas.findByRole("button", { name: "Project updated" })
+    ).toBeVisible()
+    await expect(canvas.queryByRole("alert")).toBeNull()
+    await expect(canvas.getByRole("table")).toHaveAttribute(
+      "aria-busy",
+      "false"
+    )
   },
 }
 export const LongText: Story = {

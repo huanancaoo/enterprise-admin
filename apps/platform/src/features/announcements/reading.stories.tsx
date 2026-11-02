@@ -1,4 +1,8 @@
-import { StrictMode, useState } from "react"
+import { StrictMode, useEffect, useRef, useState } from "react"
+import { createRoot } from "react-dom/client"
+import { useTranslation } from "react-i18next"
+import { UiI18nProvider } from "@tenaro/i18n/react"
+import { AdminDirectionProvider } from "@tenaro/ui/workspace"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import {
@@ -80,6 +84,7 @@ function createScenario() {
     documents,
     positions,
     requests,
+    effects: { setup: fn(), cleanup: fn() },
     load: fn<
       (position: Position, signal: AbortSignal) => Promise<AnnouncementReading>
     >(async (position) => ({ ...documents.get(position.announcement)! })),
@@ -165,6 +170,12 @@ function ReadingView({
 }
 
 function ReadingScenario({ scenario }: { scenario: Scenario }) {
+  useEffect(() => {
+    scenario.effects.setup()
+    return () => {
+      scenario.effects.cleanup()
+    }
+  }, [scenario])
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(true)
   const [, renderAgain] = useState(0)
@@ -187,6 +198,26 @@ function ReadingScenario({ scenario }: { scenario: Scenario }) {
       </QueryClientProvider>
     </>
   )
+}
+
+function StrictReadingRoot({ scenario }: { scenario: Scenario }) {
+  const container = useRef<HTMLDivElement>(null)
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    // 首次 Effect 重跑只发生在严格根；独立根保留正式组件需要的语言与方向上下文。
+    const root = createRoot(container.current!)
+    root.render(
+      <StrictMode>
+        <UiI18nProvider instance={i18n}>
+          <AdminDirectionProvider>
+            <ReadingScenario scenario={scenario} />
+          </AdminDirectionProvider>
+        </UiI18nProvider>
+      </StrictMode>
+    )
+    return () => queueMicrotask(() => root.unmount())
+  }, [i18n, scenario])
+  return <div ref={container} />
 }
 
 const meta = {
@@ -215,9 +246,7 @@ function scenarioStory(
       })
       current = scenario
       return strict ? (
-        <StrictMode>
-          <ReadingScenario scenario={scenario} />
-        </StrictMode>
+        <StrictReadingRoot scenario={scenario} />
       ) : (
         <ReadingScenario scenario={scenario} />
       )
@@ -409,6 +438,8 @@ export const UnmountedReaderReturnsErrorToItsAdapter = scenarioStory(
 
 export const StrictModeMarksOnce = scenarioStory(
   async (canvas, scenario) => {
+    await waitFor(() => expect(scenario.effects.setup).toHaveBeenCalledTimes(2))
+    await expect(scenario.effects.cleanup).toHaveBeenCalledTimes(1)
     await waitFor(() => expect(scenario.requests).toHaveLength(1))
     scenario.complete(0)
     await waitFor(() =>

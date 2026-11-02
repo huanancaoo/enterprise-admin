@@ -116,7 +116,11 @@ export const Empty: Story = {
 const readError: Story["play"] = async ({ canvasElement }) => {
   const canvas = within(canvasElement)
   await canvas.findByRole("alert")
-  await expect(canvas.queryByRole("list", { name: "Invitations" })).toBeNull()
+  // 错误反馈可以保留表格外壳；需要确认邀请数据单元格已经消失。
+  await expect(canvas.queryAllByRole("cell", { name: /@/ })).toHaveLength(0)
+  await expect(
+    canvas.queryByRole("button", { name: "Cancel invitation" })
+  ).toBeNull()
 }
 export const Error: Story = { ...scenario("unavailable"), play: readError }
 export const SessionExpired: Story = {
@@ -135,7 +139,8 @@ export const PermissionRevoked: Story = {
     await waitFor(() =>
       expect(canvas.queryByRole("heading", { name: "Invitations" })).toBeNull()
     )
-    await expect(canvas.queryByRole("list")).toBeNull()
+    await expect(canvas.queryByRole("table")).toBeNull()
+    await expect(canvas.queryAllByRole("cell", { name: /@/ })).toHaveLength(0)
   },
 }
 export const MemberWithoutActions: Story = {

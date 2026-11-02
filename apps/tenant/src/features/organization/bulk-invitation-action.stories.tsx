@@ -145,4 +145,26 @@ export const PendingPreventsDuplicate: Story = {
 }
 export const NarrowArabic: Story = {
   globals: { locale: "ar", viewport: { value: "mobile1", isRotated: false } },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole("button", { name: "دعوة جماعية" })
+    )
+    const popup = await within(canvasElement.ownerDocument.body).findByRole(
+      "dialog",
+      { name: "دعوة جماعية" }
+    )
+    await waitFor(() => expect(popup).toBeVisible())
+    await expect(getComputedStyle(popup).direction).toBe("rtl")
+    await expect(
+      within(popup).getByLabelText("ملف Excel للبريد الإلكتروني")
+    ).toBeVisible()
+    await expect(
+      within(popup).getByRole("button", { name: "إرسال الدعوات" })
+    ).toBeVisible()
+    await expect(window.innerWidth).toBeLessThanOrEqual(400)
+    const bounds = popup.getBoundingClientRect()
+    await expect(bounds.left).toBeGreaterThanOrEqual(0)
+    await expect(bounds.right).toBeLessThanOrEqual(window.innerWidth)
+    await expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth)
+  },
 }

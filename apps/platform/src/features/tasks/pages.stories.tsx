@@ -52,7 +52,9 @@ export const Export: Story = {
       within(canvasElement).getByRole("button", { name: "Export" })
     )
     const screen = within(canvasElement.ownerDocument.body)
-    await screen.findByRole("dialog", { name: "Export" })
+    const dialog = await screen.findByRole("dialog", { name: "Export" })
+    // 节点挂载早于弹窗入场结束；提交应从用户可见的界面开始。
+    await waitFor(() => expect(dialog).toBeVisible())
     await userEvent.click(
       screen.getByRole("button", { name: "Submit export task" })
     )

@@ -1,6 +1,6 @@
-import { useRef, useState } from "react"
+import { createContext, useContext, useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { onlineManager } from "@tanstack/react-query"
 import { ApiClientError } from "@tenaro/api-client"
 import {
@@ -16,6 +16,11 @@ import {
 } from "@tenaro/contracts/files"
 import { Button } from "@tenaro/ui/components/button"
 import { FileBatchDialog } from "@tenaro/ui/files/file-batch-dialog"
+import {
+  FileBatches,
+  FolderPickerDialog,
+  type FileBatchActions,
+} from "@tenaro/ui/files"
 import { FileBatchResults } from "@tenaro/ui/files/file-batch-results"
 import {
   useFileBatch,
@@ -197,7 +202,7 @@ function Content({
   onImpact: (id: string) => void
 }) {
   const [open, setOpen] = useState(false)
-  const [selection, setSelection] = useState<FileEntryResponse[]>(() =>
+  const [selection] = useState<FileEntryResponse[]>(() =>
     (mode === "foldersOnly" ? [child, folder] : [child, folder, solo]).map(
       (entry) =>
         action === "restore" || action === "purge"
@@ -290,19 +295,13 @@ function Content({
         onClose={() => setOpen(false)}
         returnFocus={() => trigger.current}
       />
+      {/* 夹具不代写失败项重试；重读与重新确认由下方正式 FileBatches 场景验证。 */}
       <FileBatchResults
         batch={batch}
         names={new Map(selection.map((entry) => [entry.id, entry.name]))}
         canContinue
-        canRetryFailed={batch.available}
-        onRetryFailed={(entryIds) => {
-          setSelection(
-            [child, folder, solo]
-              .filter((entry) => entryIds.includes(entry.id))
-              .map((entry) => ({ ...entry, revision: entry.revision + 1 }))
-          )
-          setOpen(true)
-        }}
+        canRetryFailed={false}
+        onRetryFailed={() => undefined}
       />
     </div>
   )
@@ -650,42 +649,219 @@ export const UnavailableIsNotFailed: Story = {
     await expect(read(canvasElement)).toHaveLength(0)
   },
 }
-export const FailedItemsUseFreshMetadataAndNewBatch: Story = {
-  args: { mode: "partial" },
-  play: async ({ canvasElement }) => {
-    await move(canvasElement)
-    const original = posted(canvasElement)[0]!
-    await userEvent.click(
-      within(canvasElement).getByRole("button", {
-        name: "Review failed items in a new batch",
+const RetryActions = createContext<FileBatchActions<FileEntryResponse> | null>(
+  null
+)
+const latestSolo = { ...solo, name: "Latest solo.txt", revision: 7 }
+function createRetryScenario(unavailable = false) {
+  const scope = "batch-retry:" + crypto.randomUUID()
+  const requests: ExecuteFileBatch[] = []
+  const inputs = new Map<string, ExecuteFileBatch>()
+  const readEntry = fn<
+    (entryId: string, signal: AbortSignal) => Promise<FileEntryResponse>
+  >(async () => {
+    if (unavailable)
+      throw new ApiClientError(503, {
+        code: "FILE_STORAGE_UNAVAILABLE",
+        message: "Latest metadata unavailable",
+        requestId: id(99),
+        locale: "en-US",
       })
-    )
-    const popup = within(
+    return latestSolo
+  })
+  const ports: FileBatchPorts = {
+    execute: async (input) => {
+      requests.push(ExecuteFileBatchSchema.parse(input))
+      inputs.set(input.batchId, input)
+      return result(input, "partial")
+    },
+    read: async (batchId) => result(inputs.get(batchId)!, "partial"),
+  }
+  return {
+    scope,
+    requests,
+    readEntry,
+    ports,
+    reset() {
+      requests.length = 0
+      inputs.clear()
+      readEntry.mockClear()
+      sessionStorage.removeItem(fileBatchRecordKey(scope))
+    },
+  }
+}
+function RetryTrigger() {
+  const actions = useContext(RetryActions)!
+  // i18next-instrument-ignore
+  return (
+    <Button
+      id={actions.triggerId}
+      disabled={!actions.available}
+      onClick={() => actions.onBatch([child, folder, solo], "move")}
+    >
+      Open batch
+    </Button>
+  )
+}
+function RetryFixture({
+  scenario,
+}: {
+  scenario: ReturnType<typeof createRetryScenario>
+}) {
+  return (
+    <main className="h-svh">
+      <FileBatches<FileEntryResponse>
+        ActionsContext={RetryActions}
+        contentScopeKey={scenario.scope}
+        permissions={{
+          canReadFiles: true,
+          canReadFolders: true,
+          canUpdateFiles: true,
+          canUpdateFolders: true,
+          canDeleteFiles: true,
+          canDeleteFolders: true,
+          canRestore: true,
+          canPurge: true,
+        }}
+        adapter={{
+          recordScopeKey: scenario.scope,
+          queryKey: [scenario.scope],
+          ports: scenario.ports,
+          canAct: () => true,
+          readEntry: scenario.readEntry,
+          readImpact: async (entryId) => ({
+            entryId,
+            revision: 1,
+            fileCount: entryId === folder.id ? 2 : 1,
+            folderCount: entryId === folder.id ? 1 : 0,
+            bytes: entryId === folder.id ? 160 : 80,
+            referenceCount: 0,
+          }),
+        }}
+        renderFolderPicker={(picker) => (
+          <FolderPickerDialog
+            {...picker}
+            root={destination}
+            contentScopeKey={scenario.scope}
+            getErrorMessage={String}
+            adapter={{
+              breadcrumbs: () => ({
+                queryKey: [scenario.scope, "breadcrumbs"],
+                queryFn: async () => ({ items: [destination] }),
+              }),
+              entries: (query) => ({
+                queryKey: [scenario.scope, "entries", query],
+                queryFn: async () => ({
+                  items: [],
+                  total: 0,
+                  page: query.page,
+                  pageSize: query.pageSize,
+                }),
+              }),
+            }}
+          />
+        )}
+      >
+        <RetryTrigger />
+      </FileBatches>
+    </main>
+  )
+}
+async function chooseRetryDestination(canvasElement: HTMLElement) {
+  const screen = within(canvasElement.ownerDocument.body)
+  const popup = within(await screen.findByRole("dialog"))
+  await userEvent.click(
+    popup.getByRole("button", { name: "Common destination folder" })
+  )
+  const confirm = await screen.findByRole("button", { name: "Use this folder" })
+  await waitFor(() => expect(confirm).toBeEnabled())
+  await userEvent.click(confirm)
+  await waitFor(() =>
+    expect(screen.queryByRole("button", { name: "Use this folder" })).toBeNull()
+  )
+  return popup
+}
+async function beginFailedBatch(canvasElement: HTMLElement) {
+  await waitFor(() =>
+    expect(
+      within(canvasElement).getByRole("button", { name: "Open batch" })
+    ).toBeEnabled()
+  )
+  await open(canvasElement)
+  const popup = await chooseRetryDestination(canvasElement)
+  await userEvent.click(
+    popup.getByRole("button", { name: "Move selected items" })
+  )
+  const retry = await within(canvasElement).findByRole("button", {
+    name: "Review failed items in a new batch",
+  })
+  await waitFor(() => expect(retry).toBeEnabled())
+  return retry
+}
+const retryScenario = createRetryScenario()
+export const FailedItemsUseFreshMetadataAndNewBatch: Story = {
+  beforeEach: retryScenario.reset,
+  render: () => <RetryFixture scenario={retryScenario} />,
+  play: async ({ canvasElement }) => {
+    const retry = await beginFailedBatch(canvasElement)
+    const original = retryScenario.requests[0]!
+    await userEvent.click(retry)
+    const confirmation = within(
       await within(canvasElement.ownerDocument.body).findByRole("dialog")
     )
-    await userEvent.click(
-      popup.getByRole("button", { name: "Common destination folder" })
+    await expect(retryScenario.readEntry).toHaveBeenCalledTimes(1)
+    await expect(retryScenario.readEntry).toHaveBeenCalledWith(
+      solo.id,
+      expect.any(AbortSignal)
     )
+    await waitFor(() =>
+      expect(confirmation.getByText(latestSolo.name)).toBeVisible()
+    )
+    await expect(retryScenario.requests).toHaveLength(1)
+    const popup = await chooseRetryDestination(canvasElement)
     await userEvent.click(
       popup.getByRole("button", { name: "Move selected items" })
     )
-    await waitFor(() => expect(posted(canvasElement)).toHaveLength(2))
-    const next = posted(canvasElement)[1]!
+    await waitFor(() => expect(retryScenario.requests).toHaveLength(2))
+    const next = retryScenario.requests[1]!
     await expect(next.items).toHaveLength(1)
     await expect(next.items[0]).toMatchObject({
       entryId: solo.id,
-      expectedRevision: 2,
+      expectedRevision: latestSolo.revision,
     })
     await expect(next.batchId).not.toBe(original.batchId)
     await expect(next.items[0]!.operationId).not.toBe(
       original.items[2]!.operationId
     )
     const safe = JSON.parse(
-      within(canvasElement).getByLabelText("Safe record").textContent!
+      sessionStorage.getItem(fileBatchRecordKey(retryScenario.scope))!
     )
     await expect(safe.map((item: { batchId: string }) => item.batchId)).toEqual(
       [original.batchId, next.batchId]
     )
+  },
+}
+const retryUnavailable = createRetryScenario(true)
+export const FailedMetadataReadKeepsOriginalBatch: Story = {
+  beforeEach: retryUnavailable.reset,
+  render: () => <RetryFixture scenario={retryUnavailable} />,
+  play: async ({ canvasElement }) => {
+    const retry = await beginFailedBatch(canvasElement)
+    const original = retryUnavailable.requests[0]!
+    await userEvent.click(retry)
+    await expect(
+      await within(canvasElement).findByRole("alert")
+    ).toHaveTextContent("Latest metadata unavailable")
+    await expect(retryUnavailable.readEntry).toHaveBeenCalledTimes(1)
+    await expect(retryUnavailable.requests).toHaveLength(1)
+    await expect(
+      within(canvasElement.ownerDocument.body).queryByRole("dialog")
+    ).toBeNull()
+    await expect(
+      JSON.parse(
+        sessionStorage.getItem(fileBatchRecordKey(retryUnavailable.scope))!
+      ).map((record: { batchId: string }) => record.batchId)
+    ).toEqual([original.batchId])
   },
 }
 export const FolderPermissionCoversChildImpact: Story = {
@@ -827,16 +1003,57 @@ export const ReferencedFolderImpactIsExplicit: Story = {
     await expect(posted(canvasElement)).toHaveLength(0)
   },
 }
+async function confirmationPreview(
+  canvasElement: HTMLElement,
+  title: string,
+  direction: "ltr" | "rtl"
+) {
+  const popup = await open(canvasElement)
+  const heading = popup.getByRole("heading", { name: title })
+  await expect(heading).toBeVisible()
+  await expect(getComputedStyle(heading).direction).toBe(direction)
+  await expect(popup.getAllByRole("listitem")).toHaveLength(3)
+  await expect(popup.getByText(solo.name)).toBeVisible()
+  await expect(popup.getByRole("button", { name: title })).toBeVisible()
+  return popup
+}
 export const EnglishConfirmationPreview: Story = {
   args: { mode: "blocked", action: "trash" },
+  play: async ({ canvasElement }) => {
+    const popup = await confirmationPreview(
+      canvasElement,
+      "Move selected items to trash",
+      "ltr"
+    )
+    await expect(
+      popup.getByRole("checkbox", {
+        name: "I confirm moving these items and their folder subtrees to trash.",
+      })
+    ).toBeVisible()
+  },
 }
 export const ChineseConfirmationPreview: Story = {
   globals: { locale: "zh-CN" },
   args: { mode: "blocked", action: "purge" },
+  play: async ({ canvasElement }) => {
+    const popup = await confirmationPreview(
+      canvasElement,
+      "永久删除所选条目",
+      "ltr"
+    )
+    await expect(
+      popup.getByRole("checkbox", {
+        name: "我已了解这些条目及其版本将被永久删除。",
+      })
+    ).toBeVisible()
+  },
 }
 export const ArabicConfirmationPreview: Story = {
   globals: { locale: "ar" },
   args: { action: "restore" },
+  play: async ({ canvasElement }) => {
+    await confirmationPreview(canvasElement, "استعادة العناصر المحددة", "rtl")
+  },
 }
 
 export const NewAuthorizationQueriesPreviousUnavailableBatch: Story = {

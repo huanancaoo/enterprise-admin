@@ -1,15 +1,25 @@
-import { createElement, useState } from "react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+  useLocation,
+} from "@tanstack/react-router"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, within } from "storybook/test"
-import { NavMain, type NavMainItem } from "@tenaro/ui/layout"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { createPlatformAccessFixture } from "@tenaro/mocks"
+import { NavMain } from "@tenaro/ui/layout"
 import {
   Sidebar,
   SidebarContent,
   SidebarProvider,
   SidebarTrigger,
 } from "@tenaro/ui/components/sidebar"
-import { platformNavigationModel, platformPages } from "./platform-pages"
+import { platformPages } from "./platform-pages"
+import { usePlatformNavigation } from "./use-platform-navigation"
 
 function NavigationStory({
   permissions,
@@ -18,39 +28,40 @@ function NavigationStory({
   permissions: string[]
   initialPath: string
 }) {
-  const [pathname, setPathname] = useState(initialPath)
-  const { t } = useTranslation([
-    "common",
-    "dashboard",
-    "system",
-    "organization",
-    "identity",
-    "employees",
-    "roles",
-    "catalogs",
-    "files",
-    "monitor",
-    "platformTasks",
-    "announcements",
-  ])
-  const model = platformNavigationModel(permissions, pathname)
-  function entries(nodes: typeof model.items): NavMainItem[] {
-    return nodes.map((node) => ({
-      title: t(node.titleKey),
-      icon: createElement(node.Icon),
-      isActive: node.isActive,
-      items: entries(node.children),
-      render: node.target ? (
-        <a
-          href={node.target.to}
-          onClick={(event) => {
-            event.preventDefault()
-            setPathname(node.target!.to)
-          }}
-        />
-      ) : undefined,
-    }))
-  }
+  const [router] = useState(() => {
+    const root = createRootRoute()
+    const platform = createRoute({
+      getParentRoute: () => root,
+      path: "/platform",
+      beforeLoad: () => ({
+        platformAccess: {
+          ...createPlatformAccessFixture("navigation-user"),
+          permissions,
+        },
+      }),
+      component: NavigationView,
+    })
+    const page = createRoute({
+      getParentRoute: () => platform,
+      path: "$",
+      validateSearch: (search) => search,
+    })
+    const home = createRoute({
+      getParentRoute: () => platform,
+      path: "/",
+    })
+    return createRouter({
+      routeTree: root.addChildren([platform.addChildren([home, page])]),
+      history: createMemoryHistory({ initialEntries: [initialPath] }),
+    })
+  })
+  return <RouterProvider router={router} />
+}
+
+function NavigationView() {
+  const { t } = useTranslation("common")
+  const navigation = usePlatformNavigation()
+  const { pathname, search } = useLocation()
   return (
     <SidebarProvider
       labels={{
@@ -61,13 +72,15 @@ function NavigationStory({
     >
       <Sidebar collapsible="icon">
         <SidebarContent>
-          <NavMain label={t("navigation")} items={entries(model.items)} />
+          <NavMain label={t("navigation")} items={navigation.items} />
         </SidebarContent>
       </Sidebar>
       <main className="w-full p-6">
         <SidebarTrigger />
-        <h1>{model.section ? t(model.section.titleKey) : t("navigation")}</h1>
-        <output aria-label={t("navigation")}>{pathname}</output>
+        <h1>{navigation.section?.name ?? t("navigation")}</h1>
+        <output aria-label={t("navigation")}>
+          {JSON.stringify({ pathname, search })}
+        </output>
       </main>
     </SidebarProvider>
   )
@@ -89,7 +102,7 @@ export const FixedHierarchy: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const navigation = within(
-      canvas.getByRole("navigation", { name: "主导航" })
+      await canvas.findByRole("navigation", { name: "主导航" })
     )
     await expect(
       navigation.getByRole("link", { name: "角色管理" })
@@ -98,13 +111,25 @@ export const FixedHierarchy: Story = {
       navigation.queryByRole("link", { name: "菜单管理" })
     ).toBeNull()
     await userEvent.click(navigation.getByRole("button", { name: "安全审计" }))
-    await userEvent.click(navigation.getByRole("link", { name: "登录日志" }))
-    await expect(
-      navigation.getByRole("link", { name: "登录日志" })
-    ).toHaveAttribute("aria-current", "page")
-    await expect(
-      canvas.getByRole("status", { name: "主导航" })
-    ).toHaveTextContent("/platform/login-events")
+    const login = navigation.getByRole("link", { name: "登录日志" })
+    const target = new URL(login.getAttribute("href")!, window.location.origin)
+    await expect(target.searchParams.get("page")).toBe("1")
+    await expect(target.searchParams.get("pageSize")).toBe("20")
+    await userEvent.click(login)
+    await waitFor(() =>
+      expect(canvas.getByRole("link", { name: "登录日志" })).toHaveAttribute(
+        "aria-current",
+        "page"
+      )
+    )
+    await waitFor(() =>
+      expect(
+        JSON.parse(canvas.getByRole("status", { name: "主导航" }).textContent!)
+      ).toEqual({
+        pathname: "/platform/login-events",
+        search: { page: 1, pageSize: 20 },
+      })
+    )
   },
 }
 export const RestrictedRole: Story = {
@@ -114,7 +139,7 @@ export const RestrictedRole: Story = {
   },
   play: async ({ canvasElement }) => {
     const navigation = within(
-      within(canvasElement).getByRole("navigation", { name: "主导航" })
+      await within(canvasElement).findByRole("navigation", { name: "主导航" })
     )
     await expect(
       navigation

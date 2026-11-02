@@ -1,6 +1,11 @@
-import { StrictMode, useRef, useState } from "react"
+import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { QueryClientProvider, useQueryClient } from "@tanstack/react-query"
+import { useTranslation } from "react-i18next"
+import { UiI18nProvider } from "@tenaro/i18n/react"
+import { AdminDirectionProvider } from "@tenaro/ui/workspace"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { ApiClientError } from "@tenaro/api-client"
 import {
   FileEntryImpactSchema,
@@ -94,6 +99,34 @@ type Mode =
   | "storageUnavailable"
   | "restored"
 type Post = { action: FilePathAction; entryId: string; body: FilePathBody }
+const effects = { setup: fn(), cleanup: fn() }
+
+function StrictExecutionRoot({ children }: { children: ReactNode }) {
+  const container = useRef<HTMLDivElement>(null)
+  const root = useRef<Root | null>(null)
+  const client = useQueryClient()
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    const current = createRoot(container.current!)
+    root.current = current
+    return () => queueMicrotask(() => current.unmount())
+  }, [])
+  useEffect(() => {
+    // 保持同一个严格根；父级记录请求后的更新不能额外卸载被测操作。
+    root.current!.render(
+      <StrictMode>
+        <UiI18nProvider instance={i18n}>
+          <AdminDirectionProvider>
+            <QueryClientProvider client={client}>
+              {children}
+            </QueryClientProvider>
+          </AdminDirectionProvider>
+        </UiI18nProvider>
+      </StrictMode>
+    )
+  }, [children, client, i18n])
+  return <div ref={container} />
+}
 
 function Execution({
   userId,
@@ -114,6 +147,12 @@ function Execution({
   completed: () => void
   aborted: () => void
 }) {
+  useEffect(() => {
+    effects.setup()
+    return () => {
+      effects.cleanup()
+    }
+  }, [])
   const submitted = useRef(0)
   const cleanupFinished = useRef(false)
   const submittedAt = useRef<number | undefined>(undefined)
@@ -224,7 +263,14 @@ function Execution({
     </div>
   )
 }
-function PathFixture({ mode = "success" }: { mode?: Mode }) {
+function PathFixture({
+  mode = "success",
+  strictRoot = false,
+}: {
+  mode?: Mode
+  strictRoot?: boolean
+}) {
+  const ExecutionRoot = strictRoot ? StrictExecutionRoot : StrictMode
   const [userId] = useState(() => crypto.randomUUID())
   const [organizationId, setOrganizationId] = useState(
     filePickerRoot.organizationId
@@ -267,7 +313,7 @@ function PathFixture({ mode = "success" }: { mode?: Mode }) {
       <output aria-label="Completed">{completed}</output>
       <output aria-label="Aborted">{String(aborted)}</output>
       <output aria-label="Seed">{seed}</output>
-      <StrictMode>
+      <ExecutionRoot>
         <Execution
           key={`${organizationId}:${instance}`}
           userId={userId}
@@ -279,7 +325,7 @@ function PathFixture({ mode = "success" }: { mode?: Mode }) {
           completed={() => setCompleted((current) => current + 1)}
           aborted={() => setAborted(true)}
         />
-      </StrictMode>
+      </ExecutionRoot>
     </main>
   )
 }
@@ -287,6 +333,10 @@ const meta = {
   title: "Tenant/File path operations",
   component: PathFixture,
   globals: { locale: "en-US" },
+  beforeEach: () => {
+    effects.setup.mockClear()
+    effects.cleanup.mockClear()
+  },
 } satisfies Meta<typeof PathFixture>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -364,8 +414,10 @@ export const ServerFailureQueriesOriginal: Story = {
   },
 }
 export const RefreshAndStrictModeNeverReplayPost: Story = {
-  args: { mode: "restored" },
+  args: { mode: "restored", strictRoot: true },
   play: async ({ canvasElement }) => {
+    await waitFor(() => expect(effects.setup).toHaveBeenCalledTimes(2))
+    await expect(effects.cleanup).toHaveBeenCalledTimes(1)
     await waitFor(() =>
       expect(
         within(canvasElement).getByText("Completed", { exact: true })
@@ -374,6 +426,8 @@ export const RefreshAndStrictModeNeverReplayPost: Story = {
     await userEvent.click(
       within(canvasElement).getByRole("button", { name: "Refresh component" })
     )
+    await waitFor(() => expect(effects.setup).toHaveBeenCalledTimes(4))
+    await expect(effects.cleanup).toHaveBeenCalledTimes(3)
     await waitFor(() =>
       expect(
         within(canvasElement).getByText("Completed", { exact: true })
