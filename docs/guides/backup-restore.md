@@ -4,7 +4,7 @@
 
 ## 备份
 
-从发行源码目录执行，目标目录必须尚不存在：
+从当前部署所用的仓库根目录执行，指定一个尚不存在的目标目录。
 
 ```sh
 node infra/release/backup.mjs <compose-project> <release.env> <new-backup-directory>
@@ -36,17 +36,17 @@ node infra/release/restore.mjs <new-compose-project> <release.env> <backup-direc
 
 本次用户已明确接受新的 Alpine 自托管基线及目标排序迁移。PostgreSQL 保持 18.6，Redis 保持 7.4.5；标准上游镜像及摘要统一锁定在 `infra/images.env`，不额外重编译二进制或覆盖系统库。旧 Bookworm 数据卷保留为迁移来源，不直接挂载给 Alpine。
 
-从旧发行的 `source` 目录，用本版脚本按旧项目、旧环境配置取得停写 v2 快照。脚本从当前目录定位旧 Compose：
+在旧部署目录执行 Alpine 源码中的备份脚本。脚本从当前目录定位旧 Compose 配置，并用旧项目和环境文件取得停写 v2 快照。
 
 ```sh
-cd <bookworm-release>/source
-node <alpine-release>/source/infra/release/backup.mjs <old-project> <old-release.env> <new-backup-directory>
+cd <bookworm-deployment-directory>
+node <alpine-checkout>/infra/release/backup.mjs <old-project> <old-release.env> <new-backup-directory>
 ```
 
-进入新发行源码目录，准备新 project、新卷和目标环境。应用、Worker、SPA、Migrator 镜像保持备份的实际 ID，认证/邮件密钥保持原值；数据库角色口令可由目标部署重新提供。目标基础镜像采用本版固定 Alpine 镜像：
+在目标提交的仓库根目录准备新的 Compose project、专属数据卷和目标环境。应用、Worker、SPA、Migrator 镜像沿用备份中的实际 ID，认证和邮件加密密钥沿用原值。目标部署可单独提供数据库角色口令。基础镜像使用当前配置锁定的 Alpine 镜像。
 
 ```sh
-cd <alpine-release>/source
+cd <alpine-checkout>
 node infra/release/migrate-foundation.mjs <new-project> <target-release.env> <bookworm-backup-directory>
 ```
 
@@ -54,7 +54,7 @@ node infra/release/migrate-foundation.mjs <new-project> <target-release.env> <bo
 
 目标默认排序为固定 Alpine/musl 的 `libc` provider、`en_US.utf8`、UTF8；样例顺序为 `Z, a, a-a, a_a, Å, ä, 北京`。默认排序样例、源/目标系统与镜像、索引检查写入 `foundation-migration.json`。框架 Projects 的公开排序仍为创建/更新时间，本次没有增加名称排序接口。
 
-按下方正式 HTTP 验收事实核对迁移结果，保留源卷和快照。确认目标可用后才切换业务入口；如需恢复原部署，使用原 Bookworm 发行目录和原卷，不用 Alpine 发布入口重启来源项目。
+按下方正式 HTTP 验收事实核对迁移结果，保留源卷和快照。确认目标可用后再切换业务入口。如需恢复原部署，使用 Bookworm 实例的部署目录和原数据卷。
 
 ## 验收事实
 

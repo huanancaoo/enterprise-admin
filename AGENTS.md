@@ -66,9 +66,9 @@ pnpm dev
 
 完整检查使用 `pnpm verify`。CI 还执行 `pnpm --filter @tenaro/database test:compose`，具体步骤以 [CI 配置](.github/workflows/ci.yml) 为准。缺少运行前提时报告阻塞与未执行项。
 
-## 发布与协作
+## 部署与协作
 
-- 发布前检查目标应用的构建配置和产物路径；数据库迁移镜像与发布门禁见数据库说明。API 与发行说明见 `apps/api/README.md`；部署目标或流程未明确时先澄清。
+- 自托管从选定的 Git 提交构建镜像，步骤见 [Compose 源码部署](docs/guides/local-release.md)。部署前检查目标应用的构建配置和产物路径，数据库迁移镜像与门禁见 [数据库说明](packages/database/README.md)。部署目标或流程未明确时先澄清。
 - 提交、推送和 PR 的授权、命名及检查要求统一遵循 Git 协作规范。
 
 ## Agent skills

@@ -12,7 +12,7 @@
 | 正式组件            | `pnpm test:storybook`        | Vitest 浏览器模式 + Storybook/MSW；交互、失败、键盘焦点、RTL 和 a11y           |
 | 浏览器业务流程      | `pnpm test:e2e`              | 两个后台的构建产物、真实认证和业务 HTTP；不以 MSW 代替业务验收                 |
 | 数据库与租户隔离    | `pnpm test:database`         | 正式迁移、角色分权、RLS、约束、事务与并发授权                                  |
-| 自托管发行          | `pnpm test:release`          | Compose 首装、升级、回退、备份恢复、本地观测、镜像扫描与不可变发行包           |
+| 自托管部署          | `pnpm test:release`          | Compose 首装、升级、回退、备份恢复与本地观测                                   |
 | API 单元覆盖率      | `pnpm --filter api test:cov` | Vitest V8 coverage；统计 API src，不包含 spec 文件                             |
 
 Node 的 `assert` 仍作为断言库使用，`node:test` 与 `node --test` 已移除。生成物检查继续使用普通 Node 命令，不引入另一套测试运行器。
@@ -29,7 +29,7 @@ pnpm verify
 
 Linux CI 使用 `playwright install --with-deps chromium` 安装浏览器系统依赖。
 
-开发、测试和发行统一读取 `infra/images.env` 中的标准上游镜像及摘要。Testcontainers 按需拉取，不再预先构建整套基础服务。发行保留 HIGH/CRITICAL 扫描报告，漏洞发现不阻断打包；工具执行失败或报告缺失仍中止。
+开发、测试和部署统一读取 `infra/images.env` 中的上游镜像和摘要。Testcontainers 按需拉取上游镜像。
 
 `verify` 按顺序执行 peer 检查、lint、typecheck、i18n、文档内容门禁、单元、API、HTTP 性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查；任一步失败都停止。
 
@@ -43,7 +43,7 @@ pnpm --filter @tenaro/database test:compose
 
 Docker CLI 使用非默认 context 时，Testcontainers 还需要能直接访问该 context 的 socket；必要时将 `docker context inspect --format '{{.Endpoints.docker.Host}}'` 的结果作为测试进程的 `DOCKER_HOST`。测试需要本机监听端口和容器访问权限；沙箱权限拒绝不能记为业务断言失败或通过。
 
-仓库当前 CI 不执行部署或发行。`pnpm test:release` 独立运行，发行与扫描结果不能由普通构建通过推导；实际发布按[本地发布指南](../guides/local-release.md)执行。本地 macOS 验证也不能替代远端 `ubuntu-latest` 的 Actions 结果。
+`pnpm test:release` 独立验证从源码构建镜像后的 Compose 安装、升级和回退。本机检查与 GitHub Actions 分别记录实际结果。操作步骤见[源码部署指南](../guides/local-release.md)。
 
 HTTP 性能使用现有 `vitest.config.mjs` 的 `performance` project，位于 `tests/performance`；在 API 回归后独立串行运行，避免其他测试文件负载干扰基准。S8 基准严格使用 100 组织、10000 用户、初始 100000 审计，每个端点预热 20 次后采集 200 个真实 HTTP 样本，20 个并发客户端各使用固定 IP，保留生产限流。普通目录 P95 必须小于 500ms，90 天审计小于 1000ms。测量包含响应体读取，授权、MFA、RLS、审计保持启用；外部 SMTP 不计入。环境、结果与边界见 [S8 发布验收记录](s8-release-validation.md)。
 

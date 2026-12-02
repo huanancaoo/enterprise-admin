@@ -14,8 +14,3 @@ export const infrastructureServices = [
   "prometheus",
   "tracing",
 ]
-
-export const releaseServices = [
-  ...applicationServices,
-  ...infrastructureServices,
-]

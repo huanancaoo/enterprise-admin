@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { parseEnv } from "node:util"
 
-// 发行包清单已绑定实际镜像 ID，离线规则验证也使用已验收的同一版本。
+// 使用与 Compose 相同的 Prometheus 镜像，在实际运行版本上验证规则。
 const image = parseEnv(
   readFileSync("infra/images.env", "utf8")
 ).PROMETHEUS_IMAGE

@@ -1,32 +1,34 @@
-# 本地 Compose 发行与安全回退
+# Docker Compose 源码部署与回退
 
-发行包含 PostgreSQL 18.6/Alpine、Redis 7.4.5/Alpine、Mailpit、one-shot Migrator、API、独立 Worker、租户/平台 SPA、OTel Collector、Prometheus 与 Jaeger。Files 默认启用 Local 专属持久卷，也支持已有私有 S3 bucket 的显式配置。租户与平台保留各自的登录及业务路由。已有 Bookworm 安装先完成[基础发行迁移](backup-restore.md#bookworm-到-alpine-的基础发行迁移)，不直接替换旧 PostgreSQL 卷的系统镜像。
+部署包含 PostgreSQL 18.6/Alpine、Redis 7.4.5/Alpine、Mailpit、一次性 Migrator、API、独立 Worker、租户/平台 SPA、OTel Collector、Prometheus 与 Jaeger。Files 默认使用部署项目的专属持久卷，也支持显式配置已有的私有 S3 bucket。已有 Bookworm 实例先按[基础环境迁移](backup-restore.md#bookworm-到-alpine-的基础发行迁移)迁移到 Alpine 新卷。
 
-## 构建与发布
+## 构建与部署
 
-从源码根目录执行。使用锁定 Node/pnpm、冻结依赖和不可变基础镜像；生产 API/Worker 使用隔离的生产依赖包，以 node 用户运行，SPA 以 nginx 用户运行。部署凭据文件不进入构建上下文。
+在部署机上克隆仓库，检出包含二次开发改动的目标提交，并从仓库根目录构建。构建使用锁定的 Node、pnpm 和依赖版本。API 与 Worker 以 node 用户运行，两个 SPA 以 nginx 用户运行。部署凭据文件保存在构建上下文之外。
 
 ```sh
 . ./infra/images.env
-docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target api --build-arg RELEASE_REVISION='<来源>' -t tenaro-api:candidate .
-docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target worker --build-arg RELEASE_REVISION='<来源>' -t tenaro-worker:candidate .
-docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target tenant --build-arg RELEASE_REVISION='<来源>' -t tenaro-tenant:candidate .
-docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target platform --build-arg RELEASE_REVISION='<来源>' -t tenaro-platform:candidate .
-docker build --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg NGINX_IMAGE="$NGINX_IMAGE" -f infra/release/Dockerfile --target migrator --build-arg RELEASE_REVISION='<来源>' -t tenaro-migrator:candidate .
+revision=$(git rev-parse HEAD)
+(
+  set -e
+  for target in api worker tenant platform migrator; do
+    docker build -f infra/release/Dockerfile --target "$target" \
+      --build-arg "NODE_IMAGE=$NODE_IMAGE" --build-arg "NGINX_IMAGE=$NGINX_IMAGE" \
+      --build-arg "RELEASE_REVISION=$revision" -t "tenaro-$target:$revision" .
+  done
+)
 ```
 
-复制 `infra/release/.env.example` 到私有环境文件，填写随机数据库密码、认证密钥、邮件加密密钥与五个实际 image ID。迁移 URL 密码须对应 migrator 角色，URL 特殊字符需编码。GitHub OAuth、外部邮件和 S3 连接由部署方提供；Mailpit 用于本地邮件验收。
+复制[部署环境模板](../../infra/release/.env.example)到私有环境文件，填写随机数据库密码、认证密钥、邮件加密密钥与五个实际镜像 ID。用 `docker image inspect --format '{{.Id}}' "tenaro-api:$revision"` 读取 API 镜像 ID，其余构建目标同样读取。迁移 URL 密码须对应 migrator 角色，URL 特殊字符需编码。GitHub OAuth、外部邮件和 S3 连接由部署方提供。Mailpit 用于本地邮件验收。
 
 同一安装的升级和回退继续使用同一份数据库、认证及加密配置。空卷 bootstrap 创建角色，已有数据库不重设密码。CLI、Migrator、API 与 Worker 分别得到其运行所需凭据。
 
-基础服务直接使用 `infra/images.env` 中锁定摘要的上游标准镜像，无需源码重编译。源码部署在首次发布前拉取它们；离线发行包则通过正式加载入口取得已验收的镜像：
+部署前拉取 `infra/images.env` 中锁定摘要的上游镜像。
 
 ```sh
 docker compose --env-file infra/images.env --env-file /private/path/release.env \
   -f compose.release.yaml pull postgres redis mailpit otel-collector prometheus tracing
-```
 
-```sh
 node infra/release/publish.mjs tenaro-local-release /private/path/release.env
 ```
 
@@ -56,6 +58,6 @@ RELEASE_ROLLBACK_REF=<已接受的真实提交> pnpm test:release
 - S3 私有对象停写备份到新空 prefix，正式 HTTP 下载原字节。
 - Worker 任务目录阻断、独立进程、真实 Redis 持久状态、正式遥测传输与本地告警规则。
 
-证据在系统临时目录 `tenaro-release-*`；完整验收和资源清理成功后 `result.json` 才标为 accepted。只清理该轮资源，不执行全局 Docker 清理。备份目录含私有数据，按 [备份恢复指南](backup-restore.md)保存；用于发行的源码包不包含备份或凭据。
+证据保存在系统临时目录 `tenaro-release-*`。完整验收和资源清理成功后，`result.json` 标为 accepted。测试清理该轮创建的资源。备份目录含私有数据，按 [备份恢复指南](backup-restore.md)保存。
 
-不可变产物扫描及 SBOM 见 [发行包](release-package.md)，安装/升级见 [升级指南](upgrade.md)，观测端口及规则见 [观测指南](observability.md)。本轮交付与证据为本机回环 HTTP/Compose；真实服务器、TLS、外部 OAuth/邮件和外部告警投递仍需对应环境的实际验收。
+安装与升级见[升级指南](upgrade.md)，观测端口及规则见[观测指南](observability.md)。验收覆盖本机回环 HTTP 与 Compose。真实服务器、TLS、外部 OAuth、邮件和告警投递须在相应环境验收。

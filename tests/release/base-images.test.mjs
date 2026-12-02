@@ -2,11 +2,7 @@ import { execFileSync } from "node:child_process"
 import { randomBytes } from "node:crypto"
 import { expect, test } from "vitest"
 import { readFileSync } from "node:fs"
-import { mkdtemp, rm } from "node:fs/promises"
-import { tmpdir } from "node:os"
-import { join } from "node:path"
 import { parseEnv } from "node:util"
-import { infrastructureServices } from "../../infra/release/services.mjs"
 
 const images = parseEnv(readFileSync("infra/images.env", "utf8"))
 
@@ -15,27 +11,6 @@ const docker = (args) =>
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim()
-
-test("标准基础镜像按实际 ID 归档和离线加载后保持镜像身份", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "standard-image-archive-"))
-  try {
-    for (const service of infrastructureServices) {
-      const reference =
-        images[service.toUpperCase().replaceAll("-", "_") + "_IMAGE"]
-      docker(["pull", reference])
-      const id = docker(["image", "inspect", "--format", "{{.Id}}", reference])
-      const archive = join(directory, service + ".image.tar")
-      docker(["save", "--output", archive, id])
-      expect(docker(["load", "--input", archive])).toContain(
-        `Loaded image ID: ${id}`
-      )
-      expect(docker(["image", "inspect", "--format", "{{.Id}}", id])).toBe(id)
-      await rm(archive)
-    }
-  } finally {
-    await rm(directory, { recursive: true })
-  }
-})
 
 test("标准 Alpine PostgreSQL 18.6 使用明确目标排序", async () => {
   const image = images.POSTGRES_IMAGE

@@ -8,7 +8,7 @@
 
 ## 开源项目约束
 
-用户明确要求按开源项目定位设计。仓库 [README](../../README.md) 将项目定位为面向二次开发的开源自托管框架，[LICENSE](../../LICENSE) 为 Apache License 2.0，已有 [Docker Compose 自部署发行流程](../guides/release-package.md)。
+用户明确要求按开源项目定位设计。仓库 [README](../../README.md) 将项目定位为面向二次开发的开源自托管框架，[LICENSE](../../LICENSE) 为 Apache License 2.0，自托管见 [Docker Compose 源码部署](../guides/local-release.md)。
 
 后续技术选型需核实新增依赖的许可证、部署方式和外部服务要求，并纳入现有自部署发行路径。已允许选用外部 AI 服务；服务与凭据由各组织自行配置，调用费用由各组织承担。
 

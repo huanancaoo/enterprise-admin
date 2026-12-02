@@ -18,10 +18,10 @@
 
 其余领域与横向能力按现有 `src` 模块组织。数据库 Schema、迁移与 Repository 位于 `packages/database`，HTTP Schema 位于 `packages/contracts`。
 
-## 验证与发布
+## 验证与部署
 
 测试分层、运行前提和命令见[测试说明](../../docs/architecture/testing.md)。API 单元与 HTTP 测试使用 Vitest；SWC 保留 NestJS 注入依赖的装饰器元数据，生产构建仍使用 Nest CLI/TypeScript。
 
 修改 API 注册或契约后，从仓库根目录执行 `pnpm api:openapi`、`pnpm api:generate`，审查快照和客户端差异，再通过 `pnpm api:check` 验证可重复生成。
 
-发布遵循[自托管发行包](../../docs/guides/release-package.md)和[本地发布](../../docs/guides/local-release.md)指南。开发启动命令不替代发布流程。
+自托管按 [Compose 源码部署指南](../../docs/guides/local-release.md)从选定的 Git 提交构建镜像并部署。

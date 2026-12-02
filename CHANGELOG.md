@@ -1,5 +1,9 @@
 # 变更记录
 
+## 源码二次开发（2026-12-02）
+
+开发者按[快速开始](README.md#快速开始)克隆仓库进行二次开发。自托管从选定的 Git 提交构建镜像并执行 [Compose 部署](docs/guides/local-release.md)。
+
 ## 0.1.0 本地候选（2026-10-13 更新）
 
 本轮确认的八项能力已完成本地实施与验收，范围见 [实施规格](docs/architecture/framework-completion-spec.md)，分层质量及发行证据见 [验收记录](docs/architecture/framework-completion-validation.md)。该状态表示本地候选包形成，不表示已在 GitHub 发布或完成实际生产部署。

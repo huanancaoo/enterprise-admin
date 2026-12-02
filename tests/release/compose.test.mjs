@@ -29,7 +29,7 @@ let releaseRecordCreated = false,
   foundationMigrationAccepted = false
 let owner, member, operator, suspended, active, membership
 let retainedFile
-const retainedBytes = Buffer.from("发行包必须保留文件的真实字节\n")
+const retainedBytes = Buffer.from("部署前后保留文件的真实字节\n")
 
 let retainedBusinessTask, revokedReleaseCredential
 async function writeEnvironment(file, values) {

@@ -2,9 +2,8 @@ import { test } from "vitest"
 import assert from "node:assert/strict"
 import { getMDXComponents } from "../components/mdx"
 
-test("MDX components expose GitHubReleases and Mermaid", () => {
+test("MDX components expose Mermaid", () => {
   const components = getMDXComponents()
-  assert.equal(typeof components.GitHubReleases, "function")
   assert.equal(typeof components.Mermaid, "function")
 })
 

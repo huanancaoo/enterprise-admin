@@ -1,7 +1,6 @@
 import defaultMdxComponents from "fumadocs-ui/mdx"
 import type { MDXComponents } from "mdx/types"
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion"
-import { GitHubReleases } from "@/components/github-releases"
 import { Mermaid } from "@/components/mermaid"
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -9,7 +8,6 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     Accordion,
     Accordions,
-    GitHubReleases,
     Mermaid,
     ...components,
   } satisfies MDXComponents

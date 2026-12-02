@@ -15,7 +15,7 @@
 已有部署须完成数据库、命名卷和 S3 桶的数据迁移并更新环境配置后再切换，修改配置不会自动迁移已有资源。API 与 Worker 须同批切换，避免文件锁命名空间混用。浏览器上传记录与路径操作记录使用新的 `tenaro:` 存储键，不再读取原命名空间中的本地记录。
 
 > [!NOTE]
-> 截至 2026-10-13，确认的八项能力已完成本地实施与分层质量验证，并形成 0.1.0 自托管本地候选包：Alpine 正式发行验收 20/20 通过，同批 11 个实际镜像的 SBOM 与零 HIGH/CRITICAL 扫描通过，最终 manifest 已生成，包内公开加载入口完成镜像身份、平台与 1792 个文件的哈希核对。独立 Worker 是必需核心运行时，API HTTP 启动入口自动运行业务投递。完整证据见 [八项能力验收记录](docs/architecture/framework-completion-validation.md)；这些本机结果不代表远端 CI、GitHub 发行或实际生产部署。已有功能的历史证据见 [S8 验收矩阵](docs/architecture/s8-acceptance-matrix.md) 和 [S9 文件管理验收](docs/architecture/s9-files-validation.md)。
+> 历史本机验收见[八项能力验收记录](docs/architecture/framework-completion-validation.md)、[S8 验收矩阵](docs/architecture/s8-acceptance-matrix.md)和 [S9 文件管理验收](docs/architecture/s9-files-validation.md)。
 
 ## 功能
 
@@ -35,7 +35,7 @@
 - **i18n 与 RTL**：`zh-CN` / `en-US` / `ar`；界面语言由 i18next 持有，不写入后台 URL；内容语言与界面语言分离。
 - **认证邮件**：SMTP + 本地 Mailpit，验证邮件、密码重置、组织邀请写入 durable outbox 后再投递。
 - **运行观测**：受控结构化日志、HTTP/Worker traces 与任务指标；Compose 提供 Collector、Prometheus、Jaeger 及本地告警验证。
-- **自托管发行与恢复**：固定 Alpine 基础镜像、不可变应用产物、同批 SBOM 与漏洞扫描、全文件哈希及离线加载入口；停写备份覆盖 PostgreSQL、Files 与 Redis，已有 Bookworm 安装通过逻辑恢复到新卷、重建索引迁移到目标排序。
+- **自托管与恢复**支持从源码构建镜像并通过 Docker Compose 部署。停写备份覆盖 PostgreSQL、Files 与 Redis，已有 Bookworm 实例通过逻辑恢复到 Alpine 新卷、重建索引迁移到目标排序。
 - **业务模块开发指南**：以 Projects 为参考贯通 Schema、迁移/RLS、TenantTx、权限、契约、生成客户端、页面、国际化与测试，并完成独立照做验证。
 - **工程门禁**：依赖边界、类型、i18n 漂移、单元、HTTP、Storybook/a11y、浏览器 E2E、Schema 漂移、真实 PostgreSQL 测试与生成物检查。
 
@@ -78,7 +78,7 @@ flowchart LR
 
 ## 快速开始
 
-本节是当前本地安装、进程配置与启动顺序的唯一维护入口；文档站及各应用 README 引用本节。能力接入和运行语义分别维护在 `docs/guides`，历史验收记录不作为启动指南。
+二次开发从克隆仓库开始。按本节安装依赖、配置进程并启动本地环境。业务模块接入步骤见[模块开发指南](docs/guides/create-domain-module.md)。
 
 需要 **Node 26.8.2**、**pnpm 12.11.2** 和可用的 **Docker**。版本以根目录 [package.json](package.json) 的 `engines` / `packageManager` 为准。
 
@@ -239,14 +239,14 @@ PLATFORM_ASSIGNMENT_DATABASE_URL='postgresql://platform_deployer:...@127.0.0.1:5
 
 配置按执行环境分开，根目录 [`.env.example`](.env.example) 只做索引，不是统一凭据文件。
 
-| 文件                                                     | 用途                                                                            |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `apps/tenant/.env.example`、`apps/platform/.env.example` | 公开前端配置；复制为应用目录 `.env.local` 后由 Vite 加载                        |
-| `apps/docs/.env.example`                                 | 文档站 Algolia / OpenRouter / GitHub Releases 配置；`NEXT_PUBLIC_` 会进入浏览器 |
-| `apps/api/.env.example`                                  | API 进程变量                                                                    |
-| `apps/worker/.env.example`                               | 核心 Worker 的运行变量                                                          |
-| `infra/postgres/.env.example`                            | PostgreSQL 首次初始化，不注入 API                                               |
-| `packages/database/.env.example`                         | 仅迁移进程                                                                      |
+| 文件                                                     | 用途                                                          |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| `apps/tenant/.env.example`、`apps/platform/.env.example` | 公开前端配置；复制为应用目录 `.env.local` 后由 Vite 加载      |
+| `apps/docs/.env.example`                                 | 文档站 Algolia / OpenRouter 配置，`NEXT_PUBLIC_` 会进入浏览器 |
+| `apps/api/.env.example`                                  | API 进程变量                                                  |
+| `apps/worker/.env.example`                               | 核心 Worker 的运行变量                                        |
+| `infra/postgres/.env.example`                            | PostgreSQL 首次初始化，不注入 API                             |
+| `packages/database/.env.example`                         | 仅迁移进程                                                    |
 
 任何 `VITE_` 变量都可能进入浏览器，只放公开配置。runtime、migrator 与 bootstrap 凭据不得共享同一份环境文件。
 
@@ -271,14 +271,14 @@ pnpm --filter tenant dev
 
 浏览器测试前安装 Chromium；涉及 Testcontainers 的测试需要 Docker。
 
-开发、测试和发行统一使用 `infra/images.env` 中锁定摘要的上游标准镜像，测试按需拉取，不再构建基础镜像。既有 Bookworm 数据须停写并逻辑迁移到 Alpine 新卷，原卷保留；步骤见[备份与基础迁移指南](docs/guides/backup-restore.md)。
+开发、测试和自托管部署统一使用 `infra/images.env` 中锁定摘要的上游标准镜像，测试按需拉取。已有 Bookworm 数据的迁移步骤见[备份与基础迁移指南](docs/guides/backup-restore.md)。
 
 ```sh
 pnpm --filter storybook exec playwright install chromium
 pnpm verify
 ```
 
-`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，再检查已提交的 API 生成物与 Git 无漂移，并运行 `pnpm --filter @tenaro/database test:compose`。完整复现步骤及非默认 Docker context 的配置见[测试说明](docs/architecture/testing.md)。当前 Actions 只验证代码，不执行部署或发行。
+`pnpm verify` 顺序执行 peer 检查、依赖边界与 lint、typecheck、i18n、文档内容门禁、单元、API HTTP、固定规模性能、Storybook、浏览器 E2E、数据库 Schema 漂移、数据库测试、生产构建和 API 生成物检查。GitHub Actions 使用同一入口，再检查已提交的 API 生成物与 Git 无漂移，并运行 `pnpm --filter @tenaro/database test:compose`。完整复现步骤及非默认 Docker context 的配置见[测试说明](docs/architecture/testing.md)。
 
 | 范围                 | 入口                                        |
 | -------------------- | ------------------------------------------- |
@@ -303,7 +303,7 @@ pnpm verify
 - [数据库说明](packages/database/README.md)：分权、迁移链、TenantTx
 - [实施计划](docs/architecture/implementation-plan.md)：阶段范围与验收
 - [业务模块开发指南](docs/guides/create-domain-module.md)：公开契约、TenantTx、授权、审计、客户端与页面的完整接入
-- [自托管发行包](docs/guides/release-package.md)、[本地发布](docs/guides/local-release.md)、[升级与回退](docs/guides/upgrade.md)、[备份恢复](docs/guides/backup-restore.md)
+- [Compose 源码部署](docs/guides/local-release.md)、[升级与回退](docs/guides/upgrade.md)、[备份恢复](docs/guides/backup-restore.md)
 - [观测与告警](docs/guides/observability.md)、[八项能力验收记录](docs/architecture/framework-completion-validation.md)
 - [Git 协作规范](docs/agents/git.md)
 

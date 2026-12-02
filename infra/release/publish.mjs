@@ -32,7 +32,7 @@ await withProjectLock(project, async () => {
       encoding: "utf8",
     })
   )
-  // 发布消费已拉取或离线加载的镜像，缺失时在迁移和容器替换前停止。
+  // 先确认构建和拉取已完成，避免迁移或容器替换开始后才发现镜像缺失。
   execFileSync(
     "docker",
     [
