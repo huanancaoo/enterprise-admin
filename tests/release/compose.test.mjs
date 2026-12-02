@@ -172,11 +172,11 @@ async function assertRetainedFile() {
   expect(Buffer.from(await response.arrayBuffer())).toEqual(retainedBytes)
 }
 
-async function command(file, args, options = {}) {
+async function command(file, args, { input, ...options } = {}) {
   const child = spawn(file, args, {
     cwd: executionRoot,
     env: { ...process.env, ...env },
-    stdio: ["ignore", "pipe", "pipe"],
+    stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"],
     ...options,
   })
   let stdout = "",
@@ -190,6 +190,7 @@ async function command(file, args, options = {}) {
   return new Promise((resolve, reject) => {
     child.on("error", reject)
     child.on("close", (status) => resolve({ status, stdout, stderr }))
+    child.stdin?.end(input)
   })
 }
 
@@ -351,17 +352,28 @@ async function account(name) {
   return { user, email, password, cookie }
 }
 
+const platformCLI = (args, options) =>
+  checked(
+    "docker",
+    [
+      ...composeArgs(),
+      "run",
+      "--rm",
+      "--no-deps",
+      "-T",
+      "-e",
+      `PLATFORM_ASSIGNMENT_DATABASE_URL=postgresql://platform_deployer:${env.PLATFORM_DEPLOYER_PASSWORD}@postgres:5432/tenaro`,
+      "api",
+      "node",
+      "dist/console.js",
+      "platform",
+      ...args,
+    ],
+    options
+  )
+
 async function assignment(action) {
-  return compose(
-    "run",
-    "--rm",
-    "--no-deps",
-    "-e",
-    `PLATFORM_ASSIGNMENT_DATABASE_URL=postgresql://platform_deployer:${env.PLATFORM_DEPLOYER_PASSWORD}@postgres:5432/tenaro`,
-    "api",
-    "node",
-    "dist/console.js",
-    "platform",
+  return platformCLI([
     "assignment",
     action,
     "--user-id",
@@ -369,8 +381,8 @@ async function assignment(action) {
     "--role",
     "platform_admin",
     "--reason",
-    "local release acceptance"
-  )
+    "local release acceptance",
+  ])
 }
 
 const projects = (organization, actor) =>
@@ -734,6 +746,22 @@ describe.sequential("local Compose release and S8 rollback", () => {
     expect(uploadedEntry.status).toBe(200)
     retainedFile = await uploadedEntry.json()
     await assertRetainedFile()
+    // 发起操作的任职需要在回退前撤销，另一名有效超级管理员满足数据库约束。
+    const remainingAdmin = await platformCLI(
+      [
+        "admin",
+        "create",
+        "--email",
+        `${randomUUID()}@example.test`,
+        "--name",
+        "发布验收保留的超级管理员",
+        "--reason",
+        "local release acceptance",
+        "--password-stdin",
+      ],
+      { input: `${randomBytes(24).toString("hex")}\n` }
+    )
+    expect(JSON.parse(remainingAdmin)).toMatchObject({ role: "platform_admin" })
     await assignment("grant")
     const enabled = await auth(
       "two-factor/enable",

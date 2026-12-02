@@ -15,15 +15,20 @@ import {
 } from "vitest"
 import { signUpVerified } from "../setup/complete-signup.mjs"
 import { firstHttpUrl, waitForMail } from "../setup/mailpit.mjs"
+import { platformTotp } from "../setup/platform-operator.mjs"
 import { startBrowserApplication } from "../setup/test-runtime.mjs"
 
 const runCLI = promisify(execFile)
 
-async function signIn(page, origin, account) {
-  await page.goto(origin + "/login")
+async function submitPassword(page, account) {
   await page.getByLabel("邮箱", { exact: true }).fill(account.email)
   await page.getByLabel("密码", { exact: true }).fill(account.password)
   await page.getByRole("button", { name: "登录", exact: true }).click()
+}
+
+async function signIn(page, origin, account) {
+  await page.goto(origin + "/login")
+  await submitPassword(page, account)
   await expectUI(page).toHaveURL(/\/app(?:\/|$)/)
 }
 
@@ -169,6 +174,7 @@ describe("S8 cross-feature browser acceptance", () => {
       )
         permissionRateLimits.push(response.status())
     })
+    await page.getByRole("link", { name: "项目", exact: true }).click()
     await createProject(page, "组合验收项目")
     await page
       .getByRole("navigation", { name: "组织管理", exact: true })
@@ -555,7 +561,7 @@ describe("S8 cross-feature browser acceptance", () => {
     ).toBeVisible()
   })
 
-  it("allows a password-only platform admin to suspend and restore tenant access and exposes only the tenant event projection", async () => {
+  it("completes voluntary platform MFA sign-in, suspends and restores tenant access, and exposes only the tenant event projection", async () => {
     const owner = await signUpVerified(
       environment.baseURL,
       environment.tenantOrigin,
@@ -567,6 +573,7 @@ describe("S8 cross-feature browser acceptance", () => {
       body: { name: "MFA停用恢复组合组织", slug: randomUUID() },
     })
     await signIn(page, environment.tenantOrigin, owner)
+    await page.getByRole("link", { name: "项目", exact: true }).click()
     await createProject(page, "停用恢复后保留的项目")
     const admin = await signUpVerified(
       environment.baseURL,
@@ -602,13 +609,49 @@ describe("S8 cross-feature browser acceptance", () => {
     const platformPage = await platformContext.newPage()
     const internalReason = "仅平台内部使用的风控排查原因，不应向租户公开"
     try {
-      await platformPage.goto(environment.platformOrigin + "/platform")
-      await platformPage.getByLabel("邮箱", { exact: true }).fill(admin.email)
+      const origin = environment.platformOrigin
+      await platformPage.goto(origin + "/platform")
+      await submitPassword(platformPage, admin)
+      await expectUI(
+        platformPage.getByText("超级管理员", { exact: true })
+      ).toBeVisible()
+
+      // 自主启用 TOTP 后重新登录，确保后续停用操作来自完成了原生挑战的新会话。
+      const enabled = await platformPage.request.post(
+        origin + "/api/auth/two-factor/enable",
+        {
+          headers: { origin },
+          data: { password: admin.password, method: "totp" },
+        }
+      )
+      expect(enabled.status()).toBe(200)
+      const secret = new URL((await enabled.json()).totpURI).searchParams.get(
+        "secret"
+      )
+      const enrolled = await platformPage.request.post(
+        origin + "/api/auth/two-factor/verify-totp",
+        { headers: { origin }, data: { code: platformTotp(secret) } }
+      )
+      expect(enrolled.status()).toBe(200)
+      const signedOut = await platformPage.request.post(
+        origin + "/api/auth/sign-out",
+        { headers: { origin } }
+      )
+      expect(signedOut.status()).toBe(200)
+
+      await platformPage.goto(origin + "/platform")
+      await submitPassword(platformPage, admin)
+      await expectUI(platformPage).toHaveURL(/\/platform\/mfa(?:\?|$)/)
+      expect(
+        (
+          await platformPage.request.get(origin + "/api/v1/me/platform")
+        ).status()
+      ).toBe(401)
       await platformPage
-        .getByLabel("密码", { exact: true })
-        .fill(admin.password)
+        .getByLabel("6 位验证码", { exact: true })
+        .fill(platformTotp(secret))
       await platformPage
-        .getByRole("button", { name: "登录", exact: true })
+        .getByRole("button", { name: "验证并继续", exact: true })
         .click()
       await expectUI(
         platformPage.getByText("超级管理员", { exact: true })

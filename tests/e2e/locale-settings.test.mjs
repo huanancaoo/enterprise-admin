@@ -155,7 +155,7 @@ describe("S8-09：浏览器中的个人与组织语言设置", () => {
     await page.getByLabel("组织名称", { exact: true }).fill("创建语言原组织")
     await page.getByLabel("组织标识", { exact: true }).fill(randomUUID())
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     const originalId = new URL(page.url()).pathname.split("/").at(-1)
     await page.goto(`${tenantOrigin}/app/settings/preferences`)
     await expectUI(
@@ -399,7 +399,7 @@ describe("S8-09：浏览器中的个人与组织语言设置", () => {
       .fill(firstOrganization.slug)
     await page.getByRole("button", { name: "创建组织", exact: true }).click()
     await expectUI(
-      page.getByRole("heading", { name: "项目", exact: true })
+      page.getByRole("heading", { name: "概览", exact: true, level: 1 })
     ).toBeVisible()
     const organizations = await environment.migrator.query(
       "SELECT id FROM organization WHERE slug = $1",
@@ -542,7 +542,7 @@ describe("S8-09：浏览器中的个人与组织语言设置", () => {
       .getByRole("button", { name: "Create organization", exact: true })
       .click()
     await createResponse
-    await expectUI(page).toHaveURL(/\/app\/projects\/[0-9a-f-]+(?:\?.*)?$/)
+    await expectUI(page).toHaveURL(/\/app\/dashboard\/[0-9a-f-]+(?:\?.*)?$/)
     await expectUI(page.locator("html")).toHaveAttribute("lang", "en-US")
     expect(createHeaders).toEqual(["en-US"])
     const second = await environment.migrator.query(

@@ -253,9 +253,9 @@ describe("platform MFA browser flow", () => {
     await expectUI(page).toHaveURL(/\/login$/)
     await page.goto(`${platformOrigin}/platform`)
     await signIn(target)
-    await expectUI(page).toHaveURL(/\/platform\/organizations(?:\?|$)/)
+    await expectUI(page).toHaveURL(`${platformOrigin}/platform`)
     await page.goto(`${platformOrigin}/platform/mfa?challenge=false`)
-    await expectUI(page).toHaveURL(/\/platform\/organizations(?:\?|$)/)
+    await expectUI(page).toHaveURL(`${platformOrigin}/platform`)
     const enabled = await page.request.post(
       `${platformOrigin}/api/auth/two-factor/enable`,
       {
@@ -326,7 +326,7 @@ describe("platform MFA browser flow", () => {
     await codeInput.press("Tab")
     await expectUI(verifyButton).toBeFocused()
     await page.keyboard.press("Enter")
-    await expectUI(page).toHaveURL(/\/platform\/organizations(?:\?|$)/)
+    await expectUI(page).toHaveURL(`${platformOrigin}/platform`)
     await expectUI(page.locator("html")).toHaveAttribute("lang", "ar")
     await expectUI(page.getByText("超级管理员", { exact: true })).toBeVisible()
     await expectUI(

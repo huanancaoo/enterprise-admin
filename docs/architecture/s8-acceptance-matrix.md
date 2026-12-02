@@ -2,6 +2,8 @@
 
 日期：2026-10-02；本地发布门禁补充于 2026-10-05。对应 [父规格 #8](https://github.com/huanancaoo/enterprise-admin/issues/8) 和 [验收任务 #24](https://github.com/huanancaoo/enterprise-admin/issues/24)。本表记录测试实际驱动的入口和断言，执行结果见 [发布验收记录](s8-release-validation.md)。测试源码的存在不代替执行结果，矩阵也不代替安全回退和部署验收。
 
+2026-12-02 对当前基线重新执行 T01–T28 对应的 HTTP、浏览器和数据库检查，并更新 T21 与部署 CLI 语义。[本机复验结果](s8-release-validation.md#2026-12-02-本机复验)
+
 除明确标注外，表内文件位于 `tests/api`，使用真实 API、生产构建、项目迁移及 Testcontainers PostgreSQL。fixture 可以布置先决状态；业务转换、授权拒绝和最终持久化事实由相应入口验证。邮箱验证完整流程另由组合浏览器用例完成，直接布置已验证用户的 API fixture 不算邮箱验证流程验收。
 
 ## 授权、并发与故障证据
@@ -28,7 +30,7 @@
 | T18  | 无 Membership 的有效平台管理员访问租户 Projects/access 仍为 403；平台读取不自动取得租户业务权限。                                                                                                                                              | `platform-assignment.test.mjs`、`platform-users.test.mjs`、`platform-audit.test.mjs`                                                                                                                               |
 | T19  | platform_auditor 的停用、恢复、设置写和完整邮箱读取均被拒绝；普通目录/详情网络响应仅含批准脱敏投影；页面无敏感邮箱缓存。                                                                                                                       | `platform-organizations.test.mjs`、`platform-users.test.mjs`、`platform-settings.test.mjs` 及各自浏览器用例                                                                                                        |
 | T20  | 部署 CLI 撤销任职后，已有通过 MFA 的同一 Cookie 下一次平台请求拒绝；锁等待后的幂等重放也重新授权，页面清除受限结果。                                                                                                                           | `platform-assignment.test.mjs`、`platform-organizations.test.mjs`、`platform-settings.test.mjs`；平台浏览器的撤权用例                                                                                              |
-| T21  | 启用标记/错误验证码不能登记 assurance；可信设备密码登录及 GitHub callback 新 Session 不继承旧 Session 的 assurance，平台拒绝；过期会话拒绝，过期近期验证不能写。                                                                               | `platform-assignment.test.mjs` 的 TOTP、T21 两个入口和 expired session；`platform-organizations.test.mjs` 的 recent MFA。GitHub 仅提供者响应为 fixture，生产 callback 和平台守卫未替换，不宣称外部 GitHub 服务验收 |
+| T21  | 已确认的新规则允许具有独立任职的用户仅用密码进入平台。主动启用 TOTP 后，普通登录触发原生挑战，验证成功才建立对应会话的 assurance。可信设备和 GitHub callback 产生的新 Session 不继承旧 assurance。过期 Session 仍被拒绝。                      | `platform-assignment.test.mjs` 的 TOTP、可信设备、GitHub callback 与过期 Session，`tests/e2e/platform-mfa.test.mjs` 的挑战、`tests/e2e/s8-integration.test.mjs` 的挑战后停用与恢复。GitHub 提供者响应为 fixture。  |
 | T22  | 实际 app_runtime 非 Owner、无 BYPASSRLS；遗漏组织 WHERE 的读写仍只作用当前组织；伪造 app.is_platform 不扩大 RLS，随机 actor/Session 不产生平台任职；SET ROLE 与直接平台任职表访问拒绝。固定平台函数的边界按下文已确认的共享 runtime 决定解释。 | `packages/database/test/isolation.test.ts` 的原 8 项及新增伪造标记；`packages/database/test/database.test.ts` 的 runtime GRANT/函数测试                                                                            |
 | T23  | 历史 platform_runtime 直接读取 Projects、认证秘密和平台状态/审计、执行固定函数或切换受限角色均被拒绝；新表不获默认权限。它不是当前 API 平台模块的连接身份。                                                                                    | `packages/database/test/database.test.ts` 的角色分权、敏感列和新表默认权限                                                                                                                                         |
 | T24  | 平台真实审计查询及组织停用后，A/B 并发真实 HTTP 只读各自项目；占住其余 Pool 连接，强制平台与 A/B 复用唯一剩余连接，8 轮后 PID 不变且事务外无组织上下文。原单连接 RLS 提交/回滚套件继续保留。                                                   | `platform-audit.test.mjs` 的原隔离与新增 T24；`packages/database/test/isolation.test.ts`                                                                                                                           |
@@ -43,7 +45,7 @@ T15 另包含空 organizationId/slug 的真实回归：普通原生入口按 tru
 
 [S8 集成约束](s8-integration-contract.md) 记录了 2026-09-28 的用户决定：API 统一使用 `DATABASE_URL` / `app_runtime`，替换原来平台独立 `platform_runtime` Pool 的要求。T22/T23 必须按这个事实验收，不能继续把旧规格中的“app_runtime 不可调用任何平台函数”宣称为当前结果。
 
-当前 app_runtime 可以调用已交付的参数化固定平台函数，但不能直接读写任职、收据或平台投影视图，也不能继承 executor/部署身份。函数重查任职、Session/MFA 和动作；actor/Session 参数来自服务端认证。该设计不证明取得任意 app_runtime SQL 执行能力的攻击者仍受最终用户边界约束；数据库不会仅凭 actor 参数证明最终用户身份。租户 RLS、组织上下文清理、私有表权限和 HTTP 最终用户授权分别有各自证据。
+当前 app_runtime 可以调用已交付的参数化固定平台函数，但不能直接读写任职、收据或平台投影视图，也不能继承 executor/部署身份。函数重查 Session、账号状态、任职和具体动作；actor/Session 参数来自服务端认证。该设计不证明取得任意 app_runtime SQL 执行能力的攻击者仍受最终用户边界约束；数据库不会仅凭 actor 参数证明最终用户身份。租户 RLS、组织上下文清理、私有表权限和 HTTP 最终用户授权分别有各自证据。
 
 ## UI、语言与完整流程
 
@@ -65,11 +67,11 @@ T15 另包含空 organizationId/slug 的真实回归：普通原生入口按 tru
 
 ## 完整本机检查
 
-最近一次完整 `pnpm verify` 是角色管理批次，退出码 0：155 项 API、78 项浏览器、388 项 Storybook、24 项数据库、2 项性能和 74 项单元测试全部通过，peer、lint/工程边界、类型、i18n、38 页文档内容、数据库 Schema、生产构建及 OpenAPI/Orval 可重现检查也通过。执行前后本批 15 个源码文件的 SHA-256 一致；最终文档另做内容及定向格式检查。角色产物核对原生键盘创建/更新/删除及焦点恢复、pending 权限锁定、RTL、合法长标识、390 像素实际窄视口，以及浅/深主题悬停动画结束后的 axe；此前批次另核对邀请、成员、语言设置与审计详情。各批次入口、具体结果与证据边界分别记在 [发布验收记录](s8-release-validation.md)。远端 CI 与生产部署分别记账，不由本机结果推导。
+2026-10-02 角色管理批次的 `pnpm verify` 退出码为 0。155 项 API、78 项浏览器、388 项 Storybook、24 项数据库、2 项性能和 74 项单元测试全部通过，peer、lint/工程边界、类型、i18n、38 页文档内容、数据库 Schema、生产构建及 OpenAPI/Orval 可重现检查也通过。执行前后本批 15 个源码文件的 SHA-256 一致；最终文档另做内容及定向格式检查。角色产物核对原生键盘创建/更新/删除及焦点恢复、pending 权限锁定、RTL、合法长标识、390 像素实际窄视口，以及浅/深主题悬停动画结束后的 axe；此前批次另核对邀请、成员、语言设置与审计详情。各批次入口、具体结果与证据边界分别记在 [发布验收记录](s8-release-validation.md)。远端 CI 与生产部署分别记账，不由本机结果推导。
 
 ## 已对齐的 CLI 语义
 
-平台任职 CLI 已按完成的 [#19](https://github.com/huanancaoo/enterprise-admin/issues/19) 和 [ADR-0002](../adr/0002-platform-assignment.md) 对齐：grant 面向已存在且邮箱已验证的用户，输入精确 UUID、role 和 reason；CLI 不创建账号或修改邮箱验证状态。[真实 CLI 测试](../../tests/api/platform-assignment.test.mjs) 核对未验证用户拒绝、两种角色授予、撤销、重复操作及任职/审计持久化，另验证 MFA 和撤销后旧 Session 的平台请求拒绝。CLI 使用独立部署凭据，在线 API 仍使用上文已确认的共享运行连接。
+按当前 [ADR-0002](../adr/0002-platform-assignment.md)，`platform assignment grant/revoke` 按已验证用户的精确 UUID 增减指定角色。`platform admin create` 使用标准输入中的密码，在同一事务创建一个已验证的新管理员账号、凭据、任职与审计。两个入口都使用独立部署凭据。[任职 CLI 测试](../../tests/api/platform-assignment.test.mjs) 核对已验证约束、任职与撤销审计，以及撤权后的旧会话拒绝。[管理员创建测试](../../tests/api/platform-admin-cli.test.mjs) 核对创建与审计原子性。
 
 ## 本地发布门禁与边界
 

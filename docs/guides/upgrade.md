@@ -12,7 +12,9 @@ cd <release-directory>/source
 node infra/release/publish.mjs <compose-project> /private/path/release.env
 ```
 
-正式命令从发行包的 `source` 目录执行；环境文件可使用绝对路径。首次空卷建立角色，Migrator 完成后才发布 API、必需 Worker 和双 SPA。按 README 完成真实注册、验证邮箱、组织/项目和文件流程；平台任职只由部署 CLI 按已验证用户 UUID 授予。
+正式命令从发行包的 `source` 目录执行，环境文件可使用绝对路径。首次空卷建立角色，Migrator 完成后才发布 API、必需 Worker 和双 SPA。按 README 完成真实注册、验证邮箱、组织/项目和文件流程。
+
+首次平台任职可用部署 CLI 的 `platform admin create` 创建管理员，也可用 `platform assignment grant` 按已验证用户 UUID 授予角色。后续任职和角色授权可由内置超级管理员在平台管理。[平台任职和部署身份](../adr/0002-platform-assignment.md)
 
 ## 已有数据升级
 
